@@ -23,11 +23,6 @@ private theorem appTop_comp_topIso_hom {X₁ Y₁ : Scheme.{u}} (f : X₁ ⟶ Y�
   rw [hR]
   exact comp_presheafMap_comp_presheafMap _ _ _ _
 
-theorem appLE_top_comp_topIso_inv {X Y : Scheme.{u}} (f : X ⟶ Y) (V : X.Opens)
-    (hV : V ≤ f ⁻¹ᵁ (⊤ : Y.Opens)) :
-    f.appLE ⊤ V hV ≫ V.topIso.inv = (V.ι ≫ f).appTop := by
-  rw [← appTop_comp_topIso_hom f V hV, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-
 def affineSpaceGlobalSectionsHom (k : Type u) [Field k] (m : ℕ) :
     MvPolynomial (ULift.{u} (Fin m)) k →+* Γ(affineSpaceFin k m, ⊤) :=
   ((Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (ULift.{u} (Fin m)) k))).inv ≫
@@ -145,10 +140,6 @@ theorem EtaleChart.coordRingHom_etale (c : EtaleChart p U m) (hU : IsAffineOpen 
     Algebra (MvPolynomial (ULift.{u} (Fin m)) k) Γ(X, U) :=
   c.coordRingHom.toAlgebra
 
-theorem EtaleChart.algebraMap_eq_coordRingHom (c : EtaleChart p U m) :
-    @algebraMap (MvPolynomial (ULift.{u} (Fin m)) k) Γ(X, U) _ _ c.algebra = c.coordRingHom :=
-  rfl
-
 theorem EtaleChart.algebra_etale (c : EtaleChart p U m) (hU : IsAffineOpen U) :
     @Algebra.Etale (MvPolynomial (ULift.{u} (Fin m)) k) Γ(X, U) _ _ c.algebra := by
   have h : c.coordRingHom.Etale := EtaleChart.coordRingHom_etale c hU
@@ -169,54 +160,10 @@ theorem EtaleChart.isScalarTower (c : EtaleChart p U m) :
   refine IsScalarTower.of_algebraMap_eq fun x => ?_
   exact (EtaleChart.coordRingHom_C c x).symm
 
-private theorem ideal_map_topIso_inv_injective {X₁ : Scheme.{u}} (V : X₁.Opens)
-    {J₁ J₂ : Ideal Γ(X₁, V)}
-    (hJ : Ideal.map V.topIso.inv.hom J₁ = Ideal.map V.topIso.inv.hom J₂) : J₁ = J₂ := by
-  have hid : (V.topIso.hom.hom).comp (V.topIso.inv.hom) = RingHom.id _ := by
-    ext x
-    exact Iso.inv_hom_id_apply V.topIso x
-  have key : ∀ J : Ideal Γ(X₁, V),
-      Ideal.map V.topIso.hom.hom (Ideal.map V.topIso.inv.hom J) = J := by
-    intro J
-    rw [Ideal.map_map, hid, Ideal.map_id]
-  rw [← key J₁, hJ, key J₂]
-
 private theorem ι_appLE_top_eq_topIso_inv {X₁ : Scheme.{u}} (V : X₁.Opens)
     (e : (⊤ : (V.toScheme).Opens) ≤ V.ι ⁻¹ᵁ V) :
     V.ι.appLE V ⊤ e = V.topIso.inv := by
   simp
   exact Scheme.presheaf_map_eq_of_parallel X₁ _ _
-
-theorem EtaleChart.ideal_eq_span_coord (c : EtaleChart p U m) (hU : IsAffineOpen U)
-    (I : X.IdealSheafData) (S : Finset (Fin m))
-    (h : restrictIdeal I U = c.coordIdeal S) :
-    I.ideal ⟨U, hU⟩ = Ideal.span (c.coord '' (S : Set (Fin m))) := by
-  have hUaff : IsAffine U.toScheme := hU
-  have e : (⊤ : (U.toScheme).Opens) ≤ U.ι ⁻¹ᵁ U := by
-    intro x _
-    exact x.2
-  have hL : (restrictIdeal I U).ideal ⟨⊤, isAffineOpen_top U.toScheme⟩
-      = Ideal.map U.topIso.inv.hom (I.ideal ⟨U, hU⟩) := by
-    rw [restrictIdeal_eq_comap_ι, ← ι_appLE_top_eq_topIso_inv U e]
-    exact Scheme.IdealSheafData.comap_ideal_eq_map_appLE I U.ι ⟨U, hU⟩
-      ⟨⊤, isAffineOpen_top U.toScheme⟩ e
-  have hR : (c.coordIdeal S).ideal ⟨⊤, isAffineOpen_top U.toScheme⟩
-      = Ideal.map U.topIso.inv.hom (Ideal.span (c.coord '' (S : Set (Fin m)))) := by
-    rw [EtaleChart.coordIdeal_eq_comap_coordSubspaceIdeal, Scheme.IdealSheafData.comap_ideal_top_eq_map_appTop,
-      coordSubspaceIdeal_eq_ofIdealTop_span_coord, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal_top,
-      Ideal.map_span, Ideal.map_span, ← Set.image_comp, ← Set.image_comp]
-    refine congrArg Ideal.span (Set.image_congr fun j _ => ?_)
-    exact (Iso.hom_inv_id_apply U.topIso _).symm
-  have hfin : Ideal.map U.topIso.inv.hom (I.ideal ⟨U, hU⟩)
-      = Ideal.map U.topIso.inv.hom (Ideal.span (c.coord '' (S : Set (Fin m)))) := by
-    rw [← hL, ← hR, h]
-  exact ideal_map_topIso_inv_injective U hfin
-
-theorem EtaleChart.etaleCoordinates_coord (c : EtaleChart p U m) (j : Fin m) :
-    @EtaleCoordinates.coord k _ (ULift.{u} (Fin m)) Γ(X, U) _ c.algebra
-      (ULift.up j : ULift.{u} (Fin m)) = c.coord j := by
-  have h : c.coordRingHom (MvPolynomial.X (ULift.up j : ULift.{u} (Fin m))) = c.coord j :=
-    EtaleChart.coordRingHom_X c j
-  exact h
 
 end Desingularization.LogResolution.CharZeroEmbeddedResolution

@@ -480,9 +480,6 @@ noncomputable def evalAlgHom (Y : DescentLevel p η t j hj κ) {z : Fin (n - j) 
       simp only [AlgHom.commutes, MvPowerSeries.algebraMap_apply]
       exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C z _ }
 
-lemma evalAlgHom_apply (Y : DescentLevel p η t j hj κ) {z : Fin (n - j) → P} (hz : ∀ l, ‖z l‖ ≤ 1) (h : Y.S.M) :
-    evalAlgHom Y hz h = Desingularization.NonarchimedeanAnalysis.evalTsum z (Y.Hj.ex h) := rfl
-
 lemma evalTsum_zero_expansion (Y : DescentLevel p η t j hj κ) (h : Y.S.M) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin (n - j) → P) (Y.Hj.ex h) = η h := by
   rw [evalTsum_zero, Y.Hj.const]
 

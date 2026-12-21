@@ -120,12 +120,6 @@ end
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
-def ForallIsometricPoint (X : ∀ {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
-    {v : Valuation K ℝ≥0}, Ground p K v → (K →ₐ[k] P) → Prop) : Prop :=
-  ∀ (K P : Type u) [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
-    (v : Valuation K ℝ≥0) (G : Ground p K v) (η : K →ₐ[k] P), HasNontrivialValuation G → IsThick G → (∀ g, ‖η g‖ = v g) →
-      Desingularization.LogResolution.DeckTransformations.CardLtResidueField (Set.range η) → X G η
-
 def ForallDescentLevel (κ : QuotientKind) (X : ∀ {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
     [Algebra k P] {v : Valuation K ℝ≥0} {G : Ground p K v} {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ}
     {hj : j ≤ n} (s e' : ℕ), GroundDescentLevel p η t j hj κ G s e' → Prop) : Prop :=

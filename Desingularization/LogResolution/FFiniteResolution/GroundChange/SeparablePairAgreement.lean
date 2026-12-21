@@ -26,21 +26,6 @@ def PairAgreesWithWeightedTransition {N Ω : Type u} [NormedField N] [NormedFiel
   (∀ a, i₁ (t a) = i₂ (t a)) ∧ (∀ a l, ‖(mm.map i₁ * (mm.map i₂)⁻¹) a l‖ ≤ c a / c l) ∧
     ∀ a l, ‖(mm.map i₂ * (mm.map i₁)⁻¹) a l‖ ≤ c a / c l
 
-def ExistsSeparableExtensionPairCondition : Prop :=
-  ∀ (N : Type u) [NormedField N] [IsUltrametricDist N] [CompleteSpace N] [CharP N p] (κ : Type u) [Field κ]
-    (K' : Subfield N) (F : FrobeniusFiniteFrame p K' κ) (π : Multiplicative ℝ →* K'ˣ) (c : Fin F.m → ℝ)
-    (mm : Matrix (Fin F.m) (Fin F.m) K') (jt : ℕ) (t : Fin jt → K') (alp : κ →+* N) (ρ' : ℝ) (Eplus : Subfield N),
-    F.ReducedIdealEq → IsWound F.Ibar →
-    (∀ (H : Type u) [NormedField H] [IsUltrametricDist H] (T : K' →+* H), (∀ y, ‖T y‖ = ‖y‖) → F.PreservesOrthonormal T) →
-    (∀ a, ‖((π (Multiplicative.ofAdd (c a)) : K'ˣ) : K')‖ = Real.exp (c a)) →
-    (∀ a l, F.M a l = ((π (Multiplicative.ofAdd (c a)))⁻¹ : K'ˣ) * mm a l) →
-    (∀ a, mm a a = 1) → (∀ a l, a < l → mm a l = 0) →
-    ρ' < 1 → (∀ i, alp (F.s0 i) = ((F.al (F.s0 i) : K') : N)) → (∀ x, ‖alp x - ((F.al x : K') : N)‖ ≤ ρ') →
-    IsClosed (Eplus : Set N) → (∀ a, ((t a : K') : N) ∈ Eplus) → (∀ x, alp x ∈ Eplus) →
-    ∃ θ : N, IsSeparable Eplus θ ∧
-      ForallIsometricEmbeddingPairs (Eplus ⊔ Subfield.closure {θ}) fun _ _ i₁ i₂ =>
-        PairAgreesWithWeightedTransition (fun a => ((t a : K') : N)) (fun a => Real.exp (c a)) (mm.map K'.subtype) i₁ i₂
-
 def IsometryFixingFixesRelationCoeff : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ _ η _ _ j _} s _ Y => j = s →
   ∀ F : CoeffFrame Y.T.toGroundSetting, Y.T.toUltrametricSetting.OrthonormalOverUnitBall → ∀ (E : BigIsometricExtension k P) (g : E.Q ≃ₐ[k] E.Q),
     IsIsometryFixing (Set.range fun h : K => E.i (η h)) g → ∀ r l, g (E.i (F.a r l)) = E.i (F.a r l)
@@ -75,23 +60,6 @@ def EmbeddingPairsAgreeOnRelationCoeffs {E κ : Type u} [NormedField E] [IsUltra
     (∀ i, T₁ (F.a (F.tIdx i) ⟨0, F.m_pos⟩) = T₂ (F.a (F.tIdx i) ⟨0, F.m_pos⟩)) → F.AreLinkedOnGround T₁ T₂ →
     (∀ l l', ‖((F.M.map T₁) * (F.M.map T₂)⁻¹) l l'‖ ≤ R₁) → (∀ r l, ‖T₁ (F.a r l) - T₂ (F.a r l)‖ ≤ ε₁) →
     ∀ r l, T₁ (F.a r l) = T₂ (F.a r l)
-
-def SeparablePairAgreementWithSection : Prop :=
-  ∀ (N : Type u) [NormedField N] [IsUltrametricDist N] [CompleteSpace N] [CharP N p] (κ : Type u) [Field κ]
-    (K' : Subfield N) (F : FrobeniusFiniteFrame p K' κ) (π : Multiplicative ℝ →* K'ˣ) (c : Fin F.m → ℝ)
-    (mm : Matrix (Fin F.m) (Fin F.m) K') (t : Fin F.j → K') (lam : Fin F.j → K') (alp : κ →+* N) (ρ' : ℝ)
-    (Eplus : Subfield N),
-    IsClosed (K' : Set N) → F.ReducedIdealEqWithUnit → IsWound F.Ibar → EmbeddingPairsAgreeOnRelationCoeffs p F →
-    (∀ (H : Type u) [NormedField H] [IsUltrametricDist H] (T : K' →+* H), (∀ y, ‖T y‖ = ‖y‖) → F.PreservesOrthonormal T) →
-    (∀ a, lam a ∈ F.P ∧ t a = lam a * F.u a) → (∀ i, ∃ a, F.a (F.tIdx i) ⟨0, F.m_pos⟩ = t a) →
-    (∀ a, ‖((π (Multiplicative.ofAdd (c a)) : K'ˣ) : K')‖ = Real.exp (c a)) →
-    (∀ a l, F.M a l = ((π (Multiplicative.ofAdd (c a)))⁻¹ : K'ˣ) * mm a l) →
-    (∀ a, mm a a = 1) → (∀ a l, a < l → mm a l = 0) →
-    ρ' < 1 → (∀ i, alp (F.s0 i) = ((F.al (F.s0 i) : K') : N)) → (∀ x, ‖alp x - ((F.al x : K') : N)‖ ≤ ρ') →
-    IsClosed (Eplus : Set N) → (∀ a, ((t a : K') : N) ∈ Eplus) → (∀ x, alp x ∈ Eplus) →
-    ∃ θ : N, IsSeparable Eplus θ ∧
-      ForallIsometricEmbeddingPairs (Eplus ⊔ Subfield.closure {θ}) fun _ _ i₁ i₂ =>
-        PairAgreesWithRelationCoeffs (fun a => ((t a : K') : N)) (F.a.map K'.subtype) (fun a => Real.exp (c a)) (mm.map K'.subtype) i₁ i₂
 
 noncomputable def intMonomial {N : Type u} [Field N] {r : ℕ} (x : Fin r → N) (b : Fin r → ℤ) : N := ∏ l, x l ^ b l
 
@@ -144,19 +112,6 @@ def UnitriangularApproxOfPairWeightedBounds : Prop :=
     ForallIsometricEmbeddingPairs K₂ (fun _ _ ι₁ ι₂ => PairAgreesWithWeightedTransition (fun _ : Fin 0 => (0 : N)) c mm ι₁ ι₂) →
     ∀ ρ₁ : ℝ, 1 < ρ₁ → ∃ mm₁ : Matrix (Fin m) (Fin m) N, (∀ a l, mm₁ a l ∈ K₂) ∧ (∀ a, mm₁ a a = 1) ∧
       (∀ a l, a < l → mm₁ a l = 0) ∧ ∀ a l, ‖(mm₁ * mm⁻¹) a l‖ ≤ ρ₁ * (c a / c l) ∧ ‖(mm * mm₁⁻¹) a l‖ ≤ ρ₁ * (c a / c l)
-
-def SeparableExtOfLaurentClosureIsLaurent : Prop :=
-  ∀ (N : Type u) [NormedField N] [IsUltrametricDist N] [CompleteSpace N] [CharP N p]
-    (K' C : Subfield N) (T : N) (es : ℕ) (tC : Fin es → C) (tK : Fin es → K'),
-    IsClosed (K' : Set N) → (C : Set N) ⊆ K' → (∀ x ∈ C, x ≠ 0 → ‖x‖ = 1) →
-    Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p tC → (∀ i, (tK i : N) = tC i) → Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p tK →
-    0 < ‖T‖ → ‖T‖ < 1 →
-    (∀ (n : ℕ) (a : Fin n → K'), ‖∑ i, (a i : N) * T ^ (i : ℕ)‖ = ⨆ i, ‖(a i : N)‖ * ‖T‖ ^ (i : ℕ)) →
-    (∀ y : N, ∀ ε > 0, ∃ z ∈ Subfield.closure ((K' : Set N) ∪ {T}), ‖y - z‖ < ε) →
-    ∀ (E : Subfield N), (E : Set N) = closure (Subfield.closure ((C : Set N) ∪ {T}) : Set N) →
-    ∀ (K1 : IntermediateField E N), IsClosed (K1 : Set N) → FiniteDimensional E K1 → Algebra.IsSeparable E K1 →
-      ∃ C1 : IntermediateField C N, (C1 : Set N) ⊆ K' ∧ FiniteDimensional C C1 ∧ Algebra.IsSeparable C C1 ∧
-        (K1 : Set N) = closure (Subfield.closure ((C1 : Set N) ∪ {T}) : Set N)
 
 def IsWoundLinearSubstDiagonalIff : Prop :=
   ∀ (κ : Type u) [Field κ] (m : ℕ) (d : Fin m → κ), (∀ a, d a ≠ 0) →

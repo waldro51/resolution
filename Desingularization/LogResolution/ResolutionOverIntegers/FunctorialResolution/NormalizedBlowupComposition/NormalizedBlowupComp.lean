@@ -1,4 +1,6 @@
-import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.EmbeddedSetup
+import Desingularization.LogResolution.ResolutionOverIntegers.ExistenceOfResolution
+import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.TowerOfBlowups
+import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionOverPerfectFields.Basic
 import Desingularization.HironakaResolution.Blowup.BlowupExistence
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 

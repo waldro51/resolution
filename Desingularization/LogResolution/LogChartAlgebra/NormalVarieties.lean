@@ -49,56 +49,10 @@ theorem mem_spec_iff (hb : LocalizationAxioms k) {W : Desingularization.LogRegul
     have : R' ∈ Desingularization.LogRegularModels.spec A := mem_spec_of_spec_subset_of_le hb hW hAW h1 ((le_of_mem_spec hRA).trans h2)
     exact hb.mid this (le_of_mem_spec hRA) h2
 
-theorem top_mem_of_isNormalVariety (hb : LocalizationAxioms k) {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) : (⊤ : Subalgebra k K) ∈ W := by
-  obtain ⟨⟨s, -, ⟨A, hA⟩, hs, rfl⟩, -⟩ := hW
-  exact Set.mem_biUnion hA (hb.top (hs A hA).2.1)
-
 theorem isNormalVariety_spec (hb : LocalizationAxioms k) {A : Subalgebra k K} (hA : Desingularization.LogRegularModels.IsAffineChart A) : Desingularization.LogRegularModels.IsNormalVariety (Desingularization.LogRegularModels.spec A) := by
   refine ⟨⟨{A}, Set.finite_singleton A, Set.singleton_nonempty A, by simpa using hA, by simp⟩, ?_⟩
   intro R hR R' hR' O hO h1 h2
   have hL := (hb.val (O := O) hO).1
   exact (hb.centre hL ((le_of_mem_spec hR).trans h1.1)).unique ⟨hR, h1⟩ ⟨hR', h2⟩
-
-theorem exists_spec_away_subset_of_isOpenSubspace (hb : LocalizationAxioms k) {V W : Desingularization.LogRegularModels.Model k K} {A R : Subalgebra k K} (hV : Desingularization.LogRegularModels.IsOpenSubspace V W) (hR : R ∈ V)
-    (hA : Desingularization.LogRegularModels.IsAffineChart A) (hRA : R ∈ Desingularization.LogRegularModels.spec A) : ∃ f ∈ A, Desingularization.LogRegularModels.IsUnitIn R f ∧ Desingularization.LogRegularModels.spec (away A f) ⊆ V := by
-  obtain ⟨B, hBc, hRB, hBV⟩ := hV.2 R hR
-  obtain ⟨f, hf, g, hg, hfR, hgR, heq⟩ := hb.refine hA hBc hRA hRB
-  refine ⟨f, hf, hfR, ?_⟩
-  rw [heq, (hb.away_chart hBc hg hgR.2.1).2]
-  exact fun x hx => hBV hx.1
-
-theorem isInvariant_away (hg : GradingProperties k) {j : ℕ} {G : Desingularization.LogRegularModels.TorusGrading k K j} {A : Subalgebra k K} {f : K} (hA : G.IsInvariant A)
-    (hf : IsHomogeneous G f) : G.IsInvariant (away A f) := by
-  apply hg.adjoin hA
-  intro x hx
-  rw [Set.mem_singleton_iff] at hx
-  subst hx
-  obtain ⟨l, hl⟩ := hf
-  exact ⟨-l, G.inv l f hl⟩
-
-theorem exists_isHomogeneous_spec_away_subset_isInvariant (hb : LocalizationAxioms k) (hg : GradingProperties k) {j : ℕ} {G : Desingularization.LogRegularModels.TorusGrading k K j} {V : Desingularization.LogRegularModels.Model k K}
-    {A R : Subalgebra k K} (hV : G.IsCoveredByInvariantCharts V) (hR : R ∈ V) (hA : Desingularization.LogRegularModels.IsAffineChart A) (hGA : G.IsInvariant A)
-    (hRA : R ∈ Desingularization.LogRegularModels.spec A) : ∃ f ∈ A, IsHomogeneous G f ∧ Desingularization.LogRegularModels.IsUnitIn R f ∧ Desingularization.LogRegularModels.spec (away A f) ⊆ V ∧ G.IsInvariant (away A f) := by
-  obtain ⟨B, hBc, hGB, hRB, hBV⟩ := hV R hR
-  obtain ⟨f, hf, g, hg', hfh, -, hfR, hgR, heq, hinv⟩ := hg.refine hA hBc hGA hGB hRA hRB
-  refine ⟨f, hf, hfh, hfR, ?_, hinv⟩
-  rw [heq, (hb.away_chart hBc hg' hgR.2.1).2]
-  exact fun x hx => hBV hx.1
-
-theorem isOpenSubspace_inter (hb : LocalizationAxioms k) {V V' W W' : Desingularization.LogRegularModels.Model k K} (hV : Desingularization.LogRegularModels.IsOpenSubspace V W) (hV' : Desingularization.LogRegularModels.IsOpenSubspace V' W') :
-    Desingularization.LogRegularModels.IsOpenSubspace (V ∩ V') W := by
-  refine ⟨Set.inter_subset_left.trans hV.1, ?_⟩
-  rintro R ⟨h1, h2⟩
-  obtain ⟨A, hA, hRA, hAV⟩ := hV.2 R h1
-  obtain ⟨B, hBc, hRB, hBV⟩ := hV'.2 R h2
-  obtain ⟨f, hf, g, hg, hfR, hgR, heq⟩ := hb.refine hA hBc hRA hRB
-  have hc := hb.away_chart hA hf hfR.2.1
-  have hc' := hb.away_chart hBc hg hgR.2.1
-  refine ⟨away A f, hc.1, by rw [hc.2]; exact ⟨hRA, hfR⟩, ?_⟩
-  intro x hx
-  have hx1 := hx
-  rw [hc.2] at hx1
-  rw [heq, hc'.2] at hx
-  exact ⟨hAV hx1.1, hBV hx.1⟩
 
 end Desingularization.LogResolution.BirationalAlgebra.VarietyProperties

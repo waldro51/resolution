@@ -15,11 +15,6 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 def centerRingEmbedding (X : ChartTower p K a FF ℓA) : centerSubring X.C₄ →+* Ω := K.val.toRingHom.comp (centerSubring X.C₄).subtype
 
-noncomputable def paramDivOfScalars (Y : PushedValuationWithFamilies X) (c : Fin X.e → k) : Fin X.e → Ω := fun i => algebraMap k Ω (c i) / Y.u
-
-noncomputable def pointEvalOfScalars (Y : PushedValuationWithFamilies X) (c : Fin X.e → k) : MvPolynomial (Fin X.e) (centerSubring X.C₄) →+* Ω :=
-  Desingularization.HenselianFunctions.evalPoint (centerRingEmbedding X) fun i => centerRingEmbedding X X.ν₄ * paramDivOfScalars Y c i
-
 def toAdjoinParamAndTuple (Z : GaussExtension Y) (z : K) : adjoinTuple (adjoinTuple K ![Y.u]) Z.b :=
   ⟨(z : Ω), (le_sup_left : adjoinTuple K ![Y.u] ≤ adjoinTuple (adjoinTuple K ![Y.u]) Z.b) ((le_sup_left : K ≤ adjoinTuple K ![Y.u]) z.2)⟩
 
@@ -89,8 +84,6 @@ theorem isAdmissible_pointEvalOfElements {w : Fin X.e → Ω} (hw : ∀ i, ‖w 
     rw [normValuation_apply] at this
     exact_mod_cast this
   · exact norm_mul_paramDivOfElements_le_one hw i X.ν_le.2.2
-
-theorem pointEvalOfScalars_eq_pointEvalOfElements (c : Fin X.e → k) : pointEvalOfScalars Y c = pointEvalOfElements Y (fun i => algebraMap k Ω (c i)) := rfl
 
 theorem norm_aeval_le_one (hB : IsLargeHahnField k Ω) {ω : Ω} (hω : ‖ω‖ ≤ 1) (g : Polynomial k) :
     ‖Polynomial.aeval ω g‖ ≤ 1 := by

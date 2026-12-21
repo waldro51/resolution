@@ -62,10 +62,6 @@ noncomputable def toFreeCoord {R : Subalgebra k K} {πR : Set K} (C : LogCoordin
     rw [radicalIn_spanIn]; simp⟩
 
 theorem toFreeCoord_numMonomials {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) (hC : IsSimpleNormalCrossings C) : (toFreeCoord C hC).r = 0 := rfl
-theorem toFreeCoord_freeParams {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) (hC : IsSimpleNormalCrossings C) :
-    (toFreeCoord C hC).y = Fin.append (fun i => (C.e i : K)) C.y := rfl
-theorem toFreeCoord_residueBasisLift {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) (hC : IsSimpleNormalCrossings C) : (toFreeCoord C hC).W = C.W := rfl
-
 theorem coeff_single_one_mul {σ : Type} (F G : MvPowerSeries σ K) (i : σ) :
     coeff (Finsupp.single i 1) (F * G) =
       constantCoeff F * coeff (Finsupp.single i 1) G + coeff (Finsupp.single i 1) F * constantCoeff G := by
@@ -90,9 +86,6 @@ noncomputable def derivationOfExpansion {σ : Type} (τ : K →ₐ[(⊥ : Subfie
   leibniz' f g := by
     simp only [LinearMap.coe_mk, AddHom.coe_mk, map_mul, coeff_single_one_mul, h0, smul_eq_mul]
     ring
-
-theorem derivationOfExpansion_apply {σ : Type} (τ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries σ K) (h0 : ∀ f, constantCoeff (τ f) = f) (i : σ) (f : K) :
-    derivationOfExpansion τ h0 i f = coeff (Finsupp.single i 1) (τ f) := rfl
 
 end
 end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.RegularParameterProperties
@@ -182,14 +175,6 @@ universe u
 open MvPowerSeries
 section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
-
-theorem twistedDerivation_map_one {M : Type u} [CommRing M] [Algebra k M] (σ : K →ₐ[Desingularization.LogResolution.primeSubfield k] M) (δ : K →ₗ[Desingularization.LogResolution.primeSubfield k] M)
-    (hδ : ∀ f g, δ (f * g) = σ f * δ g + σ g * δ f) : δ 1 = 0 := by
-  have h := hδ 1 1
-  simp only [mul_one, map_one, one_mul] at h
-  have h2 : δ 1 + δ 1 - δ 1 = δ 1 := by abel
-  rw [← h, sub_self] at h2
-  exact h2.symm
 
 theorem eq_zero_of_isPGenerating {M : Type u} [CommRing M] (σ : K →+* M) (δ : K → M)
     (hadd : ∀ f g, δ (f + g) = δ f + δ g) (hmul : ∀ f g, δ (f * g) = σ f * δ g + σ g * δ f)

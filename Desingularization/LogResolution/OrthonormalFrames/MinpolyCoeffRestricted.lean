@@ -159,8 +159,6 @@ include hζ hψ in
 lemma norm_evalMapRestrictTaylorHom (x : A) : ‖evalMapRestrictTaylorHom hO ζ ψ x‖ = ‖(x : P)‖ := by
   rw [evalMapRestrictTaylorHom, RingHom.comp_apply, norm_tateAlgebraHom hO ζ hζ, hψ]
 
-lemma evalMapRestrictTaylorHom_var (l : Fin m) : evalMapRestrictTaylorHom hO ζ ψ ⟨w l, hwA l⟩ = basisSeriesImage hO ζ (isRestricted_basisSeries ψ hwA) l := rfl
-
 include hψK in
 lemma evalMapRestrictTaylorHom_of_mem_coeffField (x : P) (hx : x ∈ K') : evalMapRestrictTaylorHom hO ζ ψ ⟨x, hKA x hx⟩ = carrierEmbedding hO ζ (i x) := by
   rw [evalMapRestrictTaylorHom, RingHom.comp_apply, hψK x hx, tateAlgebraHom_apply]

@@ -100,59 +100,6 @@ def pderivCombinationField (B : IntermediateField k L)
   algebraMap_mem' b := pderivCombinationOf_of_pderiv_eq_zero (hB b b.2)
   inv_mem' _ hh := pderivCombinationOf_inv hh
 
-theorem pderivCombinationOf_of_isSeparable (B : IntermediateField k L)
-    (hsep : ∀ g : L, IsSeparable (IntermediateField.adjoin B (Set.range y)) g)
-    (hB : ∀ b ∈ B, ∀ j, MvPowerSeries.pderiv P j (ex b) = 0) (h : L) : PderivCombinationOf ex y h := by
-  classical
-  set K := IntermediateField.adjoin B (Set.range y)
-  have hK : K ≤ pderivCombinationField ex y B hB := by
-    rw [IntermediateField.adjoin_le_iff]
-    rintro _ ⟨a, rfl⟩
-    exact pderivCombinationOf_generator a
-  have claim : ∀ g : Polynomial K, ∃ e : Fin n → L, ∀ j,
-      MvPowerSeries.pderiv P j (ex (Polynomial.aeval h g)) =
-        ∑ a, ex (e a) * MvPowerSeries.pderiv P j (ex (y a)) +
-          ex (Polynomial.aeval h (Polynomial.derivative g)) * MvPowerSeries.pderiv P j (ex h) := by
-    intro g
-    induction g using Polynomial.induction_on with
-    | C c =>
-      obtain ⟨e, he⟩ := hK c.2
-      refine ⟨e, fun j => ?_⟩
-      rw [Polynomial.aeval_C, Polynomial.derivative_C, map_zero, map_zero, zero_mul, add_zero]
-      exact he j
-    | add p q hp hq =>
-      obtain ⟨e₁, he₁⟩ := hp
-      obtain ⟨e₂, he₂⟩ := hq
-      refine ⟨e₁ + e₂, fun j => ?_⟩
-      simp only [map_add, he₁, he₂, Pi.add_apply, add_mul, Finset.sum_add_distrib]
-      ring
-    | monomial d c ih =>
-      obtain ⟨e, he⟩ := ih
-      refine ⟨fun a => h * e a, fun j => ?_⟩
-      have E : (Polynomial.C c * Polynomial.X ^ (d + 1) : Polynomial K) =
-          (Polynomial.C c * Polynomial.X ^ d) * Polynomial.X := by ring
-      rw [E]
-      generalize (Polynomial.C c * Polynomial.X ^ d : Polynomial K) = p at he ⊢
-      rw [map_mul, Polynomial.aeval_X, map_mul, Derivation.leibniz, smul_eq_mul, smul_eq_mul, he,
-        Polynomial.derivative_mul, Polynomial.derivative_X, mul_one, map_add, map_mul,
-        Polynomial.aeval_X]
-      simp only [map_add, map_mul]
-      rw [mul_add, Finset.mul_sum]
-      simp only [mul_assoc]
-      ring
-  obtain ⟨e, he⟩ := claim (minpoly K h)
-  have hw : Polynomial.aeval h (Polynomial.derivative (minpoly K h)) ≠ 0 :=
-    (hsep h).aeval_derivative_ne_zero (minpoly.aeval K h)
-  set w := Polynomial.aeval h (Polynomial.derivative (minpoly K h))
-  refine ⟨fun a => -(w⁻¹ * e a), fun j => ?_⟩
-  have h0 := he j
-  rw [minpoly.aeval, map_zero, map_zero] at h0
-  have h1 : ex w⁻¹ * ex w = 1 := by rw [← map_mul, inv_mul_cancel₀ hw, map_one]
-  have : MvPowerSeries.pderiv P j (ex h) = -(ex w⁻¹ * ∑ a, ex (e a) * MvPowerSeries.pderiv P j (ex (y a))) := by
-    linear_combination (-(ex w⁻¹)) * h0 - MvPowerSeries.pderiv P j (ex h) * h1
-  rw [this]
-  simp only [map_neg, map_mul, neg_mul, Finset.mul_sum, Finset.sum_neg_distrib, mul_assoc]
-
 end
 
 end Desingularization.LogResolution.FiberSystems.TranslationComposition

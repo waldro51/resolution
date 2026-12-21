@@ -63,9 +63,6 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteS
 lemma ordPTranslation_divDiff (hπ0 : π ≠ 0) (hπ : ‖π‖ < 1) (f : BoundedSeries j P) :
     (ordPTranslation (p := p) a π hπ0 hπ).D f = algebraMap P (BoundedSeries j P) π⁻¹ * (translationRingHom a π hπ f - f) := rfl
 
-lemma ordPTranslation_endo (hπ0 : π ≠ 0) (hπ : ‖π‖ < 1) (f : BoundedSeries j P) :
-    (ordPTranslation (p := p) a π hπ0 hπ).T f = translationRingHom a π hπ f := rfl
-
 noncomputable def boundedXDistinguished : BoundedSeries j P := ⟨X a, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X a⟩
 
 lemma ordPTranslation_divDiff_boundedXDistinguished (hπ0 : π ≠ 0) (hπ : ‖π‖ < 1) : (ordPTranslation (p := p) a π hπ0 hπ).D (boundedXDistinguished a) = 1 := by

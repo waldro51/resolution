@@ -1,4 +1,4 @@
-import Desingularization.LogResolution.StableChartRefinement.MovedPoint
+import Desingularization.LogResolution.StableChartRefinement.UnitBallPowerSeries
 import Desingularization.LogResolution.ValuationCharts.Monomials
 open IntermediateField
 open scoped NNReal

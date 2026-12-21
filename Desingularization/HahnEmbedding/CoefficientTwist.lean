@@ -141,45 +141,4 @@ theorem exists_isometricAut_smul_embeddingClass_eq [IsAlgClosed κ] {P Q : K →
   rw [map_mul, map_mul, residueAut_eq_one_of_mem_grTrivialAut h3, h1, one_mul, one_mul]
   exact AlgEquiv.ext (residueAut_coeffAutHom τ)
 
-theorem exists_algEquiv_coeff_zero_eq [IsAlgClosed κ] {P Q : K →ₐ[k] RealHahnSeries κ} (hn : ∀ f, ‖Q f‖ = ‖P f‖)
-    (hP : (algebraicMatroid k κ).IsRkFinite (residueIntermediateField P)) :
-    ∃ τ : κ ≃ₐ[k] κ, ∀ f, ‖P f‖ ≤ 1 → (Q f).coeff 0 = τ ((P f).coeff 0) := by
-  have hw : ∀ x : residueIntermediateField P, ∃ c : κ, ∀ f, ‖P f‖ ≤ 1 → (x : κ) = (P f).coeff 0 → c = (Q f).coeff 0 := by
-    rintro ⟨_, f, hf, rfl⟩
-    refine ⟨_, fun g hg e => coeff_zero_eq_of_norm_sub_lt_one (x := Q f) ?_⟩
-    rw [← map_sub, hn, map_sub]
-    exact norm_sub_lt_one_of_coeff_zero_eq hf hg e
-  choose s hs using hw
-  have ha : ∀ a, s (algebraMap k _ a) = algebraMap k κ a := fun a => by
-    rw [hs _ (algebraMap k K a), Q.commutes, RealHahnSeries.algebraMap_eq_C, RealHahnSeries.coeff_C_zero]
-    · rw [P.commutes, RealHahnSeries.algebraMap_eq_C]
-      exact RealHahnSeries.norm_C_le_one _
-    · rw [P.commutes, RealHahnSeries.algebraMap_eq_C, RealHahnSeries.coeff_C_zero]
-      rfl
-  let σ : residueIntermediateField P →ₐ[k] κ :=
-    { toFun := s
-      map_one' := by simpa using ha 1
-      map_zero' := by simpa using ha 0
-      commutes' := ha
-      map_mul' := fun x y => by
-        obtain ⟨f, hf, e⟩ := x.2
-        obtain ⟨g, hg, e'⟩ := y.2
-        rw [hs x f hf e, hs y g hg e', hs (x * y) (f * g), map_mul, coeff_zero_mul] <;>
-          simp only [hn, hf, hg, map_mul]
-        · exact (valuationRing κ).mul_mem hf hg
-        · rw [coeff_zero_mul hf hg, ← e, ← e']
-          rfl
-      map_add' := fun x y => by
-        obtain ⟨f, hf, e⟩ := x.2
-        obtain ⟨g, hg, e'⟩ := y.2
-        rw [hs x f hf e, hs y g hg e', hs (x + y) (f + g), map_add, RealHahnSeries.coeff_add] <;>
-          simp only [map_add]
-        · exact (valuationRing κ).add_mem hf hg
-        · rw [RealHahnSeries.coeff_add, ← e, ← e']
-          rfl }
-  obtain ⟨τ, hτ⟩ := exists_algEquiv_comp_eq (trdeg_finite_of_isRkFinite (residueIntermediateField P).val Subtype.val_injective
-    (by rwa [show range (residueIntermediateField P).val = residueIntermediateField P from Subtype.range_coe])) (residueIntermediateField P).val σ
-    Subtype.val_injective (σ : residueIntermediateField P →+* κ).injective
-  exact ⟨τ, fun f hf => ((hτ ⟨_, f, hf, rfl⟩).trans (hs _ f hf rfl)).symm⟩
-
 end Desingularization.AbsorbingWords.GaussPointIsometries

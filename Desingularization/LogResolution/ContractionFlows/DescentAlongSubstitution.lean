@@ -166,8 +166,6 @@ noncomputable def descendedAlgHom (hC : IsCoeffwiseInjectiveSubst C) : M' →ₐ
         algebraMap k M c := rfl
     rw [this, Φ.commutes, MvPowerSeries.algebraMap_apply]
 
-theorem descendedAlgHom_apply (hC : IsCoeffwiseInjectiveSubst C) (x : M') : descendedAlgHom M' hlift hC x = descendedSeries M' hlift x := rfl
-
 theorem subst_descendedAlgHom (hC : IsCoeffwiseInjectiveSubst C) (x : M') (hx : (x : K) ∈ M) :
     Φ ⟨x, hx⟩ = subst C (descendedAlgHom M' hlift hC x) := subst_descendedSeries M' hlift x hx
 

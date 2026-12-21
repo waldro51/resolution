@@ -48,52 +48,6 @@ variable {E Kb : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p] [Norm
 
 noncomputable def frameMatrix : Matrix (Fin S.F.m) (Fin S.F.m) Kb := S.F.M.map S.T
 
-noncomputable def entryBound : ℝ := entryNormBound S.frameMatrix * entryNormBound S.frameMatrix⁻¹
-
-theorem one_le_entryBound : 1 ≤ S.entryBound := one_le_mul_of_one_le_of_one_le (one_le_entryNormBound _) (one_le_entryNormBound _)
-
-noncomputable def scaledWindowConst : ℝ := S.C₀ * n * p
-
-theorem tensorEntryCoeff_le_one_of_weightedTensorCoeffBounded (hOm : ExistsGaussNormFieldBoundedSeries.{u} p) (hAmb : Desingularization.NonarchimedeanAnalysis.ExistsIsometricCompleteAlgClosed.{u}) (x : Kb ⊗[Kc] Kb → ℝ) (hx : x ∈ tensorSpectrum Kc Kb Kb)
-    (μ₁ q : ℝ) (hμ₁ : 0 < μ₁) (hμC : S.scaledWindowConst * μ₁ ≤ S.t₀ / 2) (hq0 : 0 < q) (hq1 : q < 1)
-    (hqB : (1 - q) * Real.log S.entryBound ≤ S.t₀ / 2) (hg : WeightedTensorCoeffBounded Kc S.taylor S.frameMatrix x μ₁ (Real.exp S.t₀)) :
-    ∀ a l I, x (tensorEntryCoeff Kc S.taylor S.frameMatrix a l I) ≤ 1 ∧ x (tensorEntryCoeffSwap Kc S.taylor S.frameMatrix a l I) ≤ 1 := by
-  obtain ⟨Ω, iΩ, iU, iC, iA, ι₁, ι₂, h₁, h₂, h, hxt⟩ := exists_isometric_embeddings_of_mem_tensorSpectrum Kc hAmb x hx
-  haveI : CharP Kb p := charP_of_injective_ringHom S.T.injective p
-  haveI : CharP Ω p := charP_of_injective_ringHom ι₁.injective p
-  have st : ∀ μ, 0 ≤ μ → WeightedTensorCoeffBounded Kc S.taylor S.frameMatrix x μ (Real.exp S.t₀) →
-      WeightedTensorCoeffBounded Kc S.taylor S.frameMatrix x μ (Real.exp (S.scaledWindowConst * μ)) := by
-    intro μ hμ hgx
-    rw [weightedTensorCoeffBounded_iff Kc S.taylor S.frameMatrix ι₁ ι₂ h x hxt] at hgx ⊢
-    have := weightedCoeffBounded_of_windowEstimate hOm S.F S.e S.C₀ S.t₀ S.hW S.T S.hT Kc S.embedding_mem_of_mem n S.z S.hz S.b S.hf S.taylor S.htay
-      S.htay0 S.htayz (fun y hy I j₁ j₂ hag => S.hK y hy I Ω j₁ j₂ hag) ι₁ ι₂ h₁ h₂ h μ hμ hgx
-    have e : S.scaledWindowConst * μ = S.C₀ * (n * p * μ) := by unfold scaledWindowConst; ring
-    rw [e]; exact this
-  have hBx := fun a l I => tensorEntryCoeff_le_entryNormBound_mul Kc S.taylor S.frameMatrix S.htay hx a l I
-  have hCc : 0 ≤ S.scaledWindowConst := by unfold scaledWindowConst; have := S.hC₀; positivity
-  have it : ∀ k : ℕ, WeightedTensorCoeffBounded Kc S.taylor S.frameMatrix x (q ^ k * μ₁) (Real.exp (S.scaledWindowConst * (q ^ k * μ₁))) := by
-    intro k
-    induction k with
-    | zero => simpa using st μ₁ hμ₁.le hg
-    | succ k ih =>
-      apply st _ (by positivity)
-      have hk : q * q ^ k ≤ 1 := by
-        rw [← pow_succ']; exact pow_le_one₀ hq0.le hq1.le
-      have bound : q * (S.scaledWindowConst * (q ^ k * μ₁)) + (1 - q) * Real.log S.entryBound ≤ S.t₀ := by
-        have : q * (S.scaledWindowConst * (q ^ k * μ₁)) ≤ S.scaledWindowConst * μ₁ := by
-          have e : q * (S.scaledWindowConst * (q ^ k * μ₁)) = S.scaledWindowConst * μ₁ * (q * q ^ k) := by ring
-          rw [e]; exact mul_le_of_le_one_right (by positivity) hk
-        linarith
-      have e : q ^ (k + 1) * μ₁ = q * (q ^ k * μ₁) := by ring
-      intro a l I
-      rw [e]
-      exact ⟨(mul_exp_pow_le_interpolate (TowerConnectedness.apply_nonneg_of_mem_tensorSpectrum hx _) (hBx a l I).1 S.one_le_entryBound hq0.le hq1.le _
-          (ih a l I).1).trans (Real.exp_le_exp.mpr bound),
-        (mul_exp_pow_le_interpolate (TowerConnectedness.apply_nonneg_of_mem_tensorSpectrum hx _) (hBx a l I).2 S.one_le_entryBound hq0.le hq1.le _
-          (ih a l I).2).trans (Real.exp_le_exp.mpr bound)⟩
-  intro a l I
-  exact ⟨le_one_of_forall_mul_exp_pow_le_exp hq0.le hq1 _ fun k => (it k a l I).1, le_one_of_forall_mul_exp_pow_le_exp hq0.le hq1 _ fun k => (it k a l I).2⟩
-
 end TaylorWindowData
 
 end Desingularization.LogResolution.AdditivePolynomials.TaylorMatrixTensor

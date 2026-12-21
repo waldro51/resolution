@@ -30,12 +30,6 @@ theorem evalAt_mem_rangeClosure {U : MvPolynomial (Fin N) K} (h : evalAt P₀ c�
     evalAt P₀ c₀ p ∈ Desingularization.AbsorbingWords.ContinuousExtensionToClosure.rangeClosure (awayLift U P₀ c₀ h) :=
   mem_rangeClosure_of_mul_pow_eq P₀ c₀ h p 0 (by rw [pow_zero, mul_one])
 
-noncomputable def closureSubalgebra {U : MvPolynomial (Fin N) K} (h : evalAt P₀ c₀ U ≠ 0) : Subalgebra k (Desingularization.AbsorbingWords.RealHahnSeries κ) :=
-  { (Desingularization.AbsorbingWords.ContinuousExtensionToClosure.rangeClosure (awayLift U P₀ c₀ h)).toSubsemiring with
-    algebraMap_mem' := fun a => by
-      have := evalAt_mem_rangeClosure P₀ c₀ h (C (algebraMap k K a))
-      rwa [evalAt_C, AlgHom.commutes] at this }
-
 theorem norm_eq_one_of_coeff_zero_ne_zero {x : Desingularization.AbsorbingWords.RealHahnSeries κ} (hx : ‖x‖ ≤ 1) (hx0 : x.coeff 0 ≠ 0) : ‖x‖ = 1 := by
   refine hx.antisymm ?_
   have := Desingularization.AbsorbingWords.RealHahnSeries.exp_neg_le_norm_of_coeff_ne_zero hx0

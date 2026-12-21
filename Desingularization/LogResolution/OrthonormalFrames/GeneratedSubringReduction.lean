@@ -66,8 +66,6 @@ def generatedSubring (T : UltrametricSetting p η n n' j) : Subring P := Subring
 
 def adjoinRangeClosureSubring (T : UltrametricSetting p η n n' j) : Subring P := (generatedSubring T).topologicalClosure
 
-lemma coe_adjoinRangeClosureSubring (T : UltrametricSetting p η n n' j) : (adjoinRangeClosureSubring T : Set P) = T.adjoinRangeClosure := rfl
-
 lemma mem_generatedSubring_of_mem_coeffField {T : UltrametricSetting p η n n' j} {c : P} (hc : c ∈ T.K') : c ∈ generatedSubring T :=
   Subring.subset_closure (Or.inl hc)
 
@@ -84,15 +82,6 @@ lemma exists_mem_generatedSubring_norm_sub_lt {T : UltrametricSetting p η n n' 
     ∃ z ∈ generatedSubring T, ‖y - z‖ < ε := by
   obtain ⟨z, hz, hd⟩ := Metric.mem_closure_iff.1 hy ε hε
   exact ⟨z, hz, by rwa [dist_eq_norm] at hd⟩
-
-lemma mem_adjoinRange_of_mem_generatedSubring (T : UltrametricSetting p η n n' j) : ∀ c ∈ generatedSubring T, c ∈ adjoinRange η T.K' := by
-  intro c hc
-  have : generatedSubring T ≤ (adjoinRange η T.K').toSubalgebra.toSubring := by
-    rw [generatedSubring, Subring.closure_le]
-    rintro _ (hc | ⟨g, rfl⟩)
-    · exact mem_adjoinRange_of_mem hc
-    · exact apply_mem_adjoinRange g
-  exact this hc
 
 end
 

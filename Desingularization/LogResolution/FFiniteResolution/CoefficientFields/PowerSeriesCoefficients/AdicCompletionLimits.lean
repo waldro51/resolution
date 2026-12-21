@@ -261,9 +261,6 @@ noncomputable def limitRingHom (hc : ThickLocalUniformization.IsCompleteValuatio
     rw [e]
     exact tendsTo_add w (tendsTo_limit w R hw hdom hc f) (tendsTo_limit w R hw hdom hc g))
 
-theorem limitRingHom_apply (hc : ThickLocalUniformization.IsCompleteValuation w) (f : AdicCauchySequence (maximalIdeal R) R) :
-    limitRingHom w R hw hdom hc f = limit w R hw hdom hc f := rfl
-
 theorem limitRingHom_eq_zero_of_mk_eq_zero (hc : ThickLocalUniformization.IsCompleteValuation w) (f : AdicCauchySequence (maximalIdeal R) R)
     (h : AdicCompletion.mk (maximalIdeal R) R f = 0) : limitRingHom w R hw hdom hc f = 0 := by
   obtain ⟨c, hc1, hcb⟩ := exists_lt_one_valuation_le_pow w R hw hdom

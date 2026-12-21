@@ -355,14 +355,4 @@ theorem exists_etaleChart {X : Scheme.{u}} {k : Type u} [Field k]
     ⟨⟨(X.basicOpen t).toScheme.isoSpec.hom ≫ Spec.map φ ≫
       (AffineSpace.SpecIso (ULift.{u} (Fin n)) (CommRingCat.of k)).inv, hcs, inferInstance⟩⟩⟩
 
-theorem exists_etaleChart_le {X : Scheme.{u}} {k : Type u} [Field k]
-    (p : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p] (x : X)
-    (W : X.Opens) (hx : x ∈ W) :
-    ∃ (U : X.Opens) (m : ℕ), x ∈ U ∧ U ≤ W ∧ IsAffineOpen U ∧ Nonempty (EtaleChart p U m) := by
-  obtain ⟨U, m, hxU, hU, ⟨c⟩⟩ := exists_etaleChart p x
-  have hxUW : x ∈ (U ⊓ W : X.Opens) := ⟨hxU, hx⟩
-  obtain ⟨f, hfle, hxf⟩ := hU.exists_basicOpen_le (⟨x, hxUW⟩ : (U ⊓ W : X.Opens)) hxU
-  have hle : X.basicOpen f ≤ U := X.basicOpen_le f
-  exact ⟨X.basicOpen f, m, hxf, le_trans hfle inf_le_right, hU.basicOpen f, ⟨c.restrict hle⟩⟩
-
 end Desingularization.LogResolution.CharZeroEmbeddedResolution

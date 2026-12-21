@@ -7,14 +7,6 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 
 variable (p : ℕ) [Fact p.Prime]
 
-def ExistsGroundChangeSettingOfCorankZero : Prop :=
-  ∀ (Ω : Type u) [Field Ω] [CharP Ω p] [IsAlgClosed Ω] (w : Valuation Ω ℝ≥0), ThickLocalUniformization.IsCompleteValuation w →
-    ∀ (κ : Subfield Ω) (L : IntermediateField κ Ω), ThickLocalUniformization.IsFFinite κ p → Desingularization.IsRankOneFunctionFieldValuation κ (Desingularization.restrict w L) →
-      ¬ Desingularization.LogResolution.LocalMonomialization.HasPosCorank w L →
-      ∃ (κ' : Subfield Ω) (r : ℕ) (x' : Fin r → Ω), IsTriviallyValued w κ' ∧ ThickLocalUniformization.IsFFinite κ' p ∧
-        Desingularization.MultiplicativelyIndependentValues w x' ∧ 0 < r ∧ Desingularization.rationalRank (Desingularization.restrict w L) = r ∧
-        GroundFieldChange.IsGroundChangeSetting p w κ L κ' (IntermediateField.adjoin κ' (Set.range x'))
-
 def AbhyankarExtensionLocalUniformization : Prop :=
   ∀ (Ω : Type u) [Field Ω] (w : Valuation Ω ℝ≥0) (κ' : Subfield Ω) (r : ℕ) (x' : Fin r → Ω), 0 < r →
     IsTriviallyValued w κ' → Desingularization.MultiplicativelyIndependentValues w x' → Desingularization.MonomialChartUniformization κ' (Desingularization.restrict w (IntermediateField.adjoin κ' (Set.range x')))

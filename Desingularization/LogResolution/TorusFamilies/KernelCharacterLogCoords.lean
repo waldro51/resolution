@@ -176,41 +176,6 @@ noncomputable def kernelCharacterHom (D : HomogeneousLogCoords i μ M g R') : D.
     ext
     simp [kernelCharacter_add]
 
-noncomputable def torusUnit (D : HomogeneousLogCoords i μ M g R') {r₀ f : ℕ} (ψ : D.wt.ker ≃+ (Fin r₀ → ℤ) × (Fin f → ℤ))
-    (j : Fin r₀) : Kˣ :=
-  Units.mk0 (kernelCharacter D (ψ.symm (Pi.single j 1, 0))) (kernelCharacter_ne_zero D _)
-
-noncomputable def freeCoordinate (D : HomogeneousLogCoords i μ M g R') {r₀ f : ℕ} (ψ : D.wt.ker ≃+ (Fin r₀ → ℤ) × (Fin f → ℤ))
-    (j : Fin f) : K :=
-  kernelCharacter D (ψ.symm (0, Pi.single j 1))
-
-theorem kernelCharacter_symm_inl (D : HomogeneousLogCoords i μ M g R') {r₀ f : ℕ} (ψ : D.wt.ker ≃+ (Fin r₀ → ℤ) × (Fin f → ℤ))
-    (a : Fin r₀ → ℤ) : kernelCharacter D (ψ.symm (a, 0)) = LogCharts.laurentMonomial (torusUnit D ψ) a := by
-  let F : (Fin r₀ → ℤ) →+ Additive Kˣ :=
-    (kernelCharacterHom D).comp (ψ.symm.toAddMonoidHom.comp (AddMonoidHom.inl _ _))
-  have h1 : kernelCharacter D (ψ.symm (a, 0)) = ((Additive.toMul (F a) : Kˣ) : K) := rfl
-  rw [h1, addMonoidHom_apply_eq_sum_single F a, toMul_sum]
-  unfold LogCharts.laurentMonomial
-  congr 1
-
-theorem kernelCharacter_symm_inr (D : HomogeneousLogCoords i μ M g R') {r₀ f : ℕ} (ψ : D.wt.ker ≃+ (Fin r₀ → ℤ) × (Fin f → ℤ))
-    (n : Fin f → ℕ) : kernelCharacter D (ψ.symm (0, fun j => (n j : ℤ))) = ∏ j, freeCoordinate D ψ j ^ n j := by
-  let F : (Fin f → ℤ) →+ Additive Kˣ :=
-    (kernelCharacterHom D).comp (ψ.symm.toAddMonoidHom.comp (AddMonoidHom.inr _ _))
-  have h1 : kernelCharacter D (ψ.symm (0, fun j => (n j : ℤ))) =
-      ((Additive.toMul (F (fun j => (n j : ℤ))) : Kˣ) : K) := rfl
-  rw [h1, addMonoidHom_apply_eq_sum_single F, toMul_sum, Units.coe_prod]
-  refine Finset.prod_congr rfl fun j _ => ?_
-  rw [toMul_zsmul, zpow_natCast, Units.val_pow_eq_pow_val]
-  rfl
-
-theorem kernelCharacter_symm_eq_mul (D : HomogeneousLogCoords i μ M g R') {r₀ f : ℕ} (ψ : D.wt.ker ≃+ (Fin r₀ → ℤ) × (Fin f → ℤ))
-    (a : Fin r₀ → ℤ) (n : Fin f → ℕ) :
-    kernelCharacter D (ψ.symm (a, fun j => (n j : ℤ))) = LogCharts.laurentMonomial (torusUnit D ψ) a * ∏ j, freeCoordinate D ψ j ^ n j := by
-  have : ((a, fun j => (n j : ℤ)) : (Fin r₀ → ℤ) × (Fin f → ℤ)) =
-      (a, 0) + (0, fun j => (n j : ℤ)) := by
-    simp
-  rw [this, map_add, kernelCharacter_add, kernelCharacter_symm_inl, kernelCharacter_symm_inr]
 end
 end Desingularization.LogResolution.Torification.TorificQuotientUnramified
 

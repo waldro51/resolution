@@ -215,46 +215,6 @@ lemma norm_eq_of_norm_sub_lt {b b' : E} (h : ‖b - b'‖ < ‖b‖) : ‖b'‖ 
   · exact le_antisymm (e1.trans (max_le le_rfl h.le)) h2
   · linarith
 
-lemma exists_mem_adjoin_norm_sub_lt_of_eq_div (R : Subalgebra P E) (z : Fin m → E)
-    (hR : ∀ x ∈ R, x ≠ 0 → ∃ G : MvPolynomial (Fin m) P, ‖x - MvPolynomial.aeval z G‖ < ‖x‖)
-    (hq : ∀ x : E, ∃ a ∈ R, ∃ b ∈ R, x = a / b) (x : E) (hx : x ≠ 0) :
-    ∃ c ∈ IntermediateField.adjoin P (Set.range z), ‖x - c‖ < ‖x‖ := by
-  obtain ⟨a, ha, b, hb, rfl⟩ := hq x
-  have ha0 : a ≠ 0 := by rintro rfl; simp at hx
-  have hb0 : b ≠ 0 := by rintro rfl; simp at hx
-  obtain ⟨A, hA⟩ := hR a ha ha0
-  obtain ⟨Bp, hB⟩ := hR b hb hb0
-  set a' := MvPolynomial.aeval z A
-  set b' := MvPolynomial.aeval z Bp
-  have hb'n : ‖b'‖ = ‖b‖ := norm_eq_of_norm_sub_lt hB
-  have hbpos : 0 < ‖b‖ := norm_pos_iff.2 hb0
-  have hb'0 : b' ≠ 0 := by
-    intro h; rw [h, norm_zero] at hb'n; linarith
-  have mem : ∀ G : MvPolynomial (Fin m) P,
-      MvPolynomial.aeval z G ∈ IntermediateField.adjoin P (Set.range z) := fun G =>
-    IntermediateField.algebra_adjoin_le_adjoin P _
-      (by rw [Algebra.adjoin_range_eq_range_aeval]; exact ⟨G, rfl⟩)
-  refine ⟨a' / b', div_mem (mem A) (mem Bp), ?_⟩
-  have e : a / b - a' / b' = (a * (b' - b) + (a - a') * b) / (b * b') := by
-    field_simp; ring
-  rw [e, norm_div, norm_mul, hb'n, norm_div]
-  have hN : ‖a * (b' - b) + (a - a') * b‖ < ‖a‖ * ‖b‖ := by
-    refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)
-    · rw [norm_mul, norm_sub_rev]; exact mul_lt_mul_of_pos_left hB (norm_pos_iff.2 ha0)
-    · rw [norm_mul]; exact mul_lt_mul_of_pos_right hA hbpos
-  rw [div_lt_div_iff₀ (mul_pos hbpos hbpos) hbpos]
-  nlinarith
-
-lemma exists_norm_sub_aeval_lt_of_mem {p : ℕ} (hS : ImmediateAlgebraicMemClosure.{u} p) (hP3 : ApproxByPolynomialsOfLeadingForms.{u}) [CharP P p] (hM : IsMaximalValuedField P)
-    (R : Subalgebra P E) (z : Fin m → E) (hzR : ∀ a, z a ∈ R) (hz1 : ∀ a, ‖z a‖ ≤ 1)
-    (hg : ∀ (G : MvPolynomial (Fin m) P) I, ‖G.coeff I‖ ≤ ‖MvPolynomial.aeval z G‖)
-    (hR : ∀ x ∈ R, x ≠ 0 → ∃ G : MvPolynomial (Fin m) P, ‖x - MvPolynomial.aeval z G‖ < ‖x‖)
-    (hq : ∀ x : E, ∃ a ∈ R, ∃ b ∈ R, x = a / b)
-    (halg : ∀ x : E, IsAlgebraic (IntermediateField.adjoin P (Set.range z)) x) :
-    ∀ x ∈ R, ∀ ε : ℝ, 0 < ε → ∃ G : MvPolynomial (Fin m) P, ‖x - MvPolynomial.aeval z G‖ < ε :=
-  fun x hx => hP3 P E m z R (fun a => ⟨hz1 a, hzR a⟩) hM.onto hg hR x hx
-    (hS P E m z hM hz1 hg halg (exists_mem_adjoin_norm_sub_lt_of_eq_div R z hR hq) x)
-
 end
 
 end Desingularization.LogResolution.FiberSystems.ImageSubfieldExpansion

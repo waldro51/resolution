@@ -44,7 +44,4 @@ theorem foldl_act_apply_eq (s : Fin e → Desingularization.AbsorbingWords.RealH
 
 end
 
-theorem mkPointClassOver_congr {P Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hP : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K))
-    (h : P = Q) : Desingularization.AbsorbingWords.mkPointClassOver P hP = Desingularization.AbsorbingWords.mkPointClassOver Q hQ := by subst h; rfl
-
 end Desingularization.LogResolution.AdditiveWords.TransformedEmbedding

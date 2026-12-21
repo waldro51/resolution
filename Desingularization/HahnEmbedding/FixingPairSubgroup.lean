@@ -67,17 +67,6 @@ theorem mem_map_fst_fixingPairSubgroup_empty [IsAlgClosed F] (hS : SphericallyCo
   obtain ⟨g, hg, h⟩ := exists_grTrivialAut_smul_basePoint_eq hS (γ.1.symm (basePoint P))
   exact ⟨(γ, g), ⟨hg, by simp [h], by simp⟩, rfl⟩
 
-theorem finite_map_fst_fixingPairSubgroup_of_isAlgebraic [IsAlgClosed F] (hS : SphericallyComplete F) [Algebra.EssFiniteType k K]
-    (P : K →ₐ[k] F) {T : Set K} (hf : ∀ f : K, IsAlgebraic (Algebra.adjoin k T) f) :
-    ((fixingPairSubgroup P T).map (MonoidHom.fst _ _) : Set (equivariantPerm P)).Finite := by
-  refine Set.Finite.of_finite_image (f := fun γ : equivariantPerm P => (γ⁻¹.1 (basePoint P) : EmbeddingClass k K F))
-    (((finite_algHom_eqOn_of_isAlgebraic hf P).image embeddingClass).subset ?_) fun _ _ _ _ h =>
-      inv_injective (equivariantPerm_ext_of_apply_basePoint hS (Subtype.ext h))
-  rintro _ ⟨_, ⟨⟨γ, g⟩, h, rfl⟩, rfl⟩
-  refine ⟨(autHom g : F →ₐ[k] F).comp P, h.2.2, ?_⟩
-  have : γ⁻¹.1 (basePoint P) = g • basePoint P := (Equiv.symm_apply_eq _).2 h.2.1.symm
-  exact (congrArg Subtype.val this).symm
-
 def openDisc (F : Type*) [NormedField F] [IsUltrametricDist F] (s : ℝ) : AddSubgroup F where
   carrier := {e | ‖e‖ < s ∨ e = 0}
   zero_mem' := Or.inr rfl

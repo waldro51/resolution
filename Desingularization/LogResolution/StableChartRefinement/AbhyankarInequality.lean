@@ -80,8 +80,6 @@ noncomputable def groundEquivMap (Q : K →ₐ[k] Ω) (h : ∀ c ∈ κ, c ∈ K
       fun c => ⟨⟨c, h c c.2⟩, c.2, rfl⟩)
     ⟨RingHom.injective _, by rintro ⟨_, c, hc, rfl⟩; exact ⟨⟨c, hc⟩, rfl⟩⟩
 
-theorem groundEquivMap_apply (Q : K →ₐ[k] Ω) (h : ∀ c ∈ κ, c ∈ K) (c : κ) : (groundEquivMap Q h c : Ω) = Q ⟨c, h c c.2⟩ := rfl
-
 omit [IsUltrametricDist Ω] in
 theorem trdeg_add_trdeg (A B E : Type u) [Field A] [Field B] [Field E] [Algebra A B] [Algebra B E] [Algebra A E]
     [IsScalarTower A B E] : Algebra.trdeg A B + Algebra.trdeg B E = Algebra.trdeg A E := trdeg_add_eq A B

@@ -71,9 +71,6 @@ noncomputable def pointOfDVR (hk : ∀ c : k, ∃ a : A, algebraMap A K a = alge
     rw [realValuation_eq_zero_iff]
     exact ⟨fun h hu => hu.2.1 h, fun h => by by_contra h0; exact h ⟨Algebra.mem_top, h0, Algebra.mem_top⟩⟩
 
-theorem pointOfDVR_support (hk : ∀ c : k, ∃ a : A, algebraMap A K a = algebraMap k K c) : (pointOfDVR hk).R = ⊤ := rfl
-theorem pointOfDVR_toFun (hk : ∀ c : k, ∃ a : A, algebraMap A K a = algebraMap k K c) (x : K) :
-    (pointOfDVR hk).v x = realValuation A x := rfl
 end
 
 theorem mem_support_of_support_eq_top {w : SeminormPoint k K} (hw : w.R = ⊤) (x : K) : x ∈ w.R := by rw [hw]; exact Algebra.mem_top

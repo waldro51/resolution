@@ -99,11 +99,6 @@ def BaseMapHomogeneous : Prop := ForallSmallIsometricPoint k p fun {K P _ _ _ _ 
   (S : TangentModelData p η t j), Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P → IsSeparatingBasis k t →
     (∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseMap S hj m)) ∧ Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap S hj)) ∧ Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousEverywhere k (baseMap S hj) ∅
 
-def IsStronglyHomogeneous {j : ℕ} {P : Type u} [NormedField P] [Algebra k P] (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Prop :=
-  ∀ (E : BigIsometricExtension k P) (a : Fin j → E.Q), Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a → ∃ (g : E.Q ≃ₐ[k] E.Q) (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E.Q), Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g ∧
-    Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ ∧ (∀ m, constantCoeff (τ m) = a m) ∧ (∀ m I, ‖coeff I (τ m - X m)‖ < 1) ∧
-    ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (map (E.i : P →+* E.Q) (β m)) = map (g : E.Q →+* E.Q) (map (E.i : P →+* E.Q) (β m))
-
 def FlatLevelEtaleInjective : Prop := ForallSmallIsometricPoint k p fun {K P _ _ _ _ _ _} _ η => ∀ (n : ℕ) (t : Fin n → K) (j : ℕ) (hj : j ≤ n)
   (S : TangentModelData p η t j) (w β' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P → Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap S hj)) →
     IsQuotientCoordinates S hj .flat w β' → Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β') ∧ ∀ (E : BigIsometricExtension k P) (a a' : Fin j → E.Q), Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a' →

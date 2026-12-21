@@ -11,9 +11,6 @@ variable {E : Type u} [NormedField E] {j p : ℕ} [Fact p.Prime] [CharP E p]
 
 noncomputable def firstHasseDeriv (m : Fin j) (x : E) : E := constantCoeff (pderiv E m (tay x))
 
-lemma firstHasseDeriv_eq_coeff (m : Fin j) (x : E) : firstHasseDeriv tay m x = coeff (Finsupp.single m 1) (tay x) := by
-  simp [firstHasseDeriv, ← coeff_zero_eq_constantCoeff_apply, coeff_pderiv]
-
 lemma firstHasseDeriv_add (m : Fin j) (x y : E) : firstHasseDeriv tay m (x + y) = firstHasseDeriv tay m x + firstHasseDeriv tay m y := by simp [firstHasseDeriv]
 
 variable {tay} (htc : ∀ x, constantCoeff (tay x) = x) {u : Fin j → E}

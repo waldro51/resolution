@@ -85,9 +85,5 @@ noncomputable def gradingByPowers (hμ : Transcendental i.fieldRange μ)
     · refine Submodule.mem_iSup_of_mem (fun _ => 1) ?_
       rw [mem_weightSubmodule]; exact ⟨1, by simp⟩
 
-theorem gradingByPowers_component (hμ : Transcendental i.fieldRange μ)
-    (hgen : IntermediateField.adjoin k (Set.range i ∪ Set.range (fun _ : Unit => μ)) = ⊤) (l : Fin 1 → ℤ) :
-    ((gradingByPowers i μ hμ hgen).pc l : Set K') = {x | HasPowerWeight i μ (l 0) x} := by
-  ext x; exact mem_weightSubmodule i μ (l 0) x
 end
 end Desingularization.LogResolution.Torification.WeightGrading

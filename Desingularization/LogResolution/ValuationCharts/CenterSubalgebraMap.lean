@@ -27,9 +27,6 @@ theorem coe_mem_map_val_iff {S : Subalgebra k K} {f : K} : (f : Ω) ∈ S.map K.
     rwa [← this]
   · intro hf; exact ⟨f, hf, rfl⟩
 
-theorem map_val_le_toSubalgebra (S : Subalgebra k K) : S.map K.val ≤ K.toSubalgebra := by
-  rintro _ ⟨g, -, rfl⟩; exact g.2
-
 theorem exists_div_iff_mem_centerSubalgebra_map (S : Subalgebra k K) (f : K) :
     (∃ g ∈ S, ∃ h ∈ S, Desingularization.restrict w K h = 1 ∧ f = g / h) ↔ (f : Ω) ∈ centerSubalgebra w (S.map K.val) := by
   rw [mem_centerSubalgebra]
@@ -65,18 +62,6 @@ theorem eq_one_of_mul_eq_one {a b : Ω} (ha : w a ≤ 1) (hb : w b ≤ 1) (hab :
     _ = w a := mul_one _
 
 theorem coe_zpow (f : K) (a : ℤ) : ((f ^ a : K) : Ω) = (f : Ω) ^ a := map_zpow₀ K.val f a
-
-theorem prod_finCast {α : Type*} [CommMonoid α] {m n : ℕ} (h : m = n) (f : Fin m → α) :
-    ∏ i : Fin n, f (Fin.cast h.symm i) = ∏ i, f i := by
-  subst h; rfl
-
-theorem sum_finCast {α : Type*} [AddCommMonoid α] {m n : ℕ} (h : m = n) (f : Fin m → α) :
-    ∑ i : Fin n, f (Fin.cast h.symm i) = ∑ i, f i := by
-  subst h; rfl
-
-theorem prop_comp_finCast {α : Type*} {m n : ℕ} (h : m = n) (P : ∀ n, (Fin n → α) → Prop) (x : Fin m → α)
-    (hx : P m x) : P n (fun i => x (Fin.cast h.symm i)) := by
-  subst h; exact hx
 
 theorem isUnitTimesMonomial_of_eq_mul_prod {R' : Subalgebra k K} {n : ℕ} (x : Fin n → R') {e : Ω}
     (he : e ∈ R'.map K.val) (he1 : w e = 1) (hinv : e⁻¹ ∈ R'.map K.val) (a : Fin n → ℤ) (ψ : K)

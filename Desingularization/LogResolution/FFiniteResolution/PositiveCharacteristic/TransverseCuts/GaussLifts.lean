@@ -1,4 +1,4 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.GaussExtensionCharts
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.DirectionHypotheses
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.LocalHypothesesAndConclusions
 open scoped BigOperators
 open MvPowerSeries
@@ -32,16 +32,6 @@ structure IsGaussLift (η : SeminormPoint k K) (P : List (LocalPresentation k K)
 end
 variable (k : Type u) [Field k]
 
-def ExistsChartPreparationSeeing (n : ℕ) : Prop := ∀ {K : Type u} [Field K] [Algebra k K] {j : ℕ} (K₀ : IntermediateField k K) (χ : Fin j → K)
-  (η : SeminormPoint k K) (A R₀ : Subalgebra k K) (P : List (LocalPresentation k K)), TorusInvariantData K₀ χ η A R₀ P → Algebra.trdeg k K₀ ≤ n →
-  ∀ Ψ : Finset K, 0 ∉ Ψ → ∃ (A' R₀' Am : Subalgebra k K) (C : LogRegularLocalRing η) (N : ℕ) (x : Fin N → K) (B : PowerSeriesHom k K (Fin N)) (h : K),
-    ChartBallPreparation K₀ χ η A P Ψ A' R₀' Am C x B h ∧ ∀ ψ ∈ Ψ, C.IsAdaptedMonomial ψ
-def ExistsChartSeeingAtGaussLift (n : ℕ) : Prop := ∀ {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {j : ℕ}
-  (K₀ : IntermediateField k K) (χ : Fin j → K) (η : SeminormPoint k K) (A : Subalgebra k K) (P : List (LocalPresentation k K)) (Ψ : Finset K)
-  (A' R₀' Am : Subalgebra k K) (C : LogRegularLocalRing η) (N : ℕ) (x : Fin N → K) (B : PowerSeriesHom k K (Fin N)) (h H : K) (i : K →ₐ[k] K') (u : K')
-  (m : ℝ) (η₁ : SeminormPoint k K) (η' η₁' : SeminormPoint k K') (R' : Subalgebra k K') (ψ : LocalPresentation k K'),
-  ChartBallPreparation K₀ χ η A P Ψ A' R₀' Am C x B h → IsGaussLift η P Am C h H i u m η₁ η' η₁' R' ψ → Algebra.trdeg k K₀ ≤ n →
-  ∀ g : K', g ≠ 0 → ∃ C₁ : LogRegularLocalRing η₁', C₁.HasMonomialDenominators R' ∧ C₁.IsAdaptedMonomial (i h * (u / i H)) ∧ C₁.IsAdaptedMonomial g ∧ C₁.PreservesRingAndMonomials ψ.τ ∧ PreservedByExtensionsAndTorus P i u C₁
 variable [Desingularization.LogResolution.FFiniteCharPos k]
 def StableModelOfPreservedChart : Prop := ∀ (A : LocalizedFrame k) (s : IdealSheaf k A.K) (η : A.Point) (R : Subalgebra k A.K) (l : List (LocalPresentation k A.K)) (p : A.K)
   (C : LogRegularLocalRing η), A.IsStable s → η.R = ⊤ → IsCenterOnBlowup A.F s η R → A.c.IsPresentationWordAt R l → A.boundaryIdeal R = spanIn R {p} → C.HasMonomialDenominators R → C.IsMonomial p →

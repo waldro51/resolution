@@ -245,29 +245,6 @@ lemma finite_setOf_apply_of_isIntegral (K : Subfield E) (a : E) (ha : IsIntegral
     _ = T (Polynomial.aeval a (minpoly K a)) := rfl
     _ = 0 := by rw [minpoly.aeval, map_zero]
 
-lemma exists_pair_eq_on_finset_ne (Kh K : Subfield E) [FiniteDimensional K E] (s : Finset E)
-    (hs : ∀ a ∈ s, IsIntegral Kh a) (ξ : E →+* Q) (S : Set (E →+* Q)) (hS : S.Infinite)
-    (hK : ∀ T ∈ S, ∀ x ∈ Kh, T x = ξ x) :
-    ∃ T ∈ S, ∃ T' ∈ S, (∀ a ∈ s, T a = T' a) ∧ ∃ x ∈ K, T x ≠ T' x := by
-  by_contra hne
-  push Not at hne
-  apply hS
-  let Φ : (E →+* Q) → (s → Q) := fun T a => T a
-  have hV : (Φ '' S).Finite := by
-    refine (Set.Finite.pi
-      (t := fun a : s => {v | ∃ T : E →+* Q, (∀ x ∈ Kh, T x = ξ x) ∧ T a = v})
-      fun a => finite_setOf_apply_of_isIntegral Kh a (hs a a.2) ξ).subset ?_
-    rintro _ ⟨T, hT, rfl⟩ a _
-    exact ⟨T, hK T hT, rfl⟩
-  have hsub : S ⊆ ⋃ v ∈ Φ '' S, S ∩ Φ ⁻¹' {v} := fun T hT =>
-    Set.mem_biUnion ⟨T, hT, rfl⟩ ⟨hT, rfl⟩
-  refine (hV.biUnion fun v hv => ?_).subset hsub
-  obtain ⟨T₀, hT₀, rfl⟩ := hv
-  refine (finite_setOf_eq_on_subfield K T₀).subset ?_
-  rintro T ⟨hT, hTv⟩ x hx
-  have hTv' : Φ T = Φ T₀ := hTv
-  exact hne T hT T₀ hT₀ (fun a ha => congrFun hTv' ⟨a, ha⟩) x hx
-
 end
 
 end Desingularization.LogResolution.FiberSystems.FiniteFiberAgreement
@@ -295,47 +272,6 @@ lemma norm_sub_le_max {H : Type u} [NormedField H] [IsUltrametricDist H] (a b : 
     ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
   rw [sub_eq_add_neg, ← norm_neg b]
   exact IsUltrametricDist.norm_add_le_max _ _
-
-theorem norm_sub_substMap_le_of_separatesPartners (hPt : GraphPointsFiniteSeparated.{u} k p) {j : ℕ} {P : Type u} [NormedField P]
-    [IsUltrametricDist P] [Algebra k P] {G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P} {β : Fin j → G.O} (hH : Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousPolydisc k p G β)
-    {Kh : Subfield G.E} {γ l : ℝ} (L : TowerLevel p G β Kh γ) (hKcl : IsClosed (Kh : Set G.E))
-    (hKP : ∀ c : P, G.ψ (algebraMap P G.O c) ∈ Kh) (hKβ : ∀ m, G.ψ (β m) ∈ Kh)
-    (hl0 : 0 < l) (hlγ : l < γ ^ 2) (hγ0 : 0 < γ) (hγ1 : γ < 1)
-    {m₀ r : ℕ} {M : Matrix (Fin m₀) (Fin m₀) G.E} {b : Fin r → G.E} {c c₁ : ℝ}
-    (hS : Desingularization.NonarchimedeanAnalysis.Polydisc.SeparatesPartners G β M b c) (hc1 : c₁ ≤ c)
-    {z : G.E ⊗[Kh] G.E → ℝ} (R : GaussRealization Kh l z) (hW : L.DistanceLe M b R c₁) {d : ℝ} (hd : d < 1)
-    (hdist : ∀ a, ‖R.ι₁ a - R.ι₂ a‖ ≤ d * ‖a‖) :
-    ∀ y, ‖R.ι₁ (L.σ y) - R.ι₂ (L.σ y)‖ ≤ l / γ * ‖y‖ := by
-  obtain ⟨ρ, s₀, hρ1, -, hP⟩ := hPt j P G β hH Kh γ l L hKcl hKP hKβ hl0 hlγ hγ0 hγ1
-  have hx : ‖R.x‖ ≤ l := (pi_norm_le_iff_of_nonneg hl0.le).2 fun m => (R.gauss.1 m).le
-  obtain ⟨e₁, e₂, T₁, T₂, hP1, hP2, hb, hDl⟩ := hW
-  obtain ⟨-, h1iso, h1c, h1P, h1β, -, h1σ, -⟩ := (hP R.H R.ι₁ R.x R.iso.1 hx).1 e₁ T₁ hP1
-  obtain ⟨-, h2iso, h2c, h2P, h2β, -, h2σ, -⟩ := (hP R.H R.ι₂ R.x R.iso.2 hx).1 e₂ T₂ hP2
-  have hmap : ∀ m, map R.ι₁ (L.tn m) = map R.ι₂ (L.tn m) := fun m => by
-    ext I; rw [coeff_map, coeff_map]; exact R.agree _ (L.tn_mem m I)
-  have hpart : Desingularization.NonarchimedeanAnalysis.Polydisc.AgreeWithinDistance G β (max ρ d) T₁ T₂ := by
-    refine ⟨⟨fun x => ⟨h1iso x, h2iso x⟩, fun c => ?_, fun m => ?_⟩, fun x => ?_⟩
-    · rw [h1P, h2P]; exact R.agree _ (hKP c)
-    · rw [h1β, h2β, hmap]
-    · have e : T₂ x - T₁ x = (T₂ x - R.ι₂ x) + (R.ι₂ x - R.ι₁ x) + (R.ι₁ x - T₁ x) := by ring
-      have hx0 := norm_nonneg x
-      rw [e]
-      refine norm_add_add_le ((h2c x).trans ?_) ?_ ?_
-      · exact mul_le_mul_of_nonneg_right (le_max_left _ _) hx0
-      · rw [norm_sub_rev]
-        exact (hdist x).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hx0)
-      · rw [norm_sub_rev]
-        exact (h1c x).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hx0)
-  have hDlc : Desingularization.NonarchimedeanAnalysis.Polydisc.MatrixDistanceLE G M T₁ T₂ c :=
-    ⟨hDl.1.trans hc1, fun a b => ⟨(hDl.2 a b).1.trans hc1, (hDl.2 a b).2.trans hc1⟩⟩
-  have hT : T₁ = T₂ := hS R.H T₁ T₂ (max ρ d) (max_lt hρ1 hd) hpart hb hDlc
-  intro y
-  have e : R.ι₁ (L.σ y) - R.ι₂ (L.σ y) =
-      (R.ι₁ (L.σ y) - T₁ (L.σ y)) + (T₂ (L.σ y) - R.ι₂ (L.σ y)) + 0 := by rw [hT]; ring
-  rw [e]
-  refine norm_add_add_le ?_ (h2σ y) (by rw [norm_zero]; positivity)
-  rw [norm_sub_rev]
-  exact h1σ y
 
 lemma norm_embedding_coordinate {j : ℕ} {P : Type u} [NormedField P] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (m : Fin j) :
     ‖G.ψ (G.u m)‖ = 1 := by
@@ -452,121 +388,10 @@ lemma matrixDistanceLE_self {j : ℕ} {P : Type u} [NormedField P] {G : Desingul
       simp
   exact ⟨h.trans hc, h.trans hc⟩
 
-lemma apply_tmul_add_neg_tmul_eq_norm_sub {j : ℕ} {P : Type u} [NormedField P] {G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P} {Kh : Subfield G.E} {l : ℝ}
-    {z : G.E ⊗[Kh] G.E → ℝ} (R : GaussRealization Kh l z) (a : G.E) :
-    z (a ⊗ₜ 1 + (-1) ⊗ₜ a) = ‖R.ι₁ a - R.ι₂ a‖ := by
-  have h := R.real 2 ![a, -1] ![1, a]
-  rw [Fin.sum_univ_two, Fin.sum_univ_two] at h
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, map_one, map_neg,
-    mul_one, neg_one_mul] at h
-  rw [h, sub_eq_add_neg]
-
 end Desingularization.LogResolution.FiberSystems.FiniteFiberAgreement
 
 namespace Desingularization.LogResolution.FiberSystems
 open Desingularization.LogResolution.FiberSystems.FiniteFiberAgreement Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
-
-theorem fiberFiniteOfSeparated {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p]
-    (hTO : FiberFiniteOrTowerLevels.{u} k p) (hFC : ExistsDistanceGap.{u} k p) (hFCl : IsClopenDistanceLeOfGap.{u} k p)
-    (hWI : DistanceLeIndependentOfRealization.{u} k p) (hPt : GraphPointsFiniteSeparated.{u} k p) (hCF : LinearCompactness.ClopenNbhdDiagonalFinite.{u} p)
-    (hN : UltrametricInverseFunction.{u}) (hUU : RingHomUniqueAndDisplaced.{u} p) : Desingularization.NonarchimedeanAnalysis.Polydisc.FiberFiniteOfSeparated k p := by
-  intro j P _ _ _ G β hH m₀ r M b c hF hW hc hS
-  rcases hTO j P G β hH with hfin | ⟨Kh, hKcl, hKP, hKβ, hKpart, hLev⟩
-  · exact hfin
-  by_contra hinf
-  obtain ⟨c₁, c₂, l₀, h1c₁, hc12, hc2c, hl₀, hgap⟩ := hFC j P G β hH m₀ r M b c hF hW hc hS
-  set l : ℝ := (max l₀ 0 + 1) / 2 with hl
-  have hm1 := le_max_left l₀ 0
-  have hm2 := le_max_right l₀ 0
-  have hm3 := max_lt hl₀ zero_lt_one
-  have hl0 : 0 < l := by rw [hl]; linarith
-  have hll₀ : l₀ < l := by rw [hl]; linarith
-  have hl1 : l < 1 := by rw [hl]; linarith
-  set γ : ℝ := Real.sqrt ((l + 1) / 2) with hγ
-  have hγsq : γ ^ 2 = (l + 1) / 2 := Real.sq_sqrt (by linarith)
-  have hlγ : l < γ ^ 2 := by rw [hγsq]; linarith
-  have hγ0 : 0 < γ := Real.sqrt_pos.2 (by linarith)
-  have hγ1 : γ < 1 := by rw [hγ, Real.sqrt_lt' one_pos]; linarith
-  obtain ⟨L⟩ := hLev γ hγ0 hγ1
-  have hcl := hFCl j P G β hH Kh γ l L hKcl hKP hKβ hl0 hlγ hγ0 hγ1 m₀ r M b c₁ c₂ hF hc12
-    (fun z R hw => hgap Kh γ l L hKcl hKP hKβ hll₀ hl0 hlγ hγ0 hγ1 z R hw)
-  have : CompleteSpace Kh := hKcl.completeSpace_coe
-  have : CharP G.E p := charP_field (k := k) G
-  have : CharP Kh p := RingHom.charP Kh.subtype Subtype.val_injective p
-  have honto : ∀ r : ℝ, 0 ≤ r → ∃ c : Kh, ‖c‖ = r := fun r hr => by
-    obtain ⟨a, ha⟩ := hH.big.onto r hr
-    exact ⟨⟨G.ψ (algebraMap P G.O a), hKP a⟩, by rw [← ha]; exact norm_embedding_algebraMap G a⟩
-  obtain ⟨ρ, s₀, -, -, hP⟩ := hPt j P G β hH Kh γ l L hKcl hKP hKβ hl0 hlγ hγ0 hγ1
-  have hdiag : (fun w => ‖Algebra.TensorProduct.lmul' Kh w‖) ∈
-      {z | ∃ R : GaussRealization Kh l z, L.DistanceLe M b R c₁} := by
-    have hz₀ : (fun w => ‖Algebra.TensorProduct.lmul' Kh w‖) ∈ tensorSpectrum Kh G.E G.E := by
-      refine ⟨fun a b => by simp only [map_mul, norm_mul], fun a b => ?_, fun a b => ?_⟩
-      · simp only [map_add]; exact IsUltrametricDist.norm_add_le_max _ _
-      · simp only [Algebra.TensorProduct.lmul'_apply_tmul, norm_mul]
-    obtain ⟨⟨R⟩, -⟩ := hWI j P G β hH Kh γ l L hKcl hKP hKβ hl0 hlγ hγ0 hγ1 _ hz₀
-    have h12 : R.ι₁ = R.ι₂ := by
-      ext a
-      have h := apply_tmul_add_neg_tmul_eq_norm_sub R a
-      rw [← sub_eq_zero, ← norm_eq_zero, ← h]
-      simp [Algebra.TensorProduct.lmul'_apply_tmul]
-    have hx : ‖R.x‖ ≤ l := (pi_norm_le_iff_of_nonneg hl0.le).2 fun m => (R.gauss.1 m).le
-    have hcard := (hP R.H R.ι₁ R.x R.iso.1 hx).2.2 inferInstance
-    obtain ⟨e, T, he⟩ : ∃ e T, L.IsGraphPoint R.ι₁ R.x e T := by
-      by_contra hno
-      push Not at hno
-      have h0 : {e | ∃ T, L.IsGraphPoint R.ι₁ R.x e T} = ∅ := by
-        ext e; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
-        exact fun ⟨T, hT⟩ => hno e T hT
-      rw [h0, Set.encard_empty] at hcard
-      have hne : (p ^ L.r : ℕ) ≠ 0 := pow_ne_zero _ (Fact.out : p.Prime).ne_zero
-      exact hne (by exact_mod_cast hcard.symm)
-    have he' : L.IsGraphPoint R.ι₂ R.x e T := by rw [← h12]; exact he
-    exact ⟨R, e, e, T, T, he, he', fun _ => rfl, matrixDistanceLE_self M T h1c₁⟩
-  obtain ⟨s, hsep, hs⟩ := @hCF Kh G.E _ _ _ _ _ _ (normedAlgebraSubfield Kh) _
-    {z | ∃ R : GaussRealization Kh l z, L.DistanceLe M b R c₁} honto hcl hdiag
-  obtain ⟨Q, _, _, _, ξ, S, hξ, hSinf, hSp⟩ := exists_infinite_agreeWithinDistance_of_infinite_fiber (k := k) hUU hN G β hH hinf
-  have hagree : ∀ T ∈ S, ∀ x ∈ Kh, T x = ξ x := fun T hT x hx => by
-    obtain ⟨d, hd, hp⟩ := hSp T hT
-    exact (hKpart Q ξ T d hd hp x hx).symm
-  have hpos : 0 < Module.finrank L.σ.fieldRange G.E := by
-    rw [L.deg]; exact pow_pos (Fact.out : p.Prime).pos _
-  have : FiniteDimensional L.σ.fieldRange G.E := Module.finite_of_finrank_pos hpos
-  obtain ⟨T, hT, T', hT', hsTT, x, hx, hne⟩ := exists_pair_eq_on_finset_ne Kh L.σ.fieldRange s
-    (fun a ha => (hsep a ha).isIntegral) ξ S hSinf hagree
-  obtain ⟨dT, hdT, hpT⟩ := hSp T hT
-  obtain ⟨dT', hdT', hpT'⟩ := hSp T' hT'
-  have hKTT : ∀ a ∈ Kh, T a = T' a := fun a ha =>
-    (hagree T hT a ha).trans (hagree T' hT' a ha).symm
-  let _ : Algebra Kh Q := (ξ.comp Kh.subtype).toAlgebra
-  let fT : G.E →ₐ[Kh] Q := { T with commutes' := fun r => hagree T hT r r.2 }
-  let fT' : G.E →ₐ[Kh] Q := { T' with commutes' := fun r => hagree T' hT' r r.2 }
-  have hpm : ∀ a b : G.E, Algebra.TensorProduct.productMap fT fT' (a ⊗ₜ b) = T a * T' b :=
-    fun a b => Algebra.TensorProduct.productMap_apply_tmul _ _ _ _
-  let z : G.E ⊗[Kh] G.E → ℝ := fun w => ‖Algebra.TensorProduct.productMap fT fT' w‖
-  have hz : z ∈ tensorSpectrum Kh G.E G.E := by
-    refine ⟨fun a b => by simp only [z, map_mul, norm_mul], fun a b => ?_, fun a b => ?_⟩
-    · simp only [z, map_add]; exact IsUltrametricDist.norm_add_le_max _ _
-    · simp only [z, hpm, norm_mul, (hpT.1.1 a).2, (hpT'.1.1 b).2]
-  have hzs : ∀ a ∈ s, z (a ⊗ₜ 1 - 1 ⊗ₜ a) = 0 := fun a ha => by
-    simp only [z, map_sub, hpm, map_one, mul_one, one_mul, hsTT a ha, sub_self, norm_zero]
-  obtain ⟨R, hWR⟩ := hs z hz hzs
-  have hreal : ∀ a, ‖R.ι₁ a - R.ι₂ a‖ = ‖T a - T' a‖ := fun a => by
-    rw [← apply_tmul_add_neg_tmul_eq_norm_sub R a]
-    simp only [z, map_add, hpm, map_one, map_neg, mul_one, neg_one_mul, sub_eq_add_neg]
-  have hdist : ∀ a, ‖R.ι₁ a - R.ι₂ a‖ ≤ max dT dT' * ‖a‖ := fun a => by
-    rw [hreal]
-    have e : T a - T' a = (T a - ξ a) - (T' a - ξ a) := by ring
-    rw [e]
-    refine (norm_sub_le_max _ _).trans (max_le ?_ ?_)
-    · exact (hpT.2 a).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
-    · exact (hpT'.2 a).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg _))
-  have hclose := norm_sub_substMap_le_of_separatesPartners hPt hH L hKcl hKP hKβ hl0 hlγ hγ0 hγ1 hS (hc12.le.trans hc2c) R hWR
-    (max_lt hdT hdT') hdist
-  have hclose' : ∀ y, ‖T (L.σ y) - T' (L.σ y)‖ ≤ l / γ * ‖y‖ := fun y => by
-    rw [← hreal]; exact hclose y
-  have heq := apply_substMap_eq_of_dist_le (k := k) hUU hN L hl0 hlγ hγ0 hγ1 T T' (fun y => (hpT.1.1 y).2) hKTT hclose'
-  obtain ⟨y, rfl⟩ := RingHom.mem_fieldRange.1 hx
-  exact hne (heq y)
 
 end Desingularization.LogResolution.FiberSystems
 

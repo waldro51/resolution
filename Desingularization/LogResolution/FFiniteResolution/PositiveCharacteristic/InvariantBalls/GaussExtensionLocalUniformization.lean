@@ -6,14 +6,6 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k]
 
-def LocalUniformizationAtTorusInvariant (n : ℕ) : Prop := ∀ {K : Type u} [Field K] [Algebra k K] {j : ℕ} (K₀ : IntermediateField k K) (χ : Fin j → K) (η : SeminormPoint k K) (A R₀ : Subalgebra k K)
-  (P : List (LocalPresentation k K)), TorusInvariantData K₀ χ η A R₀ P → Algebra.trdeg k K₀ ≤ n → ∀ Ψ : Finset K, 0 ∉ Ψ →
-  ∃ C : LogRegularLocalRing η, C.IsChart ∧ C.HasMonomialDenominators A ∧ ∀ ψ ∈ Ψ, C.IsAdaptedMonomial ψ
-
-def StableLocalUniformizationOfInvariantBall (n : ℕ) : Prop := ∀ {K : Type u} [Field K] [Algebra k K] {j : ℕ} (K₀ : IntermediateField k K) (χ : Fin j → K) (η : SeminormPoint k K) (A R₀ : Subalgebra k K)
-  (P : List (LocalPresentation k K)), TorusInvariantData K₀ χ η A R₀ P → Algebra.trdeg k K₀ ≤ n → IsInvariantUnderEtaleBall η → ∀ Ψ : Finset K, 0 ∉ Ψ →
-  ∃ C : LogRegularLocalRing η, C.IsChart ∧ C.HasMonomialDenominators A ∧ (∀ ψ ∈ Ψ, C.IsAdaptedMonomial ψ) ∧ ∀ p ∈ P, C.PreservesRingAndMonomials p.τ
-
 def ChartsAlongAxesAfterGaussExtension (n : ℕ) : Prop := ∀ {K : Type u} [Field K] [Algebra k K] {j : ℕ} (K₀ : IntermediateField k K) (χ : Fin j → K) (η : SeminormPoint k K) (A R₀ : Subalgebra k K)
   (P : List (LocalPresentation k K)), TorusInvariantData K₀ χ η A R₀ P → Algebra.trdeg k K₀ ≤ n → IsInvariantUnderEtaleBall η → ∀ Ψ : Finset K, 0 ∉ Ψ →
   ∀ (I : Type) [Finite I] (σ : I → LogRegularLocalRing η) (l : ∀ a, (σ a).CoordinateIndex) (α : I → PowerSeriesHom k K Unit) (cap g : ℝ),

@@ -153,17 +153,6 @@ open Desingularization.LogResolution.LocalMonomialization
 
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] (w : Valuation Ω ℝ≥0)
 
-theorem valDist_le_of_mem {E : IntermediateField k Ω} {T c : Ω} (hc : c ∈ E) : valDist w T E ≤ w (T - c) :=
-  ciInf_le (OrderBot.bddBelow _) (⟨c, hc⟩ : E)
-
-theorem valDist_antitone {E E' : IntermediateField k Ω} (h : E ≤ E') (T : Ω) : valDist w T E' ≤ valDist w T E :=
-  le_ciInf fun c => valDist_le_of_mem w (h c.2)
-
-theorem exists_mem_lt_of_valDist_lt {E : IntermediateField k Ω} {T : Ω} {r : ℝ≥0} (h : valDist w T E < r) :
-    ∃ c ∈ E, w (T - c) < r := by
-  obtain ⟨c, hc⟩ := exists_lt_of_ciInf_lt h
-  exact ⟨c, c.2, hc⟩
-
 theorem valuation_sub_lt_of_lt_of_lt {x y g : Ω} {c : ℝ≥0} (hx : w (x - g) < c) (hy : w (g - y) < c) : w (x - y) < c := by
   have : x - y = (x - g) + (g - y) := by ring
   rw [this]; exact w.map_add_lt hx hy
@@ -173,13 +162,6 @@ theorem isIntegral_of_le {F F' : IntermediateField k Ω} (h : F ≤ F') {x : Ω}
   let _ : Algebra F F' := (inclusion h).toRingHom.toAlgebra
   have : IsScalarTower F F' Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact hx.tower_top
-
-theorem isIntegral_of_mem_sup_adjoin {F : IntermediateField k Ω} {x : Ω} (hx : IsIntegral F x) :
-    ∀ y ∈ F ⊔ k⟮x⟯, IsIntegral F y := by
-  intro y hy
-  rw [← restrictScalars_adjoin_eq_sup, mem_restrictScalars] at hy
-  have := adjoin.finiteDimensional hx
-  exact (Algebra.IsIntegral.isIntegral (⟨y, hy⟩ : F⟮x⟯)).map (IsScalarTower.toAlgHom F F⟮x⟯ Ω)
 
 section
 variable (p : ℕ) [Fact p.Prime] [CharP Ω p]

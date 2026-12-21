@@ -50,8 +50,6 @@ def topologicalClosure (L : IntermediateField C M) : IntermediateField C M :=
   L.toSubfield.topologicalClosure.toIntermediateField
     (fun x => Subfield.le_topologicalClosure _ (L.algebraMap_mem x))
 
-theorem coe_topologicalClosure (L : IntermediateField C M) : (topologicalClosure C L : Set M) = closure (L : Set M) := rfl
-
 theorem le_topologicalClosure (L : IntermediateField C M) : L ≤ topologicalClosure C L := fun _ hx => subset_closure hx
 
 theorem isCompleteAlgClosedBase_topologicalClosure {p : ℕ} (hCl : Desingularization.NonarchimedeanAnalysis.IsAlgClosedClosure.{u}) [CompleteSpace M] [IsAlgClosed M]

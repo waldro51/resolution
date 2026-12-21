@@ -69,12 +69,6 @@ structure TorificationSetting (i : K →ₐ[k] K') (μ : K') (E : Subalgebra k K
   mu : μ ∈ E ∧ i g ∈ Desingularization.LogRegularModels.radical E {μ}
 end
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
-def ChartOfUnramifiedMonoidAlgebra : Prop := ∀ {K : Type u} [Field K] [Algebra k K] {Λ : Type} [AddCommGroup Λ] (χ : Λ → K) (Q' : Set Λ) (a₀ : Λ)
-    {d : ℕ} (W : Fin d → K) (A : Subalgebra k K), IsCharacterSystem k χ W → IsSplitWithOrderUnit Q' a₀ → A.FG → GeneratesField A → IsUnramifiedExtension (monoidSubalgebra k χ Q' W) A →
-  Desingularization.LogRegularModels.IsAffineChart A ∧ ∀ R ∈ Desingularization.LogRegularModels.spec A, ∀ π : Desingularization.LogRegularModels.IdealSheaf k K, Desingularization.LogRegularModels.radical R (π R) = Desingularization.LogRegularModels.radical R {χ a₀} → Desingularization.LogRegularModels.IsLogRegular π R
-def ExistsTorificationData : Prop := ∀ {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] (i : K →ₐ[k] K') (μ : K')
-    (E : Subalgebra k K') (M : ℕ) (c g : K), TorificationSetting i μ E M c g → ∀ R' ∈ Desingularization.LogRegularModels.spec E, Desingularization.LogRegularModels.IsLogRegular (principalIdeal (i g)) R' →
-  Nonempty (HomogeneousLogCoords i μ M g R')
 def TorificQuotientUnramified : Prop := ∀ {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] (i : K →ₐ[k] K') (μ : K')
     (E : Subalgebra k K') (M : ℕ) (c g : K), TorificationSetting i μ E M c g → ∀ R' ∈ Desingularization.LogRegularModels.spec E, ∀ D : HomogeneousLogCoords i μ M g R',
   ∃ (A₀ : Subalgebra k K) (χ₀ : D.wt.ker → K), (∀ x, i (χ₀ x) = D.χ x) ∧ Desingularization.LogRegularModels.IsAffineChart A₀ ∧ R'.comap i ∈ Desingularization.LogRegularModels.spec A₀ ∧

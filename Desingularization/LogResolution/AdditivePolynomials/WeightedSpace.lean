@@ -21,11 +21,6 @@ namespace WeightedEvaluation.WeightedSpace
 section
 variable {σ : Type} {H : Type u} [NormedCommRing H] [IsUltrametricDist H]
 
-noncomputable def evalTerm (a : σ → H) (f : MvPowerSeries σ H) (I : σ →₀ ℕ) : H :=
-  MvPowerSeries.coeff I f * I.prod fun m e => a m ^ e
-
-lemma evalTsum_eq_tsum (a : σ → H) (f : MvPowerSeries σ H) : evalTsum a f = ∑' I, evalTerm a f I := rfl
-
 end
 
 section

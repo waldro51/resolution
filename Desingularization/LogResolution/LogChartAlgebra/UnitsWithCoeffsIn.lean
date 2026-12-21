@@ -1,6 +1,6 @@
 import Desingularization.LogResolution.LogChartAlgebra.DvdMonomial
 import Desingularization.LogResolution.LogChartAlgebra.TaylorSpanSingleton
-import Desingularization.LogResolution.TorusFamilies.PowerSeriesDeformations
+import Desingularization.LogResolution.PresentationChains.BallPresentationsTorification
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.BirationalAlgebra.LogCharts

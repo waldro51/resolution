@@ -43,9 +43,6 @@ noncomputable def tateAlgebra : Subring H := (polynomialValues P w).topologicalC
 
 variable {P w}
 
-lemma mem_polynomialValues_iff {x : H} : x ∈ polynomialValues P w ↔ ∃ A : MvPolynomial (Fin m) P, MvPolynomial.eval₂ P.subtype w A = x :=
-  Iff.rfl
-
 lemma mem_polynomialValues_of_mem {c : H} (hc : c ∈ P) : c ∈ polynomialValues P w :=
   ⟨MvPolynomial.C ⟨c, hc⟩, by simp⟩
 

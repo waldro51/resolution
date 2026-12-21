@@ -23,8 +23,6 @@ namespace LocalizedFrame
 variable (A : LocalizedFrame k)
 abbrev space : Desingularization.LogRegularModels.Model k A.K := A.F.X
 abbrev Point : Type u := Desingularization.LogRegularModels.SeminormPoint k A.K
-abbrev uniformizerIdeal : Desingularization.LogRegularModels.IdealSheaf k A.K := Desingularization.LogRegularModels.pullback A.F.X A.F.π
-abbrev IsStableIdeal (J : Desingularization.LogRegularModels.IdealSheaf k A.K) : Prop := A.c.IsStable A.F.X J
 noncomputable abbrev idealNorm (J : Desingularization.LogRegularModels.IdealSheaf k A.K) (w : A.Point) : ℝ := Desingularization.LogRegularModels.idealNorm A.F.X J w
 end LocalizedFrame
 

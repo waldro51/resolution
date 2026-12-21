@@ -94,13 +94,6 @@ def GoodnessDescendsFromGenericTranslate : Prop := ∀ {K : Type u} [Field K] [A
   spanIn ξ (monomials π ξ ∩ nonUnitsIn ξ) ∩ z = spanIn z (monomials π z ∩ nonUnitsIn z) ∧
   ∀ c : LogCoordinates ξ (π ξ), ∃ c' : LogCoordinates z (π z), ∃ h : c'.r = c.r, ∀ a, a ∈ c'.Q ↔ (fun i => a (Fin.cast h.symm i)) ∈ c.Q
 
-def CarrierOfTwoCharts : Prop := ∀ {K : Type u} [Field K] [Algebra k K] (A : Subalgebra k K) (p : LocalPresentation k K)
-    (B₁ B₂ : Subalgebra k (MvPowerSeries (Fin p.N) K)) (s : MvPolynomial (Fin p.N) A →+* B₁)
-    (t : MvPolynomial (Fin p.N) A →+* B₂), GlobalPresentations.IsAffineChart A → Preserves p.τ A → p.T ∈ A →
-  IsStructureMapThrough (fun f => C f) A B₁ s → IsStructureMapThrough p.τ A B₂ t → s.FormallyUnramified → s.FiniteType → t.FormallyUnramified → t.FiniteType →
-  (∀ b ∈ B₁, ∃ n ∈ B₂, ∃ d ∈ B₂, d ≠ 0 ∧ d * b = n) → (∀ b ∈ B₂, ∃ n ∈ B₁, ∃ d ∈ B₁, d ≠ 0 ∧ d * b = n) →
-  IsLocallyFractionOffUnitSeries p.T A B₁ s → IsLocallyFractionOffUnitSeries p.T A B₂ t → p.IsAdaptedToChart A
-
 def CarrierBaseChange : Prop := ∀ {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {ι : Type} (A : Subalgebra k K)
     (A' : Subalgebra k K') (φ : A →ₐ[k] K') (p : LocalPresentation k K) (p' : LocalPresentation k K') (v : ι → K'),
   p.IsAdaptedToChart A → GlobalPresentations.IsAffineChart A' → (∀ a, φ a ∈ A') → InducesPresentation A φ p p' → (∀ a, p'.τ (v a) = C (v a)) →

@@ -58,8 +58,6 @@ def ofRadicalEq {R : Subalgebra k K} {S T : Set K} (C : LogCoordinates R S) (h :
 
 def monomialUnit {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : Kˣ := ∏ i, e i ^ a i
 
-theorem laurentMonomial_eq_monomialUnit {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : laurentMonomial e a = (monomialUnit e a : K) := rfl
-
 theorem monomialUnit_add {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) : monomialUnit e (a + b) = monomialUnit e a * monomialUnit e b := by
   unfold monomialUnit
   rw [← Finset.prod_mul_distrib]

@@ -94,8 +94,6 @@ def closureSubfield (K : Subfield Ω) : Subfield Ω where
   neg_mem' := neg_mem_valuationClosure w
   inv_mem' := fun _ ha => inv_mem_valuationClosure w ha
 
-theorem coe_closureSubfield (K : Subfield Ω) : (closureSubfield w K : Set Ω) = valuationClosure w (K : Set Ω) := rfl
-
 end
 
 end Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion

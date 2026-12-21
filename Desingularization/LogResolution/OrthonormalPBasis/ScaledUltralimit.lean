@@ -71,9 +71,6 @@ structure ScaledUltralimitData (H : ℕ → Type u) [∀ n, NormedField (H n)] (
 def ofBound (hc : ScaledUltralimitData H t U K Rg π) (f : ∀ n, H n) (C : ℝ) (h : ∀ n, ‖f n‖ ≤ Real.exp (C * t n)) :
     Rg := ⟨f, (hc.mem f).2 ⟨C, h⟩⟩
 
-lemma evalRingHom_ofBound (hc : ScaledUltralimitData H t U K Rg π) (f : ∀ n, H n) (C : ℝ)
-    (h : ∀ n, ‖f n‖ ≤ Real.exp (C * t n)) (n : ℕ) : evalRingHom Rg n (ofBound hc f C h) = f n := rfl
-
 variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 
 noncomputable def valuationSubringHom (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖) :

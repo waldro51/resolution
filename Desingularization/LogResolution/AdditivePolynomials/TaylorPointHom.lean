@@ -47,9 +47,6 @@ noncomputable def taylorPointHom {a : Fin n → P} (ha : ∀ i, ‖a i‖ < 1) :
   map_add' x y := by
     rw [map_add, map_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add ha (hasBoundedCoeffs_map_apply ι hι T hle x) (hasBoundedCoeffs_map_apply ι hι T hle y)]
 
-lemma taylorPointHom_apply {a : Fin n → P} (ha : ∀ i, ‖a i‖ < 1) (x : H) :
-    taylorPointHom ι hι T hle ha x = Desingularization.NonarchimedeanAnalysis.evalTsum a (map ι (T x)) := rfl
-
 end
 
 section

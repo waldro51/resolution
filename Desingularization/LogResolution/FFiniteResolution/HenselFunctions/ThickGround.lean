@@ -11,11 +11,6 @@ open Desingularization.LogResolution.LocalMonomialization
 section
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] (w : Valuation Ω ℝ≥0)
 
-def HasFFiniteGround (K₀ : IntermediateField k Ω) : Prop :=
-  ∃ (κ : Subfield Ω) (S : Finset Ω), (∀ c ∈ κ, c ≠ 0 → w c = 1) ∧ (∀ c ∈ κ, c ∈ K₀) ∧ (↑S : Set Ω) ⊆ K₀ ∧
-    (∃ _ : ExpChar κ (ringExpChar Ω), (frobenius κ (ringExpChar Ω)).Finite) ∧
-    (K₀ : Set Ω) ⊆ Subfield.closure ((κ : Set Ω) ∪ ↑S)
-
 def IsThick (K : IntermediateField k Ω) : Prop := Desingularization.LogResolution.ThickLocalUniformization.IsThick (ringExpChar Ω) (Desingularization.restrict w K)
 
 def movedGround (κ : Subfield Ω) {K : IntermediateField k Ω} (Q : K →ₐ[k] Ω) : Subfield Ω :=

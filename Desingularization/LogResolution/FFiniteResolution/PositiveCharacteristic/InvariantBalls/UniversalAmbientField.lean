@@ -47,10 +47,6 @@ def TorusMapsToTorus : Prop := ∀ {K : Type u} [Field K] [Algebra k K] {Ω : Ty
   (K₀ : IntermediateField k K) (χ : Fin j → K) (i₀ : Fin j) (p : LocalPresentation k K) (e : Fin p.N ↪ Fin N)
   (Φ : AutomorphismFamily (groundField k Ω) L a), IsIsometricEmbedding η P → IsImageOf P L → IsGaussTuple (normValuation Ω) L.val a 1 → IsTorusFamily K₀ χ i₀ p →
   ApproxRepresents η P (fun i => a (e i)) p.τ Φ.g.toRingEquiv → Φ.IsTorusAction (overPrimeSubfield (K₀.map P)) (fun i => P (χ i)) i₀
-def ImageOfDirectionIsDirection : Prop := ∀ {K : Type u} [Field K] [Algebra k K] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
-  [Algebra k Ω] (η : SeminormPoint k K) (P : K →ₐ[k] Ω) (L : IntermediateField (PrimeField Ω) Ω) (σ : LogRegularLocalRing η) (l : σ.CoordinateIndex)
-  (α : PowerSeriesHom k K Unit) (cap : ℝ), IsIsometricEmbedding η P → IsImageOf P L → σ.IsCoordinateTranslation l α → 0 < cap → cap < 1 →
-  ∃ Ax : Desingularization.LogResolution.StableCharts.CoordinateTranslation L, Ax.cap = cap ∧ IsImageDirection P α Ax.τ ∧ ∀ t, 0 < t → (Ax.IsNormNonincreasingOnDisc t ↔ IsInvariantUnderPolydisc η (fun _ => t) α)
 def DirectionExtendsAlongGaussExtension : Prop := ∀ {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {Ω : Type u} [NormedField Ω]
   [IsUltrametricDist Ω] [Algebra k Ω] {s : ℕ} (i : K →ₐ[k] K') (v : Fin s → K') (P : K →ₐ[k] Ω) (P' : K' →ₐ[k] Ω)
   (L L' : IntermediateField (PrimeField Ω) Ω) (h : L ≤ L') (u : Fin s → Ω) (α : PowerSeriesHom k K Unit) (α' : PowerSeriesHom k K' Unit)

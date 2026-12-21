@@ -9,14 +9,6 @@ namespace Desingularization.LogResolution.FiberSystems.ReductionSpanFiltration
 section
 variable {k L P : Type u} [Field k] [Field L] [Algebra k L] [NormedField P] [Algebra k P] {m : ℕ}
 
-noncomputable def toFractionRingHom (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) :
-    L →+* FractionRing (MvPowerSeries (Fin m) P) :=
-  (algebraMap (MvPowerSeries (Fin m) P) (FractionRing (MvPowerSeries (Fin m) P))).comp Ψ.toRingHom
-
-lemma toFractionRingHom_apply (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) (t : L) :
-    toFractionRingHom Ψ t = algebraMap (MvPowerSeries (Fin m) P) (FractionRing (MvPowerSeries (Fin m) P)) (Ψ t) :=
-  rfl
-
 end
 
 section
@@ -345,40 +337,6 @@ lemma reduction_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries (Fin 
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
     exact ⟨coeffNormLeOne_add (hf a) ih.1, by rw [reduction_add (hf a) ih.1, ih.2]⟩
-
-lemma linearIndependentOverPolynomials_of_reduction {n r : ℕ} {ξ : Fin n → MvPowerSeries (Fin m) P} (hξ : ∀ i, CoeffNormLeOne (ξ i))
-    {zz : Fin r → MvPowerSeries (Fin m) P} (hz : ∀ i, CoeffNormLeOne (zz i))
-    (hind : LinearIndependentOverPolynomials (F := Desingularization.NonarchimedeanAnalysis.NormResidueField P) (fun i => reduction (ξ i)) (fun i => reduction (zz i))) :
-    LinearIndependentOverPolynomials (F := P) ξ zz := by
-  classical
-  intro c hc
-  by_contra hne
-  push Not at hne
-  obtain ⟨i0, I0, hI0, hmax⟩ := exists_max_norm_coeff c hne
-  set c0 := (c i0).coeff I0
-  have hle : ∀ i K, ‖(c0⁻¹ • c i).coeff K‖ ≤ 1 := fun i K => by
-    rw [MvPolynomial.coeff_smul, smul_eq_mul, norm_mul, norm_inv]
-    exact inv_mul_le_one_of_le₀ (hmax i K) (norm_nonneg _)
-  choose G0 hG0 using fun i => exists_map_eq_of_norm_coeff_le_one _ (hle i)
-  have hsum : ∑ i, MvPolynomial.aeval ξ ((G0 i).map (normValuationSubring P).subtype) * zz i = 0 := by
-    simp only [hG0, map_smul, smul_mul_assoc]
-    rw [← Finset.smul_sum, hc, smul_zero]
-  have hterm : ∀ i, CoeffNormLeOne (MvPolynomial.aeval ξ ((G0 i).map (normValuationSubring P).subtype) * zz i) := fun i =>
-    coeffNormLeOne_mul (reduction_aeval hξ (G0 i)).1 (hz i)
-  have hr := (reduction_sum Finset.univ _ hterm).2
-  rw [hsum, reduction_zero] at hr
-  have h2 : ∑ i, MvPolynomial.aeval (fun j => reduction (ξ j)) ((G0 i).map (IsLocalRing.residue (normValuationSubring P))) *
-      reduction (zz i) = 0 := by
-    rw [hr]; refine Finset.sum_congr rfl fun i _ => ?_
-    rw [reduction_mul (reduction_aeval hξ (G0 i)).1 (hz i), (reduction_aeval hξ (G0 i)).2]
-  have h3 := hind _ h2 i0
-  have h4 := congrArg (MvPolynomial.coeff I0) h3
-  rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, residue_eq_zero_iff_norm_lt_one] at h4
-  have e : (((G0 i0).coeff I0 : normValuationSubring P) : P) = 1 := by
-    have h5 := congrArg (MvPolynomial.coeff I0) (hG0 i0)
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_smul, smul_eq_mul, inv_mul_cancel₀ hI0] at h5
-    exact h5
-  rw [e, norm_one] at h4; exact lt_irrefl _ h4
 
 end
 

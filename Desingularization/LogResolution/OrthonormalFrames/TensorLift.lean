@@ -276,9 +276,6 @@ noncomputable def mapAlgHom (i : P →ₐ[k] Q) : MvPowerSeries σ P →ₐ[k] M
     commutes' := fun c => by
       simp [MvPowerSeries.algebraMap_apply, map_C] }
 
-lemma mapAlgHom_apply (i : P →ₐ[k] Q) (f : MvPowerSeries σ P) :
-    mapAlgHom i f = MvPowerSeries.map (i : P →+* Q) f := rfl
-
 lemma exists_eq_sum_tmul {B : Type u} [CommRing B] [Algebra k B] (x : Q ⊗[k] B) :
     ∃ (r : ℕ) (c : Fin r → Q) (h : Fin r → B), x = ∑ s, c s ⊗ₜ[k] h s := by
   classical

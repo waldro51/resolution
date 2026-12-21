@@ -120,10 +120,6 @@ noncomputable def scalingAlgHom (χ : (Fin j → ℤ) → k) (h0 : χ 0 = 1) (h�
   map_add' x y := Subtype.ext (scale_add G χ x.2 y.2)
   commutes' c := Subtype.ext (scale_algebraMap G χ h0 c)
 
-lemma scalingAlgHom_apply (χ : (Fin j → ℤ) → k) (h0 : χ 0 = 1) (hχ : ∀ l l', χ (l + l') = χ l * χ l')
-    (x : gradedSubalgebra G) :
-    (scalingAlgHom G χ h0 hχ x : K) = scale G χ x := rfl
-
 noncomputable def scalingAlgEquiv (χ χ' : (Fin j → ℤ) → k) (h0 : χ 0 = 1) (hχ : ∀ l l', χ (l + l') = χ l * χ l')
     (h0' : χ' 0 = 1) (hχ' : ∀ l l', χ' (l + l') = χ' l * χ' l')
     (h : ∀ l, χ' l * χ l = 1) (h' : ∀ l, χ l * χ' l = 1) : gradedSubalgebra G ≃ₐ[k] gradedSubalgebra G :=

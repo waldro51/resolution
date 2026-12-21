@@ -64,11 +64,6 @@ structure QFunction (i : ℕ) where
   num : G.LogFunctionIndex i
   den : G.LogFunctionIndex i
 variable {G}
-def QFunction.logAbs {i} (φ : G.QFunction i) (w : G.L i) : ℝ := G.lg φ.num w - G.lg φ.den w
-def principalLocusQFunction {i} (s : G.Str i) (φ : G.QFunction i) : Set (G.L i) := G.See s φ.num ∩ G.See s φ.den
-def equivLocus {i} (s t : G.Str i) : Set (G.L i) := G.See s (G.idl t) ∩ G.See t (G.idl s)
-def sublevel {i} (K : Set (G.L i)) (φ : G.QFunction i) (a : ℝ) : Set (G.L i) := {w ∈ K | φ.logAbs w ≤ a}
-def superlevel {i} (K : Set (G.L i)) (φ : G.QFunction i) (a : ℝ) : Set (G.L i) := {w ∈ K | a ≤ φ.logAbs w}
 def levelClass {i} (w : G.L i) : Set (G.L i) := {w' | ∀ J : G.LogFunctionIndex i, G.lg J w' = G.lg J w}
 def IsSaturated {i} (K : Set (G.L i)) : Prop := IsCompact K ∧ ∀ w ∈ K, levelClass w ⊆ K
 def pullbackFromZero : (i : ℕ) → G.LogFunctionIndex 0 → G.LogFunctionIndex i
@@ -84,64 +79,8 @@ def cube (K : Set (G.L 0)) (B : LogBox) : (i : ℕ) → Set (G.L i)
 def cubeBoundary (K : Set (G.L 0)) (B : LogBox) : (i : ℕ) → Set (G.L i)
   | 0 => ∅
   | i+1 => {w ∈ cube K B (i+1) | G.pr i w ∈ cubeBoundary K B i ∨ G.lg (G.mu i) w = B.lo i ∨ G.lg (G.mu i) w = B.hi i}
-def HasWalls (K : Set (G.L 0)) (k : ℕ) : Prop :=
-  ∃ (φ : Fin k → G.QFunction 0) (c : Fin k → ℝ), (∀ l, ∀ w ∈ K, (φ l).logAbs w = c l) ∧
-    LinearIndependent ℚ (Fin.cons (1:ℝ) c : Fin (k+1) → ℝ)
 variable (G)
-def CanGlue : Prop := ∀ i (K : Set (G.L i)) (φ : G.QFunction i) (b c : ℝ) (s t : G.Str i), IsCompact K → b < c →
-  sublevel K φ c ⊆ principalLocusQFunction s φ → superlevel K φ b ⊆ principalLocusQFunction t φ → superlevel (sublevel K φ c) φ b ⊆ equivLocus s t →
-  ∃ r : G.Str i, sublevel K φ c ⊆ equivLocus r s ∧ superlevel K φ b ⊆ equivLocus r t
-def CanGlueStrong : Prop := ∀ (K : Set (G.L 0)) (φ : G.QFunction 0) (b c : ℝ) (s t : G.Str 0) (q : ℚ), IsCompact K → b < c →
-  sublevel K φ c ⊆ principalLocusQFunction s φ → superlevel K φ b ⊆ principalLocusQFunction t φ → superlevel (sublevel K φ c) φ b ⊆ equivLocus s t →
-  -(q:ℝ) < b → G.Princ s φ.num φ.den q →
-  ∃ r : G.Str 0, sublevel K φ c ⊆ equivLocus r s ∧ superlevel K φ b ⊆ equivLocus r t ∧ G.Ext r s φ.num φ.den q
-def SliceExtension : Prop := ∀ i (K C₁ C₂ : Set (G.L i)) (m : G.QFunction i) (J : G.LogFunctionIndex i) (Ξ : G.Str (i+1)) (s₁ s₂ : G.Str i),
-  IsCompact K → IsCompact C₁ → IsCompact C₂ → C₁ ⊆ K → C₂ ⊆ K → (∀ w ∈ K, -1 < m.logAbs w ∧ m.logAbs w < 0) →
-  (∀ u, G.pr i u ∈ K → G.lg (G.mu i) u = m.logAbs (G.pr i u) →
-      u ∈ G.See Ξ (G.pull m.num) ∧ u ∈ G.See Ξ (G.pull m.den) ∧ u ∈ G.See Ξ (G.pull J)) →
-  C₁ ⊆ principalLocusQFunction s₁ m → C₂ ⊆ principalLocusQFunction s₂ m →
-  (∀ u, G.pr i u ∈ C₁ → G.lg (G.mu i) u = m.logAbs (G.pr i u) → u ∈ equivLocus Ξ (G.up s₁)) →
-  (∀ u, G.pr i u ∈ C₂ → G.lg (G.mu i) u = m.logAbs (G.pr i u) → u ∈ equivLocus Ξ (G.up s₂)) →
-  ∃ r : G.Str i, K ⊆ G.See r J ∧ C₁ ⊆ equivLocus r s₁ ∧ C₂ ⊆ equivLocus r s₂
 variable {G}
-def IsPrincipalizationOf {i} (s : G.Str i) (K : Set (G.L i)) (I : G.LogFunctionIndex i) (t : G.Str i) : Prop :=
-  K ⊆ G.See t I ∧ K ⊆ G.See t (G.idl s) ∧ K ∩ G.See s I ⊆ G.See s (G.idl t)
 variable (G)
-def PrincipalizesFamily (i : ℕ) : Prop := ∀ (n : ℕ) (K₀ : Set (G.L i)) (K : Fin n → Set (G.L i)) (ψ : G.QFunction i) (a' a : ℝ)
-  (I : G.LogFunctionIndex i) (s₀ : G.Str i) (s : Fin n → G.Str i), IsSaturated K₀ → (∀ l, IsSaturated (K l)) → a' < a →
-  K₀ ⊆ principalLocusQFunction s₀ ψ → (∀ l, K l ⊆ principalLocusQFunction (s l) ψ) → (∀ l, sublevel (K l) ψ a ⊆ K₀ ∩ equivLocus (s l) s₀) →
-  ∃ (t₀ : G.Str i) (t : Fin n → G.Str i), IsPrincipalizationOf s₀ K₀ I t₀ ∧
-    ∀ l, IsPrincipalizationOf (s l) (K l) I (t l) ∧ sublevel (K l) ψ a' ⊆ equivLocus (t l) t₀
-def HasLocalCharts : Prop := ∀ (w : G.L 0) (J : G.LogFunctionIndex 0), ∃ s : G.Str 0, levelClass w ⊆ G.See s J
-def FillsCube (i k : ℕ) : Prop := ∀ K : Set (G.L 0), IsSaturated K → HasWalls K k → ∀ w ∈ K, ∃ Ψ : G.LogFunctionIndex 0,
-  ∀ (B : LogBox) (Ξ : G.Str (i+1)) (J : G.LogFunctionIndex 0),
-    cubeBoundary (levelClass w) B (i+1) ⊆ G.See Ξ (pullbackFromZero (i+1) J) ∩ G.See Ξ (pullbackFromZero (i+1) Ψ) →
-    ∃ Ξ' : G.Str (i+1), cube (levelClass w) B (i+1) ⊆ G.See Ξ' (pullbackFromZero (i+1) J) ∧ cubeBoundary (levelClass w) B (i+1) ⊆ equivLocus Ξ' Ξ
-def ExtendsOverCube (i k : ℕ) : Prop := ∀ K : Set (G.L 0), IsSaturated K → HasWalls K k → ∀ (B : LogBox) (Ξ : G.Str (i+1)) (J : G.LogFunctionIndex 0),
-  cubeBoundary K B (i+1) ⊆ G.See Ξ (pullbackFromZero (i+1) J) →
-  ∃ Ξ' : G.Str (i+1), cube K B (i+1) ⊆ G.See Ξ' (pullbackFromZero (i+1) J) ∧ cubeBoundary K B (i+1) ⊆ equivLocus Ξ' Ξ
-def CanJoin (i k : ℕ) : Prop := ∀ K : Set (G.L 0), IsSaturated K → HasWalls K k → ∀ (B : LogBox) (ψ : G.QFunction 0) (x y : ℝ)
-  (J : G.LogFunctionIndex 0) (s t : G.Str i), x < y →
-  cube (sublevel K ψ y) B i ⊆ G.See s (pullbackFromZero i (G.mul J (G.mul ψ.num ψ.den))) →
-  cube (superlevel K ψ x) B i ⊆ G.See t (pullbackFromZero i (G.mul J (G.mul ψ.num ψ.den))) →
-  cubeBoundary (superlevel (sublevel K ψ y) ψ x) B i ⊆ equivLocus s t →
-  ∃ (x' y' : ℝ) (r : G.Str i), x < x' ∧ x' < y' ∧ y' < y ∧
-    cube (superlevel K ψ x) B i ⊆ G.See r (pullbackFromZero i (G.mul J (G.mul ψ.num ψ.den))) ∧
-    cube (superlevel (sublevel K ψ x') ψ x) B i ⊆ equivLocus r s ∧ cube (superlevel K ψ y') B i ⊆ equivLocus r t ∧ cubeBoundary (superlevel K ψ x) B i ⊆ equivLocus r t
-def ExistsPrincipalizingModel (k : ℕ) : Prop := ∀ K : Set (G.L 0), IsSaturated K → HasWalls K k → ∀ J : G.LogFunctionIndex 0, ∃ s : G.Str 0, K ⊆ G.See s J
-def ExistsPrincipalizingModelEquivOnSublevel (k : ℕ) : Prop := ∀ K : Set (G.L 0), IsSaturated K → HasWalls K k → ∀ (J : G.LogFunctionIndex 0) (ψ : G.QFunction 0) (a' a : ℝ)
-  (s₀ : G.Str 0), a' < a → sublevel K ψ a ⊆ G.See s₀ J ∩ principalLocusQFunction s₀ ψ →
-  (∃ s : G.Str 0, K ⊆ G.See s J ∧ sublevel K ψ a' ⊆ equivLocus s s₀) ∧
-  ∀ q : ℚ, -(q:ℝ) < a' → G.Princ s₀ ψ.num ψ.den q →
-    ∃ s : G.Str 0, K ⊆ G.See s J ∧ sublevel K ψ a' ⊆ equivLocus s s₀ ∧ G.Ext s s₀ ψ.num ψ.den q
-def WallsEmptyAboveDim (D : ℕ) : Prop := ∀ (K : Set (G.L 0)) k, D ≤ k → HasWalls K k → K = ∅
-def ExistsBump : Prop := ∀ (w : G.L 0) (N : Set (G.L 0)), IsOpen N → levelClass w ⊆ N →
-  ∃ β : G.QFunction 0, (∀ w' ∈ levelClass w, β.logAbs w' < 0) ∧ ∀ w', β.logAbs w' ≤ 0 → w' ∈ N
-def ExistsBumpFunction : Prop := G.ExistsBump
-def JoinOfExtendsOverCube : Prop := G.CanGlue → G.SliceExtension → ∀ i k, G.ExtendsOverCube i (k+1) → G.CanJoin i k
-def ExistsPrincipalizingModelOfCanJoin : Prop := G.CanGlue → G.CanGlueStrong → G.HasLocalCharts → G.PrincipalizesFamily 0 → ∀ k, G.CanJoin 0 k → G.ExistsPrincipalizingModel k ∧ G.ExistsPrincipalizingModelEquivOnSublevel k
-def ExtendsOverCubeOfFillJoin : Prop := G.CanGlue → ∀ i k, G.PrincipalizesFamily (i+1) → G.FillsCube i k → G.CanJoin (i+1) k → G.ExtendsOverCube i k
-def ExistsPrincipalizingModelOfFillsCube : Prop := G.CanGlue → G.CanGlueStrong → G.SliceExtension → ∀ D, G.WallsEmptyAboveDim D → G.HasLocalCharts → (∀ i, G.PrincipalizesFamily i) →
-  (∀ i k, i + 1 ≤ k → G.FillsCube i k) → ∀ k, G.ExistsPrincipalizingModel k ∧ G.ExistsPrincipalizingModelEquivOnSublevel k
 end UniformizationData
 end Desingularization.Patching

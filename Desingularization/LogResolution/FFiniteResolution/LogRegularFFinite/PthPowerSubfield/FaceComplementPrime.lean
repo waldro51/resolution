@@ -44,10 +44,6 @@ noncomputable def taylorRingHom (R : Subalgebra k K) {σ : Type} (τ : K →+* M
   map_zero' := map_val_injective R (by rw [map_val_taylorWithCoeffsIn, map_zero, ZeroMemClass.coe_zero, map_zero])
   map_add' f g := map_val_injective R (by rw [map_val_taylorWithCoeffsIn, map_add, map_val_taylorWithCoeffsIn, map_val_taylorWithCoeffsIn, AddMemClass.coe_add, map_add])
 
-theorem coe_coeff_taylorRingHom (R : Subalgebra k K) {σ : Type} (τ : K →+* MvPowerSeries σ K)
-    (hK : ∀ f ∈ R, CoeffsIn (R : Set K) (τ f)) (f : R) (N : σ →₀ ℕ) :
-    ((coeff N (taylorRingHom R τ hK f) : R) : K) = coeff N (τ f) := rfl
-
 theorem laurentMonomial_add {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) : laurentMonomial e (a + b) = laurentMonomial e a * laurentMonomial e b := by
   simp only [laurentMonomial, Pi.add_apply, zpow_add, Finset.prod_mul_distrib, Units.val_mul]
 

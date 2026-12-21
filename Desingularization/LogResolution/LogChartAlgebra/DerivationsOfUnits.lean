@@ -5,24 +5,6 @@ namespace Desingularization.LogResolution.BirationalAlgebra.LogCharts.GoodLogCha
 universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
-theorem derivation_aeval {τz : Type} [Fintype τz] (D : Derivation k K K) (z : τz → K) (G : MvPolynomial τz k) :
-    D (MvPolynomial.aeval z G) = ∑ t, MvPolynomial.aeval z (MvPolynomial.pderiv t G) * D (z t) := by
-  classical
-  induction G using MvPolynomial.induction_on with
-  | C a => simp
-  | add p q hp hq => simp only [map_add, hp, hq, add_mul, Finset.sum_add_distrib]
-  | mul_X p t hp =>
-    have e1 : ∀ t', MvPolynomial.aeval z (MvPolynomial.pderiv t' (p * MvPolynomial.X t)) =
-        MvPolynomial.aeval z (MvPolynomial.pderiv t' p) * z t + (if t' = t then MvPolynomial.aeval z p else 0) := by
-      intro t'
-      rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, MvPolynomial.aeval_X]
-      by_cases h : t' = t
-      · subst h; rw [MvPolynomial.pderiv_X_self, map_one, if_pos rfl]; ring
-      · rw [MvPolynomial.pderiv_X_of_ne (Ne.symm h), map_zero, if_neg h]; ring
-    simp only [e1, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-    rw [map_mul, MvPolynomial.aeval_X, Derivation.leibniz, hp, smul_eq_mul, smul_eq_mul, Finset.mul_sum]
-    rw [add_comm]; congr 1; exact Finset.sum_congr rfl (fun _ _ => by ring)
-
 theorem derivation_units_mul (D : Derivation k K K) (u w : Kˣ) :
     D ((u * w : Kˣ) : K) = ((u * w : Kˣ) : K) * (D u / u + D w / w) := by
   rw [Units.val_mul, Derivation.leibniz, smul_eq_mul, smul_eq_mul]

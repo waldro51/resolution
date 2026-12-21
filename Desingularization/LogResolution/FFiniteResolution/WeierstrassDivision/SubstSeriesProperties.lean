@@ -64,15 +64,6 @@ def MaximalIdealsEvalKernels (hS : SubstSeriesIsSubring F₁) : Prop :=
   ∀ a : ℕ, (∀ m : Ideal (substSeries F₁ hS a), m.IsMaximal → ∃ z ∈ OpenUnitPolydisc a, ∀ f : substSeries F₁ hS a, f ∈ m ↔ eval (f : MvPowerSeries (Fin a) Ω) z = 0) ∧
     ∀ z ∈ OpenUnitPolydisc a, ∃ m : Ideal (substSeries F₁ hS a), m.IsMaximal ∧ ∀ f : substSeries F₁ hS a, f ∈ m ↔ eval (f : MvPowerSeries (Fin a) Ω) z = 0
 
-def NoetherNormalization (hS : SubstSeriesIsSubring F₁) : Prop :=
-  ∀ (a : ℕ) (q : Ideal (substSeries F₁ hS a)), q.IsPrime → ∃ (d : ℕ) (h : d ≤ a) (A : Matrix (Fin a) (Fin a) F₁),
-    IsUnit A ∧
-    (∀ g : MvPowerSeries (Fin d) Ω, MemSubstSeries F₁ g → ∀ x : substSeries F₁ hS a, (x : MvPowerSeries (Fin a) Ω) =
-        linearSubst (A.map (↑)) (embedFirstVars h g) → x ∈ q → g = 0) ∧
-    ∃ s : Finset (substSeries F₁ hS a), ∀ f : substSeries F₁ hS a, ∃ (c : substSeries F₁ hS a → MvPowerSeries (Fin d) Ω)
-      (y : substSeries F₁ hS a → substSeries F₁ hS a), (∀ x, MemSubstSeries F₁ (c x)) ∧
-      (∀ x, (y x : MvPowerSeries (Fin a) Ω) = linearSubst (A.map (↑)) (embedFirstVars h (c x))) ∧ f - ∑ x ∈ s, y x * x ∈ q
-
 def IsolatedZerosFinite (hS : SubstSeriesIsSubring F₁) : Prop :=
   ∀ (a : ℕ) (I : Ideal (substSeries F₁ hS a)), {z | IsIsolatedZero (Subtype.val '' (I : Set (substSeries F₁ hS a))) z}.Finite
 

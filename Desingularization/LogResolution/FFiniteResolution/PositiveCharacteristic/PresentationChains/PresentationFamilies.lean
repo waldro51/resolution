@@ -24,8 +24,6 @@ def LocalPresentation.IsGroupLaw (p : LocalPresentation k K) : Prop := ∀ f, co
   subst (fun i => (X (Sum.inl i) + X (Sum.inr i) +
     (if p.ε i then C p.T * X (Sum.inl i) * X (Sum.inr i) else 0) : MvPowerSeries (Fin p.N ⊕ Fin p.N) K)) (p.τ f)
 
-def LocalPresentation.PreservesSubalgebra (p : LocalPresentation k K) (R : Subalgebra k K) : Prop := ∀ f ∈ R, HasCoeffsIn R (p.τ f)
-
 def IsRationalModulo {σ : Type} (S : Set K) (t : K) (F : MvPowerSeries σ K) : Prop :=
   ∃ (h P : MvPolynomial σ K) (G : MvPowerSeries σ K), (∀ d, h.coeff d ∈ S) ∧ (∀ d, P.coeff d ∈ S) ∧ h.coeff 0 = 1 ∧
     HasCoeffsIn S G ∧ (h : MvPowerSeries σ K) * F - (P : MvPowerSeries σ K) = C t * G

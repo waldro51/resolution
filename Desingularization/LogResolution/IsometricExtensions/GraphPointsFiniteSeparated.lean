@@ -330,10 +330,6 @@ noncomputable def evalTaylorRingHom (ι : E →+* H) (hι : IsIsometric ι) (tay
   map_add' a b := by
     rw [map_add, map_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add he (hasBoundedCoeffs_map ι hι ⟨_, htay a⟩) (hasBoundedCoeffs_map ι hι ⟨_, htay b⟩)]
 
-lemma evalTaylorRingHom_apply (ι : E →+* H) (hι : IsIsometric ι) (tay : E →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E)
-    (htay : ∀ a I, ‖coeff I (tay a)‖ ≤ ‖a‖) (e : Fin j → H) (he : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc e) (a : E) :
-    evalTaylorRingHom ι hι tay htay e he a = Desingularization.NonarchimedeanAnalysis.evalTsum e (map ι (tay a)) := rfl
-
 end
 end Desingularization.LogResolution.FiberSystems.ArtinSchreierMapFiber
 

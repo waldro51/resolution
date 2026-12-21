@@ -144,8 +144,5 @@ noncomputable def tensorSpectrumValuation {z : N ⊗[C] N' → ℝ} (hz : z ∈ 
     · exact le_max_of_le_left (NNReal.coe_le_coe.1
         (show z (a + b) ≤ z a from (hz.2.1 a b).trans (max_le le_rfl h)))
 
-lemma tensorSpectrumValuation_apply {z : N ⊗[C] N' → ℝ} (hz : z ∈ Desingularization.LogResolution.AlgClosedValuedFields.tensorSpectrum C N N') (t : N ⊗[C] N') :
-    (tensorSpectrumValuation hz t : ℝ) = z t := rfl
-
 end
 end Desingularization.LogResolution.FiberSystems.GaussNorm

@@ -1,5 +1,5 @@
 import Desingularization.LogResolution.UniformizationStates.ConvergentArcs
-import Desingularization.LogResolution.IsometricExtensions.NormalizedTaylorIncrement
+import Desingularization.Ultralimits.CoeffVanishingIdeal
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u
@@ -29,25 +29,12 @@ lemma IsDerivationOver.map_pow (h : IsDerivationOver φ δ) (y : A) (n : ℕ) : 
     · simp
     · simp only [_root_.map_pow, Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one]; ring
 
-lemma IsDerivationOver.map_pow_char (h : IsDerivationOver φ δ) (p : ℕ) [CharP M p] (y : A) : δ (y ^ p) = 0 := by
-  rw [h.map_pow]; simp
-
 lemma IsDerivationOver.map_sum (h : IsDerivationOver φ δ) {ι : Type*} (s : Finset ι) (f : ι → A) :
     δ (∑ i ∈ s, f i) = ∑ i ∈ s, δ (f i) := by
   classical
   induction s using Finset.induction_on with
   | empty => simp [h.map_zero]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, h.add, ih]
-
-lemma IsDerivationOver.map_prod_eq_zero (h : IsDerivationOver φ δ) {ι : Type*} (s : Finset ι) (f : ι → A)
-    (hf : ∀ i ∈ s, δ (f i) = 0) : δ (∏ i ∈ s, f i) = 0 := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [h.map_one]
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, h.mul, hf a (Finset.mem_insert_self a s),
-      ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
-    simp
 
 end
 
@@ -166,48 +153,6 @@ lemma eq_sum_prod_X_pow_mul_frobeniusRootComponent_pow {p : ℕ} [Fact p.Prime] 
   rw [prod_X_pow_eq_monomial, exponentOfFin_eq_sum_single]
 
 variable {ψ} {z' : Fin m' → E} {T : E →+* MvPowerSeries (Fin n ⊕ Fin m') E}
-
-lemma coeff_single_inl_apply_eq_pderivBounded (p : ℕ) [Fact p.Prime] [CharP P p] [PerfectRing P p] [CharP E p] (hTc : ∀ x, constantCoeff (T x) = x)
-    (hTu : ∀ i, T (Sum.elim (fun l => ψ ⟨X l, hX l⟩) z' i) =
-      C (Sum.elim (fun l => ψ ⟨X l, hX l⟩) z' i) + X i) (l : Fin n) (f : O) :
-    coeff (Finsupp.single (Sum.inl l) 1) (T (ψ f)) = ψ (pderivBounded hO l f) := by
-  classical
-  set Dm : E → E := fun x => constantCoeff (pderiv E (Sum.inl l) (T x)) with hDm
-  have hDm_eq : ∀ x, Dm x = coeff (Finsupp.single (Sum.inl l) 1) (T x) := fun x => by
-    simp [hDm, ← coeff_zero_eq_constantCoeff_apply, coeff_pderiv]
-  have hDer : IsDerivationOver (RingHom.id E) Dm := by
-    refine ⟨fun x y => by simp [hDm], fun x y => by simp [hDm, Derivation.leibniz, hTc]⟩
-  set δ : O → E := fun f => Dm (ψ f) - ψ (pderivBounded hO l f) with hδ
-  have hδd : IsDerivationOver ψ δ := by
-    refine ⟨fun x y => ?_, fun x y => ?_⟩
-    · have : pderivBounded hO l (x + y) = pderivBounded hO l x + pderivBounded hO l y := Subtype.ext (by simp [pderivBounded])
-      simp only [δ, map_add, hDer.add, this]; abel
-    · have : pderivBounded hO l (x * y) = x * pderivBounded hO l y + y * pderivBounded hO l x :=
-        Subtype.ext (by simp [pderivBounded, Derivation.leibniz, smul_eq_mul])
-      simp only [δ, map_mul, hDer.mul, RingHom.id_apply, this, map_add]; ring
-  have hu0 : ∀ m, δ ⟨X m, hX m⟩ = 0 := by
-    intro m
-    have h1 := hTu (Sum.inl m)
-    simp only [Sum.elim_inl] at h1
-    simp only [δ, hDm_eq, h1, map_add, coeff_C, coeff_X]
-    have h2 : pderivBounded hO l ⟨X m, hX m⟩ = if m = l then 1 else 0 := by
-      apply Subtype.ext
-      by_cases h : m = l
-      · subst h; simp [pderivBounded]
-      · simp [pderivBounded, h]
-    rw [h2]
-    by_cases h : m = l
-    · subst h; simp
-    · have : Finsupp.single (Sum.inl l) 1 ≠ (Finsupp.single (Sum.inl m) 1 : Fin n ⊕ Fin m' →₀ ℕ) := by
-        rw [Ne, Finsupp.single_left_inj one_ne_zero, Sum.inl.injEq]; exact Ne.symm h
-      simp [h, this]
-  have h0 : δ f = 0 := by
-    rw [eq_sum_prod_X_pow_mul_frobeniusRootComponent_pow (p := p) hO hX f, hδd.map_sum]
-    refine Finset.sum_eq_zero fun K _ => ?_
-    rw [hδd.mul, hδd.map_pow_char p, hδd.map_prod_eq_zero _ _ fun m' _ => by rw [hδd.map_pow, hu0]; simp]
-    simp
-  rw [← hDm_eq]
-  exact sub_eq_zero.mp h0
 
 end
 

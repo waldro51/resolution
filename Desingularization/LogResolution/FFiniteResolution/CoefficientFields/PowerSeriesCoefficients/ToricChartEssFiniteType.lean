@@ -169,20 +169,6 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable (p : ℕ) [Fact p.Prime]
 
-def ToricChartCompletionFinitelyPSpanned : Prop :=
-  ∀ (Ω : Type u) [Field Ω] [CharP Ω p] [IsAlgClosed Ω] (w : Valuation Ω ℝ≥0), ThickLocalUniformization.IsCompleteValuation w →
-    ∀ (κ₀ : Subfield Ω) (K : IntermediateField κ₀ Ω) (N : ℕ) (τ : Fin N → Ω) (d0 : RegularLocalChartData p w κ₀ τ),
-      CoordsIsPBasisOfClosure p w K d0 → HasRankAndResidueCoords p w K d0 → (∀ f : d0.R, (f : Ω) ∈ closureSubfield w (K : Set Ω)) →
-      ∀ (r' : ℕ) (x' : Fin r' → Ω) (A : Fin d0.r → Fin r' → ℕ) (B : Fin r' → Fin d0.r → ℤ),
-        Desingularization.MultiplicativelyIndependentValues w x' → (∀ j, w (x' j) < 1) →
-        (∀ i, ((d0.x i : d0.R) : Ω) = ∏ j, x' j ^ A i j) →
-        (∀ j, x' j = ∏ i, ((d0.x i : d0.R) : Ω) ^ B j i) →
-        ∀ (C : CoordinateChart p w d0.κ'' (chartField d0)) (e : Desingularization.rationalRank (Desingularization.restrict w (chartField d0)) = r'),
-          (∀ j, C.boundary p w j = x' (Fin.cast e j)) → (∀ f : d0.R, (f : Ω) ∈ C.ambientSubring) →
-          (∀ f ∈ C.ambientSubring, ∃ g ∈ Subring.closure ((d0.R : Set Ω) ∪ Set.range x'),
-            ∃ h ∈ Subring.closure ((d0.R : Set Ω) ∪ Set.range x'), h ∈ C.ambientSubring ∧ h ≠ 0 ∧ h⁻¹ ∈ C.ambientSubring ∧ f = g / h) →
-          ∃ (n : ℕ) (t : Fin n → Ω), (∀ i, t i ∈ C.ambientSubring) ∧ PBasisAndFrobeniusFiniteness.PSpansWithin p (adicCompletion w C.ambientSubring) t
-
 variable {p}
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel

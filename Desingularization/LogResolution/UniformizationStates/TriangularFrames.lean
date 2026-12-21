@@ -83,28 +83,6 @@ def RescaledUltralimitExists : Prop :=
       (∀ x, x ∈ R ↔ ∃ C : ℝ, ∀ n, ‖x n‖ ≤ Real.exp (C * t n)) ∧
       ∀ x : R, Filter.Tendsto (fun n => ‖(x : ∀ n, H n) n‖ ^ (1 / t n)) U (nhds ‖π x‖)
 
-def PerfectPBasisTriangularFrame.MatrixStableUnderIsometries {p : ℕ} {E : Type u} [NormedField E] (F : PerfectPBasisTriangularFrame p E) (e : ℕ) : Prop :=
-  ∃ C₀ t₀ : ℝ, 0 < C₀ ∧ 0 < t₀ ∧ ∀ (H : Type u) [NormedField H] [IsUltrametricDist H]
-    (T₁ T₂ : E →+* H) (b₁ b₂ : Fin e → H) (μ : ℝ), (∀ x, ‖T₁ x‖ = ‖x‖ ∧ ‖T₂ x‖ = ‖x‖) →
-    (∀ x, x ∈ F.B ∨ x ∈ F.P → T₁ x = T₂ x) → 0 ≤ μ →
-    IsAlmostOrthonormalPBasis p (Sum.elim (fun s => T₁ (F.u s)) b₁) (Real.exp μ) →
-    IsAlmostOrthonormalPBasis p (Sum.elim (fun s => T₂ (F.u s)) b₂) (Real.exp μ) →
-    IsFrameDistLE (F.M.map T₁) (F.M.map T₂) (Real.exp t₀) →
-    IsFrameDistLE (F.M.map T₁) (F.M.map T₂) (Real.exp (C₀ * μ))
-
-def WindowOfWound : Prop :=
-  ∀ (E : Type u) [NormedField E] [IsUltrametricDist E] [CharP E p] (F : PerfectPBasisTriangularFrame p E),
-    IsWound (frameReduction F.M F.I) → ∀ e, F.MatrixStableUnderIsometries e
-
-def TensorNormFromFiniteSeparable : Prop :=
-  ∀ (E Kb : Type u) [NormedField E] [IsUltrametricDist E] [CharP E p] [NormedField Kb]
-    [IsUltrametricDist Kb] [CompleteSpace Kb] (F : PerfectPBasisTriangularFrame p E) (T : E →+* Kb) (Kc : Subfield Kb)
-    (e n : ℕ) (b : Fin e → Kb) (z : Fin n → Kc), F.MatrixStableUnderIsometries e → (∀ x, ‖T x‖ = ‖x‖) →
-    IsClosed (Kc : Set Kb) → (∀ x, x ∈ F.B ∨ x ∈ F.P → T x ∈ Kc) → Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p z →
-    Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun s => (z s : Kb)) → Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (Sum.elim (fun s => T (F.u s)) b) →
-    ∃ (θ : Kb) (K1 : Subfield Kb), IsSeparable Kc θ ∧ K1 = Kc ⊔ Subfield.closure {θ} ∧
-      ∀ ρ : ℝ, 1 < ρ → ∃ M', IsLowerTriangularOver K1 (fun a => T (F.M a a)) M' ∧ IsFrameDistLE M' (F.M.map T) ρ
-
 def ExistsAmalgamationOrthoPBasis : Prop :=
   ∀ (K M N : Type u) [NormedField K] [NormedField M] [NormedField N] [IsUltrametricDist M]
     [IsUltrametricDist N] [CharP K p] (f : K →+* M) (g : K →+* N) (n : ℕ) (z : Fin n → K),
@@ -127,20 +105,6 @@ def WoundFrameDescentImmediate : Prop :=
     DistLtOneOfAdditiveSystem p K1 → IsWound (frameReduction F.M F.I) →
     (∀ ρ : ℝ, 1 < ρ → ∃ M', IsLowerTriangularOver K1 (fun a => F.M a a) M' ∧ IsFrameDistLE M' F.M ρ) →
     ∃ M', IsLowerTriangularOver K1 (fun a => F.M a a) M' ∧ IsFrameDistLE M' F.M 1
-
-def ExistsUnramifiedFrameOfWound : Prop :=
-  ∀ (E Kb : Type u) [NormedField E] [IsUltrametricDist E] [CharP E p] [NormedField Kb]
-    [IsUltrametricDist Kb] [CompleteSpace Kb] (F : PerfectPBasisTriangularFrame p E) (T : E →+* Kb) (K'' Kc : Subfield Kb)
-    (j e e' : ℕ) (u'' : Fin j → K'') (s : Fin e → Kb) (b : Fin e' → Kb) (θ₀ : Kb),
-    IsWound (frameReduction F.M F.I) → (∀ x, ‖T x‖ = ‖x‖) → Desingularization.AbsorbingWords.SphericallyComplete K'' → (∀ x ∈ F.P, T x ∈ K'') →
-    Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u'' → Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (Sum.elim (fun a => (u'' a : Kb)) s) →
-    Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (Sum.elim (fun a => T (F.u a)) b) →
-    (Kc : Set Kb) = closure ((K'' ⊔ Subfield.closure (Set.range s) : Subfield Kb) : Set Kb) →
-    IsSeparable Kc θ₀ → (∀ x ∈ F.B, T x ∈ Kc ⊔ Subfield.closure {θ₀}) →
-    ∃ (θ : Kb) (g : Polynomial Kc) (K1 : Subfield Kb), K1 = Kc ⊔ Subfield.closure {θ} ∧ θ₀ ∈ K1 ∧
-      g.Monic ∧ (∀ i, ‖g.coeff i‖ ≤ 1) ∧ Polynomial.aeval θ g = 0 ∧
-      ‖Polynomial.aeval θ (Polynomial.derivative g)‖ = 1 ∧
-      ∃ M', IsLowerTriangularOver K1 (fun a => T (F.M a a)) M' ∧ IsFrameDistLE M' (F.M.map T) 1
 
 def ExistsOneParameterSubgroupOfInfiniteUnitriangular : Prop :=
   ∀ (κ : Type u) [Field κ] [IsAlgClosed κ] [CharP κ p] (N : ℕ) (Γ : Submonoid (Matrix (Fin N) (Fin N) κ)),

@@ -12,15 +12,6 @@ def BoundaryCoordIsMonomial : Prop :=
   ∀ (Ω : Type u) [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) (κ : Subfield Ω) (l : IntermediateField κ Ω)
     (C : CoordinateChart p w κ l) (i : Fin (Desingularization.rationalRank (Desingularization.restrict w l))), IsMonomialInChart p w C (C.boundary p w i)
 
-def StepPairsMonomial : Prop :=
-  ForallStateContextOfSubfield.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σ σ' : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState),
-    IsStepFull p w σ σ' rc → ∀ (κ : Subfield Ω) (N : ℕ) (τ : Fin N → Ω) (d : RegularLocalChartData p w κ τ) (β' βb : Ω),
-      RefinesStateBoundary d σ.toUniformizationState → RefinesStateBoundary d σ'.toUniformizationState → IsMonomialInCompletion w d.R.toSubring (fun i => ((d.x i : d.R) : Ω)) β' →
-      IsMonomialInCompletion w d.R.toSubring (fun i => ((d.x i : d.R) : Ω)) (backwardMonomial σ rc β') ∧
-      ∀ pr ∈ stepPairsFull p w σ rc (backwardMonomial σ rc β') β' βb,
-        (pr.1 = 0 ∨ IsMonomialInCompletion w d.R.toSubring (fun i => ((d.x i : d.R) : Ω)) pr.1) ∧
-        (pr.2 = 0 ∨ IsMonomialInCompletion w d.R.toSubring (fun i => ((d.x i : d.R) : Ω)) pr.2)
-
 def AdjoinRootRecordPairsMonomial : Prop :=
   ForallStateContextOfSubfield.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σ σn σnn : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ)
     (rc : StepRecord p w σ.toUniformizationState) (rcn : StepRecord p w σn.toUniformizationState), IsAdjoinRootStep p w σ σn rc →

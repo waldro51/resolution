@@ -54,8 +54,6 @@ noncomputable def liftLocalizationAtCenterIdeal (A : Subalgebra k Ω) (hA : ∀ 
   IsLocalization.lift (M := (centerIdeal A hA).primeCompl) (g := A.val.toRingHom)
     (fun s => isUnit_iff_ne_zero.2 (coe_primeCompl_ne_zero s))
 
-theorem centerLocalizationLift_algebraMap (a : A) : liftLocalizationAtCenterIdeal A hA (algebraMap A _ a) = a := IsLocalization.lift_eq _ _
-
 theorem centerLocalizationLift_mk_eq_div (a : A) (s : (centerIdeal A hA).primeCompl) :
     liftLocalizationAtCenterIdeal A hA (IsLocalization.mk' _ a s) = (a : Ω) / ((s : A) : Ω) := by
   rw [liftLocalizationAtCenterIdeal, IsLocalization.lift_mk'_spec]
@@ -90,16 +88,5 @@ theorem mem_maximalIdeal_iff_valuation_lt_one (y : Localization.AtPrime (centerI
   rw [IsLocalization.AtPrime.mk'_mem_maximal_iff (S := Localization.AtPrime (centerIdeal A hA))
     (I := centerIdeal A hA), centerLocalizationLift_mk_eq_div, map_div₀, valuation_primeCompl_eq_one s, div_one]
   rfl
-
-theorem isSeparable_of_aeval_derivative_ne_zero {K L : Type*} [Field K] [Field L] [Algebra K L] {x : L} {G : K[X]}
-    (h0 : aeval x G = 0) (h1 : aeval x (derivative G) ≠ 0) : IsSeparable K x := by
-  have hG : G ≠ 0 := by rintro rfl; simp at h1
-  have hint : IsIntegral K x := (IsAlgebraic.isIntegral ⟨G, hG, h0⟩)
-  obtain ⟨h, rfl⟩ := minpoly.dvd K x h0
-  unfold IsSeparable
-  rw [separable_iff_derivative_ne_zero (minpoly.irreducible hint)]
-  intro hd
-  apply h1
-  simp [derivative_mul, hd, minpoly.aeval]
 
 end Desingularization.LogResolution.LocalUniformizationCharts.CenterLocalization

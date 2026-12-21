@@ -12,17 +12,6 @@ def PreservedByExtensionsAndAllTori (P : List (LocalPresentation k K)) (i : K �
   ∀ b (τ' : PowerSeriesHom k K' Unit), IsTorusOfVariable i v b τ' → C'.PreservesRingAndMonomials τ'
 end
 variable (k : Type u) [Field k]
-def ExistsChartAfterAdjoiningVariables (n : ℕ) : Prop := ∀ {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] {j : ℕ}
-  (K₀ : IntermediateField k K) (χ : Fin j → K) (η : SeminormPoint k K) (A : Subalgebra k K) (P : List (LocalPresentation k K)) (Ψ : Finset K)
-  (A' R₀' Am : Subalgebra k K) (C : LogRegularLocalRing η) (N : ℕ) (x : Fin N → K) (B : PowerSeriesHom k K (Fin N)) (h H : K) (i : K →ₐ[k] K') (u : K')
-  (m : ℝ) (η₁ : SeminormPoint k K) (η' η₁' : SeminormPoint k K') (R' : Subalgebra k K') (ψ : LocalPresentation k K'),
-  ChartBallPreparation K₀ χ η A P Ψ A' R₀' Am C x B h → IsGaussLift η P Am C h H i u m η₁ η' η₁' R' ψ → Algebra.trdeg k K₀ ≤ n →
-  ∃ (s : ℕ) (c : Fin s → ℝ), (∀ b, 0 < c b ∧ c b < 1) ∧
-    ∀ (K'' : Type u) [Field K''] [Algebra k K''] (i' : K' →ₐ[k] K'') (v : Fin s → K'') (η₁'' : SeminormPoint k K''),
-      IsPureTranscendentalBy i' v → IsGaussExtension i' v c η₁' η₁'' → ∀ Φ : Finset K'',
-      (∀ g ∈ Φ, ∃ f, C.IsMonomial f ∧ ∃ (a : ℤ) (e : Fin s → ℤ), g = i' (i f) * i' u ^ a * ∏ b, v b ^ e b) →
-      ∃ C₁ : LogRegularLocalRing η₁'', C₁.HasMonomialDenominators (Algebra.adjoin k (i' '' (R' : Set K') ∪ Set.range v)) ∧ (∀ g ∈ Φ, C₁.IsAdaptedMonomial g) ∧
-        (∀ τ : PowerSeriesHom k K'' (Fin ψ.N), IsExtensionFixing i' v ψ.τ τ → C₁.PreservesRingAndMonomials τ) ∧ PreservedByExtensionsAndAllTori P (i'.comp i) (Fin.cons (i' u) v) C₁
 def ExistsStableChartAtMultiGaussExtension (n : ℕ) : Prop := ∀ {K : Type u} [Field K] [Algebra k K] {j : ℕ} (K₀ : IntermediateField k K) (χ : Fin j → K)
   (η : SeminormPoint k K) (A R₀ : Subalgebra k K) (P : List (LocalPresentation k K)), TorusInvariantData K₀ χ η A R₀ P → Algebra.trdeg k K₀ ≤ n →
   IsInvariantUnderEtaleBall η → ∀ p : K, p ≠ 0 → η.v p < 1 → ∃ (s N : ℕ) (c : Fin s → ℝ), 0 < N ∧ (∀ a, η.v p ^ N < c a ∧ c a < 1) ∧

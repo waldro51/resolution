@@ -125,9 +125,6 @@ def extendSeries : ∀ l, MvPowerSeries (Fin (extendArity P n' l)) κ
   | Sum.inl l => P.φ l
   | Sum.inr l => φ' l
 
-theorem seriesValueOfSystem_extend_inl {F : Type u} [NormedField F] (π : A →+* F) (Y : Fin P.m ⊕ β → F) (l : Fin P.r) :
-    seriesValueOfSystem (extendArity P n') (extendArg P n' arg') (extendSeries P n' φ') π Y (Sum.inl l) = P.seriesValue π (Y ∘ Sum.inl) l := rfl
-
 theorem exists_extendedPresentation {F : Type u} [NormedField F] [Fintype β] [DecidableEq β] [Fintype ρ'] [DecidableEq ρ']
     (H : β → MvPolynomial ((Fin P.m ⊕ β) ⊕ (Fin P.r ⊕ ρ')) A) (w₀ : β → A)
     (harg : ∀ l i, Sum.elim P.y₀ w₀ (arg' l i) ∈ I)

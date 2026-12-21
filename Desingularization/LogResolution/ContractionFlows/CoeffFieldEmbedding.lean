@@ -38,8 +38,6 @@ def closedSubring (T : UltrametricSetting p η n n' j) : Subring P :=
 
 variable (T : UltrametricSetting p η n n' j)
 
-lemma coe_closedSubring : (closedSubring T : Set P) = T.adjoinRangeClosure := rfl
-
 lemma mem_closedSubring_of_mem_coeffField {x : P} (hx : x ∈ T.K') : x ∈ closedSubring T :=
   Subring.le_topologicalClosure _ (Subring.subset_closure (Or.inl hx))
 

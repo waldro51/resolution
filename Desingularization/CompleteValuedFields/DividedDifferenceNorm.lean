@@ -37,8 +37,6 @@ noncomputable def dividedDifferenceDataOfPeriodic (τ : E →+* E) (π : E) (hπ
 section
 variable {τ : E →+* E} {π : E} {hπ : π ≠ 0} {hτπ : τ π = π} {hpow : ∀ x, τ^[p] x = x}
 
-lemma dividedDifferenceDataOfPeriodic_divDiff (x : E) : (dividedDifferenceDataOfPeriodic τ π hπ hτπ hpow).D x = (τ x - x) / π := rfl
-
 end
 
 end Desingularization.NonarchimedeanAnalysis.DividedDifferenceEstimates

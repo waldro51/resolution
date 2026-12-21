@@ -87,9 +87,6 @@ noncomputable def pushedPoint (hGaussBoundRules : GaussBoundRules k) [Finite σ]
       · left; rw [e, moveGaussNorm_zero]
       · exact absurd e hb0
 
-lemma pushedPoint_support (hGaussBoundRules : GaussBoundRules k) [Finite σ] (hfr : IsFractionSubalgebra A) : (P.pushedPoint hGaussBoundRules hfr).R = ⊤ := rfl
-lemma pushedPoint_toFun (hGaussBoundRules : GaussBoundRules k) [Finite σ] (hfr : IsFractionSubalgebra A) (x : K) : (P.pushedPoint hGaussBoundRules hfr).v x = valueOfFraction q η m hfr x := rfl
-
 end PushSetting
 end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.PushedValuationIsInvariant
 

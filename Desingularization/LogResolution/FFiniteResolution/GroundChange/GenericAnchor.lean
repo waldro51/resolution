@@ -138,12 +138,6 @@ def WitnessIndependentOfRealization : Prop := ForallLevel k p fun {_ _ _ _ G _ K
     ∀ (m₀ r : ℕ) (M : Matrix (Fin m₀) (Fin m₀) G.E) (b : Fin r → G.E) (c : ℝ) (R R' : GaussRealization D l z),
       WitnessedPoints.IsWitnessedAt L D M b R c → WitnessedPoints.IsWitnessedAt L D M b R' c
 
-def WitnessSetIsClopenOfGap : Prop := ForallLevel k p fun {_ _ _ _ G β Kh _} L l =>
-  ∀ (A : GenericAnchor (p := p) G β) (D : GaussExtension A Kh) (m₀ r : ℕ) (M : Matrix (Fin m₀) (Fin m₀) G.E) (b : Fin r → G.E)
-    (c₁ c₂ : ℝ), IsFramed G M → c₁ < c₂ →
-    (∀ (z : D.KbP ⊗[D.EP] D.KbP → ℝ) (R : GaussRealization D l z), WitnessedPoints.IsWitnessedAt L D M b R c₂ → WitnessedPoints.IsWitnessedAt L D M b R c₁) →
-    IsClopen ((↑) ⁻¹' {z | ∃ R : GaussRealization D l z, WitnessedPoints.IsWitnessedAt L D M b R c₁} : Set (tensorSpectrum D.EP D.KbP D.KbP))
-
 def WitnessSetIsClopenOfGapOfRigid : Prop := ForallLevel k p fun {_ _ _ _ G β Kh _} L l =>
   ∀ (A : GenericAnchor (p := p) G β) (D : GaussExtension A Kh) (m₀ r : ℕ) (M : Matrix (Fin m₀) (Fin m₀) G.E) (b : Fin r → G.E)
     (c₁ c₂ : ℝ), IsFramed G M → c₁ < c₂ →
@@ -235,11 +229,6 @@ end
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
-def AnchorFlowCoeffUniformLtOneOfCodimTwo : Prop := ForallIsometricPoint k p fun {K _ _ _ _ _ _ _} G η => ∀ (n : ℕ) (t : Fin n → K) (s e' j : ℕ)
-  (hj : j + 1 ≤ n), GroundFrame p G t s e' → s ≤ j → j + 2 ≤ n → ∀ (Y : GroundDescentLevel p η t (j + 1) hj .flat G s e')
-  (F : CoeffFrame Y.T.toGroundSetting) (Δ : FrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall → Δ.IsWound → ∀ W : LineFlow Y, ∃ ρ₃ : ℝ, ρ₃ < 1 ∧
-    ∀ (c : Y.T.an.kst) (m : ℕ), 0 < m → ‖PowerSeries.coeff m (W.ψ (Y.T.an.al c))‖ ≤ ρ₃
-
 def CoordQuotientIsIntegralCharP : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (D : VisibilityData.{u} p), CharP D.Kb p → ∀ (K1P : Subfield D.KbP) (ρ'' : ℝ),
     D.HasFiniteFixingExtension K1P ρ'' → D.π' ∈ D.Pf →
@@ -284,23 +273,6 @@ structure LineFlowWithSeries (Y : GroundDescentLevel p η t (j + 1) hj .flat G s
     coeff (Finsupp.single none m + Finsupp.mapDomain some I) (φ i) =
       coeff I (Y.tay' (PowerSeries.coeff m (ψ (Y.T.u i))))
 end
-
-def ExistsEtaleFrameExtension : Prop :=
-  ∀ (E Kb : Type u) [NormedField E] [IsUltrametricDist E] [CharP E p] [NormedField Kb]
-    [IsUltrametricDist Kb] [CompleteSpace Kb] (κ : Type u) [Field κ] (F : FrobeniusFiniteFrame p E κ) (T : E →+* Kb)
-    (K'' Kc : Subfield Kb) (j e : ℕ) (u'' : Fin j → K'') (s : Fin e → Kb) (alc : κ →+* Kb),
-    F.ReducedIdealEq → WoundFrames.IsWound F.Ibar →
-    (∀ (H : Type u) [NormedField H] [IsUltrametricDist H] (T' : E →+* H), (∀ y, ‖T' y‖ = ‖y‖) → F.PreservesOrthonormal T') →
-    (∀ x, ‖T x‖ = ‖x‖) → Desingularization.AbsorbingWords.SphericallyComplete K'' → (∀ x ∈ F.P, T x ∈ K'') →
-    Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u'' → Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (Sum.elim (fun a => (u'' a : Kb)) s) →
-    (Kc : Set Kb) = closure ((K'' ⊔ Subfield.closure (Set.range s) : Subfield Kb) : Set Kb) →
-    (∀ i, T (F.a (F.tIdx i) ⟨0, F.m_pos⟩) ∈ Kc) →
-    (∀ c, alc c ∈ Kc ∧ ‖alc c‖ ≤ 1) → (∀ i, alc (F.s0 i) = T (F.al (F.s0 i))) →
-    (∃ r : ℝ, r < 1 ∧ ∀ c, ‖alc c - T (F.al c)‖ ≤ r) →
-    ∃ (θ : Kb) (g : Polynomial Kc) (K1 : Subfield Kb), K1 = Kc ⊔ Subfield.closure {θ} ∧
-      g.Monic ∧ (∀ i, ‖g.coeff i‖ ≤ 1) ∧ Polynomial.aeval θ g = 0 ∧
-      ‖Polynomial.aeval θ (Polynomial.derivative g)‖ = 1 ∧ (∀ r l, T (F.a r l) ∈ K1) ∧
-      ∃ M', WoundFrames.IsLowerTriangularOver K1 (fun a => T (F.M a a)) M' ∧ WoundFrames.IsFrameDistLE M' (F.M.map T) 1
 
 def AnchorDistLEOfRowIdentity : Prop :=
   ∀ (E : Type u) [NormedField E] [IsUltrametricDist E] (κ : Type u) [Field κ] (F : FrobeniusFiniteFrame p E κ)

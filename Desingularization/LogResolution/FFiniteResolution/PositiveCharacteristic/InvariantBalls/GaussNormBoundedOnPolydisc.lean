@@ -44,9 +44,6 @@ def cubeChartGenerators (A : LocalizedFrame k) {B : LocalizedFrame k} (i : A.K �
     Set B.K :=
   (R.map i : Set B.K) ∪ Set.range v ∪ ⋃ a, (fun f => i f / v a) '' powIdeal A.F.π (N a) R
 
-theorem cubeChart_eq_normalization_adjoin (A : LocalizedFrame k) {B : LocalizedFrame k} (i : A.K →ₐ[k] B.K) {ι : Type} (v : ι → B.K) (N : ι → ℕ) (R : Subalgebra k A.K) :
-    cubeChart i R A.F.π v N = GlobalPresentations.normalization (Algebra.adjoin k (cubeChartGenerators A i v N R)) := rfl
-
 theorem mem_tube_and_exists_center_of_isGaussExtension (hL : BallAppending.CommutativeAlgebraHypotheses k) (hGE : GaussExtensionProperties k) (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι]
     (v : ι → B.K) (N : ι → ℕ) (hc : IsCube A B i v N) (η : A.Point) (ζ : B.Point) (c : ι → ℝ)
     (hη : η ∈ A.F.tube A.space) (hcb : ∀ a, A.idealNorm A.F.π η ^ N a ≤ c a ∧ c a ≤ 1) (hG : IsGaussExtension i v c η ζ) :

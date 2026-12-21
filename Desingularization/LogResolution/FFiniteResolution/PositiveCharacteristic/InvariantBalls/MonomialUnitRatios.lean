@@ -15,8 +15,6 @@ variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K]
 def adjoinQuotientsBy (R₀ : Subalgebra k K) (T : Set K) (j : K) : Subalgebra k K :=
   Algebra.adjoin k ((R₀ : Set K) ∪ (fun f => f / j) '' T)
 
-theorem normalizedBlowupChart_eq_normalization (R₀ : Subalgebra k K) (T : Set K) (j : K) : normalizedBlowupChart R₀ T j = GlobalPresentations.normalization (adjoinQuotientsBy R₀ T j) := rfl
-
 theorem le_adjoinQuotientsBy (R₀ : Subalgebra k K) (T : Set K) (j : K) : R₀ ≤ adjoinQuotientsBy R₀ T j := fun _ h =>
   Algebra.subset_adjoin (Or.inl h)
 

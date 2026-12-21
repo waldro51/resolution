@@ -18,15 +18,6 @@ end
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
-def FiberCloseToConstantOfConjugate : Prop :=
-  ∀ (K Q : Type u) [Field K] [Algebra k K] [NormedField Q] [IsUltrametricDist Q] [Algebra k Q] (η η' : K →ₐ[k] Q)
-    (n : ℕ) (t : Fin n → K) (j : ℕ) (hj : j ≤ n) (S : TangentModelData p η t j) (S' : TangentModelData p η' t j) (g : Q ≃ₐ[k] Q)
-    (τ : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) (σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (s e' : ℕ),
-    Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k Q → S'.M = S.M → Desingularization.LogResolution.FiberSystems.IsIsometric g → (∀ h, g (η h) = η' h) → Desingularization.LogResolution.FiberSystems.IsAutFixingOrigin τ → Desingularization.LogResolution.FiberSystems.IsAutFixingOrigin σ →
-    (∀ m, τ (Fin.castLE hj m) = baseToAll hj (σ m)) →
-    (∀ (h : S.M) (h' : S'.M), (h' : K) = h → S'.Φ h' = subst τ (map (g : Q →+* Q) (S.Φ h))) →
-    FiberSeriesNearConstant S s e' → FiberSeriesNearConstant S' s e'
-
 section
 variable {k} {K P : Type u} [Field K] [Algebra k K] [NormedField P] [Algebra k P]
 
@@ -43,21 +34,6 @@ structure IsUniversalPolydiscMap (η : K →ₐ[k] P) (M : IntermediateField k K
       ∀ h, Ψ' h = subst τ (map (E.i : P →+* E.Q) (Ψ h))
 
 end
-
-def HullAnchorPremise {K Q : Type u} [Field K] [Algebra k K] [NormedField Q] [Algebra k Q] {n m : ℕ} (t : Fin n → K)
-    (j : ℕ) (M : IntermediateField k K) (η : K →ₐ[k] Q) (Ψ' : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q) : Prop :=
-  ∃ (κM : Subfield K) (hκ : ∀ c ∈ κM, c ∈ M) (e0 e'' : ℕ) (s0 : Fin e0 → κM) (ss : Fin e'' → κM) (ρ : ℝ),
-    ρ < 1 ∧ Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Sum.elim s0 ss) ∧ (∀ i, (s0 i : K) ∈ baseSubfield k t j) ∧
-    (∀ c : κM, (c : K) ≠ 0 → ‖η c‖ = 1) ∧
-    ∀ b, Desingularization.NonarchimedeanAnalysis.supNorm (Ψ' ⟨(ss b : K), hκ _ (ss b).2⟩ - C (η (ss b))) ≤ ρ
-
-def HullAnchorPremiseFinitelyGenerated {K Q : Type u} [Field K] [Algebra k K] [NormedField Q] [Algebra k Q] {n m : ℕ} (t : Fin n → K)
-    (j : ℕ) (M : IntermediateField k K) (η : K →ₐ[k] Q) (Ψ' : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q) : Prop :=
-  ∃ (κM : Subfield K) (hκ : ∀ c ∈ κM, c ∈ M) (e0 e'' : ℕ) (s0 : Fin e0 → κM) (ss : Fin e'' → κM) (ρ : ℝ),
-    ρ < 1 ∧ Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Sum.elim s0 ss) ∧ (∀ i, (s0 i : K) ∈ baseSubfield k t j) ∧
-    (∀ c : κM, (c : K) ≠ 0 → ‖η c‖ = 1) ∧
-    (∀ b, Desingularization.NonarchimedeanAnalysis.supNorm (Ψ' ⟨(ss b : K), hκ _ (ss b).2⟩ - C (η (ss b))) ≤ ρ) ∧
-    ∃ S : Finset K, (∀ x ∈ S, x ∈ M) ∧ ∀ x ∈ M, x ∈ Subfield.closure ((κM : Set K) ∪ (S : Set K))
 
 def FiberSystemCloseToConstantAtFlowStart : Prop := Desingularization.LogResolution.ArtinSchreierFlows.ForallFlatLevel k p fun {K P _ _ _ _ _ η n t j _hj} _ Y => ∀ (W : Desingularization.LogResolution.ArtinSchreierFlows.LineFlow Y)
   (Z : Desingularization.LogResolution.ArtinSchreierFlows.FlowStartData W) (y : Fin (n - j) → K) (Ψ : K →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P)

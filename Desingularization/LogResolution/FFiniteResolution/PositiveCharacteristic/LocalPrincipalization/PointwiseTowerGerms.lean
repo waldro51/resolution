@@ -101,8 +101,6 @@ def toGerm : ValuationSpaceTower where
   Princ := G.Princ
   Ext := G.Ext
 
-theorem toGerm_principalLocus {i} (s : G.toGerm.Str i) (J : G.toGerm.LogFunctionIndex i) :
-    G.toGerm.See s J = interior (G.PS (S := cubeVariables i) s J) := rfl
 theorem toGerm_equivalenceLocus {i} (s t : G.toGerm.Str i) :
     ValuationSpaceTower.equivalenceLocus s t = interior (equivalenceLocus (G := G) (S := cubeVariables i) s t) := by
   unfold equivalenceLocus; rw [interior_inter]; rfl

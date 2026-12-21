@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
-import Desingularization.LogResolution.AbhyankarInequality.SemilinearMaps
 open IntermediateField
 
 universe u

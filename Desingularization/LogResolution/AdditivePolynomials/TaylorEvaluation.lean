@@ -414,9 +414,6 @@ noncomputable def evalTaylorHom [CompleteSpace P] (hK : Y.Kj = U.K') (z : Fin j 
   map_zero' := by simp only [map_zero]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_zero z
   map_add' x y := by simp only [map_add]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add hz (hasBoundedCoeffs_taylorSubfieldHom hSt hK _) (hasBoundedCoeffs_taylorSubfieldHom hSt hK _)
 
-lemma evalTaylorHom_apply [CompleteSpace P] (hK : Y.Kj = U.K') (z : Fin j → P) (hz : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc z) (x : U.K') :
-    evalTaylorHom hSt hK z hz x = Desingularization.NonarchimedeanAnalysis.evalTsum z (taylorSubfieldHom hSt hK x) := rfl
-
 theorem comp_deckSubstitution_taylorSubfieldHom (hU : FiberSystems.RingHomUniqueAndDisplaced.{u} p) (hK : Y.Kj = U.K') {δ : U.AA ≃+* U.AA} (h : IsAdmissibleAut Y U δ)
     {δ₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hδ₀ : IsDeckTransformation Y.S₀ hj δ₀) (hi : IsInducedByDeck Y U δ₀ δ) (hd : Desingularization.LogResolution.DeckTransformations.displacement δ₀ < 1)
     (x : U.K') : Desingularization.NonarchimedeanAnalysis.Polydisc.comp (deckSubstitution hSt hK hδ₀) (taylorSubfieldHom hSt hK x) = taylorSubfieldHom hSt hK (restrictSubfield h x) := by

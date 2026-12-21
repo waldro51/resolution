@@ -197,11 +197,6 @@ def HasTriviallyValuedCoeffSubfield {L P : Type u} [Field L] [Algebra k L] [Norm
 
 def SupNormAttainedOfCoeffSubfield : Prop := ForallFiberSystem k p fun B _ η Ψ => HasTriviallyValuedCoeffSubfield k p B η Ψ → Desingularization.LogResolution.FiberSystems.ExistsIndependentCoordsInSpan Ψ → Desingularization.LogResolution.FiberSystems.SupNormAttained Ψ
 
-def DenseOrbitOfIsometricExtension : Prop := ForallFiberSystem k p fun {L P _ _ _ _ _ m} B _ η Ψ => Desingularization.LogResolution.FiberSystems.ExistsIndependentCoordsInSpan Ψ → Desingularization.LogResolution.FiberSystems.NormCoeffLt η Ψ →
-  ∀ (Q : Type u) [NormedField Q] [IsUltrametricDist Q] [Algebra k Q] (i : P →ₐ[k] Q), Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k Q → Desingularization.LogResolution.FiberSystems.IsIsometric i →
-    #(MvPowerSeries (Fin m) P) < #(Desingularization.NonarchimedeanAnalysis.NormResidueField Q) → ∀ Ψ' : L →ₐ[k] MvPowerSeries (Fin m) Q,
-      (∀ h, Ψ' h = map (i : P →+* Q) (Ψ h)) → Desingularization.LogResolution.FiberSystems.ExistsIndependentCoordsInSpan Ψ' ∧ Desingularization.LogResolution.FiberSystems.DenseOrbit B (i.comp η) Ψ'
-
 def DenseOrbitOfCoeffSubfield : Prop := ForallFiberSystem k p fun {L P _ _ _ _ _ m} B _ η Ψ => HasTriviallyValuedCoeffSubfield k p B η Ψ → Desingularization.LogResolution.FiberSystems.ExistsIndependentCoordsInSpan Ψ →
   Desingularization.LogResolution.FiberSystems.NormCoeffLt η Ψ →
   ∀ (Q : Type u) [NormedField Q] [IsUltrametricDist Q] [Algebra k Q] (i : P →ₐ[k] Q), Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k Q → Desingularization.LogResolution.FiberSystems.IsIsometric i →

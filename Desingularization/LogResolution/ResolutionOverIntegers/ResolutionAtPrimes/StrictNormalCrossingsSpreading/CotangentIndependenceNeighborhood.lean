@@ -20,12 +20,6 @@ theorem localRingHom_surjective {R S : Type*} [CommRing R] [CommRing S] (f : R �
   congr 1
   exact Subtype.ext ht'
 
-theorem linearIndependentCotangent_of_mul_units {B : Type*} [CommRing B] [IsLocalRing B] {c : ℕ} (G H u : Fin c → B)
-    (hu : ∀ j, IsUnit (u j)) (hGH : ∀ j, H j = G j * u j) (hG : LinearIndependentCotangent G) : LinearIndependentCotangent H := by
-  refine ⟨fun j => by rw [hGH]; exact Ideal.mul_mem_right _ _ (hG.1 j), fun r hr j => ?_⟩
-  have := hG.2 (fun j => r j * u j) (by simpa [hGH, mul_comm, mul_left_comm, mul_assoc] using hr) j
-  exact (Ideal.mul_unit_mem_iff_mem _ (hu j)).mp this
-
 theorem exists_notMem_forall_mul_mem_span_of_map_le {P : Type*} [CommRing P] [IsNoetherianRing P] (K : Ideal P) {c : ℕ}
     (a : Fin c → P) (z : Ideal P) [z.IsPrime]
     (hle : K.map (algebraMap P (Localization.AtPrime z)) ≤

@@ -49,12 +49,6 @@ theorem essFiniteType_strictDenominatorLocalization (hFG : A.FG) : Algebra.EssFi
   haveI : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hFG
   exact Algebra.EssFiniteType.comp k A (strictDenominatorLocalization (v := v) θ A ρ)
 
-theorem exists_mem_strictDenominatorLocalization_eq_div (hfrac : ∀ g : K, ∃ a ∈ A, ∃ h ∈ A, g = a / h) :
-    ∀ g : K, ∃ a ∈ strictDenominatorLocalization (v := v) θ A ρ, ∃ h ∈ strictDenominatorLocalization (v := v) θ A ρ, g = a / h := by
-  intro g
-  obtain ⟨a, ha, h, hh, rfl⟩ := hfrac g
-  exact ⟨a, mem_strictDenominatorLocalization_of_mem ha, h, mem_strictDenominatorLocalization_of_mem hh, rfl⟩
-
 end
 
 section
@@ -69,10 +63,6 @@ theorem taylorDerivative_one (hTc : ∀ g, MvPowerSeries.constantCoeff (T g) = g
     exact h.symm
   exact add_left_cancel h2
 
-theorem taylorDerivative_algebraMap (hTc : ∀ g, MvPowerSeries.constantCoeff (T g) = g) (j : Fin n) (c : k) :
-    taylorDerivative T j (algebraMap k K c) = 0 := by
-  rw [Algebra.algebraMap_eq_smul_one, map_smul, taylorDerivative_one hTc, smul_zero]
-
 theorem taylorDerivative_inv (hTc : ∀ g, MvPowerSeries.constantCoeff (T g) = g) (j : Fin n) {h : K} (hh : h ≠ 0) :
     taylorDerivative T j h⁻¹ = -(h⁻¹ * h⁻¹ * taylorDerivative T j h) := by
   have h1 := taylorDerivative_mul hTc j h h⁻¹
@@ -82,31 +72,6 @@ theorem taylorDerivative_inv (hTc : ∀ g, MvPowerSeries.constantCoeff (T g) = g
     exact h1.symm
   calc taylorDerivative T j h⁻¹ = h⁻¹ * (h * taylorDerivative T j h⁻¹) := by field_simp
     _ = -(h⁻¹ * h⁻¹ * taylorDerivative T j h) := by rw [h2]; ring
-
-theorem taylorDerivative_mem_strictDenominatorLocalization (θ : K →ₐ[k] PowerSeries K) (hc : ∀ g, coeff 0 (θ g) = g)
-    (hTc : ∀ g, MvPowerSeries.constantCoeff (T g) = g) (A : Subalgebra k K) (ρ : ℝ≥0)
-    (G : Finset K) (hG : Algebra.adjoin k (G : Set K) = A)
-    (hgen : ∀ s ∈ G, ∀ j, taylorDerivative T j s ∈ strictDenominatorLocalization (v := v) θ A ρ) :
-    ∀ g ∈ strictDenominatorLocalization (v := v) θ A ρ, ∀ j, taylorDerivative T j g ∈ strictDenominatorLocalization (v := v) θ A ρ := by
-  have hA : ∀ a ∈ A, ∀ j, taylorDerivative T j a ∈ strictDenominatorLocalization (v := v) θ A ρ := by
-    intro a ha j
-    rw [← hG] at ha
-    induction ha using Algebra.adjoin_induction with
-    | mem x hx => exact hgen x hx j
-    | algebraMap c => rw [taylorDerivative_algebraMap hTc]; exact Subalgebra.zero_mem _
-    | add x y _ _ hx hy => rw [map_add]; exact Subalgebra.add_mem _ hx hy
-    | mul x y hx' hy' hx hy =>
-      rw [taylorDerivative_mul hTc]
-      rw [hG] at hx' hy'
-      exact Subalgebra.add_mem _ (Subalgebra.mul_mem _ (mem_strictDenominatorLocalization_of_mem hx') hy)
-        (Subalgebra.mul_mem _ hx (mem_strictDenominatorLocalization_of_mem hy'))
-  rintro _ ⟨a, ha, h, hh, hs, rfl⟩ j
-  have hh0 := ne_zero_of_constantCoeffStrictlyDominates hc hs
-  rw [div_eq_mul_inv, taylorDerivative_mul hTc, taylorDerivative_inv hTc j hh0]
-  have hi := inv_mem_strictDenominatorLocalization (v := v) (θ := θ) hh hs
-  exact Subalgebra.add_mem _ (Subalgebra.mul_mem _ (mem_strictDenominatorLocalization_of_mem ha)
-    (Subalgebra.neg_mem _ (Subalgebra.mul_mem _ (Subalgebra.mul_mem _ hi hi) (hA h hh j))))
-    (Subalgebra.mul_mem _ (hA a ha j) hi)
 
 end
 end Desingularization.LogResolution.AlgClosedValuedFields.NewtonMap
@@ -177,15 +142,6 @@ end
 
 section
 variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K] {v : Valuation K ℝ≥0}
-
-theorem le_trdeg_of_algebraicIndependent [Algebra.EssFiniteType k K] {n : ℕ} {τ : Fin n → K}
-    (hτ : AlgebraicIndependent k τ) : n ≤ (Algebra.trdeg k K).toNat := by
-  have h1 := hτ.lift_cardinalMk_le_trdeg
-  simp only [Cardinal.mk_fintype, Fintype.card_fin, Cardinal.lift_natCast, Cardinal.lift_id'] at h1
-  have h2 : Algebra.trdeg k K < Cardinal.aleph0 := trdeg_lt_aleph0 k K
-  have h1' : (n : Cardinal) ≤ Algebra.trdeg k K := by simpa using h1
-  have := Cardinal.toNat_le_toNat h1' h2
-  simpa using this
 
 theorem mul_lt_one_of_pow_mul_le_one {c c0 c0' : ℝ≥0} {n N : ℕ} (hc1 : 1 < c) (hnN : n ≤ N) (hc0 : c0 < c0')
     (h : c ^ (4 * N + 4) * c0' ≤ 1) :

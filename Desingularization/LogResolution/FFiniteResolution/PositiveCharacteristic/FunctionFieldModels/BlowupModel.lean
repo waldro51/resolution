@@ -135,8 +135,6 @@ noncomputable def blowupModel : FunctionFieldModel S' k K where
     rw [RingEquiv.symm_apply_eq, functionFieldEquiv_apply, functionFieldMap_germ_apply f U hU ⊤ trivial]
     rfl
 
-theorem blowupModel_structureMorphism : (blowupModel M f U hU).s = f ≫ M.s := rfl
-
 theorem blowupModel_functionFieldHom (a : S'.functionField) : (blowupModel M f U hU).φ a = M.φ ((functionFieldEquiv f U hU).symm a) := rfl
 
 theorem isCompatible_blowupModel : IsCompatible M (blowupModel M f U hU) f := by

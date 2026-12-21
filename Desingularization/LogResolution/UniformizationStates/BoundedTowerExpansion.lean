@@ -114,43 +114,6 @@ namespace Desingularization.LogResolution.AlgClosedValuedFields.OrthogonalPBasis
 
 variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K]
 
-lemma isSeparable_of_le {F E : IntermediateField k K} (h : F ≤ E) {x : K} (hs : IsSeparable F x) :
-    IsSeparable E x := by
-  have hint := hs.isIntegral
-  have hdvd : minpoly E x ∣ (minpoly F x).map (inclusion h).toRingHom := by
-    apply minpoly.dvd
-    rw [aeval_def, eval₂_map]
-    have : (algebraMap E K).comp (inclusion h).toRingHom = algebraMap F K := rfl
-    rw [this, ← aeval_def, minpoly.aeval]
-  exact Polynomial.Separable.of_dvd ((show (minpoly F x).Separable from hs).map) hdvd
-
-lemma mem_of_isSeparable_of_pow_mem {p : ℕ} [Fact p.Prime] [CharP K p] (E : IntermediateField k K) (x : K)
-    (hs : IsSeparable E x) (hp : x ^ p ∈ E) : x ∈ E := by
-  have hint : IsIntegral E x := hs.isIntegral
-  set m := minpoly E x
-  have hdvd : m ∣ X ^ p - C (⟨x ^ p, hp⟩ : E) := by
-    apply minpoly.dvd
-    simp
-  have hmap : m.map (algebraMap E K) ∣ (X - C x) ^ p := by
-    have := Polynomial.map_dvd (algebraMap E K) hdvd
-    rw [Polynomial.map_sub, Polynomial.map_pow, map_X, map_C] at this
-    have e : (X - C x) ^ p = X ^ p - C (algebraMap E K ⟨x ^ p, hp⟩) := by
-      rw [sub_pow_char, ← C_pow]; rfl
-    rwa [e]
-  obtain ⟨i, hi, hassoc⟩ := (dvd_prime_pow (prime_X_sub_C x) p).1 hmap
-  have heq : m.map (algebraMap E K) = (X - C x) ^ i :=
-    eq_of_monic_of_associated ((minpoly.monic hint).map _) ((monic_X_sub_C x).pow i) hassoc
-  have hsep : ((X - C x) ^ i).Separable := heq ▸ (show m.Separable from hs).map
-  have hdeg : m.natDegree = i := by
-    have := congrArg natDegree heq
-    rwa [natDegree_map, natDegree_pow, natDegree_X_sub_C, mul_one] at this
-  have hi0 : i ≠ 0 := by
-    rw [← hdeg]; exact (minpoly.natDegree_pos hint).ne'
-  have hi1 := (hsep.of_pow (not_isUnit_X_sub_C x) hi0).2
-  have : m.natDegree = 1 := hdeg.trans hi1
-  obtain ⟨y, hy⟩ := (minpoly.natDegree_eq_one_iff).mp this
-  rw [← hy]; exact y.2
-
 noncomputable def distToIntermediateField (v : Valuation K ℝ≥0) (E : IntermediateField k K) (x : K) : ℝ≥0 :=
   ⨅ h : E, v (x - h)
 

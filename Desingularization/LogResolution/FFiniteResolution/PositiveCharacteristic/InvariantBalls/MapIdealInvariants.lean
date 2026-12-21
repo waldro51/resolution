@@ -81,9 +81,6 @@ noncomputable def mapLogCoord {R : Subalgebra k K} {πR : Set K} (C : LogCoordin
     refine ⟨a₀, ha₀, h1, ?_⟩
     rw [hπ, ← image_radicalIn, h2, image_radicalIn, Set.image_singleton, coe_prod_map_zpow]
 
-theorem mapLogCoord_baseUnits {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) {πR' : Set K'}
-    (hπ : πR' = (κ : K → K') '' πR) (i : Fin C.r) : ((mapLogCoord κ C hπ).e i : K') = κ (C.e i) := rfl
-
 noncomputable def mapTaylor {σ : Type} (τ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries σ K) : K' →ₐ[(⊥ : Subfield k)] MvPowerSeries σ K' :=
   Desingularization.LogResolution.FFiniteRings.PDegree.algHomBotOfRingHom ((MvPowerSeries.map (σ := σ) (κ : K →+* K')).comp
     ((τ : K →+* MvPowerSeries σ K).comp ((κ.symm : K' →ₐ[k] K) : K' →+* K)))

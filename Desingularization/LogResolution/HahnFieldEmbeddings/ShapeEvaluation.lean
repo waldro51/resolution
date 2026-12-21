@@ -148,8 +148,6 @@ theorem evalShape_cons (x : ((I × Bool) × Fin M) ⊕ Bool) (l : List (((I × B
     (α : Fin M → Fin N → κ) (s : κ) (y : Desingularization.AbsorbingWords.PointClassOver k κ v) :
     S.evalShape R (x :: l) α s y = S.evalShape R l α s (applyLetter R α s y x) := rfl
 
-theorem evalShape_nil (α : Fin M → Fin N → κ) (s : κ) (y : Desingularization.AbsorbingWords.PointClassOver k κ v) : S.evalShape R [] α s y = y := rfl
-
 theorem isLegalShape_of_isLegalShape_cons {x : ((I × Bool) × Fin M) ⊕ Bool} {l : List (((I × Bool) × Fin M) ⊕ Bool)}
     {α : Fin M → Fin N → κ} {s : κ} {y : Desingularization.AbsorbingWords.PointClassOver k κ v} (h : S.IsLegalShape R (x :: l) α s y) :
     S.IsLegalShape R l α s (applyLetter R α s y x) := by

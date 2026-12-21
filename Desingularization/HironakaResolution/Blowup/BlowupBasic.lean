@@ -74,16 +74,6 @@ theorem isLocallyGeneratedByNonZeroDivisor_top (X : Scheme.{u}) :
   refine ⟨U, 1, hxU, one_mem _, ?_⟩
   simp
 
-theorem isLocallyGeneratedByNonZeroDivisor_comap_top {X X' : Scheme.{u}} (f : X' ⟶ X) :
-    IsLocallyGeneratedByNonZeroDivisor ((⊤ : X.IdealSheafData).comap f) := by
-  intro x
-  obtain ⟨U, hU, -⟩ := exists_affineOpen_le X (f.base x) ⊤ trivial
-  obtain ⟨V, hV, hVU⟩ := exists_affineOpen_le X' x (f ⁻¹ᵁ (U : X.Opens)) hU
-  refine ⟨V, 1, hV, one_mem _, ?_⟩
-  have h1 : ((⊤ : X.IdealSheafData).ideal U) = ⊤ := by simp
-  rw [Scheme.IdealSheafData.comap_ideal_eq_map_appLE (⊤ : X.IdealSheafData) f U V hVU, h1,
-    Ideal.map_top, Ideal.span_singleton_one]
-
 theorem IsLocallyGeneratedByNonZeroDivisor.comap_iso {X' X'' : Scheme.{u}} {J : X'.IdealSheafData}
     (hJ : IsLocallyGeneratedByNonZeroDivisor J) (e : X'' ≅ X') :
     IsLocallyGeneratedByNonZeroDivisor (J.comap e.hom) := by
@@ -95,15 +85,6 @@ theorem IsLocallyGeneratedByNonZeroDivisor.comap_iso {X' X'' : Scheme.{u}} {J : 
   · rw [Scheme.IdealSheafData.comap_ideal_eq_map_appLE J e.hom U
       ⟨e.hom ⁻¹ᵁ (U : X'.Opens), IsAffineOpen.preimage_of_isIso U.2 e.hom⟩ le_rfl, hJU,
       Ideal.map_span, Set.image_singleton]
-
-theorem IsBlowupAlongIdealSheaf.isLocallyGeneratedByNonZeroDivisor_comap {X X' : Scheme.{u}} {π : X' ⟶ X}
-    {I : X.IdealSheafData} (h : IsBlowupAlongIdealSheaf π I) : IsLocallyGeneratedByNonZeroDivisor (I.comap π) :=
-  h.1
-
-theorem IsBlowupAlongIdealSheaf.existsUnique_lift {X X' : Scheme.{u}} {π : X' ⟶ X} {I : X.IdealSheafData}
-    (h : IsBlowupAlongIdealSheaf π I) (W : Scheme.{u}) (g : W ⟶ X) (hg : IsLocallyGeneratedByNonZeroDivisor (I.comap g)) :
-    ∃! k : W ⟶ X', k ≫ π = g :=
-  h.2 W g hg
 
 theorem IsBlowupAlongIdealSheaf.hom_ext_of_comp_eq {X X' : Scheme.{u}} {π : X' ⟶ X} {I : X.IdealSheafData}
     (h : IsBlowupAlongIdealSheaf π I) {W : Scheme.{u}} {g : W ⟶ X} (hg : IsLocallyGeneratedByNonZeroDivisor (I.comap g))
@@ -119,15 +100,6 @@ theorem IsBlowupAlongIdealSheaf.isIso_of_isLocallyGeneratedByNonZeroDivisor {X X
 theorem IsBlowupAlongIdealSheaf.isIso_of_top {X X' : Scheme.{u}} {π : X' ⟶ X}
     (h : IsBlowupAlongIdealSheaf π (⊤ : X.IdealSheafData)) : IsIso π :=
   h.isIso_of_isLocallyGeneratedByNonZeroDivisor (isLocallyGeneratedByNonZeroDivisor_top X)
-
-theorem isBlowupAlongIdealSheaf_id_of_isLocallyGeneratedByNonZeroDivisor {X : Scheme.{u}} (I : X.IdealSheafData)
-    (hI : IsLocallyGeneratedByNonZeroDivisor I) : IsBlowupAlongIdealSheaf (𝟙 X) I := by
-  constructor
-  · rwa [Scheme.IdealSheafData.comap_id]
-  · intro W g _
-    refine ⟨g, Category.comp_id g, ?_⟩
-    intro y hy
-    rw [← hy, Category.comp_id]
 
 theorem IsBlowupAlongIdealSheaf.hom_ext_of_isBlowupAlongIdealSheaf {X X₁ X₂ : Scheme.{u}} {π₁ : X₁ ⟶ X} {π₂ : X₂ ⟶ X}
     {I : X.IdealSheafData} (h₁ : IsBlowupAlongIdealSheaf π₁ I) (h₂ : IsBlowupAlongIdealSheaf π₂ I)

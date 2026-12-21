@@ -132,28 +132,6 @@ lemma norm_mul_inv_le_pow_of_isLowerTriangular {H : Type u} [NormedField H] {A B
 
 variable (k : Type u) [Field k] [Algebra k P]
 
-lemma isLowerTriangular_map_of_isSeparableTriangularFrame {r' : ℕ} {b' : Fin r' → G.E} (hF : IsSeparableTriangularFrame G β k M b') {H : Type u} [NormedField H]
-    (T : G.E →+* H) : IsLowerTriangular (M.map T) := fun a c h => by simp [hF.1 a c h]
-
-lemma det_ne_zero_of_isSeparableTriangularFrame {r' : ℕ} {b' : Fin r' → G.E} (hF : IsSeparableTriangularFrame G β k M b') : M.det ≠ 0 := by
-  rw [Matrix.det_of_lowerTriangular M (blockTriangular_of_isLowerTriangular (fun a c h => hF.1 a c h))]
-  refine Finset.prod_ne_zero_iff.mpr fun a _ => ?_
-  obtain ⟨c, hc, hM⟩ := hF.2.1 a
-  rw [hM]; exact (map_ne_zero (G.ψ.comp (algebraMap P G.O))).mpr hc
-
-lemma hasPowerBoundedTransition_of_isSeparableTriangularFrame {r' : ℕ} {b' : Fin r' → G.E} (hF : IsSeparableTriangularFrame G β k M b') {H : Type u} [NormedField H]
-    {S T : G.E →+* H} (hA : AgreeOnBase G β S T) {c : ℝ} (hc : MatrixDistanceLE G M S T c) (hcs : c ≤ s) (hs : 1 ≤ s) :
-    HasPowerBoundedTransition G M s S T ∧ HasPowerBoundedTransition G M s T S := by
-  have hd : ∀ (R : G.E →+* H), (M.map R).det ≠ 0 := fun R => by
-    rw [show (M.map R).det = R M.det from (RingHom.map_det R M).symm]
-    exact (map_ne_zero R).mpr (det_ne_zero_of_isSeparableTriangularFrame k hF)
-  have hdiag : ∀ a, T (M a a) = S (M a a) := fun a => by
-    obtain ⟨c, _, hM⟩ := hF.2.1 a; rw [hM]; exact (hA.2.1 c).symm
-  exact ⟨norm_mul_inv_le_pow_of_isLowerTriangular (isLowerTriangular_map_of_isSeparableTriangularFrame k hF T) (isLowerTriangular_map_of_isSeparableTriangularFrame k hF S) (hd S) (fun a => hdiag a)
-      (fun a c' => (hc.2 a c').1) hcs hs,
-    norm_mul_inv_le_pow_of_isLowerTriangular (isLowerTriangular_map_of_isSeparableTriangularFrame k hF S) (isLowerTriangular_map_of_isSeparableTriangularFrame k hF T) (hd T) (fun a => (hdiag a).symm)
-      (fun a c' => (hc.2 a c').2) hcs hs⟩
-
 end
 
 end Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents

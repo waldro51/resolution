@@ -443,8 +443,6 @@ lemma boundedSeriesHom_mul {f g : MvPowerSeries (Fin m) Q} (hf : Desingularizati
     boundedSeriesHom hO ζ (f * g) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul hf hg) = boundedSeriesHom hO ζ f hf * boundedSeriesHom hO ζ g hg := by
   rw [boundedSeriesHom, boundedSeriesHom, boundedSeriesHom, ← map_mul]; rfl
 
-lemma boundedSeriesHom_C (a : Q) : boundedSeriesHom hO ζ (MvPowerSeries.C a) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C a) = carrierEmbedding hO ζ a := rfl
-
 lemma boundedSeriesHom_congr {f g : MvPowerSeries (Fin m) Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (h : f = g) :
     boundedSeriesHom hO ζ f hf = boundedSeriesHom hO ζ g (h ▸ hf) := by subst h; rfl
 

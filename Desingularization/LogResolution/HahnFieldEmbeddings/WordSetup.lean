@@ -5,15 +5,6 @@ namespace Desingularization.LogResolution.AdditiveWords.LetterSetup
 
 open Desingularization.LogResolution.AdditiveWords.ResidueClassMoves Desingularization.AbsorbingWords.GaussPointIsometries Desingularization.AbsorbingWords.HahnSeriesApproximation
 
-theorem exists_trdeg_le (k K : Type*) [Field k] [Field K] [Algebra k K]
-    [Algebra.EssFiniteType k K] : ∃ n : ℕ, Algebra.trdeg k K ≤ n := by
-  have : Algebra.IsAlgebraic (Algebra.EssFiniteType.subalgebra k K) K :=
-    IsLocalization.isAlgebraic K (Algebra.EssFiniteType.submonoid k K)
-  refine ⟨(Algebra.EssFiniteType.finset k K).card, ?_⟩
-  have := Algebra.IsAlgebraic.trdeg_le_cardinalMk (R := k) (A := K)
-    (s := (Algebra.EssFiniteType.finset k K : Set K))
-  simpa using this
-
 theorem exists_finset_le_one_eq_div_adjoin (k K : Type*) [Field k] [Field K] [Algebra k K] [Algebra.EssFiniteType k K]
     (v : AbsoluteValue K ℝ) : ∃ A : Finset K, (∀ a ∈ A, v a ≤ 1) ∧
       ∀ z : K, ∃ a ∈ Algebra.adjoin k (A : Set K), ∃ b ∈ Algebra.adjoin k (A : Set K),

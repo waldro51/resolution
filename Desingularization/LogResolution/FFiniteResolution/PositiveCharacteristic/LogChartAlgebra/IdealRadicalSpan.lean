@@ -141,8 +141,6 @@ theorem exists_finite_radicalIn_eq_spanIn (hB : SubalgebraSpecProperties k) {A :
   refine ⟨insert f S₀, hfin.insert f, hsub.trans radicalIn_subset, ⟨f, Set.mem_insert _ _, hf0⟩, fun R hR => ?_⟩
   rw [radicalIn_spanIn_of_mem_spec hB hR hT, ← spanIn_spanIn_of_le (le_of_mem_spec hR) (radicalIn A T), ← hS, spanIn_spanIn_of_le (le_of_mem_spec hR)]
 
-theorem coe_span_eq_spanIn (R : Subalgebra k K) (X : Set K) : (span R X : Set K) = spanIn R X := rfl
-
 theorem mulIdeal_eq_spanIn_mul {R : Subalgebra k K} {I J : IdealSheaf k K} {S₁ S₂ : Set K} (h1 : I R = spanIn R S₁)
     (h2 : J R = spanIn R S₂) : mulIdeal I J R = spanIn R (S₁ * S₂) := by
   have e : mulIdeal I J R = (span R (mulIdeal I J R) : Set K) := by unfold mulIdeal spanIn; rw [Submodule.span_eq]

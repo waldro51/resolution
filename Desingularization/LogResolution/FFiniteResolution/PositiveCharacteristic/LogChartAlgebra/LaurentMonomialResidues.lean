@@ -42,13 +42,6 @@ theorem spanIn_image_coe (R : Subalgebra k K) (T : Set R) :
   have h : (((↑) : R → K)) = (Algebra.linearMap R K : R → K) := rfl
   rw [h, Submodule.span_image, Submodule.map_coe]
 
-theorem mem_spanIn_singleton (R : Subalgebra k K) (a x : K) :
-    x ∈ spanIn R {a} ↔ ∃ r ∈ R, x = r * a := by
-  unfold spanIn; rw [SetLike.mem_coe, Submodule.mem_span_singleton]
-  constructor
-  · rintro ⟨r, rfl⟩; exact ⟨r, r.2, rfl⟩
-  · rintro ⟨r, hr, rfl⟩; exact ⟨⟨r, hr⟩, rfl⟩
-
 noncomputable def laurentMonomial {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : K := ((∏ i, e i ^ a i : Kˣ) : K)
 
 theorem laurentMonomial_add {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) : laurentMonomial e (a + b) = laurentMonomial e a * laurentMonomial e b := by

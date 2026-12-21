@@ -23,9 +23,6 @@ variable {σ : Type}
 noncomputable def liftToUnitBall (f : MvPowerSeries σ P) (hf : AlgClosedValuedFields.CoeffNormLeOne f) : MvPowerSeries σ (closedUnitBall P) :=
   fun I => ⟨coeff I f, hf I⟩
 
-lemma coeff_liftToUnitBall (f : MvPowerSeries σ P) (hf : AlgClosedValuedFields.CoeffNormLeOne f) (I : σ →₀ ℕ) :
-    ((coeff I (liftToUnitBall f hf) : closedUnitBall P) : P) = coeff I f := rfl
-
 lemma map_subtype_liftToUnitBall (f : MvPowerSeries σ P) (hf : AlgClosedValuedFields.CoeffNormLeOne f) :
     map (closedUnitBall P).subtype (liftToUnitBall f hf) = f := by
   ext I; rw [coeff_map]; rfl

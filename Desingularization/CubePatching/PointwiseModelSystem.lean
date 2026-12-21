@@ -65,44 +65,7 @@ instance instTopologicalSpaceL (S : Finset Variable) : TopologicalSpace (G.L S) 
 instance instCompactSpaceL (S : Finset Variable) : CompactSpace (G.L S) := G.cpt S
 instance instT2SpaceL (S : Finset Variable) : T2Space (G.L S) := G.t2 S
 variable {G}
-def equivLocus {S : Finset Variable} (s t : G.Mod S) : Set (G.L S) := G.PS s (G.idl t) ∩ G.PS t (G.idl s)
-def valueClass (w : G.L ∅) : Set (G.L ∅) := {w' | ∀ J : G.LogFunctionIndex ∅, G.lg J w' = G.lg J w}
 def base {S : Finset Variable} (z : G.L S) : G.L ∅ := G.pr (Finset.empty_subset S) z
 variable (G)
-def GluingProperty : Prop := ∀ (S : Finset Variable) (C : Set (G.L S)) (a b : G.LogFunctionIndex S) (x y : ℝ) (s t : G.Mod S), x < y →
-  (∀ w ∈ C, G.lg a w - G.lg b w ≤ y → w ∈ G.PS s a ∩ G.PS s b) →
-  (∀ w ∈ C, x ≤ G.lg a w - G.lg b w → w ∈ G.PS t a ∩ G.PS t b) →
-  (∀ w ∈ C, x ≤ G.lg a w - G.lg b w → G.lg a w - G.lg b w ≤ y → w ∈ equivLocus s t) →
-  ∃ r : G.Mod S, (∀ w ∈ C, G.lg a w - G.lg b w ≤ y → w ∈ equivLocus r s) ∧ ∀ w ∈ C, x ≤ G.lg a w - G.lg b w → w ∈ equivLocus r t
-def SliceGluingProperty : Prop := ∀ (S T : Finset Variable) (h : S ⊆ T) (v : Variable) (hv : v ∈ T), v ∉ S → (∀ x ∈ T, x ∈ S ∨ x = v) →
-  ∀ (a b J : G.LogFunctionIndex S) (Ξ : G.Mod T) (s₁ s₂ : G.Mod S), ∃ r : G.Mod S, ∀ w : G.L S,
-    -logRadiusBound v < G.lg a w - G.lg b w → G.lg a w - G.lg b w < 0 →
-    (∀ u, G.pr h u = w → G.lg (G.mu v hv) u = G.lg a w - G.lg b w →
-      u ∈ G.PS Ξ (G.pull h a) ∧ u ∈ G.PS Ξ (G.pull h b) ∧ u ∈ G.PS Ξ (G.pull h J)) →
-    w ∈ G.PS r J ∧ ∀ s, (s = s₁ ∨ s = s₂) → w ∈ G.PS s a → w ∈ G.PS s b →
-      (∀ u, G.pr h u = w → G.lg (G.mu v hv) u = G.lg a w - G.lg b w → u ∈ equivLocus Ξ (G.up h s)) → w ∈ equivLocus r s
-def RationalRankLE (D : ℕ) : Prop := ∀ (w : G.L ∅) (r : ℕ) (f : Fin r → G.LogFunctionIndex ∅ × G.LogFunctionIndex ∅),
-  LinearIndependent ℚ (fun i => G.lg (f i).1 w - G.lg (f i).2 w) → r ≤ D
-def LocalCubeCondition : Prop := ∀ (i : ℕ) (w : G.L ∅) (Ξ : G.Mod (cubeVariables i)) (J₀ : G.LogFunctionIndex ∅) (Q : Set (cubeVariables i → ℝ)) (B : UniformizationData.LogBox),
-  IsCompact Q → Q.Nonempty → (∀ r ∈ Q, ∀ v, -1 < r v ∧ r v < 0) →
-  (∀ z : G.L (cubeVariables i), base z ∈ valueClass w → (fun v : cubeVariables i => G.lg (G.mu v.1 v.2) z) ∈ Q →
-     z ∈ interior (G.PS Ξ (G.one _))) →
-  ∃ (U : Finset Variable) (c : Variable → ℝ) (W : G.Mod (cubeVariables i ∪ U)), (∀ u ∈ U, u.isRight ∧ -logRadiusBound u < c u ∧ c u < 0) ∧
-    ∀ z : G.L (cubeVariables i ∪ U), base z ∈ valueClass w → (∀ u (hu : u ∈ U), G.lg (G.mu u (Finset.mem_union_right _ hu)) z = c u) →
-      (∀ l (hl : Sum.inl l ∈ cubeVariables i), B.lo l ≤ G.lg (G.mu _ (Finset.mem_union_left U hl)) z ∧
-         G.lg (G.mu _ (Finset.mem_union_left U hl)) z ≤ B.hi l) →
-      z ∈ G.PS W (G.pull (Finset.empty_subset _) J₀) ∧
-      ((fun v : cubeVariables i => G.lg (G.mu v.1 (Finset.mem_union_left U v.2)) z) ∈ Q →
-         G.Rho (G.up Finset.subset_union_left Ξ) W z)
-def ExtensionByVariable : Prop := ∀ (S : Finset Variable) (t W : G.Mod S) (K₀ : Set (G.L S)), K₀ ⊆ G.PS t (G.one S) → (∀ z ∈ K₀, G.Rho t W z) →
-  ∃ (v : Variable) (α α₁ : ℝ) (X : G.Mod (insert v S)), v ∉ S ∧ -logRadiusBound v < α ∧ α < α₁ ∧ α₁ < -1 ∧
-    ∀ u : G.L (insert v S), let z := G.pr (Finset.subset_insert v S) u
-      let l := G.lg (G.mu v (Finset.mem_insert_self v S)) u
-      (z ∈ K₀ → α ≤ l → u ∈ G.PS X (G.pull (Finset.subset_insert v S) (G.idl t))) ∧
-      (z ∈ G.PS t (G.one S) → -1 ≤ l → u ∈ equivLocus X (G.up (Finset.subset_insert v S) t)) ∧
-      (z ∈ K₀ → α ≤ l → l ≤ α₁ → u ∈ equivLocus X (G.up (Finset.subset_insert v S) W))
-def IndependentValuesInterior : Prop := ∀ (S : Finset Variable) (Z : G.Mod S) (Ψ : G.LogFunctionIndex S) (C : Set (G.L S)), C ⊆ G.PS Z Ψ →
-  (∀ z ∈ C, ∃ a : Fin (S.card + 1) → G.LogFunctionIndex S, (∀ l, z ∈ G.PS Z (a l)) ∧ LinearIndependent ℚ fun l => G.lg (a l) z) →
-  ∃ Z' : G.Mod S, C ⊆ interior (G.PS Z' Ψ) ∧ G.PS Z Ψ ⊆ equivLocus Z' Z
 end PointwiseModelSystem
 end Desingularization.Patching

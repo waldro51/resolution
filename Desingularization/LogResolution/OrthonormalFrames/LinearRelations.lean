@@ -7,21 +7,6 @@ namespace Desingularization.LogResolution.DeckTransformations.SeparatingRelation
 section
 variable {K P Q : Type u} [Field K] [Field P] [Field Q]
 
-theorem sum_map_mul_eq_zero_of_span_relations (η : K → P) (i : P →+* Q) (ψ : K → Q) (K' B : Set P)
-    (hrel : ∀ (r' : ℕ) (g : Fin r' → K) (c : Fin r' → P), (∀ s, c s ∈ K') → ∑ s, c s * η (g s) = 0 →
-      ∃ (e : ℕ) (a : Fin e → P) (d : Fin e → Fin r' → P), (∀ l, a l ∈ K') ∧
-        (∀ l s, d l s ∈ B) ∧ (∀ l, ∑ s, d l s * η (g s) = 0) ∧ ∀ s, c s = ∑ l, a l * d l s)
-    (hB : ∀ (r' : ℕ) (g : Fin r' → K) (d : Fin r' → P), (∀ s, d s ∈ B) → ∑ s, d s * η (g s) = 0 →
-      ∑ s, i (d s) * ψ (g s) = 0)
-    (r' : ℕ) (g : Fin r' → K) (c : Fin r' → P) (hc : ∀ s, c s ∈ K') (h : ∑ s, c s * η (g s) = 0) :
-    ∑ s, i (c s) * ψ (g s) = 0 := by
-  obtain ⟨e, a, d, -, hd, hdr, hcs⟩ := hrel r' g c hc h
-  simp_rw [hcs, map_sum, map_mul, Finset.sum_mul]
-  rw [Finset.sum_comm]
-  refine Finset.sum_eq_zero fun l _ => ?_
-  simp_rw [mul_assoc, ← Finset.mul_sum]
-  rw [hB r' g (d l) (hd l) (hdr l), mul_zero]
-
 lemma sum_support_eq_sum_equivFin {r : ℕ} {M : Type*} [AddCommMonoid M] (G : MvPolynomial (Fin r) P)
     (F : (Fin r →₀ ℕ) → M) : ∑ d ∈ G.support, F d = ∑ k : Fin G.support.card, F (G.support.equivFin.symm k) := by
   rw [← Finset.sum_coe_sort]

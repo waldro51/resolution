@@ -100,8 +100,6 @@ lemma eq_apply_coordinate_of_pBasisDist_minimal [Nonempty (Fin j)] {Q : Type u} 
   have h4 : pBasisDist B (σ.comp BL) < ‖π‖ := pBasisDist_lt fun m => hbd m
   linarith
 
-lemma norm_subfield_coe {Q : Type u} [NormedField Q] (L : Subfield Q) (x : L) : ‖x‖ = ‖(x : Q)‖ := rfl
-
 lemma isOrthonormalPBasis_congr_subfield {Q : Type u} [NormedField Q] {L1 L2 : Subfield Q} (h : L1 = L2) {u : Fin j → Q}
     (hu1 : ∀ m, u m ∈ L1) (hu2 : ∀ m, u m ∈ L2)
     (h1 : IsOrthonormalPBasis p fun m => (⟨u m, hu1 m⟩ : L1)) : IsOrthonormalPBasis p fun m => (⟨u m, hu2 m⟩ : L2) := by

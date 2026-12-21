@@ -453,10 +453,6 @@ def ThickUniformizationChain.AdjoinFollowedByMatchingStep (ch : ThickUniformizat
     ((ch.rc ⟨i.val + 1, h⟩).kind = 1 ∨ (ch.rc ⟨i.val + 1, h⟩).kind = 2) ∧
     (ch.rc ⟨i.val + 1, h⟩).j = (ch.rc i).j ∧ (ch.rc ⟨i.val + 1, h⟩).a = (ch.rc i).a
 
-def ExistsChartedChainToZeroPotential : Prop :=
-  ForallStateContext.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ σ : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ,
-    ∃ ch : ThickUniformizationChain p w κ₀ K₀ (n + 1) r₀ d₀ ψ, ch.st 0 = σ ∧ (ch.st (Fin.last ch.len)).potential = 0
-
 def ChartedClosureStableUnderStepKind (rel : ∀ {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) {κ₀ : Subfield Ω} {K₀ : Set Ω}
     {n₀ r₀ d₀ : ℕ} {ψ : Ω} (σ σ' : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ), StepRecord p w σ.toUniformizationState → Prop) : Prop :=
   ForallStateContext.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σ σ' : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState),

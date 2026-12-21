@@ -173,38 +173,6 @@ theorem map_appLE_le_comap_ideal (I : Y.IdealSheafData) (f : X ⟶ Y)
     (I.ideal U).map (f.appLE (U : Y.Opens) (V : X.Opens) e).hom ≤ (I.comap f).ideal V :=
   ge_of_eq (comap_ideal_eq_map_appLE I f U V e)
 
-theorem comap_ideal_top_eq_map_appTop [IsAffine X] [IsAffine Y]
-    (I : Y.IdealSheafData) (f : X ⟶ Y) :
-    (I.comap f).ideal ⟨⊤, isAffineOpen_top X⟩ =
-      (I.ideal ⟨⊤, isAffineOpen_top Y⟩).map f.appTop.hom := by
-  have e0 : (⊤ : X.Opens) ≤ f ⁻¹ᵁ (⊤ : Y.Opens) := by simp
-  rw [comap_ideal_eq_map_appLE I f ⟨⊤, isAffineOpen_top Y⟩ ⟨⊤, isAffineOpen_top X⟩ e0]
-  exact congrArg
-    (fun φ => Ideal.map (CommRingCat.Hom.hom φ) (I.ideal ⟨⊤, isAffineOpen_top Y⟩))
-    (appLE_top_eq_appTop f e0)
-
-theorem comap_ofIdealTop [IsAffine X] [IsAffine Y] (J : Ideal Γ(Y, ⊤)) (f : X ⟶ Y) :
-    (ofIdealTop J).comap f = ofIdealTop (J.map f.appTop.hom) := by
-  have h : ((ofIdealTop J).comap f).ideal ⟨⊤, isAffineOpen_top X⟩
-      = (ofIdealTop (J.map f.appTop.hom)).ideal ⟨⊤, isAffineOpen_top X⟩ := by
-    rw [comap_ideal_top_eq_map_appTop, ofIdealTop_ideal_top, ofIdealTop_ideal_top]
-  exact (equivOfIsAffine (X := X)).injective h
-
-theorem appLE_mem_comap_ideal (I : Y.IdealSheafData) (f : X ⟶ Y)
-    (U : Y.affineOpens) (V : X.affineOpens)
-    (e : (V : X.Opens) ≤ f ⁻¹ᵁ (U : Y.Opens)) {x : Γ(Y, (U : Y.Opens))}
-    (hx : x ∈ I.ideal U) :
-    (f.appLE (U : Y.Opens) (V : X.Opens) e).hom x ∈ (I.comap f).ideal V :=
-  map_appLE_le_comap_ideal I f U V e (Ideal.mem_map_of_mem _ hx)
-
-theorem comap_ideal_eq_span_image (I : Y.IdealSheafData) (f : X ⟶ Y)
-    (U : Y.affineOpens) (V : X.affineOpens)
-    (e : (V : X.Opens) ≤ f ⁻¹ᵁ (U : Y.Opens)) (s : Set Γ(Y, (U : Y.Opens)))
-    (hs : I.ideal U = Ideal.span s) :
-    (I.comap f).ideal V
-      = Ideal.span ((f.appLE (U : Y.Opens) (V : X.Opens) e).hom '' s) := by
-  rw [comap_ideal_eq_map_appLE I f U V e, hs, Ideal.map_span]
-
 theorem comap_iSup {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Sort*} (I : ι → Y.IdealSheafData) :
     (⨆ i, I i).comap f = ⨆ i, (I i).comap f :=
   (map_gc f).l_iSup
@@ -245,11 +213,6 @@ theorem comap_ι_eq_top_iff_ideal_eq_top {Y : Scheme.{u}} (I : Y.IdealSheafData)
       rw [hmap, h, Ideal.map_top, htop]
     exact (equivOfIsAffine (X := V.toScheme)).injective h2
 
-theorem ofIdealTop_mul [IsAffine X] (I J : Ideal Γ(X, ⊤)) :
-    ofIdealTop (I * J) = ofIdealTop I * ofIdealTop J := by
-  ext U : 2
-  exact Ideal.map_mul _ _ _
-
 theorem comap_mul (I J : Y.IdealSheafData) (f : X ⟶ Y) :
     (I * J).comap f = I.comap f * J.comap f := by
   refine ext_of_iSup_eq_top
@@ -277,33 +240,6 @@ theorem comap_pow (I : Y.IdealSheafData) (f : X ⟶ Y) (n : ℕ) :
   | zero => simp
   | succ n ih => rw [pow_succ, pow_succ, comap_mul, ih]
 
-theorem mem_support_comap {f : X ⟶ Y} {I : Y.IdealSheafData} {x : X} :
-    x ∈ (I.comap f).support ↔ f.base x ∈ I.support := by
-  constructor
-  · intro hx
-    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap] at hx
-    exact hx
-  · intro hx
-    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
-    exact hx
-
-theorem ne_top_of_mem_support (J : Y.IdealSheafData) (x : ↥Y) (hx : x ∈ J.support) : J ≠ ⊤ := by
-  intro hc
-  have hb : J.support = ⊥ :=
-    (AlgebraicGeometry.Scheme.IdealSheafData.support_eq_bot_iff J).mpr hc
-  have hx2 : x ∈ (J.support : Set ↥Y) := hx
-  rw [hb] at hx2
-  simp at hx2
-
-theorem eq_top_iff_support_eq_empty {X : Scheme.{u}} (I : X.IdealSheafData) :
-    I = ⊤ ↔ (I.support : Set X) = ∅ := by
-  rw [← support_eq_bot_iff, SetLike.ext'_iff]
-  simp
-
-theorem support_nonempty_iff_ne_top {X : Scheme.{u}} (I : X.IdealSheafData) :
-    (I.support : Set X).Nonempty ↔ I ≠ ⊤ := by
-  rw [ne_eq, eq_top_iff_support_eq_empty, Set.nonempty_iff_ne_empty, ne_eq]
-
 theorem notMem_support_of_comap_ι_eq_top (I : Y.IdealSheafData) {U : Y.Opens}
     (h : I.comap U.ι = ⊤) {x : Y} (hxU : x ∈ U) : x ∉ I.support := by
   intro hx
@@ -313,41 +249,6 @@ theorem notMem_support_of_comap_ι_eq_top (I : Y.IdealSheafData) {U : Y.Opens}
   rw [h, AlgebraicGeometry.Scheme.IdealSheafData.support_top] at h1
   have h2 : (⟨x, hxU⟩ : ↥U) ∈ ((⊥ : TopologicalSpace.Closeds ↥U) : Set ↥U) := h1
   simp at h2
-
-private theorem mem_basicOpen_iff_notMem_primeIdealOf {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) (g : Γ(X, U)) :
-    x ∈ X.basicOpen g ↔ g ∉ (hU.primeIdealOf ⟨x, hx⟩).asIdeal := by
-  have h1 : hU.fromSpec.base (hU.primeIdealOf ⟨x, hx⟩) = x := hU.fromSpec_primeIdealOf ⟨x, hx⟩
-  have h2 : hU.fromSpec ⁻¹ᵁ (X.basicOpen g) = PrimeSpectrum.basicOpen g :=
-    hU.fromSpec_preimage_basicOpen g
-  constructor
-  · intro h
-    rw [← h1] at h
-    have h3 : hU.primeIdealOf ⟨x, hx⟩ ∈ hU.fromSpec ⁻¹ᵁ (X.basicOpen g) := h
-    rw [h2] at h3
-    exact (PrimeSpectrum.mem_basicOpen g _).mp h3
-  · intro h
-    have h3 : hU.primeIdealOf ⟨x, hx⟩ ∈ PrimeSpectrum.basicOpen g :=
-      (PrimeSpectrum.mem_basicOpen g _).mpr h
-    rw [← h2] at h3
-    have h4 : hU.fromSpec.base (hU.primeIdealOf ⟨x, hx⟩) ∈ X.basicOpen g := h3
-    rwa [h1] at h4
-
-theorem mem_support_iff_ideal_le_primeIdealOf {X : Scheme.{u}} (I : X.IdealSheafData)
-    {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) :
-    x ∈ I.support ↔ I.ideal ⟨U, hU⟩ ≤ (hU.primeIdealOf ⟨x, hx⟩).asIdeal := by
-  rw [Scheme.IdealSheafData.mem_support_iff_of_mem (I := I) (U := ⟨U, hU⟩) hx,
-    Scheme.mem_zeroLocus_iff]
-  constructor
-  · intro h
-    rw [SetLike.le_def]
-    intro f hf
-    have hb := h f hf
-    rw [mem_basicOpen_iff_notMem_primeIdealOf hU hx f] at hb
-    exact not_not.mp hb
-  · intro h f hf
-    rw [mem_basicOpen_iff_notMem_primeIdealOf hU hx f]
-    exact not_not.mpr (h hf)
 
 theorem comap_ι_comp_eq_of_comap_ι_eq (f : X ⟶ Y) (V : Y.Opens) (U : X.Opens)
     (hle : U ≤ f ⁻¹ᵁ V) (I J : Y.IdealSheafData)
@@ -361,24 +262,6 @@ theorem comap_ι_comp_eq_of_comap_ι_eq (f : X ⟶ Y) (V : Y.Opens) (U : X.Opens
     rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp,
       ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, CategoryTheory.Category.assoc, hfac]
   rw [← e I, ← e J, h]
-
-theorem comap_listProd {X Y : Scheme.{u}} (f : X ⟶ Y) (L : List Y.IdealSheafData) :
-    L.prod.comap f = (L.map (·.comap f)).prod := by
-  induction L with
-  | nil =>
-    simp only [List.map_nil, List.prod_nil]
-    exact comap_top f
-  | cons D E ih => simp only [List.map_cons, List.prod_cons, comap_mul, ih]
-
-theorem comap_finset_prod {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type*} (s : Finset ι)
-    (F : ι → Y.IdealSheafData) :
-    (∏ i ∈ s, F i).comap f = ∏ i ∈ s, (F i).comap f := by
-  classical
-  refine Finset.induction_on s ?_ ?_
-  · simp only [Finset.prod_empty]
-    exact comap_top f
-  · intro a t ha ih
-    simp only [Finset.prod_insert ha, comap_mul, ih]
 
 private theorem isReduced_of_ringEquiv {A B : Type u} [CommRing A] [CommRing B]
     (e : A ≃+* B) (h : _root_.IsReduced B) : _root_.IsReduced A := by
@@ -444,96 +327,8 @@ instance instNoetherianSpaceSubscheme {X : Scheme.{u}} (I : X.IdealSheafData)
     TopologicalSpace.NoetherianSpace ↥I.subscheme :=
   noetherianSpace_subscheme I
 
-theorem idealSheafData_prod_nil (X : Scheme.{u}) :
-    ([] : List X.IdealSheafData).prod = ⊤ := by
-  rw [List.prod_nil]
-  rfl
-
-theorem idealSheafData_prod_cons (X : Scheme.{u}) (D : X.IdealSheafData)
-    (E : List X.IdealSheafData) : (D :: E).prod = D * E.prod :=
-  List.prod_cons
-
-theorem comap_ker_comp_of_isOpenImmersion {A B C : Scheme.{u}} (j : A ⟶ B) (f : B ⟶ C)
-    [IsOpenImmersion f] [QuasiCompact j] [QuasiCompact (j ≫ f)] :
-    (j ≫ f).ker.comap f = j.ker := by
-  refine Scheme.IdealSheafData.ext ?_
-  funext V
-  have hU : IsAffineOpen (f ''ᵁ V.1) := V.2.image_of_isOpenImmersion f
-  have hpre : f ⁻¹ᵁ (f ''ᵁ V.1) = V.1 := f.preimage_image_eq V.1
-  have e : (V : B.Opens) ≤ f ⁻¹ᵁ (f ''ᵁ V.1) := hpre.ge
-  have hopeq : j ⁻¹ᵁ V.1 = (j ≫ f) ⁻¹ᵁ (f ''ᵁ V.1) := by
-    show j ⁻¹ᵁ V.1 = j ⁻¹ᵁ (f ⁻¹ᵁ (f ''ᵁ V.1))
-    rw [hpre]
-  have hop : j ⁻¹ᵁ V.1 ≤ (j ≫ f) ⁻¹ᵁ (f ''ᵁ V.1) := hopeq.le
-  have key : f.appLE (f ''ᵁ V.1) V.1 e ≫ j.app V.1
-      = (j ≫ f).app (f ''ᵁ V.1) ≫ A.presheaf.map (homOfLE hop).op := by
-    rw [Scheme.Hom.app_eq_appLE j]
-    exact Scheme.Hom.appLE_comp_appLE j f (f ''ᵁ V.1) V.1 (j ⁻¹ᵁ V.1) e le_rfl
-  have keyr : ∀ x, (CommRingCat.Hom.hom (j.app V.1))
-        ((CommRingCat.Hom.hom (f.appLE (f ''ᵁ V.1) V.1 e)) x)
-      = (CommRingCat.Hom.hom (A.presheaf.map (homOfLE hop).op))
-        ((CommRingCat.Hom.hom ((j ≫ f).app (f ''ᵁ V.1))) x) := by
-    intro x
-    have h' := congrArg (fun m => (CommRingCat.Hom.hom m) x) key
-    simpa only [CommRingCat.hom_comp, RingHom.comp_apply] using h'
-  have hρ : ∀ y, (CommRingCat.Hom.hom (A.presheaf.map (homOfLE hop).op)) y = 0 → y = 0 := by
-    intro y hy
-    have hcomp : A.presheaf.map (homOfLE hop).op ≫ A.presheaf.map (homOfLE hopeq.ge).op
-        = 𝟙 (A.presheaf.obj (Opposite.op ((j ≫ f) ⁻¹ᵁ (f ''ᵁ V.1)))) := by
-      rw [← CategoryTheory.Functor.map_comp, ← op_comp,
-        Subsingleton.elim (homOfLE hopeq.ge ≫ homOfLE hop) (𝟙 _), op_id,
-        CategoryTheory.Functor.map_id]
-    have h2 := congrArg (fun m => (CommRingCat.Hom.hom m) y) hcomp
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_id, RingHom.id_apply,
-      hy, map_zero] at h2
-    exact h2.symm
-  have hφ : Function.Surjective (CommRingCat.Hom.hom (f.appLE (f ''ᵁ V.1) V.1 e)) := by
-    have : IsIso (f.appLE (f ''ᵁ V.1) V.1 e) := by
-      rw [← Scheme.Hom.appIso_hom' f V.1]
-      infer_instance
-    intro y
-    refine ⟨(CommRingCat.Hom.hom (inv (f.appLE (f ''ᵁ V.1) V.1 e))) y, ?_⟩
-    have h3 := congrArg (fun m => (CommRingCat.Hom.hom m) y)
-      (IsIso.inv_hom_id (f.appLE (f ''ᵁ V.1) V.1 e))
-    simpa only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_id,
-      RingHom.id_apply] using h3
-  rw [Scheme.IdealSheafData.comap_ideal_eq_map_appLE _ f ⟨f ''ᵁ V.1, hU⟩ V e,
-    Scheme.Hom.ker_apply, Scheme.Hom.ker_apply]
-  dsimp only
-  refine le_antisymm ?_ ?_
-  · rw [Ideal.map_le_iff_le_comap]
-    intro x hx
-    rw [Ideal.mem_comap, RingHom.mem_ker, keyr x]
-    rw [RingHom.mem_ker] at hx
-    rw [hx, map_zero]
-  · intro y hy
-    obtain ⟨x, rfl⟩ := hφ y
-    apply Ideal.mem_map_of_mem
-    rw [RingHom.mem_ker] at hy ⊢
-    exact hρ _ ((keyr x).symm.trans hy)
-
 end Desingularization.Blowup
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
-
-theorem exists_iso_subscheme_comap_of_isIso {Y Y' : Scheme.{u}} (g : Y ⟶ Y') [IsIso g]
-    (I : Y'.IdealSheafData) :
-    ∃ m : (I.comap g).subscheme ⟶ I.subscheme,
-      IsIso m ∧ m ≫ I.subschemeι = (I.comap g).subschemeι ≫ g := by
-  have : QuasiCompact (I.comap g).subschemeι := inferInstance
-  have : QuasiCompact ((I.comap g).subschemeι ≫ g) := inferInstance
-  have hq := Desingularization.Blowup.comap_ker_comp_of_isOpenImmersion (I.comap g).subschemeι g
-  rw [Scheme.IdealSheafData.ker_subschemeι] at hq
-  have e1 : ∀ J : Y'.IdealSheafData, (J.comap g).comap (inv g) = J := by
-    intro J
-    rw [← Scheme.IdealSheafData.comap_comp, IsIso.inv_hom_id,
-      Scheme.IdealSheafData.comap_id]
-  have hkk : ((I.comap g).subschemeι ≫ g).ker = I.subschemeι.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι,
-      ← e1 (((I.comap g).subschemeι ≫ g).ker), hq, e1]
-  refine ⟨IsClosedImmersion.lift I.subschemeι ((I.comap g).subschemeι ≫ g)
-      (le_of_eq hkk.symm), ?_, IsClosedImmersion.lift_fac _ _ _⟩
-  exact IsClosedImmersion.isIso_of_ker_eq ((I.comap g).subschemeι ≫ g) I.subschemeι _
-    (IsClosedImmersion.lift_fac _ _ _) hkk
 
 end AlgebraicGeometry.Scheme.IdealSheafData

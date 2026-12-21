@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltPropositions
+import Mathlib.RingTheory.WittVector.Teichmuller
+import Mathlib.RingTheory.WittVector.Complete
+import Mathlib.RingTheory.MvPowerSeries.Substitution
+import Mathlib.RingTheory.Valuation.Basic
+import Mathlib.Data.NNReal.Basic
 import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.CotangentIndependenceCriteria
 import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.RegularQuotientOfLinearIndependent
 import Desingularization.RegularLocalRing.RegularLocalRingIsDomain

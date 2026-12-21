@@ -188,12 +188,6 @@ def equivFreeProd (K : AddSubgroup (ExponentLattice r c)) (hyK : ∀ j, adjusted
       rw [hc j j.2, extendByZero, dif_pos j.2]
   map_add' x y := Prod.ext (Subtype.ext (map_add _ _ _)) (funext fun _ => rfl)
 
-theorem equivFreeProd_fst (K : AddSubgroup (ExponentLattice r c)) (hyK : ∀ j, adjustedY wt g q hM j ∈ K) (x : K) :
-    ((equivFreeProd wt g q hM K hyK x).1 : ExponentLattice r c) = projFreePart wt g q hM x := rfl
-
-theorem equivFreeProd_snd (K : AddSubgroup (ExponentLattice r c)) (hyK : ∀ j, adjustedY wt g q hM j ∈ K) (x : K) (j : zeroDirections g) :
-    (equivFreeProd wt g q hM K hyK x).2 j = (x : ExponentLattice r c).2.1 j := rfl
-
 end Desingularization.LogResolution.Torification.TorificationLatticeSplitting
 
 end FreeProdEquiv

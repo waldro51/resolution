@@ -68,11 +68,6 @@ noncomputable def restrict (F : IntermediateField k Ω) : Valuation F ℝ≥0 :=
 def henselization (F : IntermediateField k Ω) : Set Ω :=
   {a | IsSeparable F a ∧ ∀ ε : ℝ≥0, 0 < ε → ∃ c ∈ F, w (a - c) < ε}
 
-def IsTerminalPresentation (L l : IntermediateField k Ω) (T : Ω) : Prop :=
-  Algebra.EssFiniteType k l ∧ Algebra.trdeg k l + 1 = Algebra.trdeg k L ∧
-    henselization w (l ⊔ k⟮T⟯) = henselization w L ∧
-    rationalRank (restrict w l) = rationalRank (restrict w L) ∧ residueTrdeg k (restrict w l) = residueTrdeg k (restrict w L)
-
 end
 
 end Desingularization

@@ -140,20 +140,4 @@ theorem norm_div_le_one_and_coeff_zero {x y : Desingularization.AbsorbingWords.R
   refine ⟨hq, ?_⟩
   rw [eq_div_iff hc, ← Desingularization.AbsorbingWords.GaussPointIsometries.coeff_zero_mul hq hy.le, div_mul_cancel₀ x hy0]
 
-theorem norm_ratFuncAlgHom_le_one_and_coeff_zero {ω : K} (hT : ∀ g : k[X], g ≠ 0 → v (aeval ω g) = 1) (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ)
-    (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ v) (c : RatFunc k) :
-    ‖Q (ratFuncAlgHom hT c)‖ ≤ 1 ∧
-      (Q (ratFuncAlgHom hT c)).coeff 0 = ((residueRatFuncAlgHom S h1 h2 hT (S.xi (Desingularization.AbsorbingWords.mkPointClassOver Q hQ)) c : S.L _) : κ) := by
-  have hω : v ω ≤ 1 := by have := hT X X_ne_zero; rw [aeval_X] at this; exact this.le
-  have hQω : ‖Q ω‖ ≤ 1 := by rw [hQ ω]; exact hω
-  have e : Q (ratFuncAlgHom hT c) = aeval (Q ω) c.num / aeval (Q ω) c.denom := by
-    conv_lhs => rw [← RatFunc.num_div_denom c]
-    unfold ratFuncAlgHom
-    rw [RatFunc.liftAlgHom_apply_div, map_div₀, ← aeval_algHom_apply, ← aeval_algHom_apply]
-  have hd : ‖aeval (Q ω) c.denom‖ = 1 := by
-    rw [aeval_algHom_apply, hQ]; exact hT _ (RatFunc.denom_ne_zero c)
-  have hdiv := norm_div_le_one_and_coeff_zero (norm_aeval_le_one_and_coeff_zero hQω c.num).1 hd
-  refine ⟨by rw [e]; exact hdiv.1, ?_⟩
-  rw [e, hdiv.2, (norm_aeval_le_one_and_coeff_zero hQω _).2, (norm_aeval_le_one_and_coeff_zero hQω _).2, residueRatFuncAlgHom_apply, h1, residueAt_mk hω Q hQ]
-
 end Desingularization.LogResolution.AdditiveWords.ResidueRationalFunction

@@ -12,8 +12,6 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
 
-theorem pushedPoint_apply (Y : PushedValuation X) (f : K) : pushedPoint Y f = Y.Q (IntermediateField.inclusion le_sup_left f) := rfl
-
 theorem norm_pushedPoint_eq_one (Y : PushedValuation X) (hF : PushedHasSmallerCorank Y) (f : K) (hf : (f : Ω) ∈ X.C₃.R) (h1 : ‖(f : Ω)‖ = 1) :
     ‖pushedPoint Y f‖ = 1 := by
   have h := (hF.1 (IntermediateField.inclusion le_sup_left f) hf).2.2

@@ -182,9 +182,6 @@ noncomputable def reductionActionAlgHom (hb : ∀ h, Desingularization.Nonarchim
     rw [e, reductionAction_reduction hb hAtt g.2.2 (C_mem_spanRange Ψ _) (coeffNormLeOne_C hc), spanAction_C hb g.2.2,
       reduction_C (by rw [norm_apply_of_trivialOnGraded g.2.1]; exact hc), reduction_C hc, residue_apply_of_trivialOnGraded g.2.1 hc]
 
-lemma reductionActionAlgHom_apply (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h)) (hAtt : SupNormAttained Ψ) (g : supNormPreservingSubgroup Ψ) (a : reducedSpanSubalgebra Ψ) :
-    ((reductionActionAlgHom hb hAtt g a : reducedSpanSubalgebra Ψ) : MvPowerSeries (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) = reductionAction Ψ g a := rfl
-
 noncomputable def reductionAutHom (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h)) (hAtt : SupNormAttained Ψ) :
     supNormPreservingSubgroup Ψ →* (reducedSpanSubalgebra Ψ ≃ₐ[Desingularization.NonarchimedeanAnalysis.NormResidueField P] reducedSpanSubalgebra Ψ) where
   toFun g := AlgEquiv.ofAlgHom (reductionActionAlgHom hb hAtt g) (reductionActionAlgHom hb hAtt g⁻¹)

@@ -166,10 +166,6 @@ abbrev bigExtensionOfIsometry {A B : Type u} [NormedField A] [Algebra k A] [Norm
     [Algebra k B] (hB : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k B) (f : A →ₐ[k] B) (hf : ∀ x, ‖f x‖ = ‖x‖) : BigIsometricExtension k A :=
   ⟨B, hB, f, hf⟩
 
-lemma bigExtensionOfIsometry_embedding {A B : Type u} [NormedField A] [Algebra k A] [NormedField B] [IsUltrametricDist B]
-    [Algebra k B] (hB : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k B) (f : A →ₐ[k] B) (hf : ∀ x, ‖f x‖ = ‖x‖) (x : A) :
-    (bigExtensionOfIsometry hB f hf).i x = f x := rfl
-
 end
 
 end Desingularization.LogResolution.DeckTransformations.MoveAlongIsometry
@@ -246,10 +242,6 @@ noncomputable def moveAlongIsometry {ι : K →ₐ[k] A} {M B₀ : IntermediateF
     have := H.inv (bigExtensionOfIsometry E'.big (E'.i.comp f) (fun x => by simp [E'.iso, hf])) g hg' r c hs
     simp only [hmap] at this
     exact this
-
-lemma moveAlongIsometry_expansion {ι : K →ₐ[k] A} {M B₀ : IntermediateField k K} {m : ℕ}
-    (H : PolydiscHull ι M B₀ m) (f : A →ₐ[k] B) (hf : ∀ x, ‖f x‖ = ‖x‖) (η : K →ₐ[k] B)
-    (hη : ∀ h, f (ι h) = η h) (h : M) : (moveAlongIsometry H f hf η hη).ex h = map (f : A →+* B) (H.ex h) := rfl
 
 end
 

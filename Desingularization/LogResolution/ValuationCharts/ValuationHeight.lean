@@ -45,13 +45,4 @@ theorem mem_maximalIdeal_iff_valuation_lt_one (R : Subalgebra k Ω) (h1 : ∀ f 
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_valuation_eq_one R h1 h2]
   exact ⟨fun h => lt_of_le_of_ne (h1 _ f.2) h, fun h => ne_of_lt h⟩
 
-theorem le_height_of_primeChain {R : Type*} [CommRing R] (N : ℕ) (I : Fin (N + 1) → Ideal R)
-    (hp : ∀ j, (I j).IsPrime) (hs : ∀ j : Fin N, I j.castSucc < I j.succ) (Q : Ideal R) [Q.IsPrime]
-    (hQ : I (Fin.last N) ≤ Q) : (N : ℕ∞) ≤ Q.height := by
-  let l : LTSeries (PrimeSpectrum R) :=
-    { length := N, toFun := fun j => ⟨I j, hp j⟩, step := fun j => hs j }
-  have := Order.length_le_height (p := l) (x := (⟨Q, inferInstance⟩ : PrimeSpectrum R)) hQ
-  rw [show Q.height = _ from PrimeSpectrum.height_eq_orderHeight ⟨Q, inferInstance⟩]
-  exact this
-
 end Desingularization.LogResolution.LocalUniformizationCharts.LocalRingOfValuation

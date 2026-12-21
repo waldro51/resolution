@@ -74,9 +74,6 @@ noncomputable def mapAlgHom (g : P ≃ₐ[k] P) (σ : Type) : MvPowerSeries σ P
   { MvPowerSeries.map (g : P →+* P) with
     commutes' := fun c => by simp [MvPowerSeries.algebraMap_apply] }
 
-lemma mapAlgHom_apply (g : P ≃ₐ[k] P) {σ : Type} (f : MvPowerSeries σ P) :
-    mapAlgHom g σ f = map (g : P →+* P) f := rfl
-
 noncomputable def mapIsometry (g : P ≃ₐ[k] P) (hg : ∀ x, ‖g x‖ = ‖x‖) (S : TangentModelData p η t j) :
     TangentModelData p ((g : P →ₐ[k] P).comp η) t j where
   M := S.M

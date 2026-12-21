@@ -195,25 +195,5 @@ end
 section
 variable {k : Type u} [Field k] {B : Type v} [CommRing B] [Algebra k B] {ι : Type} [DecidableEq ι]
 
-theorem exists_aeval_update_eq_add_pderiv_add_sq_mul (q : MvPolynomial ι k) (x : ι → B) (i0 : ι) (h : B) :
-    ∃ s : B, MvPolynomial.aeval (Function.update x i0 (x i0 + h)) q =
-      MvPolynomial.aeval x q + h * MvPolynomial.aeval x (MvPolynomial.pderiv i0 q) + h ^ 2 * s := by
-  induction q using MvPolynomial.induction_on with
-  | C a => exact ⟨0, by simp⟩
-  | add p q hp hq =>
-    obtain ⟨s1, h1⟩ := hp
-    obtain ⟨s2, h2⟩ := hq
-    exact ⟨s1 + s2, by rw [map_add, map_add, map_add, map_add, h1, h2]; ring⟩
-  | mul_X p j hp =>
-    obtain ⟨s, hs⟩ := hp
-    rw [map_mul, hs, MvPolynomial.pderiv_mul, map_add, map_mul, map_mul, map_mul]
-    simp only [MvPolynomial.aeval_X]
-    by_cases hj : j = i0
-    · subst hj
-      rw [Function.update_self, MvPolynomial.pderiv_X_self, map_one]
-      exact ⟨MvPolynomial.aeval x (MvPolynomial.pderiv j p) + s * x j + s * h, by ring⟩
-    · rw [Function.update_of_ne hj, MvPolynomial.pderiv_X_of_ne hj, map_zero]
-      exact ⟨s * x j, by ring⟩
-
 end
 end Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX

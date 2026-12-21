@@ -84,8 +84,6 @@ variable {P : Type u} [NormedField P] {n j : ℕ}
 
 abbrev baseEmbedding (hj : j ≤ n) : Fin j ↪ Fin n := Fin.castLEEmb hj
 
-lemma baseEmbedding_apply (hj : j ≤ n) (m : Fin j) : baseEmbedding hj m = Fin.castLE hj m := rfl
-
 lemma baseToAll_eq_rename (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : DeckTransformations.baseToAll hj f = rename (baseEmbedding hj) f := by
   rw [rename_eq_subst]; rfl
 

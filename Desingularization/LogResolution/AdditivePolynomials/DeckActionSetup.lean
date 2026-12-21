@@ -82,11 +82,6 @@ noncomputable def setupOfDeckAction (Y : DescentLevel p η t j hj .top) (U : Fra
 variable (Y : DescentLevel p η t j hj .top) (U : FramedSeriesSetting k p η j) (F : OrthonormalFlagFrame Y.T.toUltrametricSetting)
   (hUF : U.BuiltFrom Y.T.toUltrametricSetting F) (hKj : Y.Kj = Y.T.K') (D : DeckGroupAction U) (hcls : DeckGroupAction.BlockClassesAreDecks U Y.Hj D)
 
-lemma setupOfDeckAction_ambientRing : (setupOfDeckAction Y U F hUF hKj D hcls).AA = U.AA := rfl
-lemma setupOfDeckAction_autGroup : (setupOfDeckAction Y U F hUF hKj D hcls).Γ = D.Γ := rfl
-lemma setupOfDeckAction_expansion : (setupOfDeckAction Y U F hUF hKj D hcls).ex = Y.Hj.ex := rfl
-lemma setupOfDeckAction_baseField : (setupOfDeckAction Y U F hUF hKj D hcls).K' = U.K' := rfl
-
 end
 
 end Desingularization.LogResolution.AnalyticFrames.GenericExpansion

@@ -33,8 +33,6 @@ def algHomOfRingHom (P : L →+* Ω) : L →ₐ[k] Ω :=
       obtain rfl := (algebraMap k Ω).injective h2
       exact (bot_le : (⊥ : Subfield k) ≤ (P.comp (algebraMap k L)).eqLocusField (algebraMap k Ω)) h1 }
 
-theorem algHomOfRingHom_coe (P : L →ₐ[k] Ω) : algHomOfRingHom hk (P : L →+* Ω) = P := rfl
-
 abbrev algebraOfSubfieldLE (g : Subfield Ω) (L : IntermediateField k Ω) (h : ∀ c ∈ g, c ∈ L) : Algebra g L :=
   (Subfield.inclusion (show g ≤ L.toSubfield from h)).toAlgebra
 

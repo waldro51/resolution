@@ -22,9 +22,6 @@ def boundedSeqMap (f : L₁ →+* L₂) (hf : ∀ a, w₂ (f a) = w₁ a) : Desi
   map_zero' := Subtype.ext (funext fun k => by simp)
   map_add' a b := Subtype.ext (funext fun k => by simp)
 
-lemma boundedSeqMap_apply (f : L₁ →+* L₂) (hf : ∀ a, w₂ (f a) = w₁ a) (g : Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.boundedSequences w₁) (k : ℕ) :
-    ((boundedSeqMap f hf g : Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.boundedSequences w₂) : ℕ → L₂) k = f ((g : ℕ → L₁) k) := rfl
-
 lemma ultralimNorm_boundedSeqMap (f : L₁ →+* L₂) (hf : ∀ a, w₂ (f a) = w₁ a) (g : Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.boundedSequences w₁) :
     Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.ultralimNorm w₂ (boundedSeqMap f hf g) = Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.ultralimNorm w₁ g := by
   refine Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.ultralimNorm_eq_of_tendsto w₂ ?_
@@ -45,9 +42,6 @@ lemma norm_ultrapowerMap (f : L₁ →+* L₂) (hf : ∀ a, w₂ (f a) = w₁ a)
     ‖ultrapowerMap f hf x‖ = ‖x‖ := by
   obtain ⟨g, rfl⟩ := Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.ultrapowerClass_surjective w₁ x
   rw [ultrapowerMap_ultrapowerClass, Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.norm_ultrapowerClass, Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.norm_ultrapowerClass, ultralimNorm_boundedSeqMap]
-
-lemma ultrapowerMap_diagonalEmbedding (f : L₁ →+* L₂) (hf : ∀ a, w₂ (f a) = w₁ a) (a : L₁) :
-    ultrapowerMap f hf (Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.diagonalEmbedding w₁ a) = Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.diagonalEmbedding w₂ (f a) := rfl
 
 lemma ultrapowerMap_comp (f : L₁ →+* L₂) (hf : ∀ a, w₂ (f a) = w₁ a) (g : L₂ →+* L₃)
     (hg : ∀ a, w₃ (g a) = w₂ a) (x : Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.NormedUltrapower w₁) :

@@ -56,10 +56,6 @@ noncomputable def expansionAlgHom (hs : IsIntegralVanishingAtZero hv) (hc : Redu
   commutes' c := expansion_eq hs hc hex (by rw [MvPowerSeries.algebraMap_apply]; exact isRestricted_C _) (by
     rw [AlgHom.commutes, MvPowerSeries.algebraMap_apply, subst_C hs])
 
-lemma expansionAlgHom_apply (hs : IsIntegralVanishingAtZero hv) (hc : ReductionsAlgIndependent hv)
-    (hex : ∀ h, ∃ f : MvPowerSeries (Fin m) P, Desingularization.NonarchimedeanAnalysis.IsRestricted f ∧ subst hv f = Ψ h) (h : L) :
-    expansionAlgHom hs hc hex h = expansion hv Ψ h := rfl
-
 end
 
 end Desingularization.LogResolution.FiberSystems.ImageSubfieldExpansion

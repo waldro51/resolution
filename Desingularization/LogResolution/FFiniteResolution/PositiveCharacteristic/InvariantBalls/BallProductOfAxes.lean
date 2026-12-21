@@ -80,9 +80,6 @@ def unitSumFinEquiv (n : ℕ) : Unit ⊕ Fin n ≃ Fin (n + 1) where
     · simp only [h, dif_neg, not_false_eq_true, Sum.elim_inl]
       ext; simp; omega
 
-theorem unitSumFinEquiv_inl (n : ℕ) : unitSumFinEquiv n (Sum.inl ()) = Fin.last n := rfl
-theorem unitSumFinEquiv_inr (n : ℕ) (j : Fin n) : unitSumFinEquiv n (Sum.inr j) = Fin.castSucc j := rfl
-
 end
 end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.RegularChartLogCoord
 

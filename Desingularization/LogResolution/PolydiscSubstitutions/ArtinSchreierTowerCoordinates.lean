@@ -23,9 +23,6 @@ lemma pullbackHom_apply (g : P ≃+* P) {τ : Fin j → Desingularization.Nonarc
 noncomputable def substHom {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hW : IsAdmissible W) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.substAlgHom (exists_isAdmissibleSubst_of_isAdmissible hW).choose_spec.2.2 (exists_isAdmissibleSubst_of_isAdmissible hW).choose_spec.1 (exists_isAdmissibleSubst_of_isAdmissible hW).choose_spec.2.1).toRingHom
 
-lemma substHom_apply {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hW : IsAdmissible W) (f : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) :
-    substHom hW f = Desingularization.NonarchimedeanAnalysis.Polydisc.comp W f := rfl
-
 open Classical in
 noncomputable def substImage (W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Subring (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
   if hW : IsAdmissible W then (substHom hW).range else ⊥

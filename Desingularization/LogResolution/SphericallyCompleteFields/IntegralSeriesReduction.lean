@@ -150,26 +150,6 @@ lemma isField_constantsSubring : IsField (constantsSubring σ R) where
     simp only [Subring.coe_mul, Subring.coe_one]
     rw [← hr, ← map_mul, mul_inv_cancel₀ hr0, map_one]
 
-lemma mem_constantsSubring_of_isIntegral [IsAlgClosed R] (d : MvPowerSeries σ R) (hd : IsIntegral (constantsSubring σ R) d) :
-    d ∈ constantsSubring σ R := by
-  have : IsDomain (MvPowerSeries σ R) := NoZeroDivisors.to_isDomain _
-  obtain ⟨q, hqm, hq⟩ := hd
-  let φ : constantsSubring σ R →+* R := (constantCoeff (σ := σ) (R := R)).comp (constantsSubring σ R).subtype
-  have hφ : ∀ x : constantsSubring σ R, C (φ x) = (x : MvPowerSeries σ R) := by
-    rintro ⟨_, r, rfl⟩; simp [φ]
-  have hint : IsIntegral R d := by
-    refine ⟨q.map φ, hqm.map φ, ?_⟩
-    rw [Polynomial.eval₂_map]
-    convert hq using 2
-    refine RingHom.ext fun x => ?_
-    simp only [RingHom.coe_comp, Function.comp_apply, MvPowerSeries.algebraMap_apply,
-      Algebra.algebraMap_self, RingHom.id_apply]
-    exact hφ x
-  have hdeg := IsAlgClosed.degree_eq_one_of_irreducible R (minpoly.irreducible hint)
-  obtain ⟨r, hr⟩ := minpoly.mem_range_of_degree_eq_one R d hdeg
-  refine ⟨r, ?_⟩
-  rw [← hr, MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
-
 end
 
 end Desingularization.LogResolution.AdditivePolynomials.IntegralSeriesReduction

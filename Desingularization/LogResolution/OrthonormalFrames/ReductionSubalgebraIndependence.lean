@@ -167,17 +167,6 @@ lemma exists_mem_coeffField_norm_eq : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ T.K', �
   obtain ⟨x, hx, hxr⟩ := T.P₀_onto r hr
   exact ⟨x, T.le₁ hx, hxr⟩
 
-lemma algebraicIndependent_of_isGaussVariables {r : ℕ} {z : Fin r → P} (hG : IsGaussVariables T.K' z) : AlgebraicIndependent T.K' z := by
-  rw [algebraicIndependent_iff]
-  intro Q hQ
-  ext I
-  have h := hG.2 (MvPolynomial.map T.K'.subtype Q) (fun J => by
-    rw [MvPolynomial.coeff_map]; exact (Q.coeff J).2) I
-  have h2 : MvPolynomial.eval₂ T.K'.subtype z Q = 0 := hQ
-  rw [MvPolynomial.eval_map, h2, norm_zero, MvPolynomial.coeff_map] at h
-  have : ((Q.coeff I : T.K') : P) = 0 := norm_le_zero_iff.1 h
-  rw [MvPolynomial.coeff_zero]; exact_mod_cast this
-
 lemma eval_mem_generatedSubring {T : UltrametricSetting p η n n' j} {r : ℕ} (W : MvPolynomial (Fin r) P) (hW : ∀ I, W.coeff I ∈ T.K')
     (xs : Fin r → P) (hxs : ∀ a, xs a ∈ generatedSubring T) : MvPolynomial.eval xs W ∈ generatedSubring T := by
   rw [MvPolynomial.eval_eq']

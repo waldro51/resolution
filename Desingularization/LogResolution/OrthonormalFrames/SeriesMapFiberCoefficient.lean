@@ -38,8 +38,6 @@ noncomputable def evalFlagTaylorAt : L.KKj →+* E'.Q where
   map_add' x y := by
     simp only [map_add]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add (norm_basePoint_lt_one ha) (hasBoundedCoeffs_map_flagTaylor Y E' x) (hasBoundedCoeffs_map_flagTaylor Y E' y)
 
-lemma taylorPoint_eq_evalFlagTaylorAt (f : L.O) : Y.taylorPoint E' a f = evalFlagTaylorAt Y E' ha ⟨L.ξ f, L.O_le f⟩ := rfl
-
 lemma norm_evalFlagTaylorAt (x : L.KKj) : ‖evalFlagTaylorAt Y E' ha x‖ = ‖(x : E.Q)‖ := by
   by_cases hx : x = 0
   · subst hx; simp

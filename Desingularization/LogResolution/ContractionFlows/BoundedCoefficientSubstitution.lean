@@ -119,16 +119,6 @@ end
 
 section
 
-lemma isSeparable_apply_of_algebraMap_comp {E L F K : Type*} [Field E] [Field L] [Field F] [Field K] [Algebra E L]
-    [Algebra F K] (θ : E →+* F) (ψ : L →+* K)
-    (hc : ∀ z, algebraMap F K (θ z) = ψ (algebraMap E L z)) {x : L} (h : IsSeparable E x) :
-    IsSeparable F (ψ x) := by
-  have hq : ((minpoly E x).map θ).Separable := Polynomial.Separable.map h
-  refine Polynomial.Separable.of_dvd hq (minpoly.dvd F (ψ x) ?_)
-  rw [Polynomial.aeval_def, Polynomial.eval₂_map]
-  have : (algebraMap F K).comp θ = ψ.comp (algebraMap E L) := RingHom.ext hc
-  rw [this, ← Polynomial.hom_eval₂, ← Polynomial.aeval_def, minpoly.aeval, map_zero]
-
 end
 
 end Desingularization.LogResolution.ArtinSchreierFlows.FiberSystem

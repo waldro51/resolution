@@ -51,10 +51,6 @@ def HenselianFunctionComp : Prop := ∀ (B : Type u) [CommRing B] (J : Ideal B) 
   (∀ π, IsAdmissible I π → IsAdmissible J (T π)) ∧
   ∀ (f : (B →+* F) → F) b a, IsHenselianFunctionWithResidue J f b → Ideal.Quotient.mk I a = τ b → IsHenselianFunctionWithResidue I (fun π => f (T π)) a
 
-def HenselianFunctionIdentityPrinciple : Prop := IsDomain A → IsIntegrallyClosed A → I.IsPrime →
-  ∀ (f : (A →+* F) → F), IsHenselianFunction I f → ∀ π₀, IsAdmissible I π₀ → Function.Injective π₀ → f π₀ = 0 →
-  ∀ π, IsAdmissible I π → f π = 0
-
 def HenselianFunctionFiniteFree : Prop := ∀ (E : Type u) [CommRing E] [Algebra A E] [Module.Free A E] [Module.Finite A E]
   (g : (E →+* F) → F), IsHenselianFunction (I.map (algebraMap A E)) g →
   ∃ (N : ℕ) (c : Fin N → (A →+* F) → F), (∀ i, IsHenselianFunction I (c i)) ∧ ∀ π, IsAdmissible I π → ∀ z : F,

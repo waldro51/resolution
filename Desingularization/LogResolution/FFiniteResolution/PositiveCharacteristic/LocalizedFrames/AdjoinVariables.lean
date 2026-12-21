@@ -31,8 +31,6 @@ def toAdjoinVarsField (A : LocalizedFrame k) (S : Finset Variable) : A.K →ₐ[
 
 def adjoinVar (A : LocalizedFrame k) (S : Finset Variable) (a : ↥S) : adjoinVarsField A S := ⟨ambientVar A a.1, ambientVar_mem_adjoinVarsField A S a⟩
 
-theorem coe_toAdjoinVarsField (A : LocalizedFrame k) (S : Finset Variable) (x : A.K) : ((toAdjoinVarsField A S x : adjoinVarsField A S) : ambientField A) = algebraMap A.K (ambientField A) x := rfl
-
 theorem adjoin_range_union_eq_top (A : LocalizedFrame k) (S : Finset Variable) :
     IntermediateField.adjoin k (Set.range (toAdjoinVarsField A S) ∪ Set.range (adjoinVar A S)) = ⊤ := by
   have hm := IntermediateField.adjoin_map (F := k) (S := Set.range (toAdjoinVarsField A S) ∪ Set.range (adjoinVar A S)) (adjoinVarsField A S).val

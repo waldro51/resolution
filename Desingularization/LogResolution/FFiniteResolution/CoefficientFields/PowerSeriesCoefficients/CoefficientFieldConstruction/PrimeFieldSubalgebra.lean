@@ -46,10 +46,6 @@ def subalgebraOfSubring (A : Subring K) : Subalgebra (PrimeField.{u} p) K :=
 
 variable (v : Valuation K ℝ≥0) (θ : K →+* PowerSeries K) (ρ : ℝ≥0)
 
-theorem familyCoeff_primeFieldAlgHom (m : ℕ) (g : K) : Desingularization.LogResolution.AlgClosedValuedFields.familyCoeff (primeFieldAlgHom p θ) m g = powerSeriesCoeff θ m g := rfl
-
-theorem gaussNorm_primeFieldAlgHom (r : ℝ≥0) (g : K) : Desingularization.LogResolution.AlgClosedValuedFields.gaussNorm v (primeFieldAlgHom p θ) r g = gaussNorm v θ r g := rfl
-
 theorem taylorCoeffBound_primeFieldAlgHom_subalgebraOfSubring {A : Subring K} {c : ℝ≥0} (h : IsAlmostIterativeAtRadius v θ ρ A c) :
     Desingularization.LogResolution.AlgClosedValuedFields.AlmostIterativeTaylorExpansion v (primeFieldAlgHom p θ) ρ (subalgebraOfSubring p A) c :=
   ⟨h.pos, h.lt, h.const, h.irr, h.conv, h.stab, h.unit, h.characterDegree, h.nontriv⟩

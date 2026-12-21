@@ -22,9 +22,6 @@ def saturatedAdjoinSubmonoid (Q : AddSubmonoid (Fin r → ℤ)) (Γ : Set (Fin r
     rintro a b ⟨n, hn, ha⟩ ⟨m, hm, hb⟩
     exact ⟨n * m, Nat.mul_pos hn hm, mul_nsmul_add_mem ha hb⟩
 
-theorem coe_saturatedAdjoinSubmonoid (Q : AddSubmonoid (Fin r → ℤ)) (Γ : Set (Fin r → ℤ)) (j : Fin r → ℤ) :
-    (saturatedAdjoinSubmonoid Q Γ j : Set (Fin r → ℤ)) = saturationAdjoin Q Γ j := rfl
-
 theorem le_saturatedAdjoinSubmonoid (Q : AddSubmonoid (Fin r → ℤ)) (Γ : Set (Fin r → ℤ)) (j : Fin r → ℤ) :
     Q ≤ saturatedAdjoinSubmonoid Q Γ j := fun a ha =>
   ⟨1, one_pos, by simpa using AddSubmonoid.subset_closure (Set.mem_union_left _ ha)⟩

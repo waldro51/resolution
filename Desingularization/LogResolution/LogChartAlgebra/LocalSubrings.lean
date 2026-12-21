@@ -25,13 +25,6 @@ theorem IsUnitIn.inv {R : Subalgebra k K} {x : K} (h : Desingularization.LogRegu
 @[simp] theorem isUnitIn_one (R : Subalgebra k K) : Desingularization.LogRegularModels.IsUnitIn R 1 :=
   ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
 theorem isUnitIn_top_of_ne_zero {x : K} (h : x ≠ 0) : Desingularization.LogRegularModels.IsUnitIn (⊤ : Subalgebra k K) x := ⟨trivial, h, trivial⟩
-theorem IsUnitIn.of_mul_left {R : Subalgebra k K} {x y : K} (hxy : Desingularization.LogRegularModels.IsUnitIn R (x * y)) (hx : x ∈ R) (hy : y ∈ R) :
-    Desingularization.LogRegularModels.IsUnitIn R x := by
-  have hy0 : y ≠ 0 := right_ne_zero_of_mul hxy.2.1
-  have : x⁻¹ = y * (x * y)⁻¹ := by
-    field_simp [right_ne_zero_of_mul hxy.2.1, left_ne_zero_of_mul hxy.2.1]
-  exact ⟨hx, left_ne_zero_of_mul hxy.2.1, by rw [this]; exact mul_mem hy hxy.2.2⟩
-
 theorem dominates_refl (R : Subalgebra k K) : Desingularization.LogRegularModels.Dominates R R := ⟨le_rfl, fun _ h => h⟩
 theorem dominates_trans {R R' R'' : Subalgebra k K} (h1 : Desingularization.LogRegularModels.Dominates R'' R') (h2 : Desingularization.LogRegularModels.Dominates R' R) :
     Desingularization.LogRegularModels.Dominates R'' R := ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩

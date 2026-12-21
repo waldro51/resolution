@@ -12,8 +12,6 @@ variable {A : Type*} [CommRing A] {σ σ' : Type}
 noncomputable abbrev sumExponentEquiv (σ σ' : Type) : ((σ ⊕ σ') →₀ ℕ) ≃+ (σ →₀ ℕ) × (σ' →₀ ℕ) :=
   Finsupp.sumFinsuppAddEquivProdFinsupp
 
-theorem sumFinsuppEquivProdFinsupp_eq_sumExponentEquiv (d : (σ ⊕ σ') →₀ ℕ) : Finsupp.sumFinsuppEquivProdFinsupp d = sumExponentEquiv σ σ' d := rfl
-
 theorem eq_zero_iff_sumExponentEquiv_eq_zero (d : (σ ⊕ σ') →₀ ℕ) : d = 0 ↔ (sumExponentEquiv σ σ' d).1 = 0 ∧ (sumExponentEquiv σ σ' d).2 = 0 := by
   constructor
   · rintro rfl
@@ -135,12 +133,6 @@ end
 
 section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {σ σ' : Type}
-
-noncomputable def inlAlgHom (k : Type u) [Field k] [Algebra k K] (σ σ' : Type) : MvPowerSeries σ K →ₐ[(⊥ : Subfield k)] MvPowerSeries (σ ⊕ σ') K :=
-  { (flattenSumRingHom σ σ' K).comp (C : MvPowerSeries σ K →+* MvPowerSeries σ' (MvPowerSeries σ K)) with
-    commutes' := Desingularization.LogResolution.FFiniteRings.PDegree.map_algebraMap_bot ((flattenSumRingHom σ σ' K).comp (C : MvPowerSeries σ K →+* MvPowerSeries σ' (MvPowerSeries σ K))) }
-
-theorem inlAlgHom_apply (F : MvPowerSeries σ K) : inlAlgHom k σ σ' F = flattenSum (C F) := rfl
 
 end
 

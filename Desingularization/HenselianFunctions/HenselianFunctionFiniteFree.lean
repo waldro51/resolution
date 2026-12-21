@@ -86,6 +86,4 @@ theorem henselianFunctionFiniteFree (I : Ideal A) : HenselianFunctionFiniteFree 
 
 end IsHenselianFunction
 
-theorem isTrueForAlgClosedUltrametric_henselianFunctionFiniteFree : IsTrueForAlgClosedUltrametric.{u} HenselianFunctionFiniteFree := fun _ _ _ _ _ _ _ I => IsHenselianFunction.henselianFunctionFiniteFree I
-
 end Desingularization.HenselianFunctions

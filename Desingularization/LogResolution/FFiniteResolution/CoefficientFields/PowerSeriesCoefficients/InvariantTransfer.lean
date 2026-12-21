@@ -10,31 +10,6 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable (p : ℕ) [Fact p.Prime]
 
-def PBasisTransferOfInvariant : Prop :=
-  ∀ (Ω : Type u) [Field Ω] [CharP Ω p] [IsAlgClosed Ω] (w : Valuation Ω ℝ≥0), ThickLocalUniformization.IsCompleteValuation w →
-    ∀ {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r₀ d₀ : ℕ} {ψ : Ω} (σ σ' : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ)
-      (Sp : CoordinateChart p w σ.κ σ.l) (c b a : Ω) (j : ℕ) (wc : Sp.ambientSubring) (wlog : Bool) (DD : ℕ → Ω → Ω)
-      (sig : Sp.ambientSubring →+* Ω) (δ₀ h : Ω) {N : ℕ} (τ : Fin N → Ω),
-      (Sp.ambientSubring : Set Ω) ⊆ adicCompletion w σ'.centerSubring → RefinesMonomially p w σ.ch Sp → a ∈ σ.l → 1 ≤ j →
-      c ∈ σ.l → b ∈ σ.l → b ≠ 0 → (c = 0 ∨ IsMonomialInChart p w Sp c) → IsMonomialInChart p w Sp b →
-      IsHasseDerivationAlong p w Sp (wc : Ω) wlog DD →
-      (a - c ^ p ^ j) / b ^ p ^ j ∈ Sp.ambientSubring → h = DD 1 ((a - c ^ p ^ j) / b ^ p ^ j) → h ≠ 0 →
-      (∀ g : Sp.ambientSubring, ValuationHasSum w (fun i => DD i g * δ₀ ^ i) (sig g)) →
-      ValuationHasSum w (fun i => DD i ((a - c ^ p ^ j) / b ^ p ^ j) * δ₀ ^ i) (((σ.U - c) / b) ^ p ^ j) →
-      w δ₀ < w h →
-      (∀ x : Ω, x ∈ σ'.κ ↔ ∃ g : Sp.ambientSubring, (g : Ω) ∈ σ.κ ∧ sig g = x) →
-      (σ'.l : Set Ω) = (IntermediateField.adjoin σ'.κ (Set.range sig ∪ {(σ.U - c) / b}) : Set Ω) →
-      (wlog = false → σ'.U = wc - sig wc) → (wlog = true → σ'.U = wc / sig wc - 1) →
-      Set.range sig ⊆ (σ'.ch.ambientSubring : Set Ω) → (σ.U - c) / b ∈ σ'.ch.ambientSubring →
-      BaseLeMonomialFractionRing p w ({x | ∃ g : Sp.ambientSubring, (g : Ω) ∈ ((Sp.B.map σ.l.val : Subalgebra σ.κ Ω) : Set Ω) ∧
-        sig g = x} ∪ {(σ.U - c) / b}) σ'.ch →
-      (∀ g : Sp.ambientSubring, ((∃ i, (g : Ω) = Sp.boundary p w i) ∨ ∃ i, (g : Ω) = ((Sp.y i : Sp.S) : Ω)) →
-        IsMonomialInChart p w σ'.ch (sig g)) →
-      (∃ hl : Sp.ambientSubring, (hl : Ω) = h ∧ IsMonomialInChart p w σ'.ch (sig hl)) →
-      adicCompletion w σ.centerSubring ⊆ adicCompletion w σ'.centerSubring →
-      IsPBasisAfterInvertingBoundary p w (refinedCenterRing p σ.toUniformizationState Sp) (Sp.boundary p w) τ → (∀ i, τ i ∈ adicCompletion w σ.centerSubring) →
-      HasJacobianPBasisCoordinates (p := p) (w := w) σ'.centerSubring (σ'.ch.boundary p w) τ
-
 def PBasisTransferOfInvariantPowerForm : Prop :=
   ∀ (Ω : Type u) [Field Ω] [CharP Ω p] [IsAlgClosed Ω] (w : Valuation Ω ℝ≥0), ThickLocalUniformization.IsCompleteValuation w →
     ∀ {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r₀ d₀ : ℕ} {ψ : Ω} (σ σ' : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ)

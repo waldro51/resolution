@@ -315,8 +315,6 @@ lemma ambientFlowHom_map_eq_C (hT : Z.IsCompatibleSetting T) (g : K) :
 def coeffFieldAdjoinClosure (T : UltrametricSetting p (Z.E.i.comp η) n 1 (j + 1)) : Subring Z.E.Q :=
   (Subring.closure ((T.K' : Set Z.E.Q) ∪ Set.range (Z.E.i.comp η))).topologicalClosure
 
-lemma coe_coeffFieldAdjoinClosure : (coeffFieldAdjoinClosure T : Set Z.E.Q) = T.adjoinRangeClosure := rfl
-
 lemma mem_coeffFieldAdjoinClosure_of_mem_coeffField (y : Z.E.Q) (hy : y ∈ T.K') : y ∈ coeffFieldAdjoinClosure T :=
   Subring.le_topologicalClosure _ (Subring.subset_closure (Or.inl hy))
 

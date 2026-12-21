@@ -178,10 +178,6 @@ def closureSubalgebra (k₀ : Subfield Ω) (A : Subring Ω) (hA : ∀ a ∈ A, w
     (hk : ∀ a : k₀, (a : Ω) ∈ valuationClosure w (A : Set Ω)) : Subalgebra k₀ Ω :=
   { closureSubring A hA with algebraMap_mem' := fun a => hk a }
 
-theorem coe_closureSubalgebra (k₀ : Subfield Ω) (A : Subring Ω) (hA : ∀ a ∈ A, w a ≤ 1)
-    (hk : ∀ a : k₀, (a : Ω) ∈ valuationClosure w (A : Set Ω)) : ((closureSubalgebra k₀ A hA hk : Subalgebra k₀ Ω) : Set Ω) = valuationClosure w (A : Set Ω) :=
-  rfl
-
 end
 
 section

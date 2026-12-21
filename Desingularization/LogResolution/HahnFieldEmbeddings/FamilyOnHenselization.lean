@@ -43,14 +43,6 @@ noncomputable def restrictAlgEquiv (E : IntermediateField k (Desingularization.A
   map_add' x y := Subtype.ext (map_add Φ.g (x : Desingularization.AbsorbingWords.RealHahnSeries κ) (y : Desingularization.AbsorbingWords.RealHahnSeries κ))
   commutes' c := Subtype.ext (Φ.g.commutes c)
 
-theorem restrictAlgEquiv_apply (E : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ))
-    (hE : (E : Set (Desingularization.AbsorbingWords.RealHahnSeries κ)) = Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) (adjoinTuple K a)) (Φ : AutomorphismFamily κg K a) (x : E) :
-    ((restrictAlgEquiv E hE Φ x : E) : Desingularization.AbsorbingWords.RealHahnSeries κ) = Φ.g x := rfl
-
-theorem restrictAlgEquiv_symm_apply (E : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ))
-    (hE : (E : Set (Desingularization.AbsorbingWords.RealHahnSeries κ)) = Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) (adjoinTuple K a)) (Φ : AutomorphismFamily κg K a) (x : E) :
-    (((restrictAlgEquiv E hE Φ).symm x : E) : Desingularization.AbsorbingWords.RealHahnSeries κ) = Φ.g.symm x := rfl
-
 theorem mem_adjoin_of_mem_adjoinTuple {E : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)} (hKE : adjoinTuple K a ≤ E) (z : E)
     (hz : (z : Desingularization.AbsorbingWords.RealHahnSeries κ) ∈ adjoinTuple K a) :
     z ∈ IntermediateField.adjoin k (range (IntermediateField.inclusion (le_of_adjoinTuple_le hKE)) ∪

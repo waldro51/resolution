@@ -38,13 +38,6 @@ def IsGenericTranslate (τ : K → MvPowerSeries σ K) (z ξ : Subalgebra k K) :
   ξ ∈ spec z ∧ ∀ f ∈ z, IsUnitIn ξ f ↔ ∃ d, IsUnitIn z (coeff d (τ f))
 noncomputable def coeffLinearExtension (τ : K → MvPowerSeries σ K) (F : MvPowerSeries σ K) : MvPowerSeries σ K :=
   fun d => by classical exact ∑ e ∈ Finset.HasAntidiagonal.antidiagonal d, coeff e.1 (τ (coeff e.2 F))
-def IsStructureMapThrough (τ : K → MvPowerSeries σ K) (A : Subalgebra k K) (B : Subalgebra k (MvPowerSeries σ K))
-    (t : MvPolynomial σ A →+* B) : Prop :=
-  (∀ b ∈ B, HasCoeffsIn A b) ∧ (∀ i, (t (MvPolynomial.X i) : MvPowerSeries σ K) = X i) ∧
-  ∀ a : A, (t (MvPolynomial.C a) : MvPowerSeries σ K) = τ a
-def IsLocallyFractionOffUnitSeries (T : K) (A : Subalgebra k K) (B : Subalgebra k (MvPowerSeries σ K)) (t : MvPolynomial σ A →+* B) : Prop :=
-  ∃ h : B, constantCoeff (h : MvPowerSeries σ K) = 1 ∧ ∀ q : Ideal B, q.IsPrime → h ∉ q →
-    (∀ b : B, (b : MvPowerSeries σ K) = C T → b ∈ q) → ∀ b : B, ∃ n d, t d ∉ q ∧ t d * b - t n ∈ q
 end
 variable (k : Type u) [Field k]
 

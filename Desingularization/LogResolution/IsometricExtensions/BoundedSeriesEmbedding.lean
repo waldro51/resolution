@@ -120,10 +120,6 @@ noncomputable def substRingHom {W : Fin j → Desingularization.NonarchimedeanAn
     show subst W (((f + g : G.O)) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst W (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) + subst W (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     rw [AddMemClass.coe_add, ← coe_substAlgHom (hasSubst_of_constantCoeff_zero h0), map_add])
 
-lemma coe_substRingHom {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h0 : ∀ m, constantCoeff (W m) = 0)
-    (hb : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst W g)) (f : G.O) :
-    ((substRingHom (G := G) h0 hb f : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst W (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := rfl
-
 theorem exists_ringHom_norm_eq_of_subst {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h0 : ∀ m, constantCoeff (W m) = 0)
     (hb : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst W g) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (subst W g) = Desingularization.NonarchimedeanAnalysis.supNorm g) :
     ∃ σ : G.E →+* G.E, (∀ x, ‖σ x‖ = ‖x‖) ∧

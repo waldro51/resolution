@@ -10,28 +10,6 @@ namespace PushedRefinement
 section
 variable (k κ : Type u) [Field k] [Field κ] [Algebra k κ]
 
-def ExistsTowerAndPushedValuation : Prop := ∀ κg : Subfield (Desingularization.AbsorbingWords.RealHahnSeries κ), ∀ [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed κ] (p : ℕ) [Fact p.Prime] [CharP k p] [CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ)]
-  [IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ)], IsLargeHahnField k (Desingularization.AbsorbingWords.RealHahnSeries κ) →
-  ∀ {K₀ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)} {j : ℕ} {T : Fin j → Desingularization.AbsorbingWords.RealHahnSeries κ} {N : ℕ} {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} {n : ℕ}
-    (St : FlowConfiguration κg K₀ j T N a n) (t₀ : Fin n) (j₀ : Fin N) (_ : AdditiveWords.EntireAdditiveFamilyData (St.family t₀) j₀),
-    StabilizingChartTheoremCorankSucc.IsInductionLevel κg K₀ T a → 0 < corank κg (adjoinTuple K₀ T) →
-  ∀ {M : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)} {g : ℝ≥0} {A : Subalgebra k (Desingularization.AbsorbingWords.RealHahnSeries κ)} {Ψ : Finset (Desingularization.AbsorbingWords.RealHahnSeries κ)},
-    StabilizingChartTheoremCorankSucc.IsInductionInput κg K₀ T a M g A Ψ →
-    ∃ (nA : ℕ) (lA : Fin nA → Fin St.m) (ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation _) (adjoinTuple K₀ T)) (Desingularization.AbsorbingWords.RealHahnSeries κ) 1)
-      (C₁ : ValuationChart (normValuation _) (adjoinTuple K₀ T)) (ρA : ℝ≥0),
-      Function.Injective lA ∧ (∀ l, ¬ (St.Ax l).IsTightAt (St.Ax l).radius ↔ ∃ i, lA i = l) ∧
-      (∀ i, IsLetterOfFamily (St.family (St.fam (lA i))) (St.par (lA i)) (ℓA i) ∧
-        ∀ P s, PreservesValuation (normValuation _) P → (∀ i, ‖s i‖ ≤ 1) → ∀ (f z : adjoinTuple K₀ T), (z : Desingularization.AbsorbingWords.RealHahnSeries κ) = T (St.var (lA i)) →
-          (f : Desingularization.AbsorbingWords.RealHahnSeries κ) ∈ (St.Ax (lA i)).Sg →
-          HasSum (fun e => P (PowerSeries.coeff e ((St.Ax (lA i)).τ f)) * (P z * s 0) ^ e) ((ℓA i).act P s f)) ∧
-      1 < ρA ∧ (∀ l, (St.Ax l).radius * ρA < 1) ∧ C₁.HasMonomialDenominators A ∧
-      (∀ l (B : Subalgebra k (Desingularization.AbsorbingWords.RealHahnSeries κ)), IsAffineModel κg (normValuation _) (adjoinTuple K₀ T) B → ((St.Ax l).Sg : Set _) = centerLocalization (normValuation _) B →
-        C₁.HasMonomialDenominators B) ∧
-      ∀ E : Finset (Desingularization.AbsorbingWords.RealHahnSeries κ), (∀ x ∈ E, x ∈ adjoinTuple K₀ T ∧ x ≠ 0) →
-      ∃ (X : ChartTower p (adjoinTuple K₀ T) a St.family ℓA) (Y : PushedValuationWithFamilies X), X.C₁ = C₁ ∧ X.ρA = ρA ∧
-        X.ρA * ‖((X.νA : adjoinTuple K₀ T) : Desingularization.AbsorbingWords.RealHahnSeries κ)‖₊ = 1 ∧ (∀ x ∈ E, X.C₂.IsAdaptedMonomial x) ∧
-        (∀ i, X.C₂.IsAdaptedMonomial (T (St.var (lA i)) / ((X.νA : adjoinTuple K₀ T) : Desingularization.AbsorbingWords.RealHahnSeries κ))) ∧
-        IsGaussTuple (normValuation _) (M ⊔ adjoinTuple (adjoinTuple K₀ T) a).val (Fin.append ![Y.u] (Fin.append Y.s' Y.c)) (Fin.append ![Y.ru] 1)
 end
 
 section

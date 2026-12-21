@@ -56,8 +56,6 @@ variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
 def evalSeq (R : Subring (ℕ → P)) (n : ℕ) : R →+* P := (Pi.evalRingHom (fun _ : ℕ => P) n).comp R.subtype
 
-lemma evalSeq_apply (n : ℕ) (x : R) : evalSeq R n x = (x : ℕ → P) n := rfl
-
 lemma evalTsum_map_eq_apply_of_tendsto (Ψ : R →+* Q) (U : Ultrafilter ℕ) (ι : P →+* Q)
     (hlim : ∀ x : R, Tendsto (fun n => ‖(x : ℕ → P) n‖) U (𝓝 ‖Ψ x‖))
     (hconst : ∀ (c : P) (h : (fun _ : ℕ => c) ∈ R), Ψ ⟨fun _ => c, h⟩ = ι c)

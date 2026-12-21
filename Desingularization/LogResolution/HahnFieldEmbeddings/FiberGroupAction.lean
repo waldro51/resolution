@@ -46,12 +46,6 @@ def ofFiberGroupOver {y₀ : Y} {L' : IntermediateField k κ} {hL : S.L (S.xi y�
 @[simp] theorem ofFiberGroupOver_toFiberGroupOver {y₀ : Y} {L' : IntermediateField k κ} (hL : S.L (S.xi y₀) ≤ L')
     (γ : S.finiteRankSupportSubgroup y₀) : ofFiberGroupOver (toFiberGroupOver hL γ) = γ := rfl
 
-theorem ofFiberGroupOver_mul {y₀ : Y} {L' : IntermediateField k κ} {hL : S.L (S.xi y₀) ≤ L'}
-    (a b : FiberGroupOver S y₀ L' hL) : ofFiberGroupOver (a * b) = ofFiberGroupOver a * ofFiberGroupOver b := rfl
-
-theorem ofFiberGroupOver_one {y₀ : Y} {L' : IntermediateField k κ} {hL : S.L (S.xi y₀) ≤ L'} :
-    ofFiberGroupOver (1 : FiberGroupOver S y₀ L' hL) = 1 := rfl
-
 theorem ofFiberGroupOver_injective {y₀ : Y} {L' : IntermediateField k κ} {hL : S.L (S.xi y₀) ≤ L'} :
     Function.Injective (ofFiberGroupOver (hL := hL)) := fun _ _ e => e
 

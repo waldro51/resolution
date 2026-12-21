@@ -50,8 +50,6 @@ theorem isAdmissible_pointAtParameter {w : Fin X.e → Ω} (hw : ∀ i, ‖w i�
     exact_mod_cast this
   · exact norm_mul_parameterDivUnit_le_one hw i X.ν_le.2.2
 
-theorem pointAtConstantParameter_eq_pointAtParameter (c : Fin X.e → k) : pointAtConstantParameter Y c = pointAtParameter Y (fun i => algebraMap k Ω (c i)) := rfl
-
 theorem norm_aeval_le_one (hB : IsLargeHahnField k Ω) {ω : Ω} (hω : ‖ω‖ ≤ 1) (g : Polynomial k) :
     ‖Polynomial.aeval ω g‖ ≤ 1 := by
   rw [Polynomial.aeval_eq_sum_range]

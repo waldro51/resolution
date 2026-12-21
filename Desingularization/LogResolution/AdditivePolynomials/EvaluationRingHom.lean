@@ -129,9 +129,6 @@ noncomputable def evalRingHom {R : Type*} [Ring R] (T : R →+* MvPowerSeries σ
   map_zero' := by rw [map_zero, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_zero]
   map_add' x y := by rw [map_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add hA (hT x) (hT y)]
 
-lemma evalRingHom_apply {R : Type*} [Ring R] (T : R →+* MvPowerSeries σ P) (hT : ∀ x, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (T x))
-    (A : σ → P) (hA : ∀ m, ‖A m‖ < 1) (x : R) : evalRingHom T hT A hA x = Desingularization.NonarchimedeanAnalysis.evalTsum A (T x) := rfl
-
 end
 
 end Desingularization.LogResolution.AnalyticFrames.FiberAtZero

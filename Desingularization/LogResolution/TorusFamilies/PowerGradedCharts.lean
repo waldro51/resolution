@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.LocalizedFrames.LogBlowupWallIdeals
-import Desingularization.LogResolution.TorusFamilies.PowerSeriesDeformations
 import Desingularization.LogResolution.LogChartAlgebra.LogCharts
 open scoped BigOperators
 namespace Desingularization.LogResolution.Torification

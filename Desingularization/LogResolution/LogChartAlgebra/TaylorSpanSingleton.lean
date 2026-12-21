@@ -135,38 +135,4 @@ theorem coeff_div_constantCoeff_mem_of_isValuationSubalgebra (hB : LocalizationA
 
 end ContentUnits
 
-theorem taylorSpanSingletonOfRadical (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.LogResolution.BirationalAlgebra.LocalizationAxioms k) (hN : NormalEqInfLocalizationHeightOne.{u}) :
-    TaylorSpanSingletonOfRadical k := by
-  intro K _ _ R hR σ _ τ g m hτ0 hτR hgR hg0 hgτ hmR hm0 hgm
-  obtain ⟨-, hRn, -, hRnoeth, -⟩ := hB.pt hR
-  have := hRnoeth
-  obtain ⟨n, hn⟩ := hgm.2
-  obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp hn
-  have hrm : (r : K) * m = g ^ n := by rw [← hr, Subalgebra.smul_def, smul_eq_mul]
-  have hr0 : (r : K) ≠ 0 := by
-    intro h0; rw [h0, zero_mul] at hrm; exact pow_ne_zero n hg0 hrm.symm
-  have hUR : CoeffsIn (R : Set K) (C g⁻¹ * τ g) := by
-    intro d; obtain ⟨s, hs⟩ := Submodule.mem_span_singleton.mp (hgτ d)
-    rw [coeff_C_mul, ← hs, Subalgebra.smul_def, smul_eq_mul, mul_comm (s : K) g, ← mul_assoc,
-      inv_mul_cancel₀ hg0, one_mul]
-    exact s.2
-  have hτg : τ g = C g * (C g⁻¹ * τ g) := by
-    rw [← mul_assoc, ← map_mul, mul_inv_cancel₀ hg0, map_one, one_mul]
-  have e1 : m * (r : K) = g ^ n := by rw [mul_comm]; exact hrm
-  have hab : τ m * τ (r : K) = C (m * (r : K)) * (C g⁻¹ * τ g) ^ n := by
-    rw [e1, ← map_mul τ, e1, map_pow]
-    conv_lhs => rw [hτg]
-    rw [mul_pow, ← map_pow]
-  have hx : ∀ d, coeff d (τ m) / m ∈ R := by
-    intro d
-    apply hRn
-    refine hB.normal_val.mpr fun O hO hRO => ?_
-    exact ContentUnits.coeff_div_constantCoeff_mem_of_isValuationSubalgebra hB hO hRO (hτR m hmR) (hτR _ r.2) (ContentUnits.coeffsIn_pow R hUR n) (hτ0 m) (hτ0 _)
-      hm0 hr0 hab d
-  intro d
-  show _ ∈ Submodule.span R {m}
-  refine Submodule.mem_span_singleton.mpr ⟨⟨_, hx d⟩, ?_⟩
-  rw [Subalgebra.smul_def, smul_eq_mul]
-  exact div_mul_cancel₀ _ hm0
-
 end Desingularization.LogResolution.BirationalAlgebra.LogCharts

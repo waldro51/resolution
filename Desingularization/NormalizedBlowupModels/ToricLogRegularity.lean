@@ -20,8 +20,6 @@ def IsNormalVariety (W : Model k K) : Prop :=
   (∃ s : Set (Subalgebra k K), s.Finite ∧ s.Nonempty ∧ (∀ A ∈ s, IsAffineChart A) ∧ W = ⋃ A ∈ s, spec A) ∧
   ∀ R ∈ W, ∀ R' ∈ W, ∀ O : Subalgebra k K, (∀ x : K, x ∈ O ∨ x⁻¹ ∈ O) →
     Dominates O R → Dominates O R' → R = R'
-def IsOpenSubspace (V W : Model k K) : Prop :=
-  V ⊆ W ∧ ∀ R ∈ V, ∃ A, IsAffineChart A ∧ R ∈ spec A ∧ spec A ⊆ V
 def IsCoherentIdeal (W : Model k K) (J : IdealSheaf k K) : Prop :=
   ∀ A, IsAffineChart A → spec A ⊆ W → ∃ S : Set K, S.Finite ∧ S ⊆ A ∧ (∃ f ∈ S, f ≠ 0) ∧
     ∀ R ∈ spec A, J R = spanIn R S
@@ -37,9 +35,6 @@ def normalizedBlowup (W : Model k K) (J : IdealSheaf k K) : Model k K :=
       R' ∈ spec A ∧ Dominates R' R}
 def pullback (W : Model k K) (J : IdealSheaf k K) : IdealSheaf k K :=
   fun R' => spanIn R' {f | ∃ R ∈ W, Dominates R' R ∧ f ∈ J R}
-def extendByClosure (V : Model k K) (J : IdealSheaf k K) : IdealSheaf k K :=
-  fun R => {f | f ∈ R ∧ ∀ R' ∈ V, R ≤ R' → f ∈ J R'}
-
 structure TorusGrading (k K : Type u) [Field k] [Field K] [Algebra k K] (j : ℕ) where
   pc : (Fin j → ℤ) → Submodule k K
   one : (1 : K) ∈ pc 0
@@ -54,8 +49,6 @@ def TorusGrading.IsCoveredByInvariantCharts {j} (G : TorusGrading k K j) (V : Mo
 def TorusGrading.IsInvariantIdeal {j} (G : TorusGrading k K j) (V : Model k K) (J : IdealSheaf k K) : Prop :=
   ∀ A, IsAffineChart A → G.IsInvariant A → spec A ⊆ V → ∃ S : Set K, S ⊆ A ∧ (∀ f ∈ S, ∃ l, f ∈ G.pc l) ∧
     ∀ R ∈ spec A, J R = spanIn R S
-noncomputable def TorusGrading.torusRank {j} (G : TorusGrading k K j) : ℕ :=
-  Module.finrank ℤ (Submodule.span ℤ {l | G.pc l ≠ ⊥})
 noncomputable def TorusGrading.effectiveDim {j} (G : TorusGrading k K j) : Cardinal.{u} :=
   Algebra.trdeg k (IntermediateField.adjoin k (G.pc 0 : Set K))
 
@@ -119,6 +112,4 @@ def TorusInvariantPair.link {j} (F : TorusInvariantPair k K j) : Set (SeminormPo
     TopologicalSpace.induced (idealNorm F.X J.1) inferInstance
 def TorusInvariantPair.IsAdmissibleIdeal {j} (F : TorusInvariantPair k K j) (W : Model k K) (J : IdealSheaf k K) : Prop :=
   IsCoherentIdeal W J ∧ F.G.IsInvariantIdeal W J ∧ IsCosupportedIn W J (pullback F.X F.π)
-def TorusInvariantPair.IsNormalizedBlowupModel {j} (F : TorusInvariantPair k K j) (W : Model k K) : Prop :=
-  ∃ J, F.IsAdmissibleIdeal F.X J ∧ W = normalizedBlowup F.X J
 end Desingularization.LogRegularModels

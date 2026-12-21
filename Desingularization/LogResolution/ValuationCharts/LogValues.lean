@@ -19,9 +19,6 @@ theorem logValue_mul {x y : Ω} (hx : x ≠ 0) (hy : y ≠ 0) : logValue w (x * 
 theorem logValue_zpow (x : Ω) (n : ℤ) : logValue w (x ^ n) = n * logValue w x := by
   unfold logValue; rw [map_zpow₀, NNReal.coe_zpow, Real.log_zpow]
 
-theorem logValue_inv (x : Ω) : logValue w x⁻¹ = - logValue w x := by
-  unfold logValue; rw [map_inv₀, NNReal.coe_inv, Real.log_inv]
-
 theorem logValue_eq_zero_iff {x : Ω} (hx : x ≠ 0) : logValue w x = 0 ↔ w x = 1 := by
   unfold logValue
   have hp : 0 < ((w x : ℝ≥0) : ℝ) := lt_of_le_of_ne (NNReal.coe_nonneg _) (valuation_coe_ne_zero hx).symm

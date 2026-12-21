@@ -1,6 +1,6 @@
 import Desingularization.LogResolution.StableChartRefinement.FlowExtension
 import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
-import Desingularization.LogResolution.ValuationCharts.RationalRankTrdeg
+import Desingularization.LogResolution.ValuationCharts.NewtonIteration
 import Desingularization.LogResolution.ThickLocalUniformization.SharpClosureSubfield
 open IntermediateField
 open scoped NNReal

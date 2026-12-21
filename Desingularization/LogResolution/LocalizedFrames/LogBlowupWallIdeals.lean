@@ -7,7 +7,6 @@ universe u
 variable {k : Type u} [Field k]
 section
 variable {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j)
-def IsCenterOnNormalizedBlowup (s : Desingularization.LogRegularModels.IdealSheaf k K) (w : Desingularization.LogRegularModels.SeminormPoint k K) (R : Subalgebra k K) : Prop := R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s ∧ w.HasCenter R
 end
 section
 variable {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K']

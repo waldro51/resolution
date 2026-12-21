@@ -405,8 +405,6 @@ noncomputable def inducedReductionAlgEquiv : ResidueMvPolynomial m Q ≃ₐ[Desi
       exact inducedReductionMap_symm_inducedReductionMap hr hX hg x)
 
 lemma inducedReductionAlgEquiv_apply (x : ResidueMvPolynomial m Q) : inducedReductionAlgEquiv hr hX hg x = inducedReductionMap hr hX g x := rfl
-lemma inducedReductionAlgEquiv_symm_apply (x : ResidueMvPolynomial m Q) : (inducedReductionAlgEquiv hr hX hg).symm x = inducedReductionMap hr hX g.symm x := rfl
-
 end
 
 section

@@ -23,12 +23,6 @@ theorem fFiniteCharPos_of_isFFinite (p : ℕ) [Fact p.Prime] [CharP k p] (h : De
 theorem fFiniteCharPos_iff_isFFinite (p : ℕ) [Fact p.Prime] [CharP k p] : Desingularization.LogResolution.FFiniteCharPos k ↔ Desingularization.LogResolution.ThickLocalUniformization.IsFFinite k p :=
   ⟨fun h => have : Desingularization.LogResolution.FrobeniusFinite k := h.toFrobeniusFinite; isFFinite_of_frobeniusFinite k p, fFiniteCharPos_of_isFFinite k p⟩
 
-theorem exists_isFFinite_of_fFiniteCharPos [h : Desingularization.LogResolution.FFiniteCharPos k] :
-    ∃ p : ℕ, ∃ _ : Fact p.Prime, ∃ _ : CharP k p, Desingularization.LogResolution.ThickLocalUniformization.IsFFinite k p := by
-  obtain ⟨hp, hc⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k h.pos
-  have : Fact (ringExpChar k).Prime := ⟨hp⟩
-  exact ⟨ringExpChar k, this, hc, isFFinite_of_frobeniusFinite k (ringExpChar k)⟩
-
 end
 
 end Desingularization.LogResolution.FFiniteRings.FFiniteFrobeniusFinite

@@ -35,17 +35,6 @@ theorem mem_targetField_of_mem_centerRing {y : Ω} (hy : y ∈ D.C.R) : y ∈ D.
 
 theorem norm_le_one_of_mem_centerRing : ∀ y ∈ D.C.R, ‖y‖ ≤ 1 := Desingularization.LogResolution.PushedBall.ChartDynamics.UnitBallMoves.norm_le_one_of_mem_centerRing D.C
 
-theorem exists_extendedEmbedding_eq_of_mem {y : Ω} (hy : y ∈ centerSubalgebraSupAdjoin D.C D.d0) : ∃ x, D.extendedEmbedding x = y := by
-  have hle : D.C.R ⊔ Algebra.adjoin k (Set.range D.d0) ≤ D.extendedEmbedding.fieldRange.toSubalgebra := by
-    refine sup_le (fun z hz => ?_) (Algebra.adjoin_le ?_)
-    · obtain ⟨x, hx⟩ := D.hFσ z (D.mem_targetField_of_mem_centerRing hz)
-      exact AlgHom.mem_fieldRange.2
-        ⟨IntermediateField.inclusion le_sup_left x, by rw [← hx]; exact D.extendedEmbedding_apply_of_eq_coe x _ rfl⟩
-    · rintro _ ⟨i, rfl⟩
-      exact AlgHom.mem_fieldRange.2 ⟨⟨D.d i, PushedPoint.mem_adjoinTuple D.L₁ D.d i⟩, D.extendedEmbedding_apply_of_eq_gaussVars i _ rfl⟩
-  obtain ⟨g, hg, h, hh, hh1, rfl⟩ := hy
-  exact AlgHom.mem_fieldRange.1 (div_mem (hle hg) (hle hh))
-
 theorem norm_evalAlongAlgHom_lt_one_of_norm_aeval_lt_one (q : MvPolynomial (Fin D.M) D.B₀) (h : ‖aevalOverSubalgebra D.B₀ D.d q‖ < 1) :
     ‖evalAlongAlgHom D.embeddingOnBase D.d0 q‖ < 1 :=
   norm_evalAlongAlgHom_lt_one (fun i => (D.norm_targetGaussVars i).le) D.embeddingOnBase q fun α =>

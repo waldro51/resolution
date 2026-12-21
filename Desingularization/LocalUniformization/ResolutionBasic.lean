@@ -7,9 +7,6 @@ namespace Desingularization.LocalUniformization
 section
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] (w : Valuation Ω ℝ≥0)
 
-theorem mem_henselization_of_mem (F : IntermediateField k Ω) {a : Ω} (ha : a ∈ F) : a ∈ henselization w F :=
-  ⟨isSeparable_algebraMap (⟨a, ha⟩ : F), fun ε hε => ⟨a, ha, by simpa using hε⟩⟩
-
 end
 
 theorem le_one_of_mem_adjoin {k K : Type u} [Field k] [Field K] [Algebra k K] (v : Valuation K ℝ≥0)

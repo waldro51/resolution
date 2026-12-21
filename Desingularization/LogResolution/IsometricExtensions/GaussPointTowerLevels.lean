@@ -132,21 +132,4 @@ def AlmostOrthonormalPBasisOverGaussPoint : Prop := ForallLevel k p fun {j _ _ _
       y = ∑ I, (∏ m, T (G.ψ (G.u m)) ^ (I m : ℕ)) * (c I : R.H) ^ p ^ a ∧
         ∀ I, ‖c I‖ ^ p ^ a ≤ ν⁻¹ ^ (j * p ^ a) * ‖y‖
 
-def ExistsDistanceGap : Prop := Desingularization.NonarchimedeanAnalysis.Polydisc.ForallHomogeneousPolydisc k p fun {_ P _ _} G β =>
-  ∀ (m₀ r : ℕ) (M : Matrix (Fin m₀) (Fin m₀) G.E) (b : Fin r → G.E) (c : ℝ), Desingularization.NonarchimedeanAnalysis.Polydisc.IsSeparableTriangularFrame G β k M b →
-    Desingularization.NonarchimedeanAnalysis.Polydisc.DistanceLinearBound G β M b → 1 < c → Desingularization.NonarchimedeanAnalysis.Polydisc.SeparatesPartners G β M b c → ∃ c₁ c₂ l₀ : ℝ, 1 ≤ c₁ ∧ c₁ < c₂ ∧ c₂ ≤ c ∧ l₀ < 1 ∧
-    ∀ (Kh : Subfield G.E) (γ l : ℝ) (L : TowerLevel p G β Kh γ), IsClosed (Kh : Set G.E) →
-      (∀ c : P, G.ψ (algebraMap P G.O c) ∈ Kh) → (∀ m, G.ψ (β m) ∈ Kh) → l₀ < l → 0 < l → l < γ ^ 2 →
-      0 < γ → γ < 1 → ∀ (z : G.E ⊗[Kh] G.E → ℝ) (R : GaussRealization Kh l z), L.DistanceLe M b R c₂ → L.DistanceLe M b R c₁
-
-def DistanceLeIndependentOfRealization : Prop := ForallLevel k p fun {_ _ _ _ G _ Kh _} L l =>
-  ∀ z ∈ tensorSpectrum Kh G.E G.E, Nonempty (GaussRealization Kh l z) ∧
-    ∀ (m₀ r : ℕ) (M : Matrix (Fin m₀) (Fin m₀) G.E) (b : Fin r → G.E) (c : ℝ) (R R' : GaussRealization Kh l z),
-      L.DistanceLe M b R c → L.DistanceLe M b R' c
-
-def IsClopenDistanceLeOfGap : Prop := ForallLevel k p fun {_ _ _ _ G β Kh _} L l =>
-  ∀ (m₀ r : ℕ) (M : Matrix (Fin m₀) (Fin m₀) G.E) (b : Fin r → G.E) (c₁ c₂ : ℝ), Desingularization.NonarchimedeanAnalysis.Polydisc.IsSeparableTriangularFrame G β k M b →
-    c₁ < c₂ → (∀ (z : G.E ⊗[Kh] G.E → ℝ) (R : GaussRealization Kh l z), L.DistanceLe M b R c₂ → L.DistanceLe M b R c₁) →
-    IsClopen ((↑) ⁻¹' {z | ∃ R : GaussRealization Kh l z, L.DistanceLe M b R c₁} : Set (tensorSpectrum Kh G.E G.E))
-
 end Desingularization.LogResolution.FiberSystems

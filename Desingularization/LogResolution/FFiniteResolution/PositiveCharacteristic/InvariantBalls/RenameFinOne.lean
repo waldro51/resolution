@@ -422,9 +422,6 @@ end
 noncomputable def renameUnitToFinOne : MvPowerSeries Unit K' →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin 1) K' :=
   (rename (R := K') (finOneEquiv.symm : Unit → Fin 1)).restrictScalars (⊥ : Subfield k)
 
-theorem renameUnitToFinOne_apply (F : MvPowerSeries Unit K') :
-    renameUnitToFinOne (k := k) F = rename (finOneEquiv.symm : Unit → Fin 1) F := rfl
-
 noncomputable def compRenameFinOne (τ' : PowerSeriesHom k K' Unit) : PowerSeriesHom k K' (Fin 1) := renameUnitToFinOne.comp τ'
 
 theorem compRenameFinOne_apply (τ' : PowerSeriesHom k K' Unit) (f : K') :

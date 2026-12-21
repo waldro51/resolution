@@ -181,8 +181,6 @@ noncomputable def presentationOfMove (τ : PowerSeriesHom k K Unit) (h : IsConst
   ε := fun _ => true
   apply_radius := by rw [map_zero, map_zero]
 
-theorem presentationOfMove_expansion (τ : PowerSeriesHom k K Unit) (h : IsConstantCoeffSection τ) : (presentationOfMove τ h).τ = rename finOneEquiv.symm τ := rfl
-
 section
 variable {K' : Type u} [Field K'] [Algebra k K'] {ι : Type}
 

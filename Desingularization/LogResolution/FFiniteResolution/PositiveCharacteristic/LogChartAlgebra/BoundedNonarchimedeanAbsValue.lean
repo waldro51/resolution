@@ -127,7 +127,6 @@ noncomputable def toPoint (hv : IsBoundedNonarchimedeanAbsValue v) : SeminormPoi
       _ ≤ 1 := hv.le_one _
   supp := extendToFractionField_eq_zero_iff hv
 
-theorem toPoint_support (hv : IsBoundedNonarchimedeanAbsValue v) : (toPoint hv).R = localizationAt A (ker hv) := rfl
 theorem toPoint_toFun_coe (hv : IsBoundedNonarchimedeanAbsValue v) (a : A) : (toPoint hv).v a = v a := extendToFractionField_coe hv a
 theorem toPoint_support_mem_spec (hv : IsBoundedNonarchimedeanAbsValue v) : (toPoint hv).R ∈ spec A := ⟨ker hv, ker_isPrime hv, rfl⟩
 

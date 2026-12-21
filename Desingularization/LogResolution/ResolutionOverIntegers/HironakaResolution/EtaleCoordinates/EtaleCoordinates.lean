@@ -136,26 +136,6 @@ theorem span_range_partialDeriv [Finite ι] :
   exact sum_mem fun i _ =>
     Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_range_self i))
 
-theorem eq_sum_smul_partialDeriv [Fintype ι] (D : Derivation k S S) :
-    D = ∑ i : ι, D (coord k ι S i) • partialDeriv k ι S i := by
-  ext s
-  have hsum : (∑ i : ι, D (coord k ι S i) • partialDeriv k ι S i) s
-      = ∑ i : ι, D (coord k ι S i) * partialDeriv k ι S i s :=
-    sum_smul_derivation_apply k ι S (fun i => D (coord k ι S i))
-      (partialDeriv k ι S) s Finset.univ
-  rw [hsum]
-  have h1 : D s = D.liftKaehlerDifferential (KaehlerDifferential.D k S s) := by
-    rw [Derivation.liftKaehlerDifferential_comp_D]
-  have h2 : KaehlerDifferential.D k S s
-      = ∑ i : ι, (basisKaehler k ι S).repr (KaehlerDifferential.D k S s) i
-          • basisKaehler k ι S i :=
-    ((basisKaehler k ι S).sum_repr (KaehlerDifferential.D k S s)).symm
-  rw [h1, h2, map_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [map_smul, basisKaehler_apply, Derivation.liftKaehlerDifferential_comp_D, smul_eq_mul,
-    ← partialDeriv_apply]
-  exact mul_comm _ _
-
 private theorem exists_basisDerivation [Fintype ι] [DecidableEq ι] :
     ∃ b : Module.Basis ι S (Derivation k S S), ∀ i : ι, b i = partialDeriv k ι S i := by
   have hli : LinearIndependent S (partialDeriv k ι S) := by

@@ -450,9 +450,6 @@ noncomputable def closureExtensionEquiv (g : P ≃+* P) (hg : IsIsometricFixing 
       have := closureExtension_symm_closureExtension hG Pc hPc g.symm (norm_symm_apply_eq g hg.1) a
       rwa [RingEquiv.symm_symm] at this }
 
-lemma closureExtensionEquiv_apply (g : P ≃+* P) (hg : IsIsometricFixing P K' g) (a : Pc) :
-    closureExtensionEquiv hG Pc hPc g hg a = closureExtension hG Pc hPc g a := rfl
-
 lemma closureExtensionEquiv_evalTsum (g : P ≃+* P) (hg : IsIsometricFixing P K' g) (c : MvPowerSeries (Fin m) P) (hc : Desingularization.NonarchimedeanAnalysis.IsRestricted c) :
     closureExtensionEquiv hG Pc hPc g hg ⟨_, evalTsum_map_subtype_mem hG Pc hPc c hc⟩ =
       ⟨_, evalTsum_map_subtype_mem hG Pc hPc _ (isRestricted_map_of_isometric g hg.1 c hc)⟩ :=

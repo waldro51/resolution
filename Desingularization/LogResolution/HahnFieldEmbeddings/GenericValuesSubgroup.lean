@@ -95,23 +95,6 @@ theorem smul_toFiberGroupOver_eq_of_aeval_ne_zero (E : ExtendsToOpenParameters S
   simp only [← Desingularization.AbsorbingWords.MoveSystem.Stabilizer.smul_def, stabilizerLift_smul] at h1
   exact h1.symm
 
-theorem smul_toFiberGroupOver_valueWord (E : ExtendsToOpenParameters S R sh u h) {w : Y} {L' : IntermediateField k κ}
-    (hL : S.L (S.xi w) ≤ L') (σ : κ ≃ₐ[L'] κ) {e : ℕ} (αc : Fin e → Fin (M * N) → κ)
-    (hc : ∀ j i (g : 𝒜), S.res g (αc j i) = αc j i)
-    (hu : ∀ j w, MvPolynomial.aeval (αc j) (u w) ≠ 0) (s : Fin e → κ) :
-    σ • toFiberGroupOver hL (Desingularization.AbsorbingWords.valueWord (h w) (fun _ => 1) αc s) =
-      toFiberGroupOver hL (Desingularization.AbsorbingWords.valueWord (h w) (fun _ => 1) αc fun i => σ (s i)) := by
-  apply ofFiberGroupOver_injective
-  apply Desingularization.AbsorbingWords.MoveSystem.finiteRankSupportSubgroup.ext_of_apply_fiberBasePoint_eq S
-  apply Subtype.ext
-  rw [ofFiberGroupOver_smul_apply_fiberBasePoint]
-  simp only [ofFiberGroupOver_toFiberGroupOver]
-  rw [valueWord_apply_eq_wordProduct E e αc s (fun j => hu j w), valueWord_apply_eq_wordProduct E e αc _ (fun j => hu j w)]
-  have h1 := wordProduct_toAut_smul E (stabilizerLift hL σ).val e αc s w (fun j i => hc j i _) hu
-  rw [Desingularization.AbsorbingWords.MoveSystem.Stabilizer.val_smul_eq] at h1
-  simp only [← Desingularization.AbsorbingWords.MoveSystem.Stabilizer.smul_def, stabilizerLift_smul] at h1
-  exact h1.symm
-
 variable (hxi : ∀ y α, Desingularization.AbsorbingWords.IsGenericFamilyOver k (S.L (S.xi y)) α → ∀ s, S.xi (S.evalShape R sh α s y) = S.xi y)
 include hxi
 

@@ -178,14 +178,6 @@ def closureSubring (A : Subring Ω) (hA : ∀ a ∈ A, w a ≤ 1) : Subring Ω w
     obtain ⟨x, hx, h⟩ := ha ε hε
     exact ⟨-x, A.neg_mem hx, by rw [show -a - -x = -(a - x) by ring, Valuation.map_neg]; exact h⟩
 
-def closureSubalgebra (k₀ : Subfield Ω) (A : Subring Ω) (hA : ∀ a ∈ A, w a ≤ 1)
-    (hk : ∀ a : k₀, (a : Ω) ∈ valuationClosure w (A : Set Ω)) : Subalgebra k₀ Ω :=
-  { closureSubring A hA with algebraMap_mem' := fun a => hk a }
-
-theorem coe_closureSubalgebra (k₀ : Subfield Ω) (A : Subring Ω) (hA : ∀ a ∈ A, w a ≤ 1)
-    (hk : ∀ a : k₀, (a : Ω) ∈ valuationClosure w (A : Set Ω)) : ((closureSubalgebra k₀ A hA hk : Subalgebra k₀ Ω) : Set Ω) = valuationClosure w (A : Set Ω) :=
-  rfl
-
 end
 
 end Desingularization.LogResolution.ThickLocalUniformization.ValuationClosure

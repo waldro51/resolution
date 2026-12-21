@@ -197,11 +197,6 @@ noncomputable def residueNormOfMatrices {κ H : Type u} [Field κ] [NormedField 
     Desingularization.NonarchimedeanAnalysis.supNorm (x + ∑ i, q.1.1 i * restrictYZero (MvPolynomial.eval₂ al₂ (frameLinearForms B A) (fp i)) +
       q.1.2 * (MvPowerSeries.X ⟨0, hm⟩ - 1))
 
-theorem residueNorm_eq_residueNormOfMatrices {p : ℕ} {E κ H : Type u} [NormedField E] [IsUltrametricDist E] [Field κ] [NormedField H]
-    (F : FrobeniusFiniteFrame p E κ) (τ : E →+* H) (B : Matrix (Fin F.m) (Fin F.m) H)
-    (al₂ : κ →+* MvPowerSeries (Fin F.m ⊕ Fin F.M1) H) (x : MvPowerSeries (Fin F.m) H) :
-    residueNorm F τ B al₂ x = residueNormOfMatrices F.m F.nf F.M1 F.m_pos F.f (F.a.map τ) B al₂ x := rfl
-
 theorem sphericallyComplete_top {E : Type u} [NormedField E] (h : Desingularization.AbsorbingWords.SphericallyComplete E) :
     Desingularization.AbsorbingWords.SphericallyComplete (⊤ : Subfield E) := by
   intro S hS hP

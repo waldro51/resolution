@@ -28,17 +28,9 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIn
 noncomputable def stalkImage (x : S) : Subalgebra k K :=
   Algebra.adjoin k (Set.range fun a : S.presheaf.stalk x => M.φ ((stalkToFunctionField x).hom a))
 def space : Desingularization.LogRegularModels.Model k K := Set.range M.stalkImage
-def idealOfIdealSheaf (I : S.IdealSheafData) : Desingularization.LogRegularModels.IdealSheaf k K := fun R =>
-  {f | ∃ x, M.stalkImage x = R ∧ f ∈ Desingularization.LogRegularModels.spanIn R (⋃ U : S.affineOpens, ⋃ h : x ∈ (U : S.Opens),
-    (fun a => M.φ ((stalkToFunctionField x).hom ((S.presheaf.germ (U : S.Opens) x h).hom a))) '' (I.ideal U : Set Γ(S, U)))}
 end FunctionFieldModel
 
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
-def blowupSpace (W : Desingularization.LogRegularModels.Model k K) (J : Desingularization.LogRegularModels.IdealSheaf k K) : Desingularization.LogRegularModels.Model k K :=
-  {R' | ∃ R ∈ W, ∃ j ∈ J R, j ≠ 0 ∧
-    R' ∈ Desingularization.LogRegularModels.spec (Algebra.adjoin k ((R : Set K) ∪ (fun f => f / j) '' J R)) ∧ Desingularization.LogRegularModels.Dominates R' R}
-def normalizationSpace (W : Desingularization.LogRegularModels.Model k K) : Desingularization.LogRegularModels.Model k K := {R' | ∃ R ∈ W, R' ∈ Desingularization.LogRegularModels.spec (Desingularization.LogRegularModels.normalization R) ∧ Desingularization.LogRegularModels.Dominates R' R}
-
 def rankZeroGrading : Desingularization.LogRegularModels.TorusGrading k K 0 where
   pc := fun _ => ⊤
   one := Submodule.mem_top

@@ -39,18 +39,6 @@ theorem finite_algHom_values_of_isAlgebraic {k K F : Type*} [Field k] [Field K] 
   rw [← aeval_def, h0, map_zero] at this
   exact this.symm
 
-theorem finite_algHom_eqOn_of_isAlgebraic {k K F : Type*} [Field k] [Field K] [Field F] [Algebra k K] [Algebra k F]
-    [Algebra.EssFiniteType k K] {s : Set K} (hf : ∀ f : K, IsAlgebraic (Algebra.adjoin k s) f)
-    (P : K →ₐ[k] F) : {Q : K →ₐ[k] F | ∀ t ∈ s, Q t = P t}.Finite := by
-  refine Set.Finite.of_finite_image
-    (f := fun (Q : K →ₐ[k] F) (u : Algebra.EssFiniteType.finset k K) => Q u) ?_ ?_
-  · refine (Set.Finite.pi' fun u : Algebra.EssFiniteType.finset k K =>
-      finite_algHom_values_of_isAlgebraic (hf u) P).subset ?_
-    rintro _ ⟨Q, hQ, rfl⟩ u
-    exact ⟨Q, hQ, rfl⟩
-  · intro Q _ Q' _ h
-    exact Algebra.EssFiniteType.algHom_ext _ Q Q' fun u hu => congrFun h ⟨u, hu⟩
-
 variable {κ₀ κ : Type*} [Field κ₀] [Field κ] [Algebra κ₀ κ]
 
 theorem algebraMap_mem_algebraicMatroid_closure (S : Set κ) (a : κ₀) : algebraMap κ₀ κ a ∈ (algebraicMatroid κ₀ κ).closure S := by

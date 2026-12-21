@@ -169,8 +169,6 @@ noncomputable def gaussValuation (hl : 0 < l) : Valuation (MvPolynomial (Fin j) 
   map_mul' F G := le_antisymm (gaussNorm_mul_le l F G) (mul_gaussNorm_le_gaussNorm_mul l hl F G)
   map_add_le_max' := gaussNorm_add_le_max l
 
-lemma gaussValuation_apply (hl : 0 < l) (F : MvPolynomial (Fin j) S) : gaussValuation l hl F = gaussNorm l F := rfl
-
 end
 end Desingularization.LogResolution.FiberSystems.GaussNorm
 

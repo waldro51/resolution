@@ -15,9 +15,6 @@ noncomputable def mapAlgHom {σ : Type} (i : P →ₐ[k] Q) : MvPowerSeries σ P
       simp only [MvPowerSeries.algebraMap_apply, RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe,
         MonoidHom.toOneHom_coe, MonoidHom.coe_coe, MvPowerSeries.map_C, RingHom.coe_coe, AlgHom.commutes] }
 
-lemma mapAlgHom_apply {σ : Type} (i : P →ₐ[k] Q) (f : MvPowerSeries σ P) :
-    mapAlgHom i f = MvPowerSeries.map (i : P →+* Q) f := rfl
-
 end
 
 section

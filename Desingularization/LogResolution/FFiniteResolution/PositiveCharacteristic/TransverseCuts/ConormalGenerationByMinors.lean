@@ -21,13 +21,6 @@ theorem mem_nonUnitsIn {ξ : Subalgebra k K} {c : ℕ} {y : Fin c → K} (hy : n
   rw [hy]
   exact Submodule.subset_span ⟨i, rfl⟩
 
-noncomputable def coeffMatrixSeries {ξ : Subalgebra k K} {σ : Type} {c : ℕ} (ρ : ξ →ₐ[k] K')
-    (U : (σ →₀ ℕ) → Fin c → Fin c → ξ) : Matrix (Fin c) (Fin c) (MvPowerSeries σ K') :=
-  Matrix.of fun j l => (fun e => ρ (U e j l) : MvPowerSeries σ K')
-
-theorem coeff_coeffMatrixSeries {ξ : Subalgebra k K} {σ : Type} {c : ℕ} (ρ : ξ →ₐ[k] K')
-    (U : (σ →₀ ℕ) → Fin c → Fin c → ξ) (e j l) : coeff e (coeffMatrixSeries ρ U j l) = ρ (U e j l) := rfl
-
 end
 end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.MinorIdealExpansionStable
 

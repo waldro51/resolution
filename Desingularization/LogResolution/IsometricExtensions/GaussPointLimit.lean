@@ -10,8 +10,6 @@ variable {ι : Type u} {H : ι → Type u} [∀ a, NormedField (H a)] {U : Ultra
 
 def monomialEval {R : Type*} [CommRing R] (y : Fin j → R) (I : Fin j →₀ ℕ) : R := I.prod fun m e => y m ^ e
 
-lemma monomialEval_eq_monomialEval {E : Type*} [NormedField E] (y : Fin j → E) (I : Fin j →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval y I = monomialEval y I := rfl
-
 lemma Ultralimit.monomialEval_apply (xR : Fin j → D.R) (I : Fin j →₀ ℕ) (a : ι) :
     ((monomialEval xR I : D.R) : ∀ a, H a) a = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun m => (xR m : ∀ a, H a) a) I := by
   simp [monomialEval, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, Finset.prod_apply]

@@ -15,7 +15,6 @@ def toFieldElem (f : C.R) : L := ⟨f, mem_of_mem_centerRing C f.2⟩
 
 theorem toFieldElem_add (f g : C.R) : toFieldElem C (f + g) = toFieldElem C f + toFieldElem C g := rfl
 theorem toFieldElem_mul (f g : C.R) : toFieldElem C (f * g) = toFieldElem C f * toFieldElem C g := rfl
-theorem toFieldElem_zero : toFieldElem C 0 = 0 := rfl
 theorem toFieldElem_algebraMap (r : k) : toFieldElem C (algebraMap k C.R r) = algebraMap k L r := rfl
 
 noncomputable def scaledCoeff (hα : ScaledCoeffsMemCenterRing A C (z : Ω)) (e : ℕ) (f : C.R) : C.R :=

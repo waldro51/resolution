@@ -80,8 +80,6 @@ noncomputable def toUnit (w : SeminormPoint k K) {f : K} (hf : f ∈ w.R) (hp : 
     by_contra h; exact hp.ne' ((w.supp f hf).2 h)
   exact ⟨⟨f, hf⟩, ⟨f⁻¹, h.2.2⟩, by ext; simp [mul_inv_cancel₀ h.2.1], by ext; simp [inv_mul_cancel₀ h.2.1]⟩
 
-theorem coe_toUnit (w : SeminormPoint k K) {f : K} (hf : f ∈ w.R) (hp : 0 < w.v f) :
-    ((toUnit w hf hp : w.R) : K) = f := rfl
 end
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.RankLEForAll

@@ -1,4 +1,5 @@
-import Desingularization.LogResolution.TorusFamilies.PowerSeriesDeformations
+import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
+import Desingularization.LogResolution.PresentationChains.BallPresentationsTorification
 import Desingularization.LogResolution.LogChartAlgebra.LogCharts
 import Desingularization.LogResolution.TorusFamilies.ResidueTranscendenceBasis
 open scoped BigOperators
@@ -68,17 +69,10 @@ theorem spanIn_subset_spanIn_of_le {A R : Subalgebra k K} (h : A ≤ R) (X : Set
   | add y z _ _ hy hz => exact (Submodule.span R X).add_mem hy hz
   | smul r y _ hy => rw [Subalgebra.smul_def]; exact mul_mem_spanIn (h r.2) hy
 
-theorem spanIn_eq_spanIn_of_subset {R : Subalgebra k K} {A B : Set K} (h1 : A ⊆ Desingularization.LogRegularModels.spanIn R B) (h2 : B ⊆ Desingularization.LogRegularModels.spanIn R A) :
-    Desingularization.LogRegularModels.spanIn R A = Desingularization.LogRegularModels.spanIn R B :=
-  Set.Subset.antisymm (spanIn_subset_of_subset_spanIn h1) (spanIn_subset_of_subset_spanIn h2)
-
 theorem laurentMonomial_add {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) : LogCharts.laurentMonomial e (a + b) = LogCharts.laurentMonomial e a * LogCharts.laurentMonomial e b := by
   simp only [LogCharts.laurentMonomial, Pi.add_apply, zpow_add, Finset.prod_mul_distrib, Units.val_mul]
 
 theorem laurentMonomial_zero {r : ℕ} (e : Fin r → Kˣ) : LogCharts.laurentMonomial e 0 = 1 := by simp [LogCharts.laurentMonomial]
-
-theorem laurentMonomial_neg {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : LogCharts.laurentMonomial e (-a) = (LogCharts.laurentMonomial e a)⁻¹ := by
-  simp only [LogCharts.laurentMonomial, Pi.neg_apply, zpow_neg, Finset.prod_inv_distrib, Units.val_inv_eq_inv_val]
 
 theorem laurentMonomial_single {r : ℕ} (e : Fin r → Kˣ) (i : Fin r) : LogCharts.laurentMonomial e (Pi.single i 1) = e i := by
   classical
@@ -89,9 +83,5 @@ theorem laurentMonomial_single {r : ℕ} (e : Fin r → Kˣ) (i : Fin r) : LogCh
 theorem laurentMonomial_ne_zero {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : LogCharts.laurentMonomial e a ≠ 0 := by
   unfold LogCharts.laurentMonomial
   exact Units.ne_zero _
-
-theorem laurentMonomial_div_laurentMonomial {r : ℕ} (e e' : Fin r → Kˣ) (a : Fin r → ℤ) :
-    LogCharts.laurentMonomial e a / LogCharts.laurentMonomial e' a = ∏ i, ((e i : K) / (e' i : K)) ^ a i := by
-  simp only [LogCharts.laurentMonomial, Units.coe_prod, Units.val_zpow_eq_zpow_val, div_zpow, Finset.prod_div_distrib]
 
 end Desingularization.LogResolution.Torification.HomogeneousCoordinates

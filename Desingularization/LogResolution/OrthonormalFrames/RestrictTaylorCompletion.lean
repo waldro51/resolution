@@ -121,8 +121,6 @@ lemma restrictTaylorCompletion_of_mem_coeffField {x : T.KK} (hx : (x : P) ∈ T.
   congr 1
   exact Subtype.ext (hR.cst x hx)
 
-lemma restrictTaylorCompletion_eq (x : T.KK) : restrictTaylorCompletion hR x = boundedSeriesToCompletion m P ⟨T.restrictTaylor x, (hR.iso x).1⟩ := rfl
-
 end
 
 section

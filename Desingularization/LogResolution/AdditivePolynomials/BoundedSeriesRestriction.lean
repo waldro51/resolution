@@ -18,8 +18,6 @@ noncomputable abbrev bddSeriesSubring : Subring (Desingularization.Nonarchimedea
 noncomputable def generatedClosedSubring : Subring P :=
   (Subring.closure ((T.K' : Set P) ∪ Set.range η)).topologicalClosure
 
-lemma coe_generatedClosedSubring : (generatedClosedSubring T : Set P) = T.adjoinRangeClosure := rfl
-
 lemma mem_ambientField_of_mem_generatedClosedSubring {y : P} (hy : y ∈ generatedClosedSubring T) : y ∈ T.KK := by
   have h1 : Subring.closure ((T.K' : Set P) ∪ Set.range η) ≤ T.KK.toSubring :=
     Subring.closure_le.2 (by

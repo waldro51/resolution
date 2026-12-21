@@ -64,16 +64,6 @@ def PBasisLiftUniqueOfAdicComplete : Prop :=
       (∀ i, Ideal.Quotient.mk N (v i) = φ₀ (t i)) →
       ∃! φ : R →+* C, (Ideal.Quotient.mk N).comp φ = φ₀ ∧ ∀ i, φ (t i) = v i
 
-def ExistsLiftModPowOfConductor : Prop :=
-  ∀ (A C : Type u) [CommRing A] [IsDomain A] [CommRing C] [CharP A p] [CharP C p] {ι : Type} [Fintype ι] [DecidableEq ι] (τ : ι → A) (j : A),
-    j ≠ 0 → (∀ a : A, ∃ b : (ι → Fin p) → A, j ^ p * a = ∑ I, pMonomial p τ I * b I ^ p) →
-    ∀ ζ : C, IsAdicComplete (Ideal.span {ζ}) C → ζ ∈ nonZeroDivisors C →
-    ∀ M m : ℕ, 1 ≤ m → 3 * p * m ≤ M →
-    ∀ (φ₀ : A →+* C ⧸ Ideal.span {ζ ^ M}) (τs : ι → C) (js : C),
-      (∀ i, Ideal.Quotient.mk _ (τs i) = φ₀ (τ i)) → Ideal.Quotient.mk _ js = φ₀ j → js ∣ ζ ^ m →
-      ∃ φ : A →+* C, (∀ i, φ (τ i) = τs i) ∧
-        ∀ (a : A) (c : C), Ideal.Quotient.mk _ c = φ₀ a → φ a - c ∈ Ideal.span {ζ ^ (M - p * m)}
-
 def ExistsLiftModPowOfPIndepConductor : Prop :=
   ∀ (A C : Type u) [CommRing A] [IsDomain A] [CommRing C] [CharP A p] [CharP C p] {ι : Type} [Fintype ι] [DecidableEq ι] (τ : ι → A) (j : A),
     IsPIndependent p τ → j ≠ 0 → (∀ a : A, ∃ b : (ι → Fin p) → A, j ^ p * a = ∑ I, pMonomial p τ I * b I ^ p) →

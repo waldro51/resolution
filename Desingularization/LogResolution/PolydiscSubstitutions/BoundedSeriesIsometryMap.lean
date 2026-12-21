@@ -117,7 +117,5 @@ noncomputable def boundedSeriesFieldMap [CompleteSpace Q] {N₀ N : Subfield Q} 
     rw [pullBoundedSeries_pushBoundedSeries, pullBoundedSeries_pushBoundedSeries, ← map_div₀, ← map_sub, hj]; exact hfg
   closed := isClosed_subfieldMap_of_isClosed hj N Z.closed
 
-lemma boundedSeriesFieldMap_eval [CompleteSpace Q] {N₀ N : Subfield Q} (Z : BoundedSeriesField N₀ N) (f) :
-    (boundedSeriesFieldMap hj Z).ζ f = j (Z.ζ (pullBoundedSeries hj N₀ f)) := rfl
 end
 end Desingularization.LogResolution.ArtinSchreierFlows.BoundedSeriesIsometricMap

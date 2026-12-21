@@ -51,14 +51,6 @@ def HenselNewtonOneVariable : Prop :=
   ∀ (G : Polynomial Ω) (θ θ' : Ω), (∀ i, w (G.coeff i) ≤ 1) → w θ ≤ 1 → G.eval θ = 0 → G.eval θ' = 0 →
     w (θ' - θ) < w ((derivative G).eval θ) → θ' = θ
 
-def RatRankResTrdegProperties : Prop :=
-  ∀ l K : IntermediateField k Ω, l ≤ K →
-    ((∀ a ∈ K, a ≠ 0 → ∃ c, IsIntegral l c ∧ w (a - c) < w a) → SameRatRankResTrdeg w l K) ∧
-    (Algebra.EssFiniteType k K → Desingularization.rationalRank (Desingularization.restrict w l) ≤ Desingularization.rationalRank (Desingularization.restrict w K) ∧
-      Desingularization.residueTrdeg k (Desingularization.restrict w l) ≤ Desingularization.residueTrdeg k (Desingularization.restrict w K)) ∧
-    (Algebra.EssFiniteType k K → SameRatRankResTrdeg w l K →
-      ∀ a, IsIntegral K a → a ≠ 0 → ∃ c, IsIntegral l c ∧ w (a - c) < w a)
-
 def ExistsDerivationByCoordinate : Prop :=
   ∀ (C F : IntermediateField k Ω) (T : Ω), IsAlgClosed C → (F : Set Ω) = Desingularization.henselization w (C ⊔ k⟮T⟯) →
     0 < LocalMonomialization.valDist w T C → ∃ D : Derivation k F Ω, (∀ a : F, (a : Ω) ∈ C → D a = 0) ∧

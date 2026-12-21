@@ -78,12 +78,6 @@ theorem nnnorm_div_le_one_of_lt {x y : Ω} (h : ‖x‖₊ < ‖y‖₊) : ‖x 
 
 theorem mem_centerSubring_of_mem_centerRing {K : IntermediateField k Ω} {C : ValuationChart (normValuation Ω) K} {ν : K} (h : (ν : Ω) ∈ C.R) : ν ∈ centerSubring C := h
 
-theorem norm_le_one_of_mem_centerRing {K : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) K) {f : Ω} (hf : f ∈ C.R) :
-    ‖f‖ ≤ 1 := by
-  have h := C.valuation_le_one hf
-  change ‖f‖₊ ≤ 1 at h
-  exact_mod_cast h
-
 end DominatingCharts
 end Desingularization.LogResolution.PushedBall
 

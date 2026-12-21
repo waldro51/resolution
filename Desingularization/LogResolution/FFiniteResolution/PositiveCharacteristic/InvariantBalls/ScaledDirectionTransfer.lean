@@ -30,13 +30,6 @@ theorem algHom_ext_of_isPureTranscendentalBy (hB : PowerSeriesHomExtensionLaws k
     · exact hκ f
     · exact h3 a)
 
-noncomputable def constantCoeffAlgHom (L : Type u) [Field L] [Algebra k L] : MvPowerSeries Unit L →ₐ[k] L :=
-  { (constantCoeff : MvPowerSeries Unit L →+* L) with
-    commutes' := fun r => by simp [MvPowerSeries.algebraMap_apply] }
-
-theorem constantCoeffAlgHom_apply {L : Type u} [Field L] [Algebra k L] (F : MvPowerSeries Unit L) :
-    constantCoeffAlgHom (k := k) L F = constantCoeff F := rfl
-
 theorem isConstantCoeffSection_of_isPureTranscendentalBy (hB : PowerSeriesHomExtensionLaws k) (ic : K →ₐ[k] Kc) (μ : ι → Kc) (κ : Kc →ₐ[k] KU) (w : υ → KU)
     (hVc : IsPureTranscendentalBy ic μ) (hVU : IsPureTranscendentalBy κ w) (τ : PowerSeriesHom k KU Unit) (h1 : ∀ f, constantCoeff (τ (κ (ic f))) = κ (ic f))
     (h2 : ∀ b, constantCoeff (τ (κ (μ b))) = κ (μ b)) (h3 : ∀ a, constantCoeff (τ (w a)) = w a) : IsConstantCoeffSection τ := by

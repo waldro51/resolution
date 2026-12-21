@@ -71,20 +71,6 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 
 variable (p : ℕ) [Fact p.Prime] (Ω : Type u) [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0)
 
-def ExistsChartContainingIntersectCompletion : Prop :=
-  ∀ (κ : Subfield Ω) (K : IntermediateField κ Ω), ThickLocalUniformization.IsFFinite κ p → Desingularization.IsRankOneFunctionFieldValuation κ (Desingularization.restrict w K) → ThickLocalUniformization.IsThick p (Desingularization.restrict w K) →
-    ∀ (A₀ : Subalgebra κ K), A₀.FG → (∀ f : K, ∃ a ∈ A₀, ∃ b ∈ A₀, f = a / b) → (∀ g ∈ A₀, w (g : Ω) ≤ 1) →
-    ∀ (N : ℕ) (τ : Fin N → K) (d : RegularLocalChartData p w κ (fun i => (τ i : Ω))), (∀ i, τ i ∈ A₀) → ThickLocalUniformization.IsPBasis p τ →
-      (∀ g ∈ A₀, (g : Ω) ∈ adicCompletion w d.R.toSubring) → CoordsIsPBasisOfClosure p w K d → HasRankAndResidueCoords p w K d →
-      (∀ f ∈ d.R, f ∈ monomialFractionClosure w ((A₀.map K.val : Subalgebra κ Ω) : Set Ω) d.R.toSubring (fun i => ((d.x i : d.R) : Ω))) →
-      (∃ b₀ : K, IsPSpanningMultiplier p A₀ τ b₀ ∧ IsMonomialInCompletion w d.R.toSubring (fun i => ((d.x i : d.R) : Ω)) (b₀ : Ω)) →
-      ∃ (R : Subalgebra κ K) (x : Fin (Desingularization.rationalRank (Desingularization.restrict w K)) → R) (hr : d.r = Desingularization.rationalRank (Desingularization.restrict w K))
-        (u : Fin (Desingularization.rationalRank (Desingularization.restrict w K)) → Ω),
-        Desingularization.IsValuationChart (Desingularization.restrict w K) R x ∧ A₀ ≤ R ∧ Desingularization.IsLocalizationOfMonomialQuotientAlgebra (Desingularization.restrict w K) A₀ R x ∧
-        (∀ f : K, (f : Ω) ∈ adicCompletion w d.R.toSubring → f ∈ R) ∧
-        ∀ i, u i ∈ adicCompletion w d.R.toSubring ∧ u i ≠ 0 ∧ (u i)⁻¹ ∈ adicCompletion w d.R.toSubring ∧
-          (((x i : R) : K) : Ω) = ((d.x (Fin.cast hr.symm i) : d.R) : Ω) * u i
-
 variable {p Ω w}
 
 theorem isMonomialInCompletion_finCast (S : Subring Ω) {r m : ℕ} (h : r = m) (x : Fin r → Ω) {f : Ω}

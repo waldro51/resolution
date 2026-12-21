@@ -42,45 +42,6 @@ lemma algebraicIndependent_tail (t : Fin n → K) (hj : j ≤ n) (h : AlgebraicI
     exact Fin.ext (by omega)
   exact h2.comp f hf
 
-lemma isSeparable_adjoin_tail (t : Fin n → K) (hj : j ≤ n)
-    (h : ∀ g : K, IsSeparable (IntermediateField.adjoin k (Set.range t)) g) (g : K) :
-    IsSeparable (IntermediateField.adjoin (baseSubfield k t j) (Set.range (tail t hj))) g := by
-  have hy : ∀ i, tail t hj i ∈ IntermediateField.adjoin (baseSubfield k t j) (Set.range (tail t hj)) :=
-    fun i => IntermediateField.subset_adjoin (baseSubfield k t j) _ ⟨i, rfl⟩
-  have hb : ∀ x (hx : x ∈ baseSubfield k t j),
-      x ∈ IntermediateField.adjoin (baseSubfield k t j) (Set.range (tail t hj)) :=
-    fun x hx => (IntermediateField.adjoin (baseSubfield k t j) (Set.range (tail t hj))).algebraMap_mem
-      (⟨x, hx⟩ : baseSubfield k t j)
-  have htm : ∀ m : Fin n, t m ∈ IntermediateField.adjoin (baseSubfield k t j) (Set.range (tail t hj)) := by
-    intro m
-    by_cases hm : (m : ℕ) < j
-    · exact hb _ (IntermediateField.subset_adjoin k _ ⟨m, hm, rfl⟩)
-    · have h1 := hy ⟨(m : ℕ) - j, by omega⟩
-      have h2 : tail t hj ⟨(m : ℕ) - j, by omega⟩ = t m := by
-        simp only [tail]
-        congr 1
-        exact Fin.ext (by simp; omega)
-      rwa [h2] at h1
-  have hsub : IntermediateField.adjoin k (Set.range t) ≤
-      (IntermediateField.adjoin (baseSubfield k t j) (Set.range (tail t hj))).restrictScalars k := by
-    refine IntermediateField.adjoin_le_iff.2 ?_
-    rintro _ ⟨m, rfl⟩
-    exact (IntermediateField.mem_restrictScalars k).2 (htm m)
-  have hle : ∀ x : K, x ∈ IntermediateField.adjoin k (Set.range t) →
-      x ∈ IntermediateField.adjoin (baseSubfield k t j) (Set.range (tail t hj)) :=
-    fun x hx => (IntermediateField.mem_restrictScalars k).1 (hsub hx)
-  let F := IntermediateField.adjoin k (Set.range t)
-  let L := IntermediateField.adjoin (baseSubfield k t j) (Set.range (tail t hj))
-  let φ : F →+* L :=
-    { toFun := fun x => ⟨(x : K), hle _ x.2⟩
-      map_one' := rfl
-      map_mul' := fun _ _ => rfl
-      map_zero' := rfl
-      map_add' := fun _ _ => rfl }
-  let _ : Algebra F L := φ.toAlgebra
-  have : IsScalarTower F L K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  exact IsSeparable.tower_top L (h g)
-
 end
 
 section

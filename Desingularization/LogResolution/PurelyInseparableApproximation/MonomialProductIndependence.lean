@@ -59,9 +59,6 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F] {σ : Type}
 def liftToIntegers (f : MvPowerSeries σ F) (hf : IsIntegralSeries f) : MvPowerSeries σ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers F) :=
   fun J => ⟨coeff J f, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.mem_ringOfIntegers.2 (hf J)⟩
 
-lemma coeff_liftToIntegers (f : MvPowerSeries σ F) (hf : IsIntegralSeries f) (J : σ →₀ ℕ) :
-    ((coeff J (liftToIntegers f hf) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers F) : F) = coeff J f := rfl
-
 lemma map_liftToIntegers (f : MvPowerSeries σ F) (hf : IsIntegralSeries f) :
     MvPowerSeries.map (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers F).subtype (liftToIntegers f hf) = f := by
   ext J; rw [coeff_map]; rfl
@@ -178,8 +175,6 @@ variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [I
 
 noncomputable def integersMap : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P →+* Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers Q :=
   i.restrict (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers Q) fun x hx => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.mem_ringOfIntegers.2 (by rw [hi]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.mem_ringOfIntegers.1 hx)
-
-lemma integersMap_apply (x : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P) : ((integersMap i hi x : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers Q) : Q) = i x := rfl
 
 lemma isLocalHom_integersMap : IsLocalHom (integersMap i hi) :=
   ⟨fun a ha => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isUnit_ringOfIntegers_iff a).2 (by rw [← hi]; exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isUnit_ringOfIntegers_iff _).1 ha)⟩

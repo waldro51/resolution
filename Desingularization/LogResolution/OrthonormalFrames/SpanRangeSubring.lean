@@ -1,4 +1,4 @@
-import Desingularization.LogResolution.OrthonormalFrames.RestrictedRelationsTransfer
+import Desingularization.LogResolution.OrthonormalFrames.TateAlgebra
 import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFlagBasis
 import Desingularization.LogResolution.OrthonormalFrames.TateAlgebraDecomposition
 open MvPowerSeries
@@ -14,10 +14,6 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Alg
 lemma isClosed_coeffField [CompleteSpace P] (T : UltrametricSetting p η n n' j) : IsClosed (T.K' : Set P) := by
   have : CompleteSpace T.K' := Desingularization.PolydiscAutomorphisms.SubstitutionInverse.completeSpace_of_sphericallyComplete T.sph
   exact (completeSpace_coe_iff_isComplete.1 this).isClosed
-
-lemma exists_coeffField_norm_eq (T : UltrametricSetting p η n n' j) (r : ℝ) (hr : 0 ≤ r) : ∃ c : T.K', ‖c‖ = r := by
-  obtain ⟨x, hx, hxr⟩ := T.P₀_onto r hr
-  exact ⟨⟨x, T.le₁ hx⟩, hxr⟩
 
 def spanRangeSubring (T : UltrametricSetting p η n n' j) : Subring P where
   carrier := Submodule.span T.K' (Set.range η)
@@ -60,35 +56,6 @@ lemma exists_finset_of_mem_span (T : UltrametricSetting p η n n' j) {z : P} (hz
   classical
   obtain ⟨c, rfl⟩ := Finsupp.mem_span_range_iff_exists_finsupp.1 hz
   exact ⟨c.support, fun V hV => Submodule.sum_mem _ fun g hg => Submodule.smul_mem _ _ (hV g hg)⟩
-
-lemma linearIndependent_of_isOrthonormalFlagBasis (T : UltrametricSetting p η n n' j) {M : ℕ} {h : Fin M → K} {A : Matrix (Fin M) (Fin M) P}
-    (hOrthonormalFlag : IsOrthonormalFlagBasis T h A) : LinearIndependent T.K' (fun a => η (h a)) := by
-  classical
-  set x : Fin M → P := fun a => ∑ l, A a l * η (h l) with hxdef
-  have hxli : LinearIndependent T.K' x := by
-    rw [Fintype.linearIndependent_iff]
-    intro g hg a
-    have := hOrthonormalFlag.orth (fun b => (g b : P)) (fun b => (g b).2) a
-    have e : ∑ b, (g b : P) * ∑ l, A b l * η (h l) = 0 := by
-      rw [← hg]; simp only [Subfield.smul_def, smul_eq_mul, hxdef]
-    rw [e, norm_zero] at this
-    exact Subtype.ext (norm_le_zero_iff.1 this)
-  have hle : Submodule.span T.K' (Set.range x) ≤
-      Submodule.span T.K' (Set.range fun a => η (h a)) := by
-    rw [Submodule.span_le]
-    rintro _ ⟨a, rfl⟩
-    apply Submodule.sum_mem; intro l _
-    have hA := hOrthonormalFlag.mem a l
-    have : A a l * η (h l) = (⟨A a l, hA⟩ : T.K') • η (h l) := by
-      rw [Subfield.smul_def, smul_eq_mul]
-    rw [this]; exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨l, rfl⟩)
-  rw [linearIndependent_iff_card_le_finrank_span]
-  have h1 := linearIndependent_iff_card_le_finrank_span.1 hxli
-  refine h1.trans ?_
-  unfold Set.finrank
-  have : FiniteDimensional T.K' (Submodule.span T.K' (Set.range fun a => η (h a))) :=
-    FiniteDimensional.span_of_finite _ (Set.finite_range _)
-  exact Submodule.finrank_mono hle
 
 lemma exists_mvPolynomial_eval₂_eq_of_mem_adjoin (T : UltrametricSetting p η n n' j) {M : ℕ} (x : Fin M → P) (G : Set K)
     (hG : ∀ g ∈ G, η g ∈ Submodule.span T.K' (Set.range x)) :

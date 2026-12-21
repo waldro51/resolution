@@ -21,9 +21,6 @@ noncomputable def hahnMap {R : Type*} [CommRing R] (f : R →+* κ) : HahnSeries
   map_zero' := Desingularization.AbsorbingWords.RealHahnSeries.ext fun _ => map_zero f
   map_add' x y := HahnSeries.map_add (x := x) (y := y) (f : R →+ κ)
 
-theorem hahnMap_coeff {R : Type*} [CommRing R] (f : R →+* κ) (x : HahnSeries ℝ R) (γ : ℝ) :
-    (hahnMap f x).coeff γ = f (x.coeff γ) := rfl
-
 noncomputable def coeffSubring (R : Subring κ) : Subring (Desingularization.AbsorbingWords.RealHahnSeries κ) := (hahnMap R.subtype).range
 
 theorem mem_coeffSubring {R : Subring κ} {x : Desingularization.AbsorbingWords.RealHahnSeries κ} : x ∈ coeffSubring R ↔ ∀ γ, x.coeff γ ∈ R := by

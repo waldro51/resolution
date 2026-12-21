@@ -417,21 +417,6 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 
 variable (p : ℕ) [Fact p.Prime] (Ω : Type u) [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0)
 
-def ApproxOutOfMonomialApproximants : Prop :=
-  ∀ (κ : Subfield Ω) (K : IntermediateField κ Ω), ThickLocalUniformization.IsFFinite κ p → Desingularization.IsRankOneFunctionFieldValuation κ (Desingularization.restrict w K) → ThickLocalUniformization.IsThick p (Desingularization.restrict w K) →
-    ∀ (A₀ : Subalgebra κ K), A₀.FG → (∀ f : K, ∃ a ∈ A₀, ∃ b ∈ A₀, f = a / b) → (∀ g ∈ A₀, w (g : Ω) ≤ 1) →
-    ∀ (N : ℕ) (τ : Fin N → K) (d : RegularLocalChartData p w κ (fun i => (τ i : Ω))), (∀ i, τ i ∈ A₀) → ThickLocalUniformization.IsPBasis p τ →
-      (∀ g ∈ A₀, (g : Ω) ∈ adicCompletion w d.R.toSubring) → CoordsIsPBasisOfClosure p w K d → HasRankAndResidueCoords p w K d →
-      (∀ f ∈ d.R, f ∈ monomialFractionClosure w ((A₀.map K.val : Subalgebra κ Ω) : Set Ω) d.R.toSubring (fun i => ((d.x i : d.R) : Ω))) →
-      CompletionIsRegularInClosure p w K d →
-      (∃ b₀ : K, IsPSpanningMultiplier p A₀ τ b₀ ∧ IsMonomialInCompletion w d.R.toSubring (fun i => ((d.x i : d.R) : Ω)) (b₀ : Ω)) →
-      ∀ (m : K) (t0 : Fin (d.r + d.c + d.s) → K), m ∈ A₀ →
-        IsMonomialInCompletion w d.R.toSubring (fun i => ((d.x i : d.R) : Ω)) (m : Ω) →
-        (∀ i, ∃ a ∈ A₀, t0 i = a / m) → (∀ i, (t0 i : Ω) ∈ adicCompletion w d.R.toSubring) →
-        (∀ i, ((t0 i : Ω) - ((Fin.append (Fin.append d.x d.y) d.W i : d.R) : Ω)) / (∏ i, ((d.x i : d.R) : Ω)) ^ 2 ∈
-          adicCompletion w d.R.toSubring) →
-      ∃ (A : Subalgebra κ K) (m j : K) (u0 : Fin (d.r + d.c) → K) (W0 : Fin d.s → K), IsApproximatingSubalgebra p Ω w K A₀ d A m j u0 W0
-
 variable {p Ω w}
 
 theorem exists_boundary_eq_mul_unit_of_approx {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} (d : RegularLocalChartData p w κ τ) (t0 : Fin (d.r + d.c + d.s) → Ω)

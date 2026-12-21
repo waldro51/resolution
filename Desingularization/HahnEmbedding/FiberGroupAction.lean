@@ -152,9 +152,6 @@ def moveFiberEquiv (l : I × Bool) {a : Fin N → κ} {y : Y} (h : S.IsLegal y a
   left_inv z := Subtype.ext (S.move_not_move l.1 l.2 (h.of_index_eq z.2))
   right_inv z := Subtype.ext (S.move_move_not l.1 l.2 ((h.move l).of_index_eq z.2))
 
-theorem evalWord_nil (a : Fin ([] : List (I × Bool)).length → Fin N → κ) (y : Y) :
-    S.evalWord [] a y = y := rfl
-
 theorem evalWord_cons (l : I × Bool) (u : List (I × Bool)) (a : Fin (u.length + 1) → Fin N → κ)
     (y : Y) : S.evalWord (l :: u) a y = S.evalWord u (fun j => a j.succ) (S.mv l (a 0) y) := rfl
 
@@ -194,7 +191,6 @@ def Stabilizer.ofSmulEq (S : MoveSystem k κ 𝒜 Y Ξ I N n) {y₀ : Y} (g : �
 @[simp] theorem Stabilizer.val_mul {y₀ : Y} (g h : S.Stabilizer y₀) : (g * h).val = g.val * h.val := rfl
 @[simp] theorem Stabilizer.val_inv {y₀ : Y} (g : S.Stabilizer y₀) : g⁻¹.val = g.val⁻¹ := rfl
 theorem Stabilizer.smul_def {y₀ : Y} (g : S.Stabilizer y₀) (c : κ) : g • c = S.res g.val c := rfl
-theorem Stabilizer.smul_set_eq_image {y₀ : Y} (g : S.Stabilizer y₀) (T : Set κ) : g • T = S.res g.val '' T := rfl
 theorem Stabilizer.coe_smul {y₀ : Y} (g : S.Stabilizer y₀) (y : S.Fiber y₀) : (g • y).1 = g.val • y.1 := rfl
 
 def fiberBasePoint (y₀ : Y) : S.Fiber y₀ := ⟨y₀, rfl⟩

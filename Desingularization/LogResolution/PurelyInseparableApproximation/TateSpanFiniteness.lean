@@ -66,15 +66,6 @@ def IsGaussVariables {E : Type u} [NormedField E] (K' : Subfield E) {m : ℕ} (w
 def adjoinVariables {E : Type u} [Field E] (K' : Subfield E) {m : ℕ} (w : Fin m → E) : Subfield E :=
   K' ⊔ Subfield.closure (Set.range w)
 
-def StabilityOverMaximalField : Prop :=
-  ∀ (E : Type u) [NormedField E] [IsUltrametricDist E] [CompleteSpace E] [IsAlgClosed E] [CharP E p]
-    (K' F : Subfield E) (j m : ℕ) (u : Fin j → K') (w : Fin m → E), Desingularization.AbsorbingWords.SphericallyComplete K' →
-    (∀ r : ℝ, 0 ≤ r → ∃ x ∈ K', ‖x‖ = r ∧ ∀ e : ℕ, ∃ y ∈ K', y ^ p ^ e = x) → Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u → IsGaussVariables K' w →
-    adjoinVariables K' w ≤ F → (∃ (s : ℕ) (θ : Fin s → E), ∀ y ∈ F, y ∈ Submodule.span (adjoinVariables K' w) (Set.range θ)) →
-    ∃ (d : ℕ) (e : Fin d → E), (∀ i, e i ∈ F ∧ ‖e i‖ ≤ 1) ∧
-      (∀ c : Fin d → E, (∀ i, c i ∈ adjoinVariables K' w) → ∀ i, ‖c i‖ ≤ ‖∑ i', c i' * e i'‖) ∧
-      ∀ y ∈ F, ∀ ε : ℝ, 0 < ε → ∃ c : Fin d → E, (∀ i, c i ∈ adjoinVariables K' w) ∧ ‖y - ∑ i, c i * e i‖ < ε
-
 def ExistsNormOneRetraction : Prop :=
   ∀ (E : Type u) [NormedField E] [IsUltrametricDist E] (K' : Subfield E), Desingularization.AbsorbingWords.SphericallyComplete K' →
     ∃ π : E →ₗ[K'] K', (∀ c : K', π c = c) ∧ ∀ x, ‖π x‖ ≤ ‖x‖

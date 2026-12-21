@@ -71,18 +71,6 @@ lemma matrixDistanceLE_trans [IsUltrametricDist H] {T₁ T₂ T₃ : G.E →+* H
     rw [e]
     exact norm_mul_apply_le_mul _ _ hc hc' (fun a b => (h₁.2 a b).2) (fun a b => (h₂.2 a b).2) a b
 
-lemma det_map_ne_zero_of_isSeparableTriangularFrame {k : Type u} [Field k] [Algebra k P] {β : Fin j → G.O} {r : ℕ} {b : Fin r → G.E}
-    (hF : Desingularization.NonarchimedeanAnalysis.Polydisc.IsSeparableTriangularFrame G β k M b) (T : G.E →+* H) : (M.map T).det ≠ 0 := by
-  have hdet : (M.map T).det = T M.det := (RingHom.map_det T M).symm
-  rw [hdet, map_ne_zero]
-  have hlt : M.BlockTriangular OrderDual.toDual := fun a l hal => hF.1 a l hal
-  rw [Matrix.det_of_lowerTriangular M hlt, Finset.prod_ne_zero_iff]
-  intro a _
-  obtain ⟨c, hc, hMc⟩ := hF.2.1 a
-  rw [hMc]
-  have hu : IsUnit (algebraMap P G.O c) := (IsUnit.mk0 c hc).map _
-  exact (hu.map G.ψ).ne_zero
-
 end
 
 end Desingularization.LogResolution.FiberSystems.MatrixDistance

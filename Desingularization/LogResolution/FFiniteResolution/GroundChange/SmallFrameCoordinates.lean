@@ -51,18 +51,6 @@ theorem preservesResidueOrthonormality_of_orthonormalXZeroEqOne (h : Desingulari
 
 variable (k : Type u) [Field k]
 
-def RelationConclusionAtWholeLevels : Prop :=
-  Desingularization.LogResolution.DeckTransformations.ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ _ _ j _} s _ Y => j = s →
-    ∀ (F : Desingularization.LogResolution.DeckTransformations.OrthonormalFlagFrame Y.T.toUltrametricSetting) (Δ : Desingularization.LogResolution.DeckTransformations.FrobeniusFiniteFrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall → RelationConclusion p Δ.Fr
-
-def ExistsSmallFrameCoordsAtWholeLevels : Prop :=
-  Desingularization.LogResolution.DeckTransformations.ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ _ _ j _} s _ Y => j = s →
-    ∀ (F : Desingularization.LogResolution.DeckTransformations.OrthonormalFlagFrame Y.T.toUltrametricSetting) (Δ : Desingularization.LogResolution.DeckTransformations.FrobeniusFiniteFrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall →
-      ∃ ze : Fin Δ.Fr.e'' → Fin Δ.Fr.m → Y.T.K',
-        (∀ b l, ‖ze b l‖ ≤ Δ.Fr.ρ) ∧
-        ∀ b, Sum.elim (fun l => (Pi.single l 1 : Fin Δ.Fr.m → Y.T.K')) (fun r => Δ.Fr.a r) (Δ.Fr.ssIdx b) -
-          Δ.Fr.al (Δ.Fr.ss b) • (Pi.single ⟨0, Δ.Fr.m_pos⟩ 1 : Fin Δ.Fr.m → Y.T.K') = Matrix.vecMul (ze b) Δ.Fr.M
-
 def RelationConclusionAtFlatLevels : Prop :=
   Desingularization.LogResolution.ArtinSchreierFlows.ForallFlatLevel k p fun {_ _ _ _ _ _ _ _ _ _ _ _} _ Y =>
     ∀ (F : Desingularization.LogResolution.DeckTransformations.OrthonormalFlagFrame Y.T.toUltrametricSetting) (Δ : Desingularization.LogResolution.DeckTransformations.FrobeniusFiniteFrameDatum F), Δ.IsWound → RelationConclusion p Δ.Fr

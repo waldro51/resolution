@@ -28,11 +28,6 @@ end
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
-def LocalUniformizationAtThickImagesOfDimLE (n : ℕ) : Prop := ∀ {Ω : Type u} [NormedField Ω] {κg : Subfield Ω} [IsUltrametricDist Ω] [Algebra k Ω] [IsAlgClosed Ω],
-  (∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1) → (∀ m, Desingularization.LogResolution.FFiniteRings.PDegree.LocalUniformizationThickOfDimLE k m) →
-  ∀ K₀ : IntermediateField k Ω, Algebra.EssFiniteType k K₀ → Algebra.trdeg k K₀ ≤ n →
-    ∀ Q : overPrimeSubfield K₀ →ₐ[(⊥ : Subfield Ω)] Ω, IsThick Q.fieldRange → HasLocalMonomialization κg (normValuation Ω) Q.fieldRange
-
 section
 variable {Ω : Type u} [NormedField Ω]
 

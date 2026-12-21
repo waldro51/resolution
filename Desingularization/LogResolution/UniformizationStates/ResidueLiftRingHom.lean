@@ -1,5 +1,5 @@
 import Desingularization.LogResolution.UniformizationStates.ResidueLift
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.TaylorExpansion
+import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeTranscendenceDegree
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisOfFields
 open scoped NNReal

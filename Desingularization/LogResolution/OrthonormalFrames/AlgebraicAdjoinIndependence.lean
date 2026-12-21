@@ -163,49 +163,6 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [Field P] [Algebra k P]
   (η : K →ₐ[k] P) (B₀ : IntermediateField k K) (K' : Subfield P) {m : ℕ} (y : Fin m → K)
 
-lemma apply_mem_adjoin_of_mem_adjoin (hB : ∀ h ∈ B₀, η h ∈ K') (c : K)
-    (hc : c ∈ IntermediateField.adjoin B₀ (range y)) :
-    η c ∈ IntermediateField.adjoin K' (range fun i => η (y i)) := by
-  let F0 := IntermediateField.adjoin K' (range fun i => η (y i))
-  let Sf : Subfield K := F0.toSubfield.comap η.toRingHom
-  have hle : (IntermediateField.adjoin B₀ (range y)).toSubfield ≤ Sf := by
-    apply IntermediateField.adjoin_le_subfield
-    · rintro _ ⟨b, rfl⟩
-      change η b.1 ∈ F0
-      exact F0.algebraMap_mem ⟨η b.1, hB _ b.2⟩
-    · rintro _ ⟨i, rfl⟩
-      change η (y i) ∈ F0
-      exact IntermediateField.subset_adjoin _ _ ⟨i, rfl⟩
-  exact hle hc
-
-lemma isAlgebraic_apply (hB : ∀ h ∈ B₀, η h ∈ K')
-    (hy : ∀ g : K, IsSeparable (IntermediateField.adjoin B₀ (range y)) g) (g : K) :
-    IsAlgebraic (IntermediateField.adjoin K' (range fun i => η (y i))) (η g) := by
-  set B' := IntermediateField.adjoin B₀ (range y)
-  set F0 := IntermediateField.adjoin K' (range fun i => η (y i))
-  let φ : B' →+* F0 := (η.toRingHom.comp (algebraMap B' K)).codRestrict F0
-    (fun c => apply_mem_adjoin_of_mem_adjoin η B₀ K' y hB c.1 c.2)
-  have hint := (hy g).isIntegral
-  set f := minpoly B' g
-  have hmon : (f.map φ).Monic := (minpoly.monic hint).map φ
-  refine ⟨f.map φ, hmon.ne_zero, ?_⟩
-  rw [Polynomial.aeval_def, Polynomial.eval₂_map]
-  have hcomp : (algebraMap F0 P).comp φ = η.toRingHom.comp (algebraMap B' K) := by
-    ext c; rfl
-  rw [hcomp, show η g = η.toRingHom g from rfl, ← Polynomial.hom_eval₂, ← Polynomial.aeval_def,
-    minpoly.aeval, map_zero]
-
-lemma isAlgebraic_sum_mul_apply (hB : ∀ h ∈ B₀, η h ∈ K')
-    (hy : ∀ g : K, IsSeparable (IntermediateField.adjoin B₀ (range y)) g)
-    {n : ℕ} (c : Fin n → K') (h : Fin n → K) :
-    IsAlgebraic (IntermediateField.adjoin K' (range fun i => η (y i))) (∑ i, (c i : P) * η (h i)) := by
-  set F0 := IntermediateField.adjoin K' (range fun i => η (y i))
-  rw [isAlgebraic_iff_isIntegral]
-  refine IsIntegral.sum _ fun i _ => IsIntegral.mul ?_ ?_
-  · have : (c i : P) = algebraMap F0 P ⟨(c i : P), F0.algebraMap_mem (c i)⟩ := rfl
-    rw [this]; exact isIntegral_algebraMap
-  · exact (isAlgebraic_apply η B₀ K' y hB hy (h i)).isIntegral
-
 end
 
 end Desingularization.LogResolution.DeckTransformations.BallResidues

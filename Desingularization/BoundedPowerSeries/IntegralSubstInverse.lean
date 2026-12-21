@@ -91,9 +91,6 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {σ : Type} [Fintype
 def liftIntegers (f : MvPowerSeries σ P) (hf : ∀ I, ‖coeff I f‖ ≤ 1) : MvPowerSeries σ (ringOfIntegers P) :=
   fun I => ⟨coeff I f, mem_ringOfIntegers.2 (hf I)⟩
 
-lemma coeff_liftIntegers (f : MvPowerSeries σ P) (hf : ∀ I, ‖coeff I f‖ ≤ 1) (I : σ →₀ ℕ) :
-    ((coeff I (liftIntegers f hf) : ringOfIntegers P) : P) = coeff I f := rfl
-
 lemma map_subtype_liftIntegers (f : MvPowerSeries σ P) (hf : ∀ I, ‖coeff I f‖ ≤ 1) :
     map (ringOfIntegers P).subtype (liftIntegers f hf) = f := by
   ext I; rw [coeff_map]; rfl

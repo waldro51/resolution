@@ -50,25 +50,6 @@ theorem wordActWithPointConstants_smul (E : ExtendsToOpenParameters S R sh u h) 
     rw [ih, h1]
     rfl
 
-theorem smul_toFiberGroupOver_valueWord_of_equivariant (E : ExtendsToOpenParameters S R sh u h) {w : Y} {L' : IntermediateField k κ}
-    (hL : S.L (S.xi w) ≤ L') (σ : κ ≃ₐ[L'] κ) {e : ℕ} (c : Y → Fin e → Fin (M * N) → κ)
-    (hcf : ∀ y y', S.xi y = S.xi y' → c y = c y')
-    (hc : ∀ (g : 𝒜) y j i, S.res g (c y j i) = c (g • y) j i)
-    (hu : ∀ j w, MvPolynomial.aeval (c w j) (u w) ≠ 0) (s : Fin e → κ) :
-    σ • toFiberGroupOver hL (Desingularization.AbsorbingWords.valueWord (h w) (fun _ => 1) (c w) s) =
-      toFiberGroupOver hL (Desingularization.AbsorbingWords.valueWord (h w) (fun _ => 1) (c w) fun i => σ (s i)) := by
-  apply ofFiberGroupOver_injective
-  apply Desingularization.AbsorbingWords.MoveSystem.finiteRankSupportSubgroup.ext_of_apply_fiberBasePoint_eq S
-  apply Subtype.ext
-  rw [ofFiberGroupOver_smul_apply_fiberBasePoint]
-  simp only [ofFiberGroupOver_toFiberGroupOver]
-  rw [valueWord_apply_eq_wordActWithPointConstants E e c s (fun y hy => hcf y w hy) (fun j => hu j w),
-    valueWord_apply_eq_wordActWithPointConstants E e c _ (fun y hy => hcf y w hy) (fun j => hu j w)]
-  have h1 := wordActWithPointConstants_smul E (stabilizerLift hL σ).val e c s w (hc _) hu
-  rw [Desingularization.AbsorbingWords.MoveSystem.Stabilizer.val_smul_eq] at h1
-  simp only [← Desingularization.AbsorbingWords.MoveSystem.Stabilizer.smul_def, stabilizerLift_smul] at h1
-  exact h1.symm
-
 theorem wordActWithPointConstants_move_comm_of_preservesIndex (p : ℕ) (E : ExtendsToOpenParameters S R sh u h)
     (hgr : ∀ y α, Desingularization.AbsorbingWords.IsGenericFamilyOver k (S.L (S.xi y)) α → ∀ i b s, S.MovePreservesIndex i → S.IsLegal y b →
       S.evalShape R sh α s (S.mv (i, true) b y) = S.mv (i, true) b (S.evalShape R sh α s y))

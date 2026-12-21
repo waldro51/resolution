@@ -1,4 +1,4 @@
-import Desingularization.HahnEmbedding.EvaluationAtFamily
+import Desingularization.HahnEmbedding.NewtonSequence
 import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianPresentation
 open Set MvPolynomial
 

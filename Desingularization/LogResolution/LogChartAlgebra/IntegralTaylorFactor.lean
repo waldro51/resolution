@@ -63,29 +63,6 @@ theorem coeffsIn_of_mul_eq_one {σ : Type} (R : Subalgebra k K) {F G : MvPowerSe
 theorem coeffsIn_mono {σ : Type} {R R' : Subalgebra k K} (h : R ≤ R') {F : MvPowerSeries σ K}
     (hF : CoeffsIn (R : Set K) F) : CoeffsIn (R' : Set K) F := fun d => h (hF d)
 
-theorem coeffsIn_localizationAt (A : Subalgebra k K) (p : Ideal A) [p.IsPrime] {σ : Type}
-    (τ : K →ₐ[k] MvPowerSeries σ K) (h0 : ∀ f, constantCoeff (τ f) = f)
-    (hA : ∀ f ∈ A, CoeffsIn (A : Set K) (τ f)) : ∀ f ∈ Desingularization.LogRegularModels.localizationAt A p, CoeffsIn (Desingularization.LogRegularModels.localizationAt A p : Set K) (τ f) := by
-  have hle : A ≤ Desingularization.LogRegularModels.localizationAt A p := fun x hx => Algebra.subset_adjoin (Or.inl hx)
-  intro f hf
-  unfold Desingularization.LogRegularModels.localizationAt at hf
-  induction hf using Algebra.adjoin_induction with
-  | mem x hx =>
-    rcases hx with hx | ⟨b, hb, rfl⟩
-    · exact coeffsIn_mono hle (hA x hx)
-    · have hb0 : (b : K) ≠ 0 := by
-        intro h0; apply hb
-        have : b = 0 := Subtype.ext h0
-        rw [this]; exact p.zero_mem
-      refine coeffsIn_of_mul_eq_one (Desingularization.LogRegularModels.localizationAt A p) (F := τ b) (coeffsIn_mono hle (hA b b.2)) ?_ ?_
-      · rw [h0]; exact Algebra.subset_adjoin (Or.inr ⟨b, hb, rfl⟩)
-      · rw [← map_mul, mul_inv_cancel₀ hb0, map_one]
-  | algebraMap c =>
-    rw [AlgHom.commutes, MvPowerSeries.algebraMap_apply]
-    exact coeffsIn_C _ (Subalgebra.algebraMap_mem _ c)
-  | add x y _ _ hx hy => rw [map_add]; intro d; rw [map_add]; exact Subalgebra.add_mem _ (hx d) (hy d)
-  | mul x y _ _ hx hy => rw [map_mul]; exact coeffsIn_mul _ hx hy
-
 def unitsWithIntegralTaylorFactor {σ : Type} (τ : K →ₐ[k] MvPowerSeries σ K) : Subgroup Kˣ where
   carrier := {x | ∃ G : MvPowerSeries σ ℤ, constantCoeff G = 1 ∧
     τ (x : K) = C (x : K) * MvPowerSeries.map (Int.castRingHom K) G}
@@ -123,34 +100,4 @@ theorem coeffsIn_mul_C_inv_sub_one {σ : Type} (R : Subalgebra k K) (τ : K →�
   rw [MvPowerSeries.coeff_map]
   exact intCast_mem R _
 
-theorem coeffsIn_taylorMap_of_mem (hT : LogChartTaylorExistsUnique k) {π : Desingularization.LogRegularModels.IdealSheaf k K} {A : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ}
-    {Q : AddSubmonoid (Fin r → ℤ)} {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
-    (hL : IsEtaleLogChart π A e Q y W a₀) {τ : K →ₐ[k] MvPowerSeries (Fin r ⊕ Fin c ⊕ Fin d) K}
-    (hτ : IsTaylorMap (k := k) e y W 1 τ) : ∀ f ∈ A, CoeffsIn (A : Set K) (τ f) := by
-  obtain ⟨hex, huniq⟩ := hT K π A r c d e Q y W a₀ hL
-  obtain ⟨τ₀, h₀, hA⟩ := hex 1
-  have : τ = τ₀ := huniq τ τ₀ hτ.1 h₀.1 (fun i => by rw [hτ.2.1, h₀.2.1]) (fun i => by rw [hτ.2.2.1, h₀.2.2.1])
-    (fun i => by rw [hτ.2.2.2, h₀.2.2.2])
-  rw [this]; exact hA A.one_mem
-
-theorem exists_isReparametrization_of_isUnitIn_det (hT : LogChartTaylorExistsUnique k) {π : Desingularization.LogRegularModels.IdealSheaf k K} {A : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ}
-    {Q : AddSubmonoid (Fin r → ℤ)} {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
-    (hL : IsEtaleLogChart π A e Q y W a₀) (p : Ideal A) [p.IsPrime] {r' c' d' : ℕ} (b : Fin r' → Fin r → ℤ)
-    (y' : Fin c' → K) (W' : Fin d' → K) (hy' : ∀ j, y' j ∈ Desingularization.LogRegularModels.localizationAt A p) (hW' : ∀ j, W' j ∈ Desingularization.LogRegularModels.localizationAt A p)
-    (h : (Fin r ⊕ Fin c ⊕ Fin d) ≃ (Fin r' ⊕ Fin c' ⊕ Fin d'))
-    (hdet : ∀ τ : K →ₐ[k] MvPowerSeries (Fin r ⊕ Fin c ⊕ Fin d) K, IsTaylorMap (k := k) e y W 1 τ →
-      Desingularization.LogRegularModels.IsUnitIn (Desingularization.LogRegularModels.localizationAt A p) (Matrix.det (Matrix.of fun i l => coeff (Finsupp.single (h.symm l) 1)
-        (taylorReparametrization τ (fun j => ∏ i, e i ^ b j i) y' W' i)))) :
-    ∀ τ τ', IsTaylorMap (k := k) e y W 1 τ → IsTaylorMap (k := k) (fun j => ∏ i, e i ^ b j i) y' W' 1 τ' →
-      ∃ cc : (Fin r' ⊕ Fin c' ⊕ Fin d') → MvPowerSeries (Fin r ⊕ Fin c ⊕ Fin d) K,
-        IsReparametrization (Desingularization.LogRegularModels.localizationAt A p) cc ∧ ∀ f, τ f = subst cc (τ' f) := by
-  intro τ τ' hτ hτ'
-  have hd := hdet τ hτ
-  refine ⟨taylorReparametrization τ (fun j => ∏ i, e i ^ b j i) y' W', ⟨fun i => ⟨?_, constantCoeff_taylorReparametrization _ _ _ _ hτ.1 i⟩, h, hd⟩, ?_⟩
-  · have hR := coeffsIn_localizationAt A p τ hτ.1 (coeffsIn_taylorMap_of_mem hT hL hτ)
-    rcases i with j | j | j
-    · exact coeffsIn_mul_C_inv_sub_one _ τ (prod_zpow_mem_unitsWithIntegralTaylorFactor hτ (b j))
-    · exact coeffsIn_sub _ (hR _ (hy' j)) (coeffsIn_C _ (hy' j))
-    · exact coeffsIn_sub _ (hR _ (hW' j)) (coeffsIn_C _ (hW' j))
-  · exact taylorMap_eq_subst_taylorReparametrization _ y' W' τ τ' hτ.1 hτ' (derivation_eq_zero_of_det_ne_zero hL hτ _ y' W' h hd.2.1)
 end Desingularization.LogResolution.BirationalAlgebra.LogCharts.GoodLogCharts

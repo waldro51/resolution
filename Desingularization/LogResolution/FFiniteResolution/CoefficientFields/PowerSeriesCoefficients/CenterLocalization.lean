@@ -21,12 +21,6 @@ noncomputable def consCoords {κ : Subfield Ω} {l : IntermediateField κ Ω} (C
     Fin (Desingularization.rationalRank (Desingularization.restrict w l) + C.c + C.s + 1) → Ω :=
   Fin.cons U (C.absoluteCoords p w)
 
-theorem refinedCenterRing_eq_centerLocalization {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r₀ d₀ : ℕ} {ψ : Ω} (σ : UniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ)
-    (Sp : CoordinateChart p w σ.κ σ.l) : refinedCenterRing p σ Sp = centerLocalization p w Sp σ.U := rfl
-
-theorem stateRing_eq_centerLocalization {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r₀ d₀ : ℕ} {ψ : Ω} (σ : UniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) :
-    σ.centerSubring = centerLocalization p w σ.ch σ.U := rfl
-
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.CenterLocalization
 
 end

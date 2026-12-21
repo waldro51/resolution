@@ -55,9 +55,7 @@ noncomputable def liftPres (hPowerSeriesHomExt : PowerSeriesHomExtensionLaws k) 
 section
 variable (hPowerSeriesHomExt : PowerSeriesHomExtensionLaws k) (i : K →ₐ[k] K') (v : ι → K') (N : ι → ℕ) (hQ : IsCubeVariables i v N) (p : LocalPresentation k K)
 
-theorem liftPres_numVars : (liftPres hPowerSeriesHomExt i v N hQ p).N = p.N := rfl
 theorem liftPres_radius : (liftPres hPowerSeriesHomExt i v N hQ p).T = i p.T := rfl
-theorem liftPres_isMultiplicative : (liftPres hPowerSeriesHomExt i v N hQ p).ε = p.ε := rfl
 theorem liftPres_expansion_map (f : K) : (liftPres hPowerSeriesHomExt i v N hQ p).τ (i f) = mapCoeffs i (p.τ f) :=
   (Classical.choose_spec (exists_isConstantCoeffSection_extension hPowerSeriesHomExt i v N hQ p)).2.1 f
 theorem liftPres_expansion_var (a : ι) : (liftPres hPowerSeriesHomExt i v N hQ p).τ (v a) = C (v a) :=

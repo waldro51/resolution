@@ -88,27 +88,6 @@ theorem exists_multiplicativelyIndependentValues_mem_of_approx (l : Intermediate
   · have := hn i; omega
   · exact h
 
-theorem exists_isIntegral_pow_eq [IsAlgClosed Ω] (l : IntermediateField k Ω) (e : Ω) (he : e ∈ l) {n : ℕ}
-    (hn : 0 < n) : ∃ c, IsIntegral l c ∧ c ^ n = e := by
-  obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq e hn
-  refine ⟨c, ⟨Polynomial.X ^ n - Polynomial.C ⟨e, he⟩, Polynomial.monic_X_pow_sub_C _ hn.ne', ?_⟩, hc⟩
-  simp [hc]
-
-theorem aeval_cons_eq_eval_finSuccEquiv {m : ℕ} (u : Ω) (W : Fin m → Ω) (P : MvPolynomial (Fin (m+1)) k) :
-    MvPolynomial.aeval (Fin.cons u W : Fin (m+1) → Ω) P =
-      Polynomial.eval u ((MvPolynomial.finSuccEquiv k m P).map (MvPolynomial.aeval W).toRingHom) := by
-  have h : (MvPolynomial.aeval (Fin.cons u W : Fin (m+1) → Ω)) =
-      ((Polynomial.aeval u).restrictScalars k).comp
-        ((Polynomial.mapAlgHom (MvPolynomial.aeval W)).comp
-          (MvPolynomial.finSuccEquiv k m).toAlgHom) := by
-    apply MvPolynomial.algHom_ext
-    intro i
-    refine Fin.cases ?_ (fun j => ?_) i
-    · simp [MvPolynomial.finSuccEquiv_X_zero]
-    · simp [MvPolynomial.finSuccEquiv_X_succ]
-  rw [h]
-  simp [Polynomial.mapAlgHom]
-
 end Desingularization.LogResolution.Henselization.ResidueTrdegRationalRank
 
 end IndependentValuesApproximation
@@ -181,41 +160,14 @@ theorem residueTrdeg_restrict_eq_sSup (F : IntermediateField k Ω) : Desingulari
   unfold Desingularization.residueTrdeg
   rw [setOf_algebraicIndependentResidues_restrict_eq]
 
-theorem valueIndepCardSet_mono {l K : IntermediateField k Ω} (hle : l ≤ K) : valueIndepCardSet w l ⊆ valueIndepCardSet w K :=
-  fun _ ⟨x, hx, h⟩ => ⟨x, fun i => hle (hx i), h⟩
-
-theorem residueIndepCardSet_mono {l K : IntermediateField k Ω} (hle : l ≤ K) : residueIndepCardSet w l ⊆ residueIndepCardSet w K :=
-  fun _ ⟨x, hx, h⟩ => ⟨x, fun i => hle (hx i), h⟩
-
-theorem zero_mem_valueIndepCardSet (F : IntermediateField k Ω) : 0 ∈ valueIndepCardSet w F :=
-  ⟨fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun _ _ => Subsingleton.elim _ _⟩
-
-theorem zero_mem_residueIndepCardSet (hw : IsTrivialOn k Ω w) (F : IntermediateField k Ω) : 0 ∈ residueIndepCardSet w F := by
-  refine ⟨fun i => ((fun i : Fin 0 => (i.elim0 : valuationSubalgebra hw)) i : Ω), fun i => i.elim0, ?_⟩
-  rw [algebraicIndependentResidues_iff]
-  exact algebraicIndependent_empty_type_iff.mpr (algebraMap k (ResidueField hw)).injective
-
 theorem sSup_le_sSup_of_subset_of_bddAbove {S T : Set ℕ} (hST : S ⊆ T) (hT : BddAbove T) : sSup S ≤ sSup T := by
   rcases S.eq_empty_or_nonempty with h | h
   · rw [h, csSup_empty]
     exact bot_le
   · exact csSup_le_csSup hT h hST
 
-theorem isIntegral_of_le {l K : IntermediateField k Ω} (hle : l ≤ K) {c : Ω} (hc : IsIntegral l c) :
-    IsIntegral K c := by
-  obtain ⟨p, hp, hev⟩ := hc
-  refine ⟨p.map (IntermediateField.inclusion hle).toRingHom, hp.map _, ?_⟩
-  rw [Polynomial.eval₂_map]
-  exact hev
-
 theorem isIntegral_of_mem (K : IntermediateField k Ω) {x : Ω} (hx : x ∈ K) : IsIntegral K x :=
   isIntegral_algebraMap (R := K) (x := (⟨x, hx⟩ : K))
-
-theorem exists_isIntegral_valuation_sub_lt (K : IntermediateField k Ω) {z : Ω} (hz : IsIntegral K z) (hz0 : z ≠ 0) :
-    ∃ c, IsIntegral K c ∧ w (z - c) < w z :=
-  ⟨z, hz, by
-    rw [sub_self, map_zero]
-    exact pos_iff_ne_zero.mpr ((Valuation.ne_zero_iff w).mpr hz0)⟩
 
 end Desingularization.LogResolution.Henselization.ResidueTrdegRationalRank
 

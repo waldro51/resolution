@@ -11,6 +11,4 @@ def characterUnits (l : Fin j → ℤ) : (Fin j → kˣ) →* kˣ where
 
 def character (l : Fin j → ℤ) : (Fin j → kˣ) →* k := (Units.coeHom k).comp (characterUnits l)
 
-theorem character_apply (l : Fin j → ℤ) (t : Fin j → kˣ) : character l t = ((characterUnits l t : kˣ) : k) := rfl
-
 end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.NormalizationInvariant

@@ -232,8 +232,6 @@ noncomputable def closureExtensionHom (hd : IsIsometricOnCombinations (L := L) d
     exact Subtype.ext (left_eq_add.1 h)
   map_add' y z := Subtype.ext (continuousExtension_add hd y z)
 
-lemma closureExtensionHom_apply (y : combinationClosure K' L) : (closureExtensionHom hd y : P) = continuousExtension L d y := rfl
-
 lemma continuous_closureExtensionHom : Continuous (closureExtensionHom hd) :=
   Continuous.subtype_mk (continuous_continuousExtension hd) _
 

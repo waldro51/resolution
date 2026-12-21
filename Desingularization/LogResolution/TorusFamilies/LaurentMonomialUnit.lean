@@ -1,4 +1,5 @@
-import Desingularization.LogResolution.TorusFamilies.PowerSeriesDeformations
+import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
+import Desingularization.LogResolution.PresentationChains.BallPresentationsTorification
 import Desingularization.LogResolution.LogChartAlgebra.LogCharts
 
 section SpanIn
@@ -8,8 +9,6 @@ namespace Desingularization.LogResolution.Torification.SpanInIdeals
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.BirationalAlgebra
 universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
-
-theorem smul_eq_coe_mul (R : Subalgebra k K) (a : R) (x : K) : a • x = (a : K) * x := rfl
 
 theorem subset_spanIn (R : Subalgebra k K) (S : Set K) : S ⊆ Desingularization.LogRegularModels.spanIn R S := Submodule.subset_span
 
@@ -59,59 +58,8 @@ theorem mem_spanIn_singleton {R : Subalgebra k K} {m x : K} : x ∈ Desingulariz
   · rintro ⟨a, ha, rfl⟩
     exact ⟨⟨a, ha⟩, rfl⟩
 
-theorem spanIn_inter_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') (S : Set K) :
-    Desingularization.LogRegularModels.spanIn R {f | f ∈ R ∧ f ∈ Desingularization.LogRegularModels.spanIn R' S} = {f | f ∈ R ∧ f ∈ Desingularization.LogRegularModels.spanIn R' S} :=
-  Set.Subset.antisymm (spanIn_subset_of_add_mem_of_mul_mem subset_rfl ⟨zero_mem R, zero_mem_spanIn _ _⟩
-    (fun _ hx _ hy => ⟨add_mem hx.1 hy.1, add_mem_spanIn hx.2 hy.2⟩)
-    (fun _ ha _ hx => ⟨mul_mem ha hx.1, mul_mem_spanIn (h ha) hx.2⟩)) (subset_spanIn _ _)
-
 theorem isUnitIn_mono {R R' : Subalgebra k K} (h : R ≤ R') {f : K} (hf : Desingularization.LogRegularModels.IsUnitIn R f) : Desingularization.LogRegularModels.IsUnitIn R' f :=
   ⟨h hf.1, hf.2.1, h hf.2.2⟩
-
-theorem pow_mem_spanIn_of_le {R : Subalgebra k K} {S : Set K} {x : K} {n i : ℕ} (hx : x ∈ R) (hn : n ≤ i)
-    (h : x ^ n ∈ Desingularization.LogRegularModels.spanIn R S) : x ^ i ∈ Desingularization.LogRegularModels.spanIn R S := by
-  have e : x ^ i = x ^ (i - n) * x ^ n := by rw [← pow_add, Nat.sub_add_cancel hn]
-  rw [e]
-  exact mul_mem_spanIn (pow_mem hx _) h
-
-theorem spanIn_radical {R : Subalgebra k K} {I : Set K} : Desingularization.LogRegularModels.spanIn R (Desingularization.LogRegularModels.radical R I) = Desingularization.LogRegularModels.radical R I := by
-  refine Set.Subset.antisymm (spanIn_subset_of_add_mem_of_mul_mem subset_rfl ⟨zero_mem R, 1, by simpa using zero_mem_spanIn R I⟩ ?_ ?_)
-    (subset_spanIn _ _)
-  · rintro x ⟨hx, n, hn⟩ y ⟨hy, m, hm⟩
-    refine ⟨add_mem hx hy, n + m, ?_⟩
-    rw [add_pow]
-    refine Submodule.sum_mem _ fun i hi => ?_
-    rcases le_or_gt n i with h | h
-    · have := mul_mem_spanIn (S := I) (mul_mem (pow_mem hy (n + m - i)) (natCast_mem R ((n + m).choose i)))
-        (pow_mem_spanIn_of_le hx h hn)
-      have e : x ^ i * y ^ (n + m - i) * ((n + m).choose i : K)
-          = y ^ (n + m - i) * ((n + m).choose i : K) * x ^ i := by ring
-      rw [e]
-      exact this
-    · have h2 : m ≤ n + m - i := by omega
-      have := mul_mem_spanIn (S := I) (mul_mem (pow_mem hx i) (natCast_mem R ((n + m).choose i)))
-        (pow_mem_spanIn_of_le hy h2 hm)
-      have e : x ^ i * y ^ (n + m - i) * ((n + m).choose i : K)
-          = x ^ i * ((n + m).choose i : K) * y ^ (n + m - i) := by ring
-      rw [e]
-      exact this
-  · rintro a ha x ⟨hx, n, hn⟩
-    refine ⟨mul_mem ha hx, n, ?_⟩
-    rw [mul_pow]
-    exact mul_mem_spanIn (pow_mem ha n) hn
-
-theorem radical_mono {R R' : Subalgebra k K} {I I' : Set K} (h : R ≤ R') (hI : I ⊆ Desingularization.LogRegularModels.spanIn R' I') :
-    Desingularization.LogRegularModels.radical R I ⊆ Desingularization.LogRegularModels.radical R' I' := by
-  rintro x ⟨hx, n, hn⟩
-  refine ⟨h hx, n, ?_⟩
-  have h1 := spanIn_subset_spanIn_of_le (S := I) h hn
-  have h2 : Desingularization.LogRegularModels.spanIn R' I ⊆ Desingularization.LogRegularModels.spanIn R' I' := by
-    calc Desingularization.LogRegularModels.spanIn R' I ⊆ Desingularization.LogRegularModels.spanIn R' (Desingularization.LogRegularModels.spanIn R' I') := spanIn_mono hI
-      _ = _ := spanIn_idem _ _
-  exact h2 h1
-
-theorem subset_radical {R : Subalgebra k K} {I : Set K} (hI : I ⊆ R) : I ⊆ Desingularization.LogRegularModels.radical R I :=
-  fun x hx => ⟨hI hx, 1, by simpa using subset_spanIn R I hx⟩
 
 end Desingularization.LogResolution.Torification.SpanInIdeals
 
@@ -124,10 +72,6 @@ namespace Desingularization.LogResolution.Torification.SpanInIdeals
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.BirationalAlgebra Desingularization.LogResolution.BirationalAlgebra.LogCharts
 universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
-
-noncomputable def laurentMonomialUnit {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : Kˣ := ∏ i, e i ^ a i
-
-theorem laurentMonomial_eq_coe_laurentMonomialUnit {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : laurentMonomial e a = (laurentMonomialUnit e a : K) := rfl
 
 end Desingularization.LogResolution.Torification.SpanInIdeals
 

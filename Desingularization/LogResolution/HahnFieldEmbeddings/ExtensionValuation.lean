@@ -44,13 +44,8 @@ noncomputable def centerSubringToInteger (Z : GaussExtension Y) (Ch : ValuationC
   ((IntermediateField.inclusion (le_extensionField Z)).toRingHom.comp (centerSubring Ch).subtype).codRestrict (extensionValuation Z).integer
     fun b => (mem_integer_extensionValuation_iff Z _).2 (norm_le_one_of_mem_centerRing Ch b.2)
 
-theorem coe_centerSubringToInteger (Z : GaussExtension Y) (Ch : ValuationChart (normValuation Ω) K) (b : centerSubring Ch) :
-    (((centerSubringToInteger Z Ch b : (extensionValuation Z).integer) : extensionField Z) : Ω) = ((b : K) : Ω) := rfl
-
 noncomputable def integerInclusion (Z : GaussExtension Y) : (extensionValuation Z).integer →+* Ω :=
   (algebraMap (extensionField Z) Ω).comp (extensionValuation Z).integer.subtype
-
-theorem integerInclusion_apply (Z : GaussExtension Y) (r : (extensionValuation Z).integer) : integerInclusion Z r = ((r : extensionField Z) : Ω) := rfl
 
 noncomputable def divGaussVariable (Z : GaussExtension Y) (ν : K) (hν : ‖(ν : Ω)‖ ≤ ‖Y.u‖) : (extensionValuation Z).integer :=
   ⟨IntermediateField.inclusion (le_extensionField Z) ν / ⟨Y.u, gaussVariable_mem_extensionField Z⟩, (mem_integer_extensionValuation_iff Z _).2 (by
@@ -58,9 +53,6 @@ noncomputable def divGaussVariable (Z : GaussExtension Y) (ν : K) (hν : ‖(ν
       intro h0; have := normValuation_gaussVariable Y; rw [h0, map_zero] at this; exact (ne_of_lt Y.ru_pos) this
     show ‖(ν : Ω) / Y.u‖ ≤ 1
     rw [norm_div]; exact div_le_one_of_le₀ hν (norm_nonneg _))⟩
-
-theorem coe_divGaussVariable (Z : GaussExtension Y) (ν : K) (hν : ‖(ν : Ω)‖ ≤ ‖Y.u‖) :
-    (((divGaussVariable Z ν hν : (extensionValuation Z).integer) : extensionField Z) : Ω) = (ν : Ω) / Y.u := rfl
 
 noncomputable def scaleVarsHom (Z : GaussExtension Y) (Ch : ValuationChart (normValuation Ω) K) (e : ℕ) (w : (extensionValuation Z).integer) :
     MvPolynomial (Fin e) (centerSubring Ch) →+* MvPolynomial (Fin e) (extensionValuation Z).integer :=

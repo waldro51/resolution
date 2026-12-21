@@ -18,9 +18,6 @@ noncomputable def integerMapOfLE {K L : IntermediateField k Ω} (h : K ≤ L) :
   (((inclusion h : K →ₐ[k] L) : K →+* L).comp (Desingularization.restrict (normValuation Ω) K).integer.subtype).codRestrict _
     (fun r => r.2)
 
-theorem coe_integerMapOfLE {K L : IntermediateField k Ω} (h : K ≤ L) (r : (Desingularization.restrict (normValuation Ω) K).integer) :
-    (((integerMapOfLE h r : (Desingularization.restrict (normValuation Ω) L).integer) : L) : Ω) = ((r : K) : Ω) := rfl
-
 theorem maximalIdealMvPolynomial_le_comap_map {K L : IntermediateField k Ω} (h : K ≤ L) (e : ℕ) :
     Desingularization.HenselianFunctions.maximalIdealMvPolynomial (Desingularization.restrict (normValuation Ω) K) (Desingularization.restrict (normValuation Ω) K).integer e ≤
       (Desingularization.HenselianFunctions.maximalIdealMvPolynomial (Desingularization.restrict (normValuation Ω) L) (Desingularization.restrict (normValuation Ω) L).integer e).comap (MvPolynomial.map (integerMapOfLE h)) := by

@@ -60,8 +60,6 @@ theorem exists_isUnit_det_submatrix_of_mul_eq_one {R : Type*} [CommRing R] [IsLo
 section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
-theorem smul_eq_coe_mul (R : Subalgebra k K) (r : R) (x : K) : r • x = (r : K) * x := rfl
-
 theorem mem_spanIn_of_mem (R : Subalgebra k K) {S : Set K} {x : K} (h : x ∈ S) : x ∈ spanIn R S :=
   Submodule.subset_span h
 

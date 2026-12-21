@@ -362,8 +362,6 @@ variable (D : HomogeneousLogCoords i μ M g R')
 
 theorem homogeneousLogCoords_character_zero : D.χ 0 = 1 := D.char.1
 theorem homogeneousLogCoords_character_add : ∀ x y, D.χ (x + y) = D.χ x * D.χ y := D.char.2.1
-theorem homogeneousLogCoords_character_ne_zero (x : ExponentLattice D.r D.c) : D.χ x ≠ 0 := character_ne_zero (homogeneousLogCoords_character_zero D) (homogeneousLogCoords_character_add D) x
-
 theorem character_mem_spanIn_image {R'' : Subalgebra k K'} (h : R' ≤ R'') {l : ℤ} {S : Set (ExponentLattice D.r D.c)}
     (hS : ∀ m ∈ extendedMonoid D.Q D.c, D.wt m = l → ∃ s ∈ S, m - s ∈ extendedMonoid D.Q D.c) {m : ExponentLattice D.r D.c} (hm : m ∈ extendedMonoid D.Q D.c)
     (hw : D.wt m = l) : D.χ m ∈ Desingularization.LogRegularModels.spanIn R'' (D.χ '' S) := by
@@ -392,28 +390,6 @@ theorem spanIn_weightIdeal_eq {R'' : Subalgebra k K'} (h : R' ≤ R'') (l : ℕ)
     obtain ⟨g', e⟩ := D.hwt s
     refine ⟨D.mem s (hS1 s hs).1, g', ?_⟩
     rw [e, (hS1 s hs).2, zpow_natCast]
-
-theorem exists_spanIn_image_eq_singleton (hB : LocalizationAxioms k) {R'' : Subalgebra k K'} (hL : IsLocalSubring R'') (h : R' ≤ R'') {j : K'} (hj0 : j ≠ 0)
-    (hj : Submodule.span R'' (torificIdeal i μ M R') = Submodule.span R'' {j}) (S : ℤ → Set (ExponentLattice D.r D.c))
-    (hS1 : ∀ l, ∀ s ∈ S l, s ∈ extendedMonoid D.Q D.c ∧ D.wt s = l)
-    (hS2 : ∀ l, ∀ m ∈ extendedMonoid D.Q D.c, D.wt m = l → ∃ s ∈ S l, m - s ∈ extendedMonoid D.Q D.c) (l : Fin M) :
-    ∃ s ∈ S (l : ℕ), Desingularization.LogRegularModels.spanIn R'' (D.χ '' S (l : ℕ)) = Desingularization.LogRegularModels.spanIn R'' {D.χ s} := by
-  obtain ⟨a, ha, e⟩ := exists_span_weightIdeal_eq_singleton hB hL h hj0 hj l
-  have e2 : Desingularization.LogRegularModels.spanIn R'' (D.χ '' S (l : ℕ)) = Desingularization.LogRegularModels.spanIn R'' {a} := by
-    rw [← spanIn_weightIdeal_eq D h l (hS1 _) (hS2 _)]
-    unfold Desingularization.LogRegularModels.spanIn; rw [e]
-  obtain ⟨t, ⟨s, hs, rfl⟩, -, e3⟩ := hB.gen_of_princ hL ha e2
-  exact ⟨s, hs, e3⟩
-
-theorem character_sub_mem_of_spanIn_eq_singleton {R'' : Subalgebra k K'} (h : R' ≤ R'') {S : Set (ExponentLattice D.r D.c)} {l : ℤ}
-    (hS2 : ∀ m ∈ extendedMonoid D.Q D.c, D.wt m = l → ∃ s ∈ S, m - s ∈ extendedMonoid D.Q D.c) {s₀ : ExponentLattice D.r D.c}
-    (e : Desingularization.LogRegularModels.spanIn R'' (D.χ '' S) = Desingularization.LogRegularModels.spanIn R'' {D.χ s₀}) {m : ExponentLattice D.r D.c} (hm : m ∈ extendedMonoid D.Q D.c) (hw : D.wt m = l) :
-    D.χ (m - s₀) ∈ R'' := by
-  have := character_mem_spanIn_image D h hS2 hm hw
-  rw [e, mem_spanIn_singleton] at this
-  obtain ⟨r, hr, e'⟩ := this
-  rw [character_sub (homogeneousLogCoords_character_zero D) (homogeneousLogCoords_character_add D), e', mul_div_cancel_right₀ _ (homogeneousLogCoords_character_ne_zero D _)]
-  exact hr
 
 theorem character_mem_of_mem_torificChartMonoid (hB : LocalizationAxioms k) {N R'' : Subalgebra k K'} (hN : ∀ x, IsIntegral N x → x ∈ N) (hR : R'' ∈ Desingularization.LogRegularModels.spec N)
     (h : R' ≤ R'') (gl : Fin M → ExponentLattice D.r D.c)

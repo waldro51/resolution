@@ -37,8 +37,6 @@ noncomputable def IsBoundedUltrametricSeminorm.toRingSeminorm {ν μ : T → ℝ
   neg' := h.neg
   mul_le' := h.mul
 
-theorem IsBoundedUltrametricSeminorm.toRingSeminorm_apply {ν μ : T → ℝ} (h : IsBoundedUltrametricSeminorm ν μ) (x : T) : h.toRingSeminorm x = μ x := rfl
-
 theorem exists_minimal_isBoundedUltrametricSeminorm (ν : T → ℝ) (hν : IsBoundedUltrametricSeminorm ν ν) :
     ∃ μ, IsBoundedUltrametricSeminorm ν μ ∧ ∀ μ', IsBoundedUltrametricSeminorm ν μ' → μ' ≤ μ → μ ≤ μ' := by
   let s : Set (T → ℝ)ᵒᵈ := {μ | IsBoundedUltrametricSeminorm ν (OrderDual.ofDual μ)}

@@ -1,5 +1,5 @@
 import Desingularization.LogResolution.UniformizationStates.BoundedTowerExpansion
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.TaylorExpansion
+import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
 open IntermediateField Polynomial
 open scoped NNReal
 

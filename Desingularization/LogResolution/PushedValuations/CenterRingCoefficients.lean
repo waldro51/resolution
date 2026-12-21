@@ -89,8 +89,6 @@ def evalAlgHom : A'.Sg →ₐ[k] Ω where
     · have : coeffInCenterRing A' R hSR e (algebraMap k A'.Sg r) = 0 := Subtype.ext (by rw [coe_coeffInCenterRing_algebraMap, if_neg he]; rfl)
       rw [this, map_zero, zero_mul]
 
-theorem evalAlgHom_apply (f : A'.Sg) : evalAlgHom A' R hSR hπ ht f = evalSeries A' R hSR π t f := rfl
-
 end
 end CenterRingSeries
 end Desingularization.LogResolution.PushedBall.PushedRefinement

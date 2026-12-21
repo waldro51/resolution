@@ -123,9 +123,6 @@ noncomputable def toPrimeSubfieldAlgHom (k : Type u) [Field k] [Algebra k K] (p 
       change f (algebraMap (Desingularization.LogResolution.primeSubfield k) K c) = algebraMap (Desingularization.LogResolution.primeSubfield k) (MvPowerSeries σ K) c
       rw [MvPowerSeries.algebraMap_apply, h1, map_natCast, map_natCast] }
 
-theorem toPrimeSubfieldAlgHom_apply (k : Type u) [Field k] [Algebra k K] (p : ℕ) [Fact p.Prime] [CharP k p] {σ : Type}
-    (f : K →+* MvPowerSeries σ K) (x : K) : toPrimeSubfieldAlgHom k p f x = f x := rfl
-
 end
 
 end TaylorMapLogCoordinates

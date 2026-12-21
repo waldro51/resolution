@@ -197,15 +197,6 @@ theorem fiberSystemCloseToConstantAtFlowStart (k : Type u) [Field k] (p : ℕ) [
 section
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
-def ExistsHullOverBase : Prop :=
-  ∀ (K P : Type u) [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
-    (v : Valuation K ℝ≥0) (_G : Ground p K v) (ι : K →ₐ[k] P), (∀ g, ‖ι g‖ = v g) → Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P →
-    Desingularization.LogResolution.DeckTransformations.CardLtResidueField (Set.range ι) → ∀ (n : ℕ) (t : Fin n → K) (j : ℕ) (hj : j ≤ n) (M : IntermediateField k K)
-    (a m : ℕ) (tb : Fin j → M) (Ψ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P), (∀ g : K, g ^ p ^ a ∈ M) →
-    (∀ i, (tb i : K) = t (Fin.castLE hj i)) → IsUniversalPolydiscMap p ι M tb Ψ → HullAnchorPremiseFinitelyGenerated k p t j M ι Ψ → HasIndependentIntegralSpan Ψ → IsStrictContraction ι Ψ →
-    ∃ (E : BigIsometricExtension k P) (H : PolydiscHull (E.i.comp ι) M (baseSubfield k t j) m) (Ψ' : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m E.Q),
-      (∀ h, Ψ' h = map (E.i : P →+* E.Q) (Ψ h)) ∧ IsHullOver H Ψ'
-
 end
 
 section

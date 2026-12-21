@@ -13,11 +13,6 @@ def ResolvesByBlowup (X : Scheme.{u}) : Prop :=
   ∃ (J : X.IdealSheafData) (W : Scheme.{u}) (π : W ⟶ X),
     (J.support : Set X) ⊆ nonRegularLocus X ∧ Desingularization.Blowup.IsBlowupAlongIdealSheaf π J ∧ IsRegularScheme W
 
-def IsGeometricallyRegular (k : Type u) [Field k] (R : Type u) [CommRing R] [Algebra k R] : Prop :=
-  ∀ (K : Type u) [Field K] [Algebra k K], (⊤ : IntermediateField k K).FG →
-    IsNoetherianRing (R ⊗[k] K) ∧
-      ∀ (Q : Ideal (R ⊗[k] K)) [Q.IsPrime], IsRegularLocalRing (Localization.AtPrime Q)
-
 def HasNoetherianGeometricallyRegularFibers (A : Type u) (B : Type u) [CommRing A] [CommRing B] [Algebra A B] : Prop :=
   ∀ (P : Ideal A) [P.IsPrime] (K : Type u) [Field K] [Algebra P.ResidueField K] [Algebra A K]
     [IsScalarTower A P.ResidueField K], (⊤ : IntermediateField P.ResidueField K).FG →
@@ -38,15 +33,5 @@ def HasOpenRegularLocusOfFiniteType (A : Type u) [CommRing A] : Prop :=
 
 def IsQuasiExcellentCommRing (A : Type u) [CommRing A] : Prop :=
   IsNoetherianRing A ∧ IsGRing A ∧ HasOpenRegularLocusOfFiniteType A
-
-def IsLocallyQuasiExcellent (X : Scheme.{u}) : Prop :=
-  ∀ x : X, ∃ U : X.affineOpens, x ∈ U.1 ∧ IsQuasiExcellentCommRing Γ(X, U.1)
-
-def ResolvesByBlowupOfCharZero : Prop :=
-  ∀ (X : Scheme.{u}) [IsNoetherian X], IsLocallyQuasiExcellent X → IsReduced X →
-    (∀ x : X, CharZero (X.residueField x)) → ResolvesByBlowup X
-
-def HasFrobeniusFiniteResidueFields (X : Scheme.{u}) : Prop :=
-  ∀ (x : X) (p : ℕ) [Fact p.Prime] [CharP (X.residueField x) p], IsFrobeniusFinite p (X.residueField x)
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings

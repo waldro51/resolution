@@ -83,28 +83,6 @@ def LocalUniformizationOfMonomialCharts : Prop :=
         Desingularization.IsValuationChart (Desingularization.restrict w (l ⊔ κ⟮T⟯)) R x ∧ A₀ ≤ R ∧ Desingularization.IsLocalizationOfMonomialQuotientAlgebra (Desingularization.restrict w (l ⊔ κ⟮T⟯)) A₀ R x ∧ Desingularization.IsUnitTimesMonomial R x ψ) →
     Desingularization.MonomialChartUniformization κ (Desingularization.restrict w (l ⊔ κ⟮T⟯))
 
-def ExistsRegularChartInClosure : Prop :=
-  ∀ (κ : Subfield Ω) (l : IntermediateField κ Ω) (T : Ω) (n : ℕ), ThickLocalUniformization.IsFFinite κ p → Desingularization.IsRankOneFunctionFieldValuation κ (Desingularization.restrict w l) →
-    Algebra.trdeg κ l = n → Transcendental l T → ThickLocalUniformization.IsThick p (Desingularization.restrict w (l ⊔ κ⟮T⟯)) →
-    Desingularization.LogResolution.LocalMonomialization.SameRatRankResTrdeg w l (l ⊔ κ⟮T⟯) → ThickLocalUniformization.LocalUniformizationThickOfFFinite.{u} p n →
-    ∀ A₀ : Subalgebra κ (l ⊔ κ⟮T⟯ : IntermediateField κ Ω), IsAdjoinModel w κ l T A₀ → ∀ ψ ∈ A₀, ψ ≠ 0 →
-      ∃ (N : ℕ) (τ : Fin N → (l ⊔ κ⟮T⟯ : IntermediateField κ Ω)) (d : RegularLocalChartData p w κ (fun i => (τ i : Ω))),
-        (∀ i, τ i ∈ A₀) ∧ ThickLocalUniformization.IsPBasis p τ ∧ (∀ g ∈ A₀, (g : Ω) ∈ adicCompletion w d.R.toSubring) ∧
-        CoordsIsPBasisOfClosure p w (l ⊔ κ⟮T⟯ : IntermediateField κ Ω) d ∧ HasRankAndResidueCoords p w (l ⊔ κ⟮T⟯ : IntermediateField κ Ω) d ∧
-        (∀ f ∈ d.R, f ∈ monomialFractionClosure w ((A₀.map (l ⊔ κ⟮T⟯ : IntermediateField κ Ω).val : Subalgebra κ Ω) : Set Ω) d.R.toSubring
-          (fun i => ((d.x i : d.R) : Ω))) ∧
-        IsMonomialInCompletion w d.R.toSubring (fun i => ((d.x i : d.R) : Ω)) (ψ : Ω)
-
-def ExistsChartDenMonomialOfLiesInClosure : Prop :=
-  ∀ (κ : Subfield Ω) (K : IntermediateField κ Ω), ThickLocalUniformization.IsFFinite κ p → Desingularization.IsRankOneFunctionFieldValuation κ (Desingularization.restrict w K) → ThickLocalUniformization.IsThick p (Desingularization.restrict w K) →
-    ∀ (A₀ : Subalgebra κ K), A₀.FG → (∀ f : K, ∃ a ∈ A₀, ∃ b ∈ A₀, f = a / b) → (∀ g ∈ A₀, w (g : Ω) ≤ 1) →
-    ∀ (N : ℕ) (τ : Fin N → K) (d : RegularLocalChartData p w κ (fun i => (τ i : Ω))), (∀ i, τ i ∈ A₀) → ThickLocalUniformization.IsPBasis p τ →
-      (∀ g ∈ A₀, (g : Ω) ∈ adicCompletion w d.R.toSubring) → CoordsIsPBasisOfClosure p w K d → HasRankAndResidueCoords p w K d →
-      (∀ f ∈ d.R, f ∈ monomialFractionClosure w ((A₀.map K.val : Subalgebra κ Ω) : Set Ω) d.R.toSubring (fun i => ((d.x i : d.R) : Ω))) →
-      ∀ ψ ∈ A₀, IsMonomialInCompletion w d.R.toSubring (fun i => ((d.x i : d.R) : Ω)) (ψ : Ω) →
-      ∃ (R : Subalgebra κ K) (x : Fin (Desingularization.rationalRank (Desingularization.restrict w K)) → R),
-        Desingularization.IsValuationChart (Desingularization.restrict w K) R x ∧ A₀ ≤ R ∧ Desingularization.IsLocalizationOfMonomialQuotientAlgebra (Desingularization.restrict w K) A₀ R x ∧ Desingularization.IsUnitTimesMonomial R x ψ
-
 def AdjoinModelFiniteIntegral : Prop :=
   ∀ (κ : Subfield Ω) (l : IntermediateField κ Ω) (T : Ω), Desingularization.IsRankOneFunctionFieldValuation κ (Desingularization.restrict w l) → Transcendental l T →
     Desingularization.IsRankOneFunctionFieldValuation κ (Desingularization.restrict w (l ⊔ κ⟮T⟯)) ∧

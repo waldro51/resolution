@@ -35,12 +35,6 @@ def AbhyankarInequality : Prop :=
     BddAbove {m | ∃ W : Fin m → K, Desingularization.AlgebraicIndependentResidues k (Desingularization.restrict w K) W} ∧
     ((Desingularization.rationalRank (Desingularization.restrict w K) + Desingularization.residueTrdeg k (Desingularization.restrict w K) : ℕ) : Cardinal.{u}) ≤ Algebra.trdeg k K
 
-def ChartNormalMonomialProperties : Prop :=
-  ∀ (K : IntermediateField k Ω) (C : ValuationChart w K),
-    (∀ f ∈ K, IsIntegral C.R f → f ∈ C.R) ∧
-    (∀ a : Fin C.r → ℤ, (∏ i, C.x i ^ a i) ∈ C.R → ∀ i, 0 ≤ a i) ∧
-    (∀ f ∈ C.R, ∀ g ∈ C.R, C.IsMonomial (f * g) → C.IsMonomial f) ∧ ∃ d, C.IsDualDerivations d
-
 def LocalMonomializationOneModelDirected : Prop := ∀ (κ : Subfield Ω) (K : IntermediateField k Ω), (∀ A₀, IsAffineModel κ w K A₀ →
     (∀ Ψ : Finset Ω, (∀ ψ ∈ Ψ, ψ ∈ K ∧ ψ ≠ 0) → ∃ C : ValuationChart w K, C.HasMonomialDenominators A₀ ∧ ∀ ψ ∈ Ψ, C.IsMonomial ψ) → HasLocalMonomialization κ w K) ∧
   (HasLocalMonomialization κ w K → ∀ C₁ C₂ : ValuationChart w K, C₁.IsCenterOfFiniteType κ → C₂.IsCenterOfFiniteType κ → ∃ C : ValuationChart w K, C.IsCenterOfFiniteType κ ∧ C₁.IsDominatedBy C ∧ C₂.IsDominatedBy C)

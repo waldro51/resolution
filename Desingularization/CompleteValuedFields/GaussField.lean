@@ -123,10 +123,6 @@ def FirstBreakFiniteDeckGroup : Prop := ForallHomogeneousPolydisc k p fun {j P _
     (∀ δ ∈ Δ, (∀ m, constantCoeff (δ m) = 0) → δ = fun m => X m) ∧
     IsHomogeneousEverywhere k (fun m => (β m : PolydiscSeries j P)) Δ
 
-def SeparationExtendsBeyondOne : Prop := ForallHomogeneousPolydisc k p fun {_ _ _ _} G β =>
-  ∀ (m₀ r : ℕ) (M : Matrix (Fin m₀) (Fin m₀) G.E) (b : Fin r → G.E), IsSeparableTriangularFrame G β k M b →
-    DistanceLinearBound G β M b → SeparatesPartners G β M b 1 → ∃ c : ℝ, 1 < c ∧ SeparatesPartners G β M b c
-
 def FiberFiniteOfSeparated : Prop := ForallHomogeneousPolydisc k p fun {j P _ _} G β =>
   ∀ (m₀ r : ℕ) (M : Matrix (Fin m₀) (Fin m₀) G.E) (b : Fin r → G.E) (c : ℝ), IsSeparableTriangularFrame G β k M b →
     DistanceLinearBound G β M b → 1 < c → SeparatesPartners G β M b c → (fiberThroughOrigin fun m => (β m : PolydiscSeries j P)).Finite

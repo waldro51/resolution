@@ -24,9 +24,6 @@ noncomputable def groundResidueMap (hkg : ∀ c : k, ((algebraMap k κg c : κg)
     show ((algebraMap k κg c : κg) : Desingularization.AbsorbingWords.RealHahnSeries κ).coeff 0 = algebraMap k κ c
     rw [hkg, Desingularization.AbsorbingWords.RealHahnSeries.algebraMap_eq_C, Desingularization.AbsorbingWords.RealHahnSeries.coeff_C_zero]
 
-theorem groundResidueMap_apply (hkg : ∀ c : k, ((algebraMap k κg c : κg) : Desingularization.AbsorbingWords.RealHahnSeries κ) = algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c)
-    (hn : ∀ c ∈ κg, ‖c‖ ≤ 1) (c : κg) : groundResidueMap hkg hn c = (c : Desingularization.AbsorbingWords.RealHahnSeries κ).coeff 0 := rfl
-
 variable {K : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)} [Algebra κg K]
 
 theorem hasResidueMap_val (hkg : ∀ c : k, ((algebraMap k κg c : κg) : Desingularization.AbsorbingWords.RealHahnSeries κ) = algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c)

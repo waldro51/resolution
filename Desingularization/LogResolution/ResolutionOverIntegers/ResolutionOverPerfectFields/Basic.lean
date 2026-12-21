@@ -16,28 +16,7 @@ noncomputable def projectiveSpaceOfDim.toSpec (R : Type u) [CommRing R] (N : ℕ
     Spec.map (CommRingCat.ofHom
       (algebraMap R (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R 0)))
 
-def IsQuasiProjectiveOver {X : Scheme.{u}} {R : Type u} [CommRing R] (f : X ⟶ Spec (CommRingCat.of R)) :
-    Prop :=
-  ∃ (N : ℕ) (j : X ⟶ projectiveSpaceOfDim R N), IsImmersion j ∧ j ≫ projectiveSpaceOfDim.toSpec R N = f
-
-def IsProjectiveOver {X : Scheme.{u}} {R : Type u} [CommRing R] (f : X ⟶ Spec (CommRingCat.of R)) : Prop :=
-  ∃ (N : ℕ) (j : X ⟶ projectiveSpaceOfDim R N), IsClosedImmersion j ∧ j ≫ projectiveSpaceOfDim.toSpec R N = f
-
 def IsRegularScheme (X : Scheme.{u}) : Prop :=
   ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x)
-
-def regularLocus (X : Scheme.{u}) : Set X := {x | IsRegularLocalRing (X.presheaf.stalk x)}
-
-def IsNormalScheme (X : Scheme.{u}) : Prop :=
-  ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x)
-
-def natCastZeroLocus (X : Scheme.{u}) (n : ℕ) : Set X := X.zeroLocus (U := ⊤) {(n : Γ(X, ⊤))}
-
-def IsBirational {W X : Scheme.{u}} (c : W ⟶ X) : Prop :=
-  ∃ V : X.Opens, Dense (V : Set X) ∧ Dense (c ⁻¹ᵁ V : Set W) ∧ IsIso (c ∣_ V)
-
-def IsNormalizedBlowup {W X : Scheme.{u}} (ν : W ⟶ X) (J : X.IdealSheafData) : Prop :=
-  IsNormalScheme W ∧ ∃ (X' : Scheme.{u}) (b : X' ⟶ X) (c : W ⟶ X'),
-    Desingularization.Blowup.IsBlowupAlongIdealSheaf b J ∧ c ≫ b = ν ∧ IsFinite c ∧ IsBirational c
 
 end Desingularization.LogResolution.ExistenceOfResolution

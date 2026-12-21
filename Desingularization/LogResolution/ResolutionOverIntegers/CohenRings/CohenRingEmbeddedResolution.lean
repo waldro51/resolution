@@ -1,11 +1,10 @@
-import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionOverPerfectFields.ResolutionOverBases
-import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionOverPerfectFields.ResolutionHypotheses
-import Desingularization.LogResolution.ResolutionOverIntegers.ProjectiveModels.ResolutionOverIntegersInputs
+import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionOverPerfectFields.Basic
+import Desingularization.LogResolution.LocalizedFrames.LogBlowupWallIdeals
+import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.BlowupGenericFiber
 universe u
 
 namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
-
-def IsFrobeniusFinite (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p] : Prop := (frobenius κ p).Finite
 
 def IsPBasis (p : ℕ) [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {e : ℕ} (s : Fin e → κ) : Prop :=
   LinearIndependent (frobenius κ p).fieldRange (fun a : Fin e → Fin p => ∏ i, s i ^ (a i : ℕ)) ∧

@@ -69,8 +69,6 @@ noncomputable def taylorRingHom : Q.R →+* MvPowerSeries Q.TaylorVar Q.R where
   map_zero' := Q.map_val_injective (by rw [map_taylorFun, map_zero, ZeroMemClass.coe_zero, map_zero])
   map_add' f g := Q.map_val_injective (by rw [map_taylorFun, map_add, map_taylorFun, map_taylorFun, AddMemClass.coe_add, map_add])
 
-theorem coeff_taylorRingHom (f : Q.R) (N : Q.TaylorVar →₀ ℕ) : ((coeff N (Q.taylorRingHom f) : Q.R) : K) = coeff N (Q.τ f) := rfl
-
 theorem taylorRingHom_algebraMap (c : Desingularization.LogResolution.primeSubfield k) : Q.taylorRingHom (algebraMap (Desingularization.LogResolution.primeSubfield k) Q.R c) = C (algebraMap (Desingularization.LogResolution.primeSubfield k) Q.R c) := by
   apply Q.map_val_injective
   rw [show Q.taylorRingHom (algebraMap (Desingularization.LogResolution.primeSubfield k) Q.R c) = Q.taylorFun (algebraMap (Desingularization.LogResolution.primeSubfield k) Q.R c) from rfl, map_taylorFun, map_C]

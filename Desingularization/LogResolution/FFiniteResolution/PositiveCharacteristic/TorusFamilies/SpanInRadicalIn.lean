@@ -5,8 +5,6 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
-theorem smul_eq_coe_mul (R : Subalgebra k K) (a : R) (x : K) : a • x = (a : K) * x := rfl
-
 theorem subset_spanIn (R : Subalgebra k K) (S : Set K) : S ⊆ spanIn R S := Submodule.subset_span
 
 theorem zero_mem_spanIn (R : Subalgebra k K) (S : Set K) : (0 : K) ∈ spanIn R S := Submodule.zero_mem _

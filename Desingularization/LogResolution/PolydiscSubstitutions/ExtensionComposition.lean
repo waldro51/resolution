@@ -71,9 +71,6 @@ abbrev extensionComp (E₀ : Desingularization.LogResolution.DeckTransformations
   i := E.i.comp E₀.i
   iso := fun x => by rw [AlgHom.comp_apply, E.iso, E₀.iso]
 
-lemma extensionComp_embedding (E₀ : Desingularization.LogResolution.DeckTransformations.BigIsometricExtension k P) (E : Desingularization.LogResolution.DeckTransformations.BigIsometricExtension k E₀.Q) (x : P) :
-    (extensionComp E₀ E).i x = E.i (E₀.i x) := rfl
-
 abbrev extensionId (Q : Type u) [NormedField Q] [IsUltrametricDist Q] [Algebra k Q] (hQ : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k Q) :
     Desingularization.LogResolution.DeckTransformations.BigIsometricExtension k Q where
   Q := Q

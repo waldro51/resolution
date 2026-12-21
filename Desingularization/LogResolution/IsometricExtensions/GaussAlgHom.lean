@@ -46,8 +46,6 @@ noncomputable def imageSubfield : Subfield G.E := Subfield.closure ((gaussRingHo
 noncomputable def gaussRingHomToImage : tensorSubalgebra Ψ →+* imageSubfield Ψ G hle :=
   (gaussRingHom Ψ G hle).codRestrict (imageSubfield Ψ G hle) fun t => Subfield.subset_closure ⟨t, rfl⟩
 
-lemma coe_gaussRingHomToImage (t : tensorSubalgebra Ψ) : (gaussRingHomToImage Ψ G hle t : G.E) = gaussRingHom Ψ G hle t := rfl
-
 lemma norm_gaussRingHomToImage (t : tensorSubalgebra Ψ) : ‖gaussRingHomToImage Ψ G hle t‖ = Desingularization.NonarchimedeanAnalysis.supNorm (t : MvPowerSeries (Fin m) P) := norm_gaussRingHom Ψ G hle t
 
 noncomputable instance instAlgebraImageSubfield : Algebra P (imageSubfield Ψ G hle) :=
@@ -64,19 +62,6 @@ noncomputable instance instNormedAlgebraImageSubfield : NormedAlgebra P (imageSu
   { instAlgebraImageSubfield Ψ G hle with
     norm_smul_le := fun c x => by
       rw [Algebra.smul_def, norm_mul, norm_algebraMap_imageSubfield] }
-
-noncomputable def gaussAlgHom : tensorSubalgebra Ψ →ₐ[P] imageSubfield Ψ G hle :=
-  { gaussRingHomToImage Ψ G hle with commutes' := fun c => rfl }
-
-lemma gaussAlgHom_apply (t : tensorSubalgebra Ψ) : gaussAlgHom Ψ G hle t = gaussRingHomToImage Ψ G hle t := rfl
-
-lemma exists_eq_div_of_mem_range_gaussAlgHom (x : imageSubfield Ψ G hle) : ∃ a ∈ (gaussAlgHom Ψ G hle).range, ∃ b ∈ (gaussAlgHom Ψ G hle).range, x = a / b := by
-  obtain ⟨y, hy, w, hw, e⟩ := Subfield.mem_closure_iff.1 x.2
-  rw [Subring.closure_eq] at hy hw
-  obtain ⟨t1, rfl⟩ := hy
-  obtain ⟨t2, rfl⟩ := hw
-  refine ⟨_, ⟨t1, rfl⟩, _, ⟨t2, rfl⟩, Subtype.ext ?_⟩
-  rw [Subfield.coe_div]; exact e.symm
 
 end
 

@@ -282,8 +282,6 @@ theorem memSubstSeries_C {a : ℕ} (c : Ω) : MemSubstSeries F₁ (C c : MvPower
 noncomputable def constHom (a : ℕ) : Ω →+* substSeries F₁ hS a :=
   RingHom.codRestrict (MvPowerSeries.C : Ω →+* MvPowerSeries (Fin a) Ω) (substSeries F₁ hS a) fun c => memSubstSeries_C hS c
 
-theorem coe_constHom (a : ℕ) (c : Ω) : ((constHom hS a c : substSeries F₁ hS a) : MvPowerSeries (Fin a) Ω) = C c := rfl
-
 theorem evalHom_constHom (hEv : EvalSummableRingHom F₁) {a : ℕ} (w : Fin a → Ω) (hw : w ∈ OpenUnitPolydisc a) (c : Ω) :
     evalHom hS hEv w hw (constHom hS a c) = c := (hEv a w hw).2.2.2.1 c
 

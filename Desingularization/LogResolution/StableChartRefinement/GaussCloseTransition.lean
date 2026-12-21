@@ -52,9 +52,6 @@ theorem secondPointMap_eq_fourthPointMap (hB : IsLargeHahnField k Ω) [CompleteS
 theorem val_comp_inclusion_apply {A B : Subalgebra k Ω} (h : A ≤ B) (f : A) :
     B.val.comp (Subalgebra.inclusion h) f = (f : Ω) := rfl
 
-theorem comp_inclusion_apply {A B : Subalgebra k Ω} (h : A ≤ B) (π : B →ₐ[k] Ω) (f : A) :
-    π.comp (Subalgebra.inclusion h) f = π ⟨(f : Ω), h f.2⟩ := rfl
-
 theorem restrictToCenterSubring_apply (C : ValuationChart (normValuation Ω) K) {B : Subalgebra k Ω} (h : C.R ≤ B) (π : B →ₐ[k] Ω) (b : centerSubring C) :
     restrictToCenterSubring C h π b = π ⟨((b : K) : Ω), h b.2⟩ := rfl
 

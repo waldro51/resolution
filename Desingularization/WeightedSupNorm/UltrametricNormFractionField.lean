@@ -114,7 +114,5 @@ noncomputable def fractionAbsoluteValue : AbsoluteValue (FractionRing D) ℝ whe
   eq_zero' := fractionValue_eq_zero hN
   add_le' q r := (fractionValue_add_le_max hN q r).trans (max_le_add_of_nonneg (fractionValue_nonneg hN q) (fractionValue_nonneg hN r))
 
-theorem fractionAbsoluteValue_apply (q : FractionRing D) : fractionAbsoluteValue hN q = fractionValue N q := rfl
-
 end
 end Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm

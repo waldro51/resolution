@@ -96,18 +96,12 @@ noncomputable def mapIsometricBounded (g : P ≃+* P) (hg : ∀ x, ‖g x‖ = �
       show ‖coeff I (map (g : P →+* P) f.1)‖ ≤ C
       rw [coeff_map]; exact le_of_eq_of_le (hg _) (hC I)⟩
 
-lemma boundedSubtype_mapIsometricBounded (g : P ≃+* P) (hg : ∀ x, ‖g x‖ = ‖x‖) (f : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) :
-    boundedSubtype j P (mapIsometricBounded g hg f) = map (g : P →+* P) f.1 := rfl
-
 variable [CompleteSpace P]
 
 noncomputable def compBounded {ρ : ℝ} {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P →+* Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P :=
   ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.substAlgHom hτ hρ0 hρ1).toRingHom).codRestrict (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) fun f =>
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp hτ hρ0 hρ1.le f.2
-
-lemma boundedSubtype_compBounded {ρ : ℝ} {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
-    (f : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) : boundedSubtype j P (compBounded hτ hρ0 hρ1 f) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f.1 := rfl
 
 end
 

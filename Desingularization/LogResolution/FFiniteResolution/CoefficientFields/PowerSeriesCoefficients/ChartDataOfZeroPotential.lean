@@ -66,9 +66,6 @@ noncomputable def chartRingEquivImage {Ω : Type u} [Field Ω] [CharP Ω p] {w :
     {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) : S.S ≃ₐ[κ] chartSubalgebra p S :=
   Subalgebra.equivMapOfInjective S.S l.val (fun a b h => Subtype.ext h)
 
-theorem coe_chartRingEquivImage {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ : Subfield Ω}
-    {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) (z : S.S) : ((chartRingEquivImage p S z : chartSubalgebra p S) : Ω) = ((z : l) : Ω) := rfl
-
 variable {p}
 
 section

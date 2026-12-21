@@ -34,31 +34,6 @@ def ExistsBalancedAdditiveWord : Prop :=
 section
 variable {k K κ : Type u} [Field k] [Field K] [Field κ] [Algebra k K] [Algebra k κ]
 
-def _root_.Desingularization.AbsorbingWords.GaussFamily.HasHenselianPresentation {E : Type*} [NormedField E] [Algebra k E] {v : AbsoluteValue K ℝ} {N : ℕ}
-    (T : Desingularization.AbsorbingWords.GaussFamily k E v N) : Prop :=
-  ∀ x : E, ‖x‖ ≤ 1 → ∃ (θ θ₀ : E) (G P₁ P₂ : Polynomial E),
-    (∀ i, G.coeff i ∈ IntermediateField.adjoin k (range T.ι ∪ range T.a) ∧ ‖G.coeff i‖ ≤ 1) ∧
-    (∀ i, P₁.coeff i ∈ IntermediateField.adjoin k (range T.ι ∪ range T.a) ∧ ‖P₁.coeff i‖ ≤ 1) ∧
-    (∀ i, P₂.coeff i ∈ IntermediateField.adjoin k (range T.ι ∪ range T.a) ∧ ‖P₂.coeff i‖ ≤ 1) ∧
-    θ₀ ∈ IntermediateField.adjoin k (range T.ι ∪ range T.a) ∧ ‖θ₀‖ ≤ 1 ∧ ‖θ - θ₀‖ < 1 ∧
-    G.eval θ = 0 ∧ ‖G.derivative.eval θ‖ = 1 ∧ ‖P₂.eval θ‖ = 1 ∧ x = P₁.eval θ / P₂.eval θ
-
 end
-
-def PointMapsEquivariantLipschitz : Prop :=
-  ∀ (k K κ : Type u) [Field k] [Field K] [Field κ] [Algebra k K] [Algebra k κ] [IsAlgClosed κ]
-    (v : Valuation K ℝ≥0),
-    (∀ (e : ℕ) (ℓ : ParametrizedPointMap k v (Desingularization.AbsorbingWords.RealHahnSeries κ) e),
-      (∀ (g : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ), (∀ z, ‖g z‖ = ‖z‖) → ∀ P s, IsIsometricPoint v P →
-        (∀ i, ‖s i‖ ≤ 1) → ℓ.act ((g : Desingularization.AbsorbingWords.RealHahnSeries κ →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ).comp P) (fun i => g (s i)) =
-          (g : Desingularization.AbsorbingWords.RealHahnSeries κ →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ).comp (ℓ.act P s)) ∧
-      ∀ (θ : ℝ) P Q s s', 0 ≤ θ → θ < 1 → IsIsometricPoint v P → (∀ f, ‖Q f - P f‖ ≤ θ * ‖P f‖) →
-        (∀ i, ‖s i‖ ≤ 1) → (∀ i, ‖s' i - s i‖ ≤ θ) →
-        ∀ f, ‖ℓ.act Q s' f - ℓ.act P s f‖ ≤ θ * ‖P f‖) ∧
-    ∀ (e : ℕ) (ℓ ℓi : Fin e → ParametrizedPointMap k v (Desingularization.AbsorbingWords.RealHahnSeries κ) 1), (∀ i, PreservesResidueClass (ℓ i) ∧ PreservesResidueClass (ℓi i) ∧
-      IsInversePointMap (ℓ i) (ℓi i)) → ∃ Θ Θi : ParametrizedPointMap k v (Desingularization.AbsorbingWords.RealHahnSeries κ) e, PreservesResidueClass Θ ∧ PreservesResidueClass Θi ∧ IsInversePointMap Θ Θi ∧
-        ∀ P s, IsIsometricPoint v P → (∀ i, ‖s i‖ ≤ 1) →
-          Θ.act P s = (List.finRange e).foldr (fun i Q => (ℓ i).act Q ![s i]) P ∧
-          Θi.act P s = (List.finRange e).foldl (fun Q i => (ℓi i).act Q ![s i]) P
 
 end Desingularization.LogResolution.AdditiveWords

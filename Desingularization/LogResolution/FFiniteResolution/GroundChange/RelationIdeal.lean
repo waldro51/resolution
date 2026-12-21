@@ -95,9 +95,6 @@ noncomputable def relationsAtZero (i : Fin F.nf) : MvPowerSeries (Fin F.m) E := 
 noncomputable def extraPBasisSeries (b : Fin F.mτ) : MvPowerSeries (Fin F.m ⊕ Fin F.M1) E :=
   MvPolynomial.eval₂ F.alT (frameLinearForms F.M F.a) (F.Tpol b)
 
-def MemIdealRelationsAtZero (G : MvPowerSeries (Fin F.m) E) : Prop :=
-  ∃ q : Fin F.nf → MvPowerSeries (Fin F.m) E, (∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (q i)) ∧ G = ∑ i, q i * F.relationsAtZero i
-
 def MemRelationIdealWithUnit (R ε : ℝ) (G : MvPowerSeries (Fin F.m ⊕ Fin F.M1) E) : Prop :=
   ∃ (q : Fin F.nf → MvPowerSeries (Fin F.m ⊕ Fin F.M1) E) (q' : Fin F.nt → MvPowerSeries (Fin F.m ⊕ Fin F.M1) E)
     (q0 : MvPowerSeries (Fin F.m ⊕ Fin F.M1) E),
@@ -114,9 +111,6 @@ def MemIdealRelationsAtZeroWithUnitOfRadius (R : ℝ) (G : MvPowerSeries (Fin F.
     (∀ δ : ℝ, 0 < δ → {I : Fin F.m →₀ ℕ | δ ≤ ‖q0 I‖ * R ^ I.degree}.Finite) ∧
     G = ∑ i, q i * F.relationsAtZero i + q0 * (X ⟨0, F.m_pos⟩ - 1)
 
-def ReducedIdealEq : Prop :=
-  ∀ Gb, Gb ∈ F.Ibar ↔ Gb.totalDegree ≤ F.dg ∧ ∃ G : MvPowerSeries (Fin F.m) E, CoeffNormLeOne G ∧ Desingularization.NonarchimedeanAnalysis.IsRestricted G ∧ F.MemIdealRelationsAtZero G ∧ Desingularization.NonarchimedeanAnalysis.IsReduction G Gb
-
 def ReducedIdealEqWithUnit : Prop :=
   ∀ Gb, Gb ∈ F.Ibar ↔ Gb.totalDegree ≤ F.dg ∧ ∃ G : MvPowerSeries (Fin F.m) E, CoeffNormLeOne G ∧ Desingularization.NonarchimedeanAnalysis.IsRestricted G ∧ F.MemIdealRelationsAtZeroWithUnit G ∧ Desingularization.NonarchimedeanAnalysis.IsReduction G Gb
 
@@ -128,11 +122,6 @@ noncomputable def residueNormModXZeroSubOne {H : Type u} [NormedField H] (T : E 
   ⨅ q : {q : (Fin F.nf → MvPowerSeries (Fin F.m) H) × MvPowerSeries (Fin F.m) H //
       (∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (q.1 i)) ∧ Desingularization.NonarchimedeanAnalysis.IsRestricted q.2},
     Desingularization.NonarchimedeanAnalysis.supNorm (g + ∑ i, q.1.1 i * MvPowerSeries.map T (F.relationsAtZero i) + q.1.2 * (X ⟨0, F.m_pos⟩ - 1))
-
-def PreservesOrthonormal {H : Type u} [NormedField H] (T : E →+* H) : Prop :=
-  ∀ (s : ℕ) (c : Fin s → MvPowerSeries (Fin F.m) E), (∀ r, CoeffNormLeOne (c r) ∧ Desingularization.NonarchimedeanAnalysis.IsRestricted (c r)) →
-    (∀ b : Fin s → E, ∀ r, ‖b r‖ ≤ F.residueNorm (RingHom.id E) (∑ r', C (b r') * c r')) →
-    ∀ b : Fin s → H, ∀ r, ‖b r‖ ≤ F.residueNorm T (∑ r', C (b r') * MvPowerSeries.map T (c r'))
 
 def PreservesOrthonormalWithUnit {H : Type u} [NormedField H] (T : E →+* H) : Prop :=
   ∀ (s : ℕ) (c : Fin s → MvPowerSeries (Fin F.m) E), (∀ r, CoeffNormLeOne (c r) ∧ Desingularization.NonarchimedeanAnalysis.IsRestricted (c r)) →

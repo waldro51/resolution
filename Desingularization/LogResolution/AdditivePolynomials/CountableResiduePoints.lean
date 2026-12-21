@@ -110,22 +110,6 @@ end
 section
 variable {P : Type u} [Field P]
 
-theorem ringHom_eval_comm_of_fixes_coeffs (AA : Subring P) (K' : Subfield P) (hK : ∀ c ∈ K', c ∈ AA) (ψ : AA →+* P)
-    (hψ : ∀ c (hc : c ∈ K'), ψ ⟨c, hK c hc⟩ = c) {M : ℕ} (xs : Fin M → AA)
-    (G : MvPolynomial (Fin M) P) (hG : ∀ I, G.coeff I ∈ K') :
-    ∃ hm : MvPolynomial.eval (fun l => (xs l : P)) G ∈ AA,
-      ψ ⟨_, hm⟩ = MvPolynomial.eval (fun l => ψ (xs l)) G := by
-  classical
-  let w : AA := ∑ d ∈ G.support, ⟨G.coeff d, hK _ (hG d)⟩ * ∏ i, xs i ^ d i
-  have hw : (w : P) = MvPolynomial.eval (fun l => (xs l : P)) G := by
-    rw [MvPolynomial.eval_eq']
-    simp [w]
-  refine ⟨hw ▸ w.2, ?_⟩
-  have e : (⟨_, hw ▸ w.2⟩ : AA) = w := Subtype.ext hw.symm
-  rw [e, MvPolynomial.eval_eq']
-  simp only [w, map_sum, map_mul, map_prod, map_pow]
-  exact Finset.sum_congr rfl fun d _ => by rw [hψ _ (hG d)]
-
 end
 
 end Desingularization.LogResolution.AnalyticFrames.LiftedTaylorSubstitution

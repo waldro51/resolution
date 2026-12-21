@@ -69,18 +69,4 @@ theorem valueWord_apply_eq_wordProduct (E : ExtendsToOpenParameters S R sh u h) 
       valueWord_apply_eq_wordProduct E m _ _ (fun j => hu j.succ) y]
     rfl
 
-theorem wordProduct_toAut_smul (E : ExtendsToOpenParameters S R sh u h) (g : 𝒜) : ∀ (m : ℕ) (α : Fin m → Fin (M * N) → κ)
-    (s : Fin m → κ) (w : Y), (∀ j i, S.res g (α j i) = α j i) →
-    (∀ j w, MvPolynomial.aeval (α j) (u w) ≠ 0) →
-    wordProduct h m α (fun j => S.res g (s j)) (g • w) = g • wordProduct h m α s w
-  | 0, α, s, w, _, _ => rfl
-  | m + 1, α, s, w, hc, hu => by
-    have ih := wordProduct_toAut_smul E g m (fun j => α j.succ) (fun j => s j.succ) w (fun j => hc j.succ)
-      (fun j => hu j.succ)
-    have h1 := wordAtBasePoint_toAut_smul E g (α 0) (s 0) (hu 0 (wordProduct h m (fun j => α j.succ) (fun j => s j.succ) w))
-    simp only [hc] at h1
-    change wordAtBasePoint h (α 0) (S.res g (s 0)) (wordProduct h m _ (fun j => S.res g (s j.succ)) (g • w)) = _
-    rw [ih, h1]
-    rfl
-
 end Desingularization.LogResolution.AdditiveWords.FiberGroupWords

@@ -16,11 +16,6 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 def identityPoint (X : ChartTower p K a FF ℓA) : centerSubring X.C₄ →+* Ω := K.val.toRingHom.comp (centerSubring X.C₄).subtype
 
-noncomputable def constantParameterDivUnit (Y : PushedValuationWithFamilies X) (c : Fin X.e → k) : Fin X.e → Ω := fun i => algebraMap k Ω (c i) / Y.u
-
-noncomputable def pointAtConstantParameter (Y : PushedValuationWithFamilies X) (c : Fin X.e → k) : MvPolynomial (Fin X.e) (centerSubring X.C₄) →+* Ω :=
-  Desingularization.HenselianFunctions.evalPoint (identityPoint X) fun i => identityPoint X X.ν₄ * constantParameterDivUnit Y c i
-
 def ofBaseField (Z : GaussExtension Y) (z : K) : adjoinTuple (adjoinTuple K ![Y.u]) Z.b :=
   ⟨(z : Ω), (le_sup_left : adjoinTuple K ![Y.u] ≤ adjoinTuple (adjoinTuple K ![Y.u]) Z.b) ((le_sup_left : K ≤ adjoinTuple K ![Y.u]) z.2)⟩
 

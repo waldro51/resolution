@@ -1010,10 +1010,6 @@ noncomputable def linearChangeRingEquiv (hS : SubstSeriesIsSubring F₁) (hLin :
       show linearSubst ((A⁻¹).map (↑)) (linearSubst (A.map (↑)) x.1) = x.1
       rw [linearSubst_linearSubst, (map_mul_map_inv_eq_one A hA).1, linearSubst_one]))
 
-lemma coe_linearChangeRingEquiv (hS : SubstSeriesIsSubring F₁) (hLin : LinearSubstPreserves F₁) {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁)
-    (hA : IsUnit A) (x : substSeries F₁ hS a) :
-    ((linearChangeRingEquiv hS hLin A hA x : substSeries F₁ hS a) : MvPowerSeries (Fin a) Ω) = linearSubst (A.map (↑)) x.1 := rfl
-
 lemma isUnit_of_mul_eq_one {M : Type*} [CommMonoid M] (x y : M) (h : x * y = 1) : IsUnit x :=
   ⟨⟨x, y, h, by rw [mul_comm]; exact h⟩, rfl⟩
 

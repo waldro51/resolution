@@ -154,8 +154,6 @@ noncomputable def extendedTaylorAlgHom (hr : ∀ i, 0 < r i) (hG : IsGaussPoint 
       ext n; simp only [PowerSeries.coeff_map, PowerSeries.algebraMap_apply, PowerSeries.coeff_C]
       split_ifs <;> simp }
 
-theorem extendedTaylorAlgHom_apply (hr : ∀ i, 0 < r i) (hG : IsGaussPoint (normValuation Ω) L.val b r) (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (x : adjoinFamily L b) : extendedTaylorAlgHom τ hr hG hτ0 x = extendedTaylorRingHom τ hr hG hτ0 x := rfl
-
 theorem constantCoeff_extendedTaylorAlgHom (hr : ∀ i, 0 < r i) (hG : IsGaussPoint (normValuation Ω) L.val b r) (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (x : adjoinFamily L b) : PowerSeries.constantCoeff (extendedTaylorAlgHom τ hr hG hτ0 x) = x := by
   have : (PowerSeries.constantCoeff).comp (extendedTaylorRingHom τ hr hG hτ0) = RingHom.id _ := by
     apply ringHom_ext_adjoinFamily

@@ -67,10 +67,6 @@ theorem coeff_mul (e : ℕ) (f g : L) :
   push_cast
   rfl
 
-theorem coeff_zero_apply (f : L) : A.coeff 0 f = f := by
-  simp only [FormalFlow.coeff, axisCoeff]
-  rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, A.τ0]
-
 theorem coeff_algebraMap (e : ℕ) (r : k) :
     A.coeff e (algebraMap k L r) = if e = 0 then algebraMap k Ω r else 0 := by
   simp only [FormalFlow.coeff, axisCoeff]
@@ -88,29 +84,7 @@ end
 section
 variable {c : Ω}
 
-theorem summable_norm_mul_pow_of_norm_le_one (s : ℕ → Ω) (hs : ∀ e, ‖s e‖ ≤ 1) (hc : ‖c‖ < 1) :
-    Summable (fun e => ‖s e * c ^ e‖) := by
-  refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun e => ?_)
-    (summable_geometric_of_lt_one (norm_nonneg c) hc)
-  rw [norm_mul, norm_pow]
-  exact mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (hs e)
-
 variable [CompleteSpace Ω]
-
-theorem summable_mul_pow_of_norm_le_one (s : ℕ → Ω) (hs : ∀ e, ‖s e‖ ≤ 1) (hc : ‖c‖ < 1) :
-    Summable (fun e => s e * c ^ e) :=
-  (summable_norm_mul_pow_of_norm_le_one s hs hc).of_norm
-
-theorem tsum_mul_pow_mul_tsum_mul_pow (s t : ℕ → Ω) (hs : ∀ e, ‖s e‖ ≤ 1) (ht : ∀ e, ‖t e‖ ≤ 1) (hc : ‖c‖ < 1) :
-    (∑' e, s e * c ^ e) * (∑' e, t e * c ^ e) =
-      ∑' e, (∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, s p.1 * t p.2) * c ^ e := by
-  rw [tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm (summable_norm_mul_pow_of_norm_le_one s hs hc)
-    (summable_norm_mul_pow_of_norm_le_one t ht hc)]
-  congr 1; ext e
-  rw [Finset.sum_mul]
-  refine Finset.sum_congr rfl (fun p hp => ?_)
-  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
-  rw [← hp, pow_add]; ring
 
 end
 

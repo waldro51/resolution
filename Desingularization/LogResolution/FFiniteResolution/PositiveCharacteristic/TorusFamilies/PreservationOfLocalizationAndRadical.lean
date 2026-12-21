@@ -102,9 +102,6 @@ theorem map_val_liftCoeffs (τ : K → MvPowerSeries σ K) {R : Subalgebra k K} 
   rw [coeff_map]
   rfl
 
-theorem coeff_liftCoeffs (τ : K → MvPowerSeries σ K) {R : Subalgebra k K} (hR : Preserves τ R) (f : R) (d : σ →₀ ℕ) :
-    ((coeff d (liftCoeffs τ hR f) : R) : K) = coeff d (τ f) := rfl
-
 theorem eq_of_map_val_eq {R : Subalgebra k K} {F G : MvPowerSeries σ R}
     (h : MvPowerSeries.map (R.val : R →+* K) F = MvPowerSeries.map (R.val : R →+* K) G) : F = G := by
   ext d
@@ -118,9 +115,6 @@ noncomputable def liftRingHom (τ : PowerSeriesHom k K σ) {R : Subalgebra k K} 
   map_mul' f g := eq_of_map_val_eq (by rw [map_val_liftCoeffs, map_mul, map_val_liftCoeffs, map_val_liftCoeffs, MulMemClass.coe_mul, map_mul])
   map_zero' := eq_of_map_val_eq (by rw [map_val_liftCoeffs, map_zero, ZeroMemClass.coe_zero, map_zero])
   map_add' f g := eq_of_map_val_eq (by rw [map_val_liftCoeffs, map_add, map_val_liftCoeffs, map_val_liftCoeffs, AddMemClass.coe_add, map_add])
-
-theorem coeff_liftRingHom (τ : PowerSeriesHom k K σ) {R : Subalgebra k K} (hR : Preserves τ R) (f : R) (d : σ →₀ ℕ) :
-    ((coeff d (liftRingHom τ hR f) : R) : K) = coeff d (τ f) := rfl
 
 def comapSpan (R : Subalgebra k K) (I : Set K) : Ideal R :=
   Submodule.comap (Algebra.linearMap R K) (Submodule.span R I)

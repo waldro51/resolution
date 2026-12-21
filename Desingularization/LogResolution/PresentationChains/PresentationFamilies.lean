@@ -67,12 +67,6 @@ def IsTorusPresentation {j} (G : Desingularization.LogRegularModels.TorusGrading
     p.τ f * ∏ i : Fin p.N, (1 + X i) ^ (-l (Fin.cast h i)).toNat =
       C f * ∏ i : Fin p.N, (1 + X i) ^ (l (Fin.cast h i)).toNat
 
-def IsLogTranslation {R : Subalgebra k K} {πR : Set K} (c : Desingularization.LogRegularModels.LogCoordinates R πR) (T : K)
-    (τ : K → MvPowerSeries (Fin c.r ⊕ Fin c.c ⊕ Fin c.d) K) : Prop :=
-  (∀ i, τ (c.e i) = C (c.e i : K) * (1 + C T * X (Sum.inl i))) ∧
-  (∀ i, τ (c.y i) = C (c.y i) + C T * X (Sum.inr (Sum.inl i))) ∧
-  (∀ i, τ (c.W i) = C (c.W i) + C T * X (Sum.inr (Sum.inr i)))
-
 structure WordSeries (K : Type u) [Field K] where
   σ : Type
   fin : Finite σ

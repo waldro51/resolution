@@ -193,8 +193,6 @@ def cubeSubmodule (i : K →ₐ[k] K') (G : TorusGrading k K j) (v : ι → K') 
 
 variable (i : K →ₐ[k] K') (G : TorusGrading k K j) (v : ι → K')
 
-theorem coe_cubeSubmodule (l : Fin j → ℤ) (e : ι → ℤ) : (cubeSubmodule i G v l e : Set K') = cubeGradedPiece i G v l e := rfl
-
 theorem mem_cubeSubmodule {l : Fin j → ℤ} {e : ι → ℤ} {x : K'} :
     x ∈ cubeSubmodule i G v l e ↔ ∃ f ∈ G.pc l, x = i f * ∏ a, v a ^ e a := Iff.rfl
 
