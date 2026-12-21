@@ -1,4 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.CoefficientBoundedSeries
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 open scoped NNReal
 open Polynomial
 

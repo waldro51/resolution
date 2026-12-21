@@ -8,4 +8,3 @@ import Mathlib.RingTheory.RegularLocalRing.Polynomial
 import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
 import Mathlib.RingTheory.Smooth.Field
 import Mathlib.RingTheory.Smooth.IntegralClosure
-import Mathlib.RingTheory.WittVector.Complete

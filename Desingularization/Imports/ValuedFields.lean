@@ -1,4 +1,5 @@
 import Desingularization.Imports.Algebra
+import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 import Mathlib.Analysis.Normed.Field.Dense
 import Mathlib.Analysis.Normed.Field.Instances
 import Mathlib.Analysis.Normed.Field.WithAbs
@@ -6,10 +7,10 @@ import Mathlib.Analysis.Normed.Module.Completion
 import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+import Mathlib.RingTheory.Int.Basic
+import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
 import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 import Mathlib.Topology.Algebra.IntermediateField
-import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Topology.Algebra.MvPolynomial
 import Mathlib.Topology.Algebra.Valued.NormedValued
 import Mathlib.Topology.Instances.Matrix

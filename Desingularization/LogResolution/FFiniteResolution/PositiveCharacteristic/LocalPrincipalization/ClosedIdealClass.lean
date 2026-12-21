@@ -1,4 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.ValuationSpaceTower
+import Mathlib.Topology.Algebra.Module.Cardinality
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ValuationSpaceTower
 open Set
 variable {G : ValuationSpaceTower}
