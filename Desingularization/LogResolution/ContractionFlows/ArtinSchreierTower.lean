@@ -1,4 +1,337 @@
-import Desingularization.LogResolution.ContractionFlows.LevelCoordinates
+import Desingularization.LogResolution.ContractionFlows.ZeroConstantSubstitution
+
+section IntegralLift
+
+open MvPowerSeries
+universe u
+namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems Desingularization.LogResolution.ArtinSchreierFlows.PowerVariableSubstitution
+
+section
+variable {R : Type u} [CommRing R]
+
+lemma eq_C_add_C_mul_X_add_X_sq_mul (f : PowerSeries R) : f = PowerSeries.C (PowerSeries.coeff 0 f) +
+    PowerSeries.C (PowerSeries.coeff 1 f) * PowerSeries.X +
+    PowerSeries.X ^ 2 * PowerSeries.mk (fun n => PowerSeries.coeff (n + 2) f) := by
+  ext n
+  rcases n with _ | _ | n
+  · simp
+  · simp [PowerSeries.coeff_X_pow_mul']
+  · simp [PowerSeries.coeff_X_pow_mul', PowerSeries.coeff_C_mul, PowerSeries.coeff_X]
+
+lemma coeff_one_subst {e f : PowerSeries R} (he : PowerSeries.constantCoeff e = 0) :
+    PowerSeries.coeff 1 (PowerSeries.subst e f) = PowerSeries.coeff 1 f * PowerSeries.coeff 1 e := by
+  have hS : PowerSeries.HasSubst e := PowerSeries.HasSubst.of_constantCoeff_zero he
+  obtain ⟨e', rfl⟩ := PowerSeries.X_dvd_iff.2 he
+  conv_lhs => rw [eq_C_add_C_mul_X_add_X_sq_mul f]
+  rw [PowerSeries.subst_add hS, PowerSeries.subst_add hS, PowerSeries.subst_mul hS,
+    PowerSeries.subst_mul hS, PowerSeries.subst_pow hS, PowerSeries.subst_X hS]
+  rw [show PowerSeries.subst (PowerSeries.X * e') (PowerSeries.C (PowerSeries.coeff 0 f)) =
+      PowerSeries.C (PowerSeries.coeff 0 f) from PowerSeries.subst_C _,
+    show PowerSeries.subst (PowerSeries.X * e') (PowerSeries.C (PowerSeries.coeff 1 f)) =
+      PowerSeries.C (PowerSeries.coeff 1 f) from PowerSeries.subst_C _]
+  rw [mul_pow, mul_assoc, map_add, map_add, PowerSeries.coeff_X_pow_mul', PowerSeries.coeff_C,
+    PowerSeries.coeff_C_mul]
+  simp [PowerSeries.coeff_succ_X_mul, mul_comm]
+
+lemma constantCoeff_subst {e f : PowerSeries R} (he : PowerSeries.constantCoeff e = 0) :
+    PowerSeries.constantCoeff (PowerSeries.subst e f) = PowerSeries.constantCoeff f := by
+  have hS : PowerSeries.HasSubst e := PowerSeries.HasSubst.of_constantCoeff_zero he
+  conv_lhs => rw [PowerSeries.eq_X_mul_shift_add_const f]
+  rw [PowerSeries.subst_add hS, PowerSeries.subst_mul hS, PowerSeries.subst_X hS,
+    show PowerSeries.subst e (PowerSeries.C (PowerSeries.constantCoeff f)) =
+      PowerSeries.C (PowerSeries.constantCoeff f) from PowerSeries.subst_C _]
+  simp [he]
+
+end
+
+section
+variable {K : Type u} [Field K]
+
+lemma subst_ne_zero {a e : PowerSeries K} (ha : a ≠ 0) (he : e ≠ 0) (he0 : PowerSeries.constantCoeff e = 0) :
+    PowerSeries.subst e a ≠ 0 := by
+  have hS : PowerSeries.HasSubst e := PowerSeries.HasSubst.of_constantCoeff_zero he0
+  rw [← PowerSeries.X_pow_order_mul_divXPowOrder (f := a), PowerSeries.subst_mul hS,
+    PowerSeries.subst_pow hS, PowerSeries.subst_X hS]
+  refine mul_ne_zero (pow_ne_zero _ he) fun h => ?_
+  have := congrArg PowerSeries.constantCoeff h
+  rw [constantCoeff_subst he0, map_zero, PowerSeries.constantCoeff_divXPowOrder_eq_zero_iff] at this
+  exact ha this
+
+end
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P]
+
+def liftToIntegers (f : PowerSeries P) (hf : CoeffNormLeOne f) : PowerSeries (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P) :=
+  fun I => ⟨MvPowerSeries.coeff I f, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.mem_ringOfIntegers.2 (hf I)⟩
+
+lemma map_subtype_lift (f : PowerSeries P) (hf : CoeffNormLeOne f) : PowerSeries.map (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P).subtype (liftToIntegers f hf) = f := by
+  ext n; rfl
+
+lemma map_subtype_injective {f g : PowerSeries (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P)}
+    (h : PowerSeries.map (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P).subtype f = PowerSeries.map (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P).subtype g) : f = g := by
+  ext n
+  have := congrArg (PowerSeries.coeff n) h
+  rw [PowerSeries.coeff_map, PowerSeries.coeff_map] at this
+  exact this
+
+lemma lift_subst {e f : PowerSeries P} (he : CoeffNormLeOne e) (he0 : PowerSeries.constantCoeff e = 0) (hf : CoeffNormLeOne f)
+    (hef : CoeffNormLeOne (PowerSeries.subst e f)) : liftToIntegers (PowerSeries.subst e f) hef = PowerSeries.subst (liftToIntegers e he) (liftToIntegers f hf) := by
+  have h0 : PowerSeries.constantCoeff (liftToIntegers e he) = 0 := Subtype.ext (by
+    show MvPowerSeries.coeff 0 e = 0; rw [MvPowerSeries.coeff_zero_eq_constantCoeff_apply]; exact he0)
+  apply map_subtype_injective
+  rw [map_subtype_lift]
+  show _ = MvPowerSeries.map (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P).subtype (PowerSeries.subst (liftToIntegers e he) (liftToIntegers f hf))
+  rw [PowerSeries.map_subst (PowerSeries.HasSubst.of_constantCoeff_zero h0)]
+  have h1 : MvPowerSeries.map (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P).subtype (liftToIntegers e he) = e := map_subtype_lift e he
+  rw [h1, map_subtype_lift]
+
+lemma exists_norm_coeff_subst_eq_one {e f : PowerSeries P} (he : CoeffNormLeOne e) (he0 : PowerSeries.constantCoeff e = 0)
+    (heu : ∃ n, ‖PowerSeries.coeff n e‖ = 1) (hf : CoeffNormLeOne f) (hfu : ∃ n, ‖PowerSeries.coeff n f‖ = 1) :
+    ∃ n, ‖PowerSeries.coeff n (PowerSeries.subst e f)‖ = 1 := by
+  have hef : CoeffNormLeOne (PowerSeries.subst e f) := coeffNormLeOne_subst_of_constantCoeff_eq_zero (fun _ => he0) (fun _ => he) hf
+  set ρ := IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P)
+  have key : ∀ g (hg : CoeffNormLeOne g), (∃ n, ‖PowerSeries.coeff n g‖ = 1) ↔ PowerSeries.map ρ (liftToIntegers g hg) ≠ 0 := by
+    intro g hg; constructor
+    · rintro ⟨n, hn⟩ h
+      have := congrArg (PowerSeries.coeff n) h
+      rw [PowerSeries.coeff_map, map_zero] at this
+      exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.residue_ne_zero_iff_norm_eq_one _).2 hn this
+    · intro h
+      obtain ⟨n, hn⟩ : ∃ n, PowerSeries.coeff n (PowerSeries.map ρ (liftToIntegers g hg)) ≠ 0 := by
+        by_contra hc; simp only [not_exists, not_not] at hc; exact h (PowerSeries.ext fun n => by rw [hc n, map_zero])
+      rw [PowerSeries.coeff_map] at hn
+      exact ⟨n, (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.residue_ne_zero_iff_norm_eq_one _).1 hn⟩
+  rw [key _ hef, lift_subst he he0 hf hef]
+  have h0 : PowerSeries.constantCoeff (liftToIntegers e he) = 0 := Subtype.ext (by
+    show MvPowerSeries.coeff 0 e = 0; rw [MvPowerSeries.coeff_zero_eq_constantCoeff_apply]; exact he0)
+  show MvPowerSeries.map ρ (PowerSeries.subst (liftToIntegers e he) (liftToIntegers f hf)) ≠ 0
+  rw [PowerSeries.map_subst (PowerSeries.HasSubst.of_constantCoeff_zero h0)]
+  refine subst_ne_zero ((key f hf).1 hfu) ((key e he).1 heu) ?_
+  show ρ (PowerSeries.constantCoeff (liftToIntegers e he)) = 0
+  rw [h0, map_zero]
+
+end
+end Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels
+
+end IntegralLift
+
+section ArtinSchreierConjugation
+
+open MvPowerSeries
+universe u
+namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems Desingularization.LogResolution.ArtinSchreierFlows.PowerVariableSubstitution
+
+section
+variable {R : Type u} [NormedField R] {j : ℕ}
+
+lemma constantCoeff_artinSchreier {p : ℕ} (hp : 0 < p) (a : Fin j) (π : R) (m : Fin j) :
+    constantCoeff (artinSchreierSubst p a π m : MvPowerSeries (Fin j) R) = 0 := by
+  unfold artinSchreierSubst; split_ifs <;> simp [hp.ne']
+
+lemma map_artinSchreier {S : Type u} [NormedField S] (h : R →+* S) (p : ℕ) (a : Fin j) (π : R) (m : Fin j) :
+    map h (artinSchreierSubst p a π m : MvPowerSeries (Fin j) R) = artinSchreierSubst p a (h π) m := by
+  unfold artinSchreierSubst; split_ifs <;> simp
+
+lemma subst_artinSchreierSubst {p : ℕ} {σ : Type} {x : Fin j → MvPowerSeries σ R} (hx : ∀ m, constantCoeff (x m) = 0)
+    (a : Fin j) (π : R) (m : Fin j) :
+    subst x (artinSchreierSubst p a π m : MvPowerSeries (Fin j) R) = if m = a then x a ^ p - C (π ^ (p - 1)) * x a else x m := by
+  unfold artinSchreierSubst
+  split_ifs with h
+  · subst h
+    rw [subst_sub (hasSubst_of_constantCoeff_eq_zero hx), subst_pow (hasSubst_of_constantCoeff_eq_zero hx), subst_mul (hasSubst_of_constantCoeff_eq_zero hx), subst_X_of_constantCoeff_eq_zero hx, subst_C]
+  · exact subst_X_of_constantCoeff_eq_zero hx m
+
+end
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
+
+lemma coeffNormLeOne_artinSchreier {p : ℕ} (a : Fin j) {π : P} (hπ : ‖π‖ ≤ 1) (m : Fin j) : CoeffNormLeOne (artinSchreierSubst p a π m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
+  unfold artinSchreierSubst
+  split_ifs
+  · exact coeffNormLeOne_sub (coeffNormLeOne_pow (coeffNormLeOne_X _) _)
+      (coeffNormLeOne_mul (coeffNormLeOne_C (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hπ)) (coeffNormLeOne_X _))
+  · exact coeffNormLeOne_X _
+
+end
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
+
+lemma subst_map_subst {Q : Type u} [CommRing Q] (i : P →+* Q) {σ : Type} [Finite σ] {e g : PowerSeries P}
+    {θ : MvPowerSeries σ Q} (he0 : PowerSeries.constantCoeff e = 0) (hθ0 : constantCoeff θ = 0) :
+    PowerSeries.subst θ (PowerSeries.map i (PowerSeries.subst e g)) =
+      PowerSeries.subst (PowerSeries.subst θ (PowerSeries.map i e)) (PowerSeries.map i g) := by
+  show subst (fun _ : Unit => θ) (map i (subst (fun _ : Unit => e) g)) =
+    subst (fun _ : Unit => subst (fun _ : Unit => θ) (map i e)) (map i g)
+  rw [map_subst (fun _ => he0) i, subst_subst (fun _ => constantCoeff_map_eq_zero i he0) (fun _ => hθ0)]
+
+noncomputable def artinSchreierLevelMap (p : ℕ) (v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (a : Fin j) (π : P) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
+  fun n => subst (artinSchreierSubst p a π : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (v n)
+
+lemma constantCoeff_artinSchreierConj {p : ℕ} (hp : 0 < p) {v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hv0 : ∀ m, constantCoeff (v m) = 0) (a : Fin j)
+    (π : P) (n : Fin j) : constantCoeff (artinSchreierLevelMap p v a π n) = 0 :=
+  constantCoeff_subst_eq_zero (constantCoeff_artinSchreier hp a π) (hv0 n)
+
+lemma coeffNormLeOne_artinSchreierConj {p : ℕ} (hp : 0 < p) {v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hvI : ∀ m, CoeffNormLeOne (v m)) (a : Fin j)
+    {π : P} (hπ : ‖π‖ ≤ 1) (n : Fin j) : CoeffNormLeOne (artinSchreierLevelMap p v a π n) :=
+  coeffNormLeOne_subst_of_constantCoeff_eq_zero (constantCoeff_artinSchreier hp a π) (coeffNormLeOne_artinSchreier a hπ) (hvI n)
+
+lemma subst_artinSchreierConj_of_subst_eq_X {p : ℕ} (hp : 0 < p) {v d : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hv0 : ∀ m, constantCoeff (v m) = 0)
+    (hd0 : ∀ m, constantCoeff (d m) = 0) (hvd : ∀ m, subst v (d m) = X m) (a : Fin j) (π : P) (n : Fin j) :
+    subst (artinSchreierLevelMap p v a π) (d n) = artinSchreierSubst p a π n := by
+  unfold artinSchreierLevelMap
+  rw [← subst_subst hv0 (constantCoeff_artinSchreier hp a π), hvd n, subst_X_of_constantCoeff_eq_zero (constantCoeff_artinSchreier hp a π)]
+
+theorem isLeaf_subst_artinSchreierConj {p : ℕ} (hp : 0 < p) (F' v d : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (a : Fin j) {π : P} (hπ : ‖π‖ ≤ 1)
+    (U u' : Fin j → PowerSeries P) (A' e y : PowerSeries P)
+    (hv0 : ∀ m, constantCoeff (v m) = 0) (hvI : ∀ m, CoeffNormLeOne (v m))
+    (hd0 : ∀ m, constantCoeff (d m) = 0) (hdI : ∀ m, CoeffNormLeOne (d m))
+    (hdv : ∀ m, subst d (v m) = X m) (hvd : ∀ m, subst v (d m) = X m)
+    (hL : IsUniversalLeafDisc F' U u' A') (hE : IsArtinSchreierUniversal p π (subst u' (d a)) e y)
+    (hy0 : PowerSeries.constantCoeff y = 0) :
+    IsUniversalLeafDisc (fun m => subst (artinSchreierLevelMap p v a π) (F' m)) U
+      (fun m => if m = a then y else PowerSeries.subst e (subst u' (d m))) (PowerSeries.subst e A') := by
+  obtain ⟨hu', hA'I, hA'0, hA'u, hA'1, hA'eq, hA'univ⟩ := hL
+  obtain ⟨he0, heI, heu, he1, hyI, hyeq, hEuniv⟩ := hE
+  set ut : Fin j → PowerSeries P := fun n => subst u' (d n) with hut
+  set u : Fin j → PowerSeries P := fun m => if m = a then y else PowerSeries.subst e (ut m) with hu
+  have hu'0 : ∀ m, constantCoeff (u' m) = 0 := fun m => (hu' m).2
+  have hu'I : ∀ m, CoeffNormLeOne (u' m) := fun m => (hu' m).1
+  have hut0 : ∀ m, constantCoeff (ut m) = 0 := fun m => constantCoeff_subst_eq_zero hu'0 (hd0 m)
+  have hutI : ∀ m, CoeffNormLeOne (ut m) := fun m => coeffNormLeOne_subst_of_constantCoeff_eq_zero hu'0 hu'I (hdI m)
+  have he0' : ∀ _ : Unit, constantCoeff e = 0 := fun _ => he0
+  have hu0 : ∀ m, constantCoeff (u m) = 0 := fun m => by
+    simp only [hu]; split_ifs
+    · exact hy0
+    · exact constantCoeff_subst_eq_zero he0' (hut0 m)
+  have huI : ∀ m, CoeffNormLeOne (u m) := fun m => by
+    simp only [hu]; split_ifs
+    · exact hyI
+    · exact coeffNormLeOne_subst_of_constantCoeff_eq_zero he0' (fun _ => heI) (hutI m)
+  have hg0 := constantCoeff_artinSchreierConj hp hv0 a π
+  have K1 : ∀ n, subst u (artinSchreierSubst p a π n : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst (fun _ : Unit => e) (ut n) := fun n => by
+    rw [subst_artinSchreierSubst hu0]
+    split_ifs with h
+    · subst h; simp only [hu, if_pos rfl]; exact hyeq
+    · simp only [hu, if_neg h]; rfl
+  have K2 : ∀ m, subst u (artinSchreierLevelMap p v a π m) = subst (fun _ : Unit => e) (u' m) := fun m => by
+    unfold artinSchreierLevelMap
+    rw [subst_subst (constantCoeff_artinSchreier hp a π) hu0, funext K1, ← subst_subst hut0 he0', hut, ← subst_subst hd0 hu'0, hdv m, subst_X_of_constantCoeff_eq_zero hu'0]
+  have K3 : ∀ m, subst u (subst (artinSchreierLevelMap p v a π) (F' m)) =
+      PowerSeries.subst (PowerSeries.subst e A') (U m) := fun m => by
+    rw [subst_subst hg0 hu0, funext K2, ← subst_subst hu'0 he0', hA'eq m]
+    exact subst_subst (fun _ => hA'0) he0' (U m)
+  refine ⟨fun m => ⟨huI m, hu0 m⟩, coeffNormLeOne_subst_of_constantCoeff_eq_zero he0' (fun _ => heI) hA'I, constantCoeff_subst_eq_zero he0' hA'0,
+    exists_norm_coeff_subst_eq_one heI he0 heu hA'I hA'u, by rw [coeff_one_subst he0]; exact mul_ne_zero hA'1 he1, K3, ?_⟩
+  intro Q _ _ i hi σ _ x f hx hf hf0 hxf
+  have hx0 : ∀ m, constantCoeff (x m) = 0 := fun m => (hx m).2
+  have hgm0 : ∀ n, constantCoeff (map i (artinSchreierLevelMap p v a π n)) = 0 := fun n => constantCoeff_map_eq_zero i (hg0 n)
+  set x' : Fin j → MvPowerSeries σ Q := fun n => subst x (map i (artinSchreierLevelMap p v a π n)) with hx'
+  have hx'0 : ∀ n, constantCoeff (x' n) = 0 := fun n => constantCoeff_subst_eq_zero hx0 (hgm0 n)
+  have hx'I : ∀ n, CoeffNormLeOne (x' n) := fun n =>
+    coeffNormLeOne_subst_of_constantCoeff_eq_zero hx0 (fun m => (hx m).1) (coeffNormLeOne_map hi (coeffNormLeOne_artinSchreierConj hp hvI a hπ n))
+  have hx'eq : ∀ m, subst x' (map i (F' m)) = PowerSeries.subst f (PowerSeries.map i (U m)) := fun m => by
+    rw [← hxf m, map_subst hg0 i, subst_subst hgm0 hx0]
+  obtain ⟨θ₁, hθ₁I, hθ₁0, hθ₁f, hθ₁x⟩ :=
+    hA'univ Q i hi σ x' f (fun m => ⟨hx'I m, hx'0 m⟩) hf hf0 hx'eq
+  have K4 : ∀ n, subst x (map i (artinSchreierSubst p a π n : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) =
+      subst (fun _ : Unit => θ₁) (map i (ut n)) := fun n => by
+    rw [← subst_artinSchreierConj_of_subst_eq_X hp hv0 hd0 hvd a π n, map_subst hg0 i, subst_subst hgm0 hx0]
+    change subst x' _ = _
+    rw [show x' = fun s => subst (fun _ : Unit => θ₁) (map i (u' s)) from funext hθ₁x]
+    rw [← subst_subst (fun s => constantCoeff_map_eq_zero i (hu'0 s)) (fun _ => hθ₁0), ← map_subst hu'0 i]
+  have hxa : x a ^ p - C (i π ^ (p - 1)) * x a =
+      PowerSeries.subst θ₁ (PowerSeries.map i (subst u' (d a))) := by
+    have := K4 a
+    rw [map_artinSchreier, subst_artinSchreierSubst hx0, if_pos rfl] at this
+    exact this
+  obtain ⟨θ, hθI, hθ0, hθe, hθy⟩ := hEuniv Q i hi σ (x a) θ₁ (hx a).1
+    (by rw [hy0, map_zero]; exact hx0 a) hθ₁I hθ₁0 hxa
+  refine ⟨θ, hθI, hθ0, ?_, fun m => ?_⟩
+  · rw [← hθ₁f, ← hθe, subst_map_subst i he0 hθ0]
+  · by_cases h : m = a
+    · subst h; simp only [hu, if_pos rfl]; exact hθy.symm
+    · simp only [hu, if_neg h]
+      have := K4 m
+      rw [map_artinSchreier, subst_artinSchreierSubst hx0, if_neg h] at this
+      rw [this, subst_map_subst i he0 hθ0, hθe]; rfl
+
+end
+end Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels
+
+end ArtinSchreierConjugation
+
+section LevelCoordinates
+
+open MvPowerSeries
+universe u
+namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems Desingularization.LogResolution.ArtinSchreierFlows.PowerVariableSubstitution Desingularization.LogResolution.ArtinSchreierFlows
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ} (p : ℕ)
+
+noncomputable def nextLevelMap (T : ArtinSchreierTower j P) (l : ℕ) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := artinSchreierLevelMap p (T.v (l + 1)) (T.a l) (T.π l)
+
+noncomputable def levelMap (T : ArtinSchreierTower j P) : ℕ → ℕ → Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P
+  | _, 0 => fun m => X m
+  | l, n + 1 => fun m => subst (nextLevelMap p T l) (levelMap T (l + 1) n m)
+
+variable {p}
+
+lemma levelCoords_succ (T : ArtinSchreierTower j P) (l : ℕ) (m : Fin j) :
+    T.levelCoords p (l + 1) m = subst (T.levelCoords p l) (nextLevelMap p T l m) := rfl
+
+lemma constantCoeff_levelMaps (T : ArtinSchreierTower j P) (l : ℕ) (m : Fin j) : constantCoeff (T.v l m) = 0 := (T.aut l).2 m
+
+lemma coeffNormLeOne_levelMaps (T : ArtinSchreierTower j P) (l : ℕ) (m : Fin j) : CoeffNormLeOne (T.v l m) :=
+  fun I => ((T.aut l).1.1 m).1 I
+
+lemma norm_artinSchreierParam_le_one (T : ArtinSchreierTower j P) (l : ℕ) : ‖T.π l‖ ≤ 1 := (T.π_lt l).2.le
+
+lemma constantCoeff_nextLevelMap (hp : 0 < p) (T : ArtinSchreierTower j P) (l : ℕ) (m : Fin j) : constantCoeff (nextLevelMap p T l m) = 0 :=
+  constantCoeff_artinSchreierConj hp (constantCoeff_levelMaps T (l + 1)) _ _ m
+
+lemma coeffNormLeOne_nextLevelMap (hp : 0 < p) (T : ArtinSchreierTower j P) (l : ℕ) (m : Fin j) : CoeffNormLeOne (nextLevelMap p T l m) :=
+  coeffNormLeOne_artinSchreierConj hp (coeffNormLeOne_levelMaps T (l + 1)) _ (norm_artinSchreierParam_le_one T l) m
+
+lemma constantCoeff_levelCoords (hp : 0 < p) (T : ArtinSchreierTower j P) : ∀ (l : ℕ) (m : Fin j), constantCoeff (T.levelCoords p l m) = 0
+  | 0, m => constantCoeff_levelMaps T 0 m
+  | l + 1, m => by rw [levelCoords_succ]; exact constantCoeff_subst_eq_zero (constantCoeff_levelCoords hp T l) (constantCoeff_nextLevelMap hp T l m)
+
+lemma coeffNormLeOne_levelCoords (hp : 0 < p) (T : ArtinSchreierTower j P) : ∀ (l : ℕ) (m : Fin j), CoeffNormLeOne (T.levelCoords p l m)
+  | 0, m => coeffNormLeOne_levelMaps T 0 m
+  | l + 1, m => by rw [levelCoords_succ]; exact coeffNormLeOne_subst_of_constantCoeff_eq_zero (constantCoeff_levelCoords hp T l) (coeffNormLeOne_levelCoords hp T l) (coeffNormLeOne_nextLevelMap hp T l m)
+
+lemma constantCoeff_levelMap (hp : 0 < p) (T : ArtinSchreierTower j P) :
+    ∀ (n l : ℕ) (m : Fin j), constantCoeff (levelMap p T l n m) = 0
+  | 0, l, m => by simp [levelMap]
+  | n + 1, l, m => constantCoeff_subst_eq_zero (constantCoeff_nextLevelMap hp T l) (constantCoeff_levelMap hp T n (l + 1) m)
+
+lemma coeffNormLeOne_levelMap (hp : 0 < p) (T : ArtinSchreierTower j P) : ∀ (n l : ℕ) (m : Fin j), CoeffNormLeOne (levelMap p T l n m)
+  | 0, l, m => coeffNormLeOne_X m
+  | n + 1, l, m => coeffNormLeOne_subst_of_constantCoeff_eq_zero (constantCoeff_nextLevelMap hp T l) (coeffNormLeOne_nextLevelMap hp T l) (coeffNormLeOne_levelMap hp T n (l + 1) m)
+
+lemma levelCoords_add_eq_subst_levelMap (hp : 0 < p) (T : ArtinSchreierTower j P) : ∀ (n l : ℕ) (m : Fin j),
+    T.levelCoords p (l + n) m = subst (T.levelCoords p l) (levelMap p T l n m)
+  | 0, l, m => by simp only [levelMap, Nat.add_zero]; exact (subst_X_of_constantCoeff_eq_zero (constantCoeff_levelCoords hp T l) m).symm
+  | n + 1, l, m => by
+    show T.levelCoords p (l + (n + 1)) m = subst (T.levelCoords p l) (subst (nextLevelMap p T l) (levelMap p T (l + 1) n m))
+    rw [subst_subst (constantCoeff_nextLevelMap hp T l) (constantCoeff_levelCoords hp T l), show l + (n + 1) = (l + 1) + n by omega,
+      levelCoords_add_eq_subst_levelMap hp T n (l + 1) m]
+    rfl
+
+end
+end Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels
+
+end LevelCoordinates
+
+section ArtinSchreierTower
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels
@@ -82,3 +415,5 @@ lemma comp_eq_comp_map_of_conj_subst {w : Fin j → Desingularization.Nonarchime
 
 end
 end Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels
+
+end ArtinSchreierTower

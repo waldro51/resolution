@@ -1,4 +1,168 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.GaussExtensionReindexing
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.LocalPrincipalizationOrCube
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.TrivialPresentation
+
+section ComapDomination
+
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.LocalPrincipalizationOrCube
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts
+universe u
+
+section
+variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
+
+theorem center_of_dominates {w : SeminormPoint k K} {R R₁ : Subalgebra k K} (hw : w.HasCenterOn R) (hd : Dominates R R₁) :
+    w.HasCenterOn R₁ := by
+  refine ⟨hd.1.trans hw.1, fun f hf => ⟨(hw.2 f (hd.1 hf)).1, ?_⟩⟩
+  rw [(hw.2 f (hd.1 hf)).2]
+  constructor
+  · intro h hu
+    exact h ⟨hd.1 hu.1, hu.2.1, hd.1 hu.2.2⟩
+  · intro h hu
+    exact (hd.2 ⟨hf, h⟩).2 hu
+
+theorem isUnitIn_comap_iff (i : K →ₐ[k] K') {S : Subalgebra k K'} {f : K} :
+    IsUnitIn (S.comap i) f ↔ IsUnitIn S (i f) := by
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    refine ⟨h1, (map_ne_zero_iff _ i.toRingHom.injective).2 h2, ?_⟩
+    have : i f⁻¹ = (i f)⁻¹ := map_inv₀ i f
+    rw [← this]
+    exact h3
+  · rintro ⟨h1, h2, h3⟩
+    refine ⟨h1, fun h => h2 (by rw [h, map_zero]), ?_⟩
+    show i f⁻¹ ∈ S
+    rw [map_inv₀]
+    exact h3
+
+theorem isLocalSubalgebra_comap (i : K →ₐ[k] K') {S : Subalgebra k K'} (hS : IsLocalSubalgebra S) : IsLocalSubalgebra (S.comap i) := by
+  intro x hx
+  rcases hS (i x) hx with h | h
+  · exact Or.inl ((isUnitIn_comap_iff i).2 h)
+  · refine Or.inr ((isUnitIn_comap_iff i).2 ?_)
+    rwa [map_sub, map_one]
+
+theorem dominates_comap (i : K →ₐ[k] K') {S T : Subalgebra k K'} (h : Dominates S T) :
+    Dominates (S.comap i) (T.comap i) := by
+  refine ⟨fun x hx => h.1 hx, fun f hf => ⟨h.1 hf.1, fun hu => ?_⟩⟩
+  have h2 := h.2 ⟨hf.1, fun hu' => hf.2 ((isUnitIn_comap_iff i).2 hu')⟩
+  exact h2.2 ((isUnitIn_comap_iff i).1 hu)
+
+theorem dominates_comap_of_dominates_map (i : K →ₐ[k] K') {S : Subalgebra k K'} {R : Subalgebra k K} (h : Dominates S (R.map i)) :
+    Dominates (S.comap i) R := by
+  refine ⟨fun x hx => h.1 ⟨x, hx, rfl⟩, fun f hf => ⟨h.1 ⟨f, hf.1, rfl⟩, fun hu => ?_⟩⟩
+  have hn : i f ∈ nonUnitsIn (R.map i) := by
+    refine ⟨⟨f, hf.1, rfl⟩, fun hu' => hf.2 ⟨hf.1, fun h0 => hu'.2.1 (by rw [h0, map_zero]), ?_⟩⟩
+    obtain ⟨g, hg, hgf⟩ := hu'.2.2
+    have : g = f⁻¹ := by
+      apply i.toRingHom.injective
+      show i g = i f⁻¹
+      rw [map_inv₀]
+      exact hgf
+    rw [← this]
+    exact hg
+  exact (h.2 hn).2 ((isUnitIn_comap_iff i).1 hu)
+
+theorem isFractionSubalgebra_top : IsFractionSubalgebra (⊤ : Subalgebra k K) := fun x =>
+  ⟨x, Algebra.mem_top, 1, Algebra.mem_top, one_ne_zero, by rw [div_one]⟩
+
+theorem le_normalization (S : Subalgebra k K) : S ≤ GlobalPresentations.normalization S := by
+  intro x hx
+  apply Algebra.subset_adjoin
+  show IsIntegral S x
+  exact isIntegral_algebraMap (R := S) (x := ⟨x, hx⟩)
+
+theorem normalization_le (hB : SubalgebraSpecProperties k) {S T : Subalgebra k K} (hST : S ≤ T) (hT : IsNormal T) :
+    GlobalPresentations.normalization S ≤ T := by
+  apply Algebra.adjoin_le
+  intro x hx
+  apply hT
+  rw [hB.normal_val]
+  intro O hO hTO
+  exact (hB.normal_val.1 hx) O hO (hST.trans hTO)
+
+theorem exists_forall₂_of_forall₂ {α β γ δ : Type*} {P : α → β → Prop} {Q : α → γ → Prop} {R₁ : γ → δ → Prop}
+    {R₂ : β → δ → Prop} (H : ∀ a b c, P a b → Q a c → ∃ d, R₁ c d ∧ R₂ b d) :
+    ∀ {as : List α} {bs : List β} {cs : List γ}, List.Forall₂ P as bs → List.Forall₂ Q as cs →
+      ∃ ds : List δ, List.Forall₂ R₁ cs ds ∧ List.Forall₂ R₂ bs ds := by
+  intro as bs cs h1 h2
+  induction h1 generalizing cs with
+  | nil =>
+    cases h2
+    exact ⟨[], List.Forall₂.nil, List.Forall₂.nil⟩
+  | cons hab _ ih =>
+    cases h2 with
+    | cons hac h2' =>
+      obtain ⟨d, hd1, hd2⟩ := H _ _ _ hab hac
+      obtain ⟨ds, h3, h4⟩ := ih h2'
+      exact ⟨d :: ds, List.Forall₂.cons hd1 h3, List.Forall₂.cons hd2 h4⟩
+
+end
+end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.LocalPrincipalizationOrCube
+
+end ComapDomination
+
+section GaussExtensionReindexing
+
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.LocalPrincipalizationOrCube
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts
+universe u
+
+section
+variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
+
+theorem isPureTranscendentalBy_comp_equiv {ι κ : Type} {i : K →ₐ[k] K'} {v : ι → K'} (hv : IsPureTranscendentalBy i v) (e : κ ≃ ι) : IsPureTranscendentalBy i (v ∘ e) := by
+  refine ⟨hv.1.comp e e.injective, ?_⟩
+  rw [e.surjective.range_comp]
+  exact hv.2
+
+theorem apply_comp_equiv_eq_mapDomain {ι κ : Type} (c : ι → ℝ) (e : κ ≃ ι) (d : κ →₀ ℕ) :
+    radiusPow (c ∘ e) d = radiusPow c (Finsupp.mapDomain e d) := by
+  unfold radiusPow
+  rw [Finsupp.prod_mapDomain_index (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)]
+  rfl
+
+theorem coeff_rename_equiv {ι κ : Type} (e : κ ≃ ι) (P : MvPolynomial κ K) (d : ι →₀ ℕ) :
+    (MvPolynomial.rename e P).coeff d = P.coeff (Finsupp.mapDomain e.symm d) := by
+  have h : d = Finsupp.mapDomain e (Finsupp.mapDomain e.symm d) := by
+    rw [← Finsupp.mapDomain_comp, e.self_comp_symm, Finsupp.mapDomain_id]
+  conv_lhs => rw [h]
+  exact MvPolynomial.coeff_rename_mapDomain e e.injective P _
+
+theorem gaussExtension_comp_equiv {ι κ : Type} {i : K →ₐ[k] K'} {v : ι → K'} {c : ι → ℝ} {η : SeminormPoint k K} {η' : SeminormPoint k K'}
+    (h : IsGaussExtension i v c η η') (e : κ ≃ ι) : IsGaussExtension i (v ∘ e) (c ∘ e) η η' := by
+  obtain ⟨h1, h2, h3, h4⟩ := h
+  refine ⟨h1, ?_, fun a => h3 (e a), ?_⟩
+  · rw [e.surjective.range_comp]
+    exact h2
+  · intro P hP d
+    have hQ : ∀ d', (MvPolynomial.rename e P).coeff d' ∈ η.R := fun d' => by
+      rw [coeff_rename_equiv]
+      exact hP _
+    have := h4 (MvPolynomial.rename e P) hQ (Finsupp.mapDomain e d)
+    rwa [MvPolynomial.coeff_rename_mapDomain e e.injective, MvPolynomial.eval₂_rename, ← apply_comp_equiv_eq_mapDomain] at this
+
+theorem kept_of_induced {ι : Type} {i : K →ₐ[k] K'} {v : ι → K'} {q : LocalPresentation k K} {q' : LocalPresentation k K'} (hI : InducesFixingVariables i v q q')
+    {η : SeminormPoint k K'} (C : LogRegularLocalRing η) {κ : Type} (e : κ → ι)
+    (hK : ∀ τ' : PowerSeriesHom k K' (Fin q.N), IsExtensionFixing i (v ∘ e) q.τ τ' → C.PreservesRingAndMonomials τ') : C.PreservesRingAndMonomials q'.τ := by
+  obtain ⟨⟨h, -, -, hc⟩, hv⟩ := hI
+  rcases q' with ⟨N', τ', id0', T', ε', fixT'⟩
+  dsimp only at h hc hv ⊢
+  subst h
+  exact hK τ' ⟨fun f d => by
+    obtain ⟨_, hd⟩ := hc ⟨f, Algebra.mem_top⟩ d
+    simpa using hd, fun a => hv (e a)⟩
+
+end
+end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.LocalPrincipalizationOrCube
+
+end GaussExtensionReindexing
+
+section StableIdealsOfCubes
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.LocalPrincipalizationOrCube
@@ -149,3 +313,5 @@ theorem exists_isStable_of_isCube (hB : SubalgebraSpecProperties k) (hI : IdealS
   exact (hRho.trans B W W (pullbackIdeal i A.space J) z η' hWst hWst hs' hzt hζ).1 hGd hPr
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.LocalPrincipalizationOrCube
+
+end StableIdealsOfCubes

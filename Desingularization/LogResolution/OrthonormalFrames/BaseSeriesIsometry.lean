@@ -1,4 +1,124 @@
-import Desingularization.LogResolution.OrthonormalFrames.FlagBasisInverse
+import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
+import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+section SubstitutionCoeffNorm
+
+open scoped NNReal
+open MvPowerSeries
+
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.InverseSeries
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
+
+section
+variable {σ τ : Type} {E : Type u} [NormedField E] [IsUltrametricDist E]
+
+lemma norm_coeff_prod_pow_le_one (a : σ → MvPowerSeries τ E) (ha : ∀ s I, ‖coeff I (a s)‖ ≤ 1)
+    (d : σ →₀ ℕ) (e : τ →₀ ℕ) : ‖coeff e (d.prod fun s n => a s ^ n)‖ ≤ 1 := by
+  classical
+  have mulle : ∀ (f g : MvPowerSeries τ E), (∀ I, ‖coeff I f‖ ≤ 1) →
+      (∀ I, ‖coeff I g‖ ≤ 1) → ∀ e, ‖coeff e (f * g)‖ ≤ 1 := by
+    intro f g hf hg e
+    rw [coeff_mul]
+    refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun p _ => ?_
+    rw [norm_mul]
+    exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+  have one_le : ∀ I, ‖coeff I (1 : MvPowerSeries τ E)‖ ≤ 1 := by
+    intro I
+    rw [coeff_one]
+    split_ifs <;> simp
+  have key : ∀ (F : Finset σ) (f : σ → MvPowerSeries τ E), (∀ s I, ‖coeff I (f s)‖ ≤ 1) →
+      ∀ e, ‖coeff e (∏ s ∈ F, f s)‖ ≤ 1 := by
+    intro F f hf
+    induction F using Finset.induction_on with
+    | empty => intro e; rw [Finset.prod_empty]; exact one_le e
+    | insert x F hx ih =>
+      intro e; rw [Finset.prod_insert hx]
+      exact mulle _ _ (hf x) ih e
+  have hpow : ∀ s (n : ℕ) I, ‖coeff I (a s ^ n)‖ ≤ 1 := by
+    intro s n
+    induction n with
+    | zero => intro I; rw [pow_zero]; exact one_le I
+    | succ n ih =>
+      intro I; rw [pow_succ]
+      exact mulle _ _ ih (ha s) I
+  exact key d.support (fun s => a s ^ d s) (fun s => hpow s (d s)) e
+
+lemma norm_coeff_subst_le [Finite σ] {a : σ → MvPowerSeries τ E} (h0 : ∀ s, constantCoeff (a s) = 0)
+    (ha : ∀ s I, ‖coeff I (a s)‖ ≤ 1) {f : MvPowerSeries σ E} {C : ℝ} (hC : 0 ≤ C)
+    (hf : ∀ I, ‖coeff I f‖ ≤ C) (e : τ →₀ ℕ) : ‖coeff e (subst a f)‖ ≤ C := by
+  classical
+  have hs := hasSubst_of_constantCoeff_zero (S := E) h0
+  rw [coeff_subst hs]
+  have hfin := coeff_subst_finite hs f e
+  rw [finsum_eq_sum _ hfin]
+  refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hC fun d _ => ?_
+  rw [smul_eq_mul, norm_mul]
+  calc ‖coeff d f‖ * ‖coeff e (d.prod fun s n => a s ^ n)‖ ≤ C * 1 :=
+        mul_le_mul (hf d) (norm_coeff_prod_pow_le_one a ha d e) (norm_nonneg _) hC
+    _ = C := mul_one C
+
+lemma constantCoeff_subst_of_constantCoeff_eq_zero [Finite σ] {a : σ → MvPowerSeries τ E}
+    (h0 : ∀ s, constantCoeff (a s) = 0) (f : MvPowerSeries σ E) :
+    constantCoeff (subst a f) = constantCoeff f := by
+  classical
+  have hs := hasSubst_of_constantCoeff_zero (S := E) h0
+  rw [constantCoeff_subst hs, finsum_eq_single _ 0]
+  · simp
+  · intro d hd
+    obtain ⟨i, hi⟩ : ∃ i : σ, d i ≠ 0 := by
+      by_contra! hc; exact hd (Finsupp.ext hc)
+    have : constantCoeff (d.prod fun s e ↦ a s ^ e) = 0 := by
+      rw [map_finsuppProd]
+      exact Finset.prod_eq_zero (Finsupp.mem_support_iff.2 hi) (by simp [h0, zero_pow hi])
+    rw [this, smul_zero]
+
+end
+end Desingularization.LogResolution.DeckTransformations.InverseSeries
+
+end SubstitutionCoeffNorm
+
+section FlagBasisInverse
+
+open scoped NNReal
+open MvPowerSeries
+
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.InverseSeries
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc
+
+section
+variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Algebra k P]
+  [IsUltrametricDist P] {p : ℕ} {η : K →ₐ[k] P} {n n' j : ℕ}
+
+lemma exists_mul_eq_one_of_isOrthonormalFlagBasis (T : UltrametricSetting p η n n' j) {M : ℕ} (h : Fin M → K) (A : Matrix (Fin M) (Fin M) P)
+    (hW : IsOrthonormalFlagBasis T h A) : ∃ B : Matrix (Fin M) (Fin M) P, (∀ a l, B a l ∈ T.K') ∧ B * A = 1 := by
+  let A₀ : Matrix (Fin M) (Fin M) T.K' := Matrix.of fun a l => ⟨A a l, hW.mem a l⟩
+  have hA : A₀.map T.K'.subtype = A := by ext a l; rfl
+  have hdet : A₀.det ≠ 0 := by
+    rw [Matrix.det_of_isLowerTriangular A₀ ?_]
+    · refine Finset.prod_ne_zero_iff.2 fun a _ => ?_
+      intro h0
+      apply (hW.diag a).2
+      have := congrArg Subtype.val h0
+      simpa [A₀] using this
+    · intro a l hal
+      exact Subtype.ext (hW.tri a l (OrderDual.toDual_lt_toDual.1 hal))
+  refine ⟨A₀⁻¹.map T.K'.subtype, fun a l => (A₀⁻¹ a l).2, ?_⟩
+  rw [← hA, ← Matrix.map_mul, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 hdet),
+    Matrix.map_one _ (map_zero _) (map_one _)]
+
+lemma inv_map_eq_map_of_mul_eq_one {Q : Type u} [Field Q] {M : ℕ} {A B : Matrix (Fin M) (Fin M) P} (hBA : B * A = 1)
+    (f : P →+* Q) : (A.map f)⁻¹ = B.map f :=
+  Matrix.inv_eq_left_inv (by rw [← Matrix.map_mul, hBA, Matrix.map_one _ f.map_zero f.map_one])
+
+end
+end Desingularization.LogResolution.DeckTransformations.InverseSeries
+
+end FlagBasisInverse
+
+section BaseSeriesIsometry
+
 open scoped NNReal
 open MvPowerSeries
 
@@ -130,3 +250,5 @@ theorem norm_sum_isometry_embedding_mul_le_one (T : UltrametricSetting p η n n'
 
 end
 end Desingularization.LogResolution.DeckTransformations.InverseSeries
+
+end BaseSeriesIsometry

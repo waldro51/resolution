@@ -1,4 +1,248 @@
-import Desingularization.LogResolution.AdditivePolynomials.DeckOfIsometricTaylor
+import Desingularization.LogResolution.AdditivePolynomials.FiberCoeffTaylor
+import Desingularization.LogResolution.AdditivePolynomials.TaylorPointHom
+import Desingularization.LogResolution.AdditivePolynomials.TaylorSeries
+
+section DeckConstruction
+
+open MvPowerSeries
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.DeckExistence
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.DeckTransformations
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {n j : ℕ}
+  (hj : j ≤ n) {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H]
+  (ι : H →+* P) (hι : ∀ x, ‖ι x‖ = ‖x‖) (T : H →+* MvPowerSeries (Fin n) H)
+  (hle : ∀ x I, ‖coeff I (T x)‖ ≤ ‖x‖) (hc : ∀ x, constantCoeff (T x) = x)
+  (a'H : Fin j → H)
+
+noncomputable def deck : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
+  fun m => X m + fiberCoeff hj (map ι (T (a'H m))) 0
+
+def paddedPoint : Fin n → H := fun i => if h : (i : ℕ) < j then a'H ⟨i, h⟩ else 0
+
+include hι hle
+
+lemma hasBoundedCoeffs_fiberCoeff_zero (x : H) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (fiberCoeff hj (map ι (T x)) 0) :=
+  ⟨‖x‖, fun J => by
+    show ‖coeff (Finsupp.mapDomain (Fin.castLE hj) J + Finsupp.mapDomain Subtype.val 0) (map ι (T x))‖ ≤ _
+    rw [coeff_map, hι]; exact hle x _⟩
+
+lemma evalTsum_deck {a₀ : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) (m : Fin j) :
+    Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (deck hj ι T a'H m) = a₀ m + Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj a₀) (map ι (T (a'H m))) := by
+  rw [deck, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add ha (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m) (hasBoundedCoeffs_fiberCoeff_zero hj ι hι T hle (a'H m)), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X, evalTsum_extendBaseByZero]
+
+include hc in
+lemma constantCoeff_deck (m : Fin j) : constantCoeff (deck hj ι T a'H m) = ι (a'H m) := by
+  rw [deck, map_add, constantCoeff_X, zero_add, ← coeff_zero_eq_constantCoeff_apply]
+  show coeff (Finsupp.mapDomain (Fin.castLE hj) 0 + Finsupp.mapDomain Subtype.val 0) (map ι (T (a'H m))) = _
+  simp only [Finsupp.mapDomain_zero, add_zero]
+  rw [coeff_map, coeff_zero_eq_constantCoeff_apply, hc]
+
+lemma supNorm_deck_sub_X_le (m : Fin j) : Desingularization.NonarchimedeanAnalysis.supNorm (deck hj ι T a'H m - X m) ≤ ‖a'H m‖ := by
+  rw [deck, add_sub_cancel_left]
+  refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) fun J => ?_
+  show ‖coeff (Finsupp.mapDomain (Fin.castLE hj) J + Finsupp.mapDomain Subtype.val 0) (map ι (T (a'H m)))‖ ≤ _
+  rw [coeff_map, hι]; exact hle _ _
+
+include hc in
+lemma isPolydiscAutomorphism_deck (ha : ∀ m, ‖a'H m‖ < 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism (deck hj ι T a'H) := by
+  classical
+  have hco : ∀ m J, ‖coeff J (fiberCoeff hj (map ι (T (a'H m))) 0)‖ ≤ ‖a'H m‖ := fun m J => by
+    show ‖coeff (Finsupp.mapDomain (Fin.castLE hj) J + Finsupp.mapDomain Subtype.val 0) (map ι (T (a'H m)))‖ ≤ _
+    rw [coeff_map, hι]; exact hle _ _
+  refine ⟨fun m => ⟨fun I => ?_, ?_⟩, ?_⟩
+  · rw [deck, map_add]
+    refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ((hco m I).trans (ha m).le))
+    rw [coeff_X]; split_ifs <;> simp
+  · rw [constantCoeff_deck hj ι hι T hle hc, hι]; exact ha m
+  · unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
+    rw [RingHom.map_det]
+    have e : (constantCoeff : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →+* P).mapMatrix (Matrix.of fun a b => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (deck hj ι T a'H a)) =
+        1 + Matrix.of fun a b => coeff (Finsupp.single b 1) (fiberCoeff hj (map ι (T (a'H a))) 0) := by
+      ext a b
+      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, Matrix.add_apply,
+        Matrix.one_apply]
+      rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, zero_add, deck, map_add, coeff_X]
+      simp only [zero_add, Nat.cast_one, one_mul, Finsupp.coe_zero, Pi.zero_apply]
+      congr 1
+      by_cases hab : a = b
+      · subst hab; simp
+      · rw [if_neg (fun h => hab (Finsupp.single_left_injective one_ne_zero h).symm), if_neg hab]
+    rw [e]
+    exact FiberAtZero.norm_det_one_add_eq_one _ fun a b => (hco a _).trans_lt (ha a)
+
+end
+end Desingularization.LogResolution.AnalyticFrames.DeckExistence
+
+end DeckConstruction
+
+section PaddedPoint
+
+open MvPowerSeries
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.DeckExistence
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.DeckTransformations
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {n j : ℕ}
+  (hj : j ≤ n) {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H]
+  (ι : H →+* P) (hι : ∀ x, ‖ι x‖ = ‖x‖) (T : H →+* MvPowerSeries (Fin n) H)
+  (hle : ∀ x I, ‖coeff I (T x)‖ ≤ ‖x‖) (hc : ∀ x, constantCoeff (T x) = x)
+  (hiter : ∀ x J K, coeff K (T (coeff J (T x))) =
+      (∏ s, ((J s + K s).choose (K s) : H)) * coeff (J + K) (T x))
+  (a'H : Fin j → H) (ha : ∀ m, ‖a'H m‖ < 1)
+include hι hle ha
+
+lemma norm_paddedPoint_lt_one (i : Fin n) : ‖paddedPoint (n := n) a'H i‖ < 1 := by
+  unfold paddedPoint
+  split_ifs
+  · exact ha _
+  · simp
+
+lemma map_evalTsum_paddedPoint (y : H) : ι (Desingularization.NonarchimedeanAnalysis.evalTsum (paddedPoint (n := n) a'H) (T y)) =
+    Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj fun m => ι (a'H m)) (map ι (T y)) := by
+  have key := PointwiseOrthonormalFrame.evalTsum_map ι hι (x := paddedPoint (n := n) a'H)
+    (norm_paddedPoint_lt_one ι hι T hle a'H ha) (f := T y) ⟨‖y‖, hle y⟩
+  rw [← key]
+  congr 1
+  funext i
+  unfold paddedPoint extendBaseByZero
+  split_ifs <;> simp
+
+include hc hiter in
+lemma evalTsum_taylor_evalTsum_paddedPoint {a₀ : Fin j → P} (ha₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) (x : H) :
+    Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj a₀) (map ι (T (Desingularization.NonarchimedeanAnalysis.evalTsum (paddedPoint (n := n) a'H) (T x)))) =
+      Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (deck hj ι T a'H m)) (map ι (T x)) := by
+  rw [Desingularization.PolydiscAutomorphisms.SeriesInTwoVariableSets.evalTsum_map_evalTsum_eq_evalTsum_add ι hι T hle hc hiter (norm_extendBaseByZero_lt_one hj ha₀) (norm_paddedPoint_lt_one ι hι T hle a'H ha) x]
+  congr 1
+  funext i
+  unfold paddedPoint extendBaseByZero
+  split_ifs with h
+  · show _ = Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (deck hj ι T a'H ⟨i, h⟩)
+    rw [evalTsum_deck hj ι hι T hle a'H ha₀]
+    rfl
+  · simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_zero]
+
+end
+end Desingularization.LogResolution.AnalyticFrames.DeckExistence
+
+end PaddedPoint
+
+section DeckOfIsometricTaylor
+
+open MvPowerSeries
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.DeckExistence
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.DeckTransformations
+
+lemma supNorm_sum_smul_map_isometry {P : Type u} [NormedField P] [IsUltrametricDist P] {σ : Type} (ρ : P ≃+* P)
+    (hρ : ∀ x, ‖ρ x‖ = ‖x‖) {r : ℕ} (c : Fin r → P) (F : Fin r → MvPowerSeries σ P) :
+    Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, c s • map (ρ : P →+* P) (F s)) = Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, ρ.symm (c s) • F s) := by
+  have : ∑ s, c s • map (ρ : P →+* P) (F s) = map (ρ : P →+* P) (∑ s, ρ.symm (c s) • F s) := by
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun s _ => ?_
+    ext I; simp [coeff_map, map_mul]
+  rw [this, PointwiseOrthonormalFrame.supNorm_map (ρ : P →+* P) hρ]
+
+lemma extendBaseByZero_zero {P : Type u} [NormedField P] {n j : ℕ} (hj : j ≤ n) :
+    extendBaseByZero hj (0 : Fin j → P) = 0 := by
+  funext i; unfold extendBaseByZero; split_ifs <;> rfl
+
+section
+variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
+  [Algebra k P] [CompleteSpace P] {p n j : ℕ} {η : K →ₐ[k] P} {t : Fin n → K}
+  (S : TangentModelData p η t j) (hj : j ≤ n) {H : Type u} [NormedField H] [IsUltrametricDist H]
+  [CompleteSpace H] (ι : H →+* P) (hι : ∀ x, ‖ι x‖ = ‖x‖) (T : H →+* MvPowerSeries (Fin n) H)
+  (hle : ∀ x I, ‖coeff I (T x)‖ ≤ ‖x‖) (hc : ∀ x, constantCoeff (T x) = x)
+  (hiter : ∀ x J K, coeff K (T (coeff J (T x))) =
+      (∏ s, ((J s + K s).choose (K s) : H)) * coeff (J + K) (T x))
+  (hΦ : ∀ h : S.M, ∃ x : H, ι x = η h ∧ map ι (T x) = S.Φ h)
+  (a'H : Fin j → H) (ha : ∀ m, ‖a'H m‖ < 1) (hsb : SameBlock S hj 0 fun m => ι (a'H m))
+include hι hle hc hiter hΦ ha hsb
+
+lemma baseMap_evalTsum_deck {a₀ : Fin j → P} (ha₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) (m : Fin j) :
+    Desingularization.NonarchimedeanAnalysis.evalTsum (fun i => Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (deck hj ι T a'H i)) (baseMap S hj m) = Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (baseMap S hj m) := by
+  obtain ⟨b, -, hbΦ⟩ := hΦ ⟨t (Fin.castLE hj m), S.base_mem ⟨Fin.castLE hj m, m.2⟩⟩
+  have hβ : ∀ a, Desingularization.NonarchimedeanAnalysis.evalTsum a (baseMap S hj m) = Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj a) (map ι (T b)) := fun a => by
+    rw [evalTsum_extendBaseByZero]; unfold baseMap; rw [hbΦ]
+  have hfix : Desingularization.NonarchimedeanAnalysis.evalTsum (paddedPoint (n := n) a'H) (T b) = b := by
+    apply ι.injective
+    rw [map_evalTsum_paddedPoint hj ι hι T hle a'H ha, ← hβ, ← hsb.1.2.2 m, hβ, extendBaseByZero_zero, Desingularization.PolydiscAutomorphisms.SeriesInTwoVariableSets.evalTsum_zero,
+      ← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply, hc]
+  rw [hβ, hβ, ← evalTsum_taylor_evalTsum_paddedPoint hj ι hι T hle hc hiter a'H ha ha₀, hfix]
+
+variable (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) [Infinite (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P))]
+include honto
+
+lemma comp_deck_baseMap (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.comp (deck hj ι T a'H) (baseMap S hj m) = baseMap S hj m := by
+  have hδ := isPolydiscAutomorphism_deck hj ι hι T hle hc a'H ha
+  have hβb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseMap S hj m) := hasBoundedCoeffs_fiberCoeff_seriesMap S hj _ 0
+  have hFb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (deck hj ι T a'H) (baseMap S hj m) - baseMap S hj m) :=
+    Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub (PointwiseOrthonormalFrame.hasBoundedCoeffs_comp hδ hβb) hβb
+  have hzero : ∀ x : Fin j → P, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x →
+      Desingularization.NonarchimedeanAnalysis.evalTsum x (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (deck hj ι T a'H) (baseMap S hj m) - baseMap S hj m) = 0 := fun x hx => by
+    rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_sub hx (PointwiseOrthonormalFrame.hasBoundedCoeffs_comp hδ hβb) hβb, PointwiseOrthonormalFrame.evalTsum_comp hδ hx hβb,
+      baseMap_evalTsum_deck S hj ι hι T hle hc hiter hΦ a'H ha hsb hx, sub_self]
+  by_contra hne
+  have hpos := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_pos hFb (sub_ne_zero.2 hne)
+  obtain ⟨x, hx, hgt⟩ := PointwiseOrthonormalFrame.exists_supNorm_sub_lt_norm_evalTsum honto hFb (half_pos hpos)
+  rw [hzero x hx, norm_zero] at hgt
+  linarith
+
+lemma sameBlock_evalTsum_deck (hρ : ∀ a₀ : Fin j → P, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀ → ∃ ρ : P ≃+* P, (∀ x, ‖ρ x‖ = ‖x‖) ∧
+      ∀ y, ρ (ι y) = Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj a₀) (map ι (T y)))
+    {a₀ : Fin j → P} (ha₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) : SameBlock S hj a₀ fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (deck hj ι T a'H m) := by
+  have hδ := isPolydiscAutomorphism_deck hj ι hι T hle hc a'H ha
+  set δa : Fin j → P := fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (deck hj ι T a'H m) with hδa
+  have hδaD : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc δa := PointwiseOrthonormalFrame.inOpenUnitPolydisc_evalTsum_of_isPolydiscAutomorphism hδ ha₀
+  have ha' : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => ι (a'H m) := fun m => by rw [hι]; exact ha m
+  obtain ⟨ρ, hρiso, hρι⟩ := hρ a₀ ha₀
+  have hfib1 : ∀ h : S.M, restrictToFiberAt hj δa (S.Φ h) =
+      map (ρ : P →+* P) (restrictToFiberAt hj (fun m => ι (a'H m)) (S.Φ h)) := fun h => by
+    obtain ⟨x, -, hxΦ⟩ := hΦ h
+    ext I
+    rw [coeff_map]
+    show Desingularization.NonarchimedeanAnalysis.evalTsum δa (fiberCoeff hj (S.Φ h) I) = ρ (Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => ι (a'H m)) (fiberCoeff hj (S.Φ h) I))
+    rw [← hxΦ, evalTsum_fiberCoeff_eq_evalTsum_taylor_coeff ι hι hj T hle hiter hδaD, evalTsum_fiberCoeff_eq_evalTsum_taylor_coeff ι hι hj T hle hiter ha',
+      ← map_evalTsum_paddedPoint hj ι hι T hle a'H ha, hρι, evalTsum_taylor_evalTsum_paddedPoint hj ι hι T hle hc hiter a'H ha ha₀]
+  have hfib0 : ∀ h : S.M, restrictToFiberAt hj a₀ (S.Φ h) = map (ρ : P →+* P) (restrictToFiberAt hj 0 (S.Φ h)) := fun h => by
+    obtain ⟨x, -, hxΦ⟩ := hΦ h
+    ext I
+    rw [coeff_map]
+    show Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (fiberCoeff hj (S.Φ h) I) = ρ (Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin j → P) (fiberCoeff hj (S.Φ h) I))
+    rw [← hxΦ, evalTsum_fiberCoeff_eq_evalTsum_taylor_coeff ι hι hj T hle hiter ha₀, evalTsum_fiberCoeff_eq_evalTsum_taylor_coeff ι hι hj T hle hiter (fun m => by simp),
+      extendBaseByZero_zero, Desingularization.PolydiscAutomorphisms.SeriesInTwoVariableSets.evalTsum_zero, ← coeff_zero_eq_constantCoeff_apply, coeff_map,
+      coeff_zero_eq_constantCoeff_apply, hc, hρι]
+  refine ⟨⟨ha₀, hδaD, fun m => (baseMap_evalTsum_deck S hj ι hι T hle hc hiter hΦ a'H ha hsb ha₀ m).symm⟩,
+    fun r c h => ?_⟩
+  unfold blockNorm
+  simp only [hfib1, hfib0]
+  rw [supNorm_sum_smul_map_isometry ρ hρiso, supNorm_sum_smul_map_isometry ρ hρiso]
+  have := hsb.2 r (fun s => ρ.symm (c s)) h
+  unfold blockNorm at this
+  exact this
+
+theorem exists_deck_of_isometric_taylor (hρ : ∀ a₀ : Fin j → P, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀ → ∃ ρ : P ≃+* P, (∀ x, ‖ρ x‖ = ‖x‖) ∧
+      ∀ y, ρ (ι y) = Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj a₀) (map ι (T y))) :
+    ∃ δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism δ ∧
+      (∀ m, constantCoeff (δ m) = ι (a'H m) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (δ m - X m) ≤ ‖fun m => ι (a'H m)‖) ∧
+      (∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ (baseMap S hj m) = baseMap S hj m) ∧
+      ∀ a, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a → SameBlock S hj a fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a (δ m) := by
+  refine ⟨deck hj ι T a'H, isPolydiscAutomorphism_deck hj ι hι T hle hc a'H ha, fun m => ⟨constantCoeff_deck hj ι hι T hle hc a'H m,
+    ?_⟩, comp_deck_baseMap S hj ι hι T hle hc hiter hΦ a'H ha hsb honto,
+    fun a ha₀ => sameBlock_evalTsum_deck S hj ι hι T hle hc hiter hΦ a'H ha hsb honto hρ ha₀⟩
+  refine (supNorm_deck_sub_X_le hj ι hι T hle a'H m).trans ?_
+  rw [← hι]
+  exact norm_le_pi_norm (fun m => ι (a'H m)) m
+
+end
+end Desingularization.LogResolution.AnalyticFrames.DeckExistence
+
+end DeckOfIsometricTaylor
+
+section DeckExistence
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames
@@ -60,3 +304,5 @@ theorem existsDeckOfSameBlockGeneric_of_wholeLevelProperties {k : Type u} [Field
   exact ⟨δ, hδ1, hδ2, hδ3, hδ4⟩
 
 end Desingularization.LogResolution.AnalyticFrames
+
+end DeckExistence

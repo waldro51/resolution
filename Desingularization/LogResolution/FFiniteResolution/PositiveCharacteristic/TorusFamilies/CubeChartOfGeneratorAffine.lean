@@ -1,4 +1,218 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.AdjoinChartAlgebra
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CubeChartConditions
+
+section CubeChartNormalization
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeChartsOverChart
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+universe u
+
+variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
+
+theorem normalization_le_of_isNormal (hB : SubalgebraSpecProperties k) {A R : Subalgebra k K} (h : A ≤ R) (hR : BirationalSubalgebras.IsNormal R) :
+    GlobalPresentations.normalization A ≤ R := by
+  unfold GlobalPresentations.normalization
+  rw [Algebra.adjoin_le_iff]
+  intro x hx
+  change IsIntegral A x at hx
+  apply hR
+  rw [hB.normal_val] at hx ⊢
+  intro O hO hRO
+  exact hx O hO (le_trans h hRO)
+
+theorem le_normalization (A : Subalgebra k K) : A ≤ GlobalPresentations.normalization A := by
+  intro x hx
+  apply Algebra.subset_adjoin
+  exact isIntegral_algebraMap (R := A) (x := (⟨x, hx⟩ : A))
+
+theorem normalization_mono (hB : SubalgebraSpecProperties k) {A A' : Subalgebra k K} (h : A ≤ A') :
+    GlobalPresentations.normalization A ≤ GlobalPresentations.normalization A' := by
+  unfold GlobalPresentations.normalization
+  apply Algebra.adjoin_mono
+  intro x hx
+  change IsIntegral A x at hx
+  change IsIntegral A' x
+  rw [hB.normal_val] at hx ⊢
+  intro O hO hRO
+  exact hx O hO (le_trans h hRO)
+
+theorem isLocalSubalgebra_comap (i : K →ₐ[k] K') {R' : Subalgebra k K'} (h : IsLocalSubalgebra R') : IsLocalSubalgebra (R'.comap i) := by
+  intro x hx
+  rcases h (i x) hx with h1 | h1
+  · left
+    refine ⟨hx, ?_, ?_⟩
+    · intro h0; apply h1.2.1; simp [h0]
+    · show i x⁻¹ ∈ R'; rw [map_inv₀]; exact h1.2.2
+  · right
+    refine ⟨?_, ?_, ?_⟩
+    · show i (1 - x) ∈ R'; rw [map_sub, map_one]; exact h1.1
+    · intro h0; apply h1.2.1; rw [← map_one i, ← map_sub, h0, map_zero]
+    · show i (1 - x)⁻¹ ∈ R'; rw [map_inv₀, map_sub, map_one]; exact h1.2.2
+
+theorem isUnitIn_map (i : K →ₐ[k] K') {R : Subalgebra k K} {x : K} (h : IsUnitIn R x) : IsUnitIn (R.map i) (i x) := by
+  refine ⟨⟨x, h.1, rfl⟩, ?_, ⟨x⁻¹, h.2.2, map_inv₀ i x⟩⟩
+  intro h0; exact h.2.1 ((map_eq_zero_iff i i.toRingHom.injective).mp h0)
+
+theorem isUnitIn_comap (i : K →ₐ[k] K') {R' : Subalgebra k K'} {x : K} (h : IsUnitIn R' (i x)) :
+    IsUnitIn (R'.comap i) x := by
+  refine ⟨h.1, ?_, ?_⟩
+  · intro h0; apply h.2.1; simp [h0]
+  · show i x⁻¹ ∈ R'; rw [map_inv₀]; exact h.2.2
+
+theorem dominates_comap (i : K →ₐ[k] K') {R : Subalgebra k K} {R' : Subalgebra k K'}
+    (h : Dominates R' (R.map i)) : Dominates (R'.comap i) R := by
+  refine ⟨fun x hx => h.1 ⟨x, hx, rfl⟩, ?_⟩
+  rintro x ⟨hxR, hxU⟩
+  refine ⟨h.1 ⟨x, hxR, rfl⟩, ?_⟩
+  intro hU
+  have h2 : i x ∈ nonUnitsIn (R.map i) := by
+    refine ⟨⟨x, hxR, rfl⟩, ?_⟩
+    rintro ⟨_, hx0, ⟨y, hy, hyx⟩⟩
+    apply hxU
+    refine ⟨hxR, ?_, ?_⟩
+    · intro h0; apply hx0; simp [h0]
+    · have : y = x⁻¹ := by
+        apply i.toRingHom.injective
+        show i y = i x⁻¹
+        rw [map_inv₀]; exact hyx
+      rw [← this]; exact hy
+  exact (h.2 h2).2 ⟨hU.1, by intro h0; apply hU.2.1; exact (map_eq_zero_iff i i.toRingHom.injective).mp h0,
+    by rw [← map_inv₀]; exact hU.2.2⟩
+
+theorem dominates_map (i : K →ₐ[k] K') {R : Subalgebra k K} {R' : Subalgebra k K'}
+    (h : Dominates (R'.comap i) R) : Dominates R' (R.map i) := by
+  refine ⟨?_, ?_⟩
+  · rintro _ ⟨x, hx, rfl⟩; exact h.1 hx
+  · rintro _ ⟨⟨x, hx, rfl⟩, hxU⟩
+    refine ⟨h.1 hx, ?_⟩
+    intro hU
+    have hn : x ∈ nonUnitsIn R := ⟨hx, fun hu => hxU (isUnitIn_map i hu)⟩
+    exact (h.2 hn).2 (isUnitIn_comap i hU)
+
+theorem mem_powIdeal_iff {π : IdealSheaf k K} {R : Subalgebra k K} {g : K} (h : π R = spanIn R {g}) (n : ℕ) (f : K) :
+    f ∈ powIdeal π n R ↔ ∃ r ∈ R, f = r * g ^ n := by
+  unfold powIdeal
+  rw [h]
+  unfold spanIn
+  rw [Submodule.span_eq, Submodule.span_pow, Set.singleton_pow]
+  show f ∈ Submodule.span R {g ^ n} ↔ _
+  rw [Submodule.mem_span_singleton]
+  constructor
+  · rintro ⟨a, rfl⟩; exact ⟨a, a.2, rfl⟩
+  · rintro ⟨r, hr, rfl⟩; exact ⟨⟨r, hr⟩, rfl⟩
+
+theorem cubeChart_eq_cubeChartOfGenerator {ι : Type} (i : K →ₐ[k] K') (R : Subalgebra k K) (π : IdealSheaf k K) (v : ι → K') (N : ι → ℕ) (g : K)
+    (h : π R = spanIn R {g}) : cubeChart i R π v N = cubeChartOfGenerator i R g v N := by
+  unfold cubeChart cubeChartOfGenerator
+  congr 1
+  apply le_antisymm
+  · rw [Algebra.adjoin_le_iff]
+    rintro x ((hx | hx) | hx)
+    · exact Algebra.subset_adjoin (Or.inl (Or.inl hx))
+    · exact Algebra.subset_adjoin (Or.inl (Or.inr hx))
+    · simp only [Set.mem_iUnion, Set.mem_image] at hx
+      obtain ⟨a, f, hf, rfl⟩ := hx
+      obtain ⟨r, hr, rfl⟩ := (mem_powIdeal_iff h (N a) f).mp hf
+      have e : i (r * g ^ N a) / v a = i r * (i g ^ N a / v a) := by
+        rw [map_mul, map_pow, mul_div_assoc]
+      rw [e]
+      exact Subalgebra.mul_mem _ (Algebra.subset_adjoin (Or.inl (Or.inl ⟨r, hr, rfl⟩)))
+        (Algebra.subset_adjoin (Or.inr ⟨a, rfl⟩))
+  · rw [Algebra.adjoin_le_iff]
+    rintro x ((hx | hx) | hx)
+    · exact Algebra.subset_adjoin (Or.inl (Or.inl hx))
+    · exact Algebra.subset_adjoin (Or.inl (Or.inr hx))
+    · obtain ⟨a, rfl⟩ := hx
+      apply Algebra.subset_adjoin
+      right
+      simp only [Set.mem_iUnion, Set.mem_image]
+      refine ⟨a, g ^ N a, (mem_powIdeal_iff h (N a) _).mpr ⟨1, R.one_mem, by ring⟩, by rw [map_pow]⟩
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeChartsOverChart
+
+end CubeChartNormalization
+
+section AdjoinChartAlgebra
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeChartsOverChart
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+universe u
+
+variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] {ι : Type}
+
+def adjoinChartAlgebra (i : K →ₐ[k] K') (A : Subalgebra k K) (g : K) (v : ι → K') (N : ι → ℕ) : Subalgebra k K' :=
+  Algebra.adjoin k ((A.map i : Set K') ∪ Set.range v ∪ Set.range (fun a => i g ^ N a / v a))
+
+theorem cubeChartOfGenerator_eq_normalization (i : K →ₐ[k] K') (A : Subalgebra k K) (g : K) (v : ι → K') (N : ι → ℕ) :
+    cubeChartOfGenerator i A g v N = GlobalPresentations.normalization (adjoinChartAlgebra i A g v N) := rfl
+
+theorem adjoinChartAlgebra_eq_adjoin (i : K →ₐ[k] K') (A : Subalgebra k K) (g : K) (v : ι → K') (N : ι → ℕ) (T : Set K)
+    (hT : Algebra.adjoin k T = A) :
+    adjoinChartAlgebra i A g v N = Algebra.adjoin k (i '' T ∪ Set.range v ∪ Set.range (fun a => i g ^ N a / v a)) := by
+  unfold adjoinChartAlgebra
+  rw [← hT, AlgHom.map_adjoin]
+  apply le_antisymm
+  · rw [Algebra.adjoin_le_iff]
+    rintro x ((hx | hx) | hx)
+    · exact Algebra.adjoin_mono (fun y hy => Or.inl (Or.inl hy)) hx
+    · exact Algebra.subset_adjoin (Or.inl (Or.inr hx))
+    · exact Algebra.subset_adjoin (Or.inr hx)
+  · apply Algebra.adjoin_mono
+    rintro x ((hx | hx) | hx)
+    · exact Or.inl (Or.inl (Algebra.subset_adjoin hx))
+    · exact Or.inl (Or.inr hx)
+    · exact Or.inr hx
+
+theorem adjoinChartAlgebra_fg [Finite ι] (i : K →ₐ[k] K') (A : Subalgebra k K) (g : K) (v : ι → K') (N : ι → ℕ)
+    (hA : A.FG) : (adjoinChartAlgebra i A g v N).FG := by
+  obtain ⟨T, hTf, hT⟩ := Subalgebra.fg_def.mp hA
+  rw [Subalgebra.fg_def]
+  exact ⟨_, ((hTf.image _).union (Set.finite_range _)).union (Set.finite_range _),
+    (adjoinChartAlgebra_eq_adjoin i A g v N T hT).symm⟩
+
+def fractionSubalgebra (B : Subalgebra k K') : Subalgebra k K' where
+  carrier := {x | ∃ a ∈ B, ∃ b ∈ B, b ≠ 0 ∧ x = a / b}
+  mul_mem' := by
+    rintro _ _ ⟨a, ha, b, hb, hb0, rfl⟩ ⟨c, hc, d, hd, hd0, rfl⟩
+    exact ⟨a * c, B.mul_mem ha hc, b * d, B.mul_mem hb hd, mul_ne_zero hb0 hd0, by rw [div_mul_div_comm]⟩
+  add_mem' := by
+    rintro _ _ ⟨a, ha, b, hb, hb0, rfl⟩ ⟨c, hc, d, hd, hd0, rfl⟩
+    exact ⟨a * d + b * c, B.add_mem (B.mul_mem ha hd) (B.mul_mem hb hc), b * d, B.mul_mem hb hd,
+      mul_ne_zero hb0 hd0, by rw [div_add_div _ _ hb0 hd0]⟩
+  algebraMap_mem' := by
+    intro c
+    exact ⟨algebraMap k K' c, B.algebraMap_mem c, 1, B.one_mem, one_ne_zero, by rw [div_one]⟩
+
+theorem inv_mem_fractionSubalgebra (B : Subalgebra k K') {x : K'} (hx : x ∈ fractionSubalgebra B) : x⁻¹ ∈ fractionSubalgebra B := by
+  obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hx
+  by_cases ha0 : a = 0
+  · exact ⟨0, B.zero_mem, 1, B.one_mem, one_ne_zero, by simp [ha0]⟩
+  · exact ⟨b, hb, a, ha, ha0, by rw [inv_div]⟩
+
+theorem isFractionSubalgebra_adjoinChartAlgebra (i : K →ₐ[k] K') (A : Subalgebra k K) (g : K) (v : ι → K') (N : ι → ℕ)
+    (hQ : IsCubeVariables i v N) (hA : IsFractionSubalgebra A) : IsFractionSubalgebra (adjoinChartAlgebra i A g v N) := by
+  intro x
+  let F := (fractionSubalgebra (adjoinChartAlgebra i A g v N)).toIntermediateField (fun y hy => inv_mem_fractionSubalgebra _ hy)
+  have hle : IntermediateField.adjoin k (Set.range i ∪ Set.range v) ≤ F := by
+    rw [IntermediateField.adjoin_le_iff]
+    rintro y (⟨z, rfl⟩ | ⟨a, rfl⟩)
+    · obtain ⟨p, hp, q, hq, hq0, rfl⟩ := hA z
+      refine ⟨i p, Algebra.subset_adjoin (Or.inl (Or.inl ⟨p, hp, rfl⟩)), i q,
+        Algebra.subset_adjoin (Or.inl (Or.inl ⟨q, hq, rfl⟩)), ?_, by rw [map_div₀]⟩
+      intro h0
+      exact hq0 ((map_eq_zero_iff i i.toRingHom.injective).mp h0)
+    · exact ⟨v a, Algebra.subset_adjoin (Or.inl (Or.inr ⟨a, rfl⟩)), 1, (adjoinChartAlgebra i A g v N).one_mem,
+        one_ne_zero, by rw [div_one]⟩
+  rw [hQ.2.2] at hle
+  exact hle (IntermediateField.mem_top (x := x))
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeChartsOverChart
+
+end AdjoinChartAlgebra
+
+section CubeChartOfGeneratorAffine
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeChartsOverChart
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
@@ -91,3 +305,5 @@ theorem spec_cubeChartOfGenerator (hB : SubalgebraSpecProperties k) (hV : Variet
     exact hR₁
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeChartsOverChart
+
+end CubeChartOfGeneratorAffine

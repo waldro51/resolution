@@ -1,4 +1,305 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.IdealNormBallSup
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.LocalHypothesesAndConclusions
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.BallTranslation
+
+section UniqueGaussExtension
+
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ExistsCellDecomposition
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+universe u
+variable {k : Type u} [Field k]
+
+theorem isFractionSubalgebra_of_mem {K : Type u} [Field K] [Algebra k K] (hV : BirationalSubalgebras.VarietyProperties k) (hB : BirationalSubalgebras.SubalgebraSpecProperties k)
+    {W : BirationalSpace k K} {R : Subalgebra k K} (hW : IsNormalSeparatedVariety W) (hR : R ∈ W) : IsFractionSubalgebra R := by
+  obtain ⟨A, hA, hRA, -⟩ := hV.pt hW hR
+  have hloc := (hB.spec_iff.1 hRA).2
+  intro x
+  obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hA.2.1 x
+  exact ⟨a, hloc.1 ha, b, hloc.1 hb, hb0, rfl⟩
+
+section
+variable {A₀ Ac : LocalizedFrame k} {ι : Type} [Fintype ι] {ic : A₀.K →ₐ[k] Ac.K} {μ : ι → Ac.K} {η : A₀.Point}
+
+theorem isPureTranscendentalBy_of_isCube {N : ι → ℕ} (h : IsCube A₀ Ac ic μ N) : IsPureTranscendentalBy ic μ := ⟨h.indep, h.gen⟩
+
+theorem exists_unique_isGaussExtension (hG : GaussExtensionProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hB : BirationalSubalgebras.SubalgebraSpecProperties k) {N : ι → ℕ} (hc : IsCube A₀ Ac ic μ N)
+    (hη : η ∈ A₀.F.tube A₀.space) :
+    ∃ ζ : (ι → ℝ) → Ac.Point, ∀ c : ι → ℝ, (∀ a, 0 < c a) → IsGaussExtension ic μ c η (ζ c) ∧
+      ∀ ζ', IsGaussExtension ic μ c η ζ' → ζ' = ζ c := by
+  have hfr : IsFractionSubalgebra η.R := isFractionSubalgebra_of_mem hV hB A₀.F.var hη.1
+  have ex := fun (c : ι → ℝ) (h : ∀ a, 0 < c a) => hG.ex ic μ c η (isPureTranscendentalBy_of_isCube hc) hfr h
+  classical
+  refine ⟨fun c => if h : ∀ a, 0 < c a then (ex c h).exists.choose
+    else (ex (fun _ => 1) (fun _ => one_pos)).exists.choose, fun c hc => ?_⟩
+  simp only [dif_pos hc]
+  exact ⟨(ex c hc).exists.choose_spec, fun ζ' h' => (ex c hc).unique h' (ex c hc).exists.choose_spec⟩
+
+end
+end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ExistsCellDecomposition
+
+end UniqueGaussExtension
+
+section IdealNormBound
+
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ExistsCellDecomposition
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+universe u
+variable {k : Type u} [Field k]
+
+section
+variable {K : Type u} [Field K] [Algebra k K]
+
+theorem seminormPoint_toFun_zero (w : SeminormPoint k K) : w.v 0 = 0 := (w.supp 0 w.R.zero_mem).2 (fun h => h.2.1 rfl)
+
+theorem toFun_le_of_mem_spanIn_of_hasCenter (w : SeminormPoint k K) {R : Subalgebra k K} (hc : w.HasCenterOn R) {S : Set K} (hS : S ⊆ R) {t : ℝ}
+    (ht : 0 ≤ t) (hv : ∀ s ∈ S, w.v s ≤ t) : ∀ f ∈ spanIn R S, f ∈ R ∧ w.v f ≤ t := by
+  intro f hf
+  have hf' : f ∈ Submodule.span R S := hf
+  clear hf
+  induction hf' using Submodule.span_induction with
+  | mem x hx => exact ⟨hS hx, hv x hx⟩
+  | zero => exact ⟨R.zero_mem, by rw [seminormPoint_toFun_zero]; exact ht⟩
+  | add x y _ _ hx hy =>
+    exact ⟨R.add_mem hx.1 hy.1, (w.add _ (hc.1 hx.1) _ (hc.1 hy.1)).trans (max_le hx.2 hy.2)⟩
+  | smul a x _ hx =>
+    have e : a • x = (a : K) * x := rfl
+    rw [e]
+    refine ⟨R.mul_mem a.2 hx.1, ?_⟩
+    rw [w.mul _ (hc.1 a.2) _ (hc.1 hx.1)]
+    exact (mul_le_of_le_one_left (w.nonneg _) (hc.2 _ a.2).1).trans hx.2
+
+theorem pullback_mono {W : BirationalSpace k K} {J J' : IdealSheaf k K} (h : ∀ R ∈ W, J R ⊆ J' R) (R' : Subalgebra k K) :
+    pullback W J R' ⊆ pullback W J' R' := by
+  unfold pullback spanIn
+  exact Submodule.span_mono fun f ⟨R, hR, hd, hf⟩ => ⟨R, hR, hd, h R hR hf⟩
+
+theorem exists_isBoundedOnPolydisc_of_isGaussPoint (hGaussBoundRules : GaussBoundRules k) (hCh : ChainProperties k) (hSA : PowerSeriesMapProperties k) {j : ℕ} {F : TorusVarietyWithBoundary k K j} {V : BirationalSpace k K}
+    (c : PresentationChain F V) (hvar : IsNormalSeparatedVariety V) (hinv : F.G.IsCoveredByGradedCharts V) {w η : SeminormPoint k K} (h : c.IsGaussPoint w η) :
+    ∃ R ∈ V, w.HasCenterOn R ∧ R ≤ η.R ∧ η.R ∈ V ∧ ∃ l, c.IsPresentationWordAt R l ∧ Preserves (wordExpansion l).τ R ∧
+      ∀ f ∈ R, IsBoundedOnPolydisc w (fun _ => 1) ((wordExpansion l).τ f) (η.v f) := by
+  obtain ⟨R, hR, hcen, hle, hηR, l, hl, heq⟩ := h
+  have hkeep : Preserves (wordExpansion l).τ R := hSA.word_keeps l R.zero_mem
+    (fun p hp => (hCh.mapsCoeffsInto_of_isMember c hvar hinv hR ((hCh.word_ok c hR hl).1 p hp)).1)
+  refine ⟨R, hR, hcen, hle, hηR, l, hl, hkeep, fun f hf => ?_⟩
+  have b1 := hGaussBoundRules.keeps hcen (fun _ => ⟨zero_le_one, le_rfl⟩) (hkeep f hf)
+  exact (hGaussBoundRules.gauss_iff b1).1 (le_of_eq (heq f hf).symm)
+
+theorem idealNorm_le_of_eq_coeffSpan (hGaussBoundRules : GaussBoundRules k) (hPt : ValuativePointProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hB : BirationalSubalgebras.SubalgebraSpecProperties k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X)
+    {w : SeminormPoint k K} {J Jst : IdealSheaf k K} (hJ : IsCoherentIdeal X J) (hJst : IsCoherentIdeal X Jst) {R : Subalgebra k K} (hR : R ∈ X)
+    (hc : w.HasCenterOn R) {σ : Type} (τ : K → MvPowerSeries σ K) (hkeep : Preserves τ R)
+    (hbd : ∀ f ∈ R, IsBoundedOnPolydisc w (fun _ => 1) (τ f) (w.v f)) (hst : Jst R = coeffSpan R τ (J R)) :
+    idealNorm X Jst w ≤ idealNorm X J w := by
+  obtain ⟨A, hA, hRA, hAX⟩ := hV.pt hX hR
+  have hAR : A ≤ R := (hB.spec_iff.1 hRA).2.1
+  obtain ⟨S, hSf, hSA, ⟨s0, hs0, -⟩, hSeq⟩ := hJ A hA hAX
+  obtain ⟨T, hTf, hTA, ⟨t0, ht0, -⟩, hTeq⟩ := hJst A hA hAX
+  have hJR := hSeq R hRA
+  have hJstR := hTeq R hRA
+  have n1 := hPt.norm hX hR hc hSf ⟨s0, hs0⟩ (hSA.trans hAR) hJR
+  have n2 := hPt.norm (J := Jst) hX hR hc hTf ⟨t0, ht0⟩ (hTA.trans hAR) hJstR
+  obtain ⟨g, hgT, hg⟩ := n2.1
+  have hJsubR : J R ⊆ R := by
+    rw [hJR]; intro f hf; exact (toFun_le_of_mem_spanIn_of_hasCenter w hc (hSA.trans hAR) (le_refl (1:ℝ) |>.trans' zero_le_one)
+      (fun s hs => (hc.2 s (hAR (hSA hs))).1) f hf).1
+  have h0 : 0 ≤ idealNorm X J w := by
+    have := n1.2 0 (by rw [hJR]; exact (Submodule.span R S).zero_mem)
+    rwa [seminormPoint_toFun_zero] at this
+  have hgJ : g ∈ Jst R := by rw [hJstR]; exact Submodule.subset_span hgT
+  rw [hst] at hgJ
+  rw [hg]
+  refine (toFun_le_of_mem_spanIn_of_hasCenter w hc ?_ h0 ?_ g hgJ).2
+  · rintro _ ⟨f, hf, d, rfl⟩; exact hkeep f (hJsubR hf) d
+  · rintro _ ⟨f, hf, d, rfl⟩
+    have := (hbd f (hJsubR hf)).2 d
+    rw [hGaussBoundRules.rp_const, one_pow, mul_one] at this
+    exact this.trans (n1.2 f hf)
+
+end
+end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ExistsCellDecomposition
+
+end IdealNormBound
+
+section UniformRadius
+
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ExistsCellDecomposition
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+universe u
+variable {k : Type u} [Field k]
+
+section
+variable {K : Type u} [Field K] [Algebra k K]
+
+theorem exists_logCoordinates_isTaylor_of_isLogRegularAtCenter (hV : BirationalSubalgebras.VarietyProperties k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hTP : LogCharts.TaylorMapExistsUniqueAtPoint k) {j : ℕ} {F : TorusVarietyWithBoundary k K j}
+    {s : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) {w : SeminormPoint k K} (hg : IsLogRegularAtCenter F s w) :
+    ∃ R, IsCenterOnBlowup F s w R ∧ IsPoint R ∧ ∃ (c : LogCoordinates R (pullback F.X F.π R))
+      (τ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin c.r ⊕ Fin c.c ⊕ Fin c.d) K),
+      (∀ f, constantCoeff (τ f) = f) ∧ IsLogTaylorTranslation c 1 τ := by
+  obtain ⟨R, hCn, ⟨c⟩⟩ := hg
+  obtain ⟨A, hA, hRA, -⟩ := hV.pt (hN.var F.var hs.1).1 hCn.1
+  obtain ⟨τ, h0, hT, -⟩ := (hTP K (pullback F.X F.π) R ⟨A, hA, hRA⟩ c).1 1
+  exact ⟨R, hCn, ⟨A, hA, hRA⟩, c, τ, h0, hT⟩
+
+theorem maxDerivNorm_le_and_ballSup_le_of_subset (hT : DerivNormAndBallSupViaTaylor k) (hV : BirationalSubalgebras.VarietyProperties k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hTP : LogCharts.TaylorMapExistsUniqueAtPoint k) {j : ℕ} {F : TorusVarietyWithBoundary k K j}
+    {s J J' : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) (hJ : F.IsAdmissibleIdeal F.X J) (hJ' : F.IsAdmissibleIdeal F.X J')
+    (hsub : ∀ R ∈ F.X, J R ⊆ J' R) {w : SeminormPoint k K} (hw : w ∈ F.tube F.X) (hg : IsLogRegularAtCenter F s w) :
+    (∀ n, maxDerivNorm F s J n w ≤ maxDerivNorm F s J' n w) ∧ ∀ r, 0 ≤ r → r ≤ 1 → ballSup F s J r w ≤ ballSup F s J' r w := by
+  obtain ⟨R, hCn, -, c, τ, h0, hTy⟩ := exists_logCoordinates_isTaylor_of_isLogRegularAtCenter hV hN hTP hs hg
+  have t1 := hT K j F s J hs hJ w hw R hCn c τ h0 hTy
+  have t2 := hT K j F s J' hs hJ' w hw R hCn c τ h0 hTy
+  refine ⟨fun n => ?_, fun r h0 h1 => ?_⟩
+  · obtain ⟨f, hf, d, hd, he⟩ := (t1.1 n).2
+    rw [← he]
+    exact (t2.1 n).1 f (pullback_mono hsub R hf) d hd
+  · obtain ⟨f, hf, d, he⟩ := ((t1.2 r h0 h1).2)
+    rw [← he]
+    exact (t2.2 r h0 h1).1 f (pullback_mono hsub R hf) d
+
+end
+
+theorem exists_uniform_radius_of_isCompact {X : Type*} [TopologicalSpace X] {Q : Set X} (hQ : IsCompact Q) (P : X → ℝ → Prop)
+    (hmono : ∀ x ∈ Q, ∀ ρ ρ', P x ρ → ρ ≤ ρ' → ρ' < 1 → P x ρ')
+    (hloc : ∀ x0 ∈ Q, ∃ ρ, ρ < 1 ∧ ∃ U ∈ nhds x0, ∀ x ∈ U ∩ Q, P x ρ) :
+    ∃ m, 0 < m ∧ m < 1 ∧ ∀ x ∈ Q, P x m := by
+  choose ρ hρ U hU hP using hloc
+  obtain ⟨t, ht⟩ := hQ.elim_nhds_subcover' U hU
+  classical
+  let m : ℝ := t.fold max (1/2) fun x => ρ x.1 x.2
+  have hm1 : m < 1 := by
+    show t.fold max (1/2) (fun x => ρ x.1 x.2) < 1
+    rw [Finset.fold_max_lt]
+    exact ⟨by norm_num, fun x _ => hρ x.1 x.2⟩
+  have hm0 : 0 < m := by
+    have : (1/2 : ℝ) ≤ m := by
+      show (1/2 : ℝ) ≤ t.fold max (1/2) (fun x => ρ x.1 x.2)
+      rw [Finset.le_fold_max]
+      exact Or.inl le_rfl
+    linarith
+  refine ⟨m, hm0, hm1, fun x hx => ?_⟩
+  have := ht hx
+  simp only [Set.mem_iUnion] at this
+  obtain ⟨y, hy, hxy⟩ := this
+  have hle : ρ y.1 y.2 ≤ m := by
+    show ρ y.1 y.2 ≤ t.fold max (1/2) (fun x => ρ x.1 x.2)
+    rw [Finset.le_fold_max]
+    exact Or.inr ⟨y, hy, le_rfl⟩
+  exact hmono x hx _ _ (hP y.1 y.2 x ⟨hxy, hx⟩) hle hm1
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ExistsCellDecomposition
+
+end UniformRadius
+
+section IdealNormBallSup
+
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ExistsCellDecomposition
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+universe u
+variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
+
+theorem exists_invariant_ideal_eq_coeffSpan (hStab : StabilityProperties k) (A : LocalizedFrame k) {J : IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) :
+    ∃ Jst, A.IsStable Jst ∧ IsStrictlyStable A.c A.space Jst ∧
+      ∀ R ∈ A.space, J R ⊆ Jst R ∧ ∀ l, A.c.IsPresentationWordAt R l → Jst R = coeffSpan R (wordExpansion l).τ (J R) := by
+  obtain ⟨Jst, hS, hsub, -⟩ := hStab.stab A.c A.F.var A.F.inv hJ.1
+  have hinv := ((hStab.sinv A.c A.F.var A.F.inv).1 hS).1
+  refine ⟨Jst, ⟨⟨hinv.1, hinv.2.1, ?_⟩, hinv.2.2⟩, hS, hsub⟩
+  intro R hR f hf
+  obtain ⟨hfR, n, hn⟩ := hJ.2.2 R hR hf
+  refine ⟨hfR, n, ?_⟩
+  have hn' : f ^ n ∈ Submodule.span R (J R) := hn
+  exact Submodule.span_mono (hsub R hR).1 hn'
+
+theorem exists_local_radius_idealNorm_lt_ballSup (hC : OrderCalculus k) (hV : BirationalSubalgebras.VarietyProperties k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hTP : LogCharts.TaylorMapExistsUniqueAtPoint k) (hPt : ValuativePointProperties k)
+    (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hGaussBoundRules : GaussBoundRules k) (hCh : ChainProperties k) (hSA : PowerSeriesMapProperties k) (hStab : StabilityProperties k) (hDE : BallFamilies.ExistsIdealOfDerivativeNorm k)
+    {ι : Type} {A : LocalizedFrame k} {Ξ : IdealSheaf k A.K} (hΞ : A.IsStable Ξ) {S Q : Set (ι → ℝ)} (hQS : Q ⊆ S)
+    (ζ : (ι → ℝ) → A.Point) (hcont : ∀ J, IsCoherentIdeal A.space J → ContinuousOn (fun c => A.idealNorm J (ζ c)) S)
+    (hgd : ∀ r ∈ Q, IsLogRegularAtCenter A.F Ξ (ζ r)) (hG : ∀ r ∈ Q, IsGaussPoint A (ζ r))
+    (hns : ∀ r ∈ Q, ¬ IsInvariantUnderUnitBall A Ξ (ζ r)) :
+    ∀ r0 ∈ Q, ∃ ρ, ρ < 1 ∧ ∃ U ∈ nhds r0, ∀ r ∈ U ∩ Q,
+      0 ≤ ρ ∧ ∃ J, A.F.IsAdmissibleIdeal A.space J ∧ A.idealNorm J (ζ r) < ballSup A.F Ξ J ρ (ζ r) := by
+  intro r0 hr0
+  have tb0 := (hG r0 hr0).1
+  have hΞq : A.F.IsAdmissibleIdeal A.space Ξ := hΞ.1
+  have hnot := hns r0 hr0
+  unfold IsInvariantUnderUnitBall at hnot
+  have hex : ∃ J, A.F.IsAdmissibleIdeal A.space J ∧ ¬ A.IsDominatedAt Ξ J (ζ r0) := by
+    by_contra hc; push Not at hc; exact hnot ⟨hgd r0 hr0, hc⟩
+  obtain ⟨J, hJ, hnJ⟩ := hex
+  have num0 := hC.num A.K A.j A.F Ξ J hΞq hJ (ζ r0) tb0
+  have hlt1 : A.idealNorm J (ζ r0) < ballSup A.F Ξ J 1 (ζ r0) := by
+    by_contra hc; push Not at hc; exact hnJ (num0.1.2 ⟨hgd r0 hr0, hc⟩)
+  obtain ⟨-, -, -, -, -, -, hrad, -, hsup, -⟩ := num0.2 (hgd r0 hr0)
+  have hρ : ∃ ρ, 0 ≤ ρ ∧ ρ < 1 ∧ A.idealNorm J (ζ r0) < ballSup A.F Ξ J ρ (ζ r0) := by
+    by_contra hc; push Not at hc
+    exact absurd (hsup _ fun r h0 h1 => hc r h0 h1) (not_le.2 hlt1)
+  obtain ⟨ρ, hρ0, hρ1, hρlt⟩ := hρ
+  obtain ⟨n, hn⟩ := (hrad ρ hρ0 hρ1.le).2
+  obtain ⟨Jst, hSt, hSI, hsub⟩ := exists_invariant_ideal_eq_coeffSpan hStab A hJ
+  have hJstq : A.F.IsAdmissibleIdeal A.space Jst := hSt.1
+  obtain ⟨D, d, hD, hDeq⟩ := hDE A Ξ Jst n hΞ hSt hSI
+  obtain ⟨R, hR, hcen, -, -, l, hl, hkeep, hbd⟩ := exists_isBoundedOnPolydisc_of_isGaussPoint hGaussBoundRules hCh hSA A.c A.F.var A.F.inv (hG r0 hr0).2
+  have hnm : A.idealNorm Jst (ζ r0) ≤ A.idealNorm J (ζ r0) :=
+    idealNorm_le_of_eq_coeffSpan hGaussBoundRules hPt hV hB A.F.var hJ.1 hJstq.1 hR hcen _ hkeep hbd ((hsub R hR).2 l hl)
+  have hdn : maxDerivNorm A.F Ξ J n (ζ r0) ≤ maxDerivNorm A.F Ξ Jst n (ζ r0) :=
+    (maxDerivNorm_le_and_ballSup_le_of_subset hC.taylor hV hN hTP hΞq hJ hJstq (fun R hR => (hsub R hR).1) tb0 (hgd r0 hr0)).1 n
+  have hposΞ : ∀ r ∈ Q, 0 < A.idealNorm Ξ (ζ r) := fun r hr =>
+    ((hC.num A.K A.j A.F Ξ Ξ hΞq hΞq (ζ r) (hG r hr).1).2 (hgd r hr)).2.1
+  let g : (ι → ℝ) → ℝ := fun r => A.idealNorm D (ζ r) / A.idealNorm Ξ (ζ r) ^ d * ρ ^ n - A.idealNorm Jst (ζ r)
+  have hgc : ContinuousOn g Q := by
+    have c1 := (hcont D hD.1.1).mono hQS
+    have c2 := (hcont Ξ hΞq.1).mono hQS
+    have c3 := (hcont Jst hJstq.1).mono hQS
+    exact ((c1.div (c2.pow d) (fun r hr => pow_ne_zero _ (hposΞ r hr).ne')).mul continuousOn_const).sub c3
+  have hdn_eq : ∀ r ∈ Q, maxDerivNorm A.F Ξ Jst n (ζ r) = A.idealNorm D (ζ r) / A.idealNorm Ξ (ζ r) ^ d := by
+    intro r hr
+    have e := hDeq (ζ r) (hG r hr).1 (hgd r hr)
+    rw [e, mul_div_cancel_left₀ _ (pow_ne_zero _ (hposΞ r hr).ne')]
+  have hg0 : 0 < g r0 := by
+    show 0 < A.idealNorm D (ζ r0) / A.idealNorm Ξ (ζ r0) ^ d * ρ ^ n - A.idealNorm Jst (ζ r0)
+    rw [← hdn_eq r0 hr0]
+    have : maxDerivNorm A.F Ξ J n (ζ r0) * ρ ^ n ≤ maxDerivNorm A.F Ξ Jst n (ζ r0) * ρ ^ n :=
+      mul_le_mul_of_nonneg_right hdn (pow_nonneg hρ0 n)
+    linarith
+  have hev : ∀ᶠ r in nhdsWithin r0 Q, 0 < g r := (hgc r0 hr0).eventually (lt_mem_nhds hg0)
+  obtain ⟨U, hU, hUQ⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.1 hev
+  refine ⟨ρ, hρ1, U, hU, fun r hr => ⟨hρ0, Jst, hJstq, ?_⟩⟩
+  have hgr : 0 < g r := hUQ hr
+  have hrQ := hr.2
+  have num := hC.num A.K A.j A.F Ξ Jst hΞq hJstq (ζ r) (hG r hrQ).1
+  have h1 := ((num.2 (hgd r hrQ)).2.2.2.2.2.2.1 ρ hρ0 hρ1.le).1 n
+  rw [hdn_eq r hrQ] at h1
+  have : 0 < A.idealNorm D (ζ r) / A.idealNorm Ξ (ζ r) ^ d * ρ ^ n - A.idealNorm Jst (ζ r) := hgr
+  linarith
+
+theorem exists_uniform_radius_idealNorm_lt_ballSup (hC : OrderCalculus k) (hV : BirationalSubalgebras.VarietyProperties k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hTP : LogCharts.TaylorMapExistsUniqueAtPoint k) (hPt : ValuativePointProperties k)
+    (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hGaussBoundRules : GaussBoundRules k) (hCh : ChainProperties k) (hSA : PowerSeriesMapProperties k) (hStab : StabilityProperties k) (hDE : BallFamilies.ExistsIdealOfDerivativeNorm k)
+    {ι : Type} {A : LocalizedFrame k} {Ξ : IdealSheaf k A.K} (hΞ : A.IsStable Ξ) {S Q : Set (ι → ℝ)} (hQ : IsCompact Q) (hQS : Q ⊆ S)
+    (ζ : (ι → ℝ) → A.Point) (hcont : ∀ J, IsCoherentIdeal A.space J → ContinuousOn (fun c => A.idealNorm J (ζ c)) S)
+    (hgd : ∀ r ∈ Q, IsLogRegularAtCenter A.F Ξ (ζ r)) (hG : ∀ r ∈ Q, IsGaussPoint A (ζ r))
+    (hns : ∀ r ∈ Q, ¬ IsInvariantUnderUnitBall A Ξ (ζ r)) :
+    ∃ m, 0 < m ∧ m < 1 ∧ ∀ r ∈ Q, ∃ J, A.F.IsAdmissibleIdeal A.space J ∧ A.idealNorm J (ζ r) < ballSup A.F Ξ J m (ζ r) := by
+  have hloc := exists_local_radius_idealNorm_lt_ballSup hC hV hN hTP hPt hB hGaussBoundRules hCh hSA hStab hDE hΞ hQS ζ hcont hgd hG hns
+  have hmono : ∀ r ∈ Q, ∀ ρ ρ', (0 ≤ ρ ∧ ∃ J, A.F.IsAdmissibleIdeal A.space J ∧ A.idealNorm J (ζ r) < ballSup A.F Ξ J ρ (ζ r)) → ρ ≤ ρ' →
+      ρ' < 1 → (0 ≤ ρ' ∧ ∃ J, A.F.IsAdmissibleIdeal A.space J ∧ A.idealNorm J (ζ r) < ballSup A.F Ξ J ρ' (ζ r)) := by
+    rintro r hr ρ ρ' ⟨h0, J, hJ, hlt⟩ hle hlt1
+    refine ⟨h0.trans hle, J, hJ, lt_of_lt_of_le hlt ?_⟩
+    have num := hC.num A.K A.j A.F Ξ J hΞ.1 hJ (ζ r) (hG r hr).1
+    exact (num.2 (hgd r hr)).2.2.2.2.2.2.2.1 ρ ρ' h0 hle hlt1.le
+  obtain ⟨m, hm0, hm1, hP⟩ := exists_uniform_radius_of_isCompact hQ
+    (fun r ρ => 0 ≤ ρ ∧ ∃ J, A.F.IsAdmissibleIdeal A.space J ∧ A.idealNorm J (ζ r) < ballSup A.F Ξ J ρ (ζ r)) hmono hloc
+  exact ⟨m, hm0, hm1, fun r hr => (hP r hr).2⟩
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ExistsCellDecomposition
+
+end IdealNormBallSup
+
+section LogRefinement
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ExistsCellDecomposition
@@ -50,3 +351,5 @@ theorem exists_isLogRefinement_ballSup_eq (hSR : BallFamilies.StableSncRefinemen
   exact (hlast x hx.1 R hCn.1 (hLR w hw R x hCn hx).1 hgood).1
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ExistsCellDecomposition
+
+end LogRefinement

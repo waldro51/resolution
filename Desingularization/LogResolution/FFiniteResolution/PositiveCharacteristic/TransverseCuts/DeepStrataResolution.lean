@@ -1,4 +1,181 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ResolutionAboveRankOfSncAlongStrata
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ProductIdealPrincipality
+
+section StrictResolutionAboveRank
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.ResolveDeepStrata
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+universe u
+
+variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
+
+theorem isOpenIn_self (hV : BirationalSubalgebras.VarietyProperties k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) :
+    IsOpenIn W W := ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
+
+theorem exists_frame_space_eq_normalizedBlowup (hE : ExistsLocalization k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (A : LocalizedFrame k) (J : IdealSheaf k A.K) (hJ : A.IsStable J) :
+    ∃ (F' : TorusVarietyWithBoundary k A.K A.j) (c' : PresentationChain F' F'.X) (pp : BoundaryIdealPrincipal F'), F'.X = normalizedBlowup A.space J ∧
+      BallAppending.IsLocalization A.F F' A.c c' J := by
+  have hv := hN.var A.F.var hJ.1.1
+  obtain ⟨F', c', hX, hL, pp⟩ := hE A J (normalizedBlowup A.space J) hJ (isOpenIn_self hV hv.1) ⟨⊤, hV.top hv.1⟩
+    (hv.2.2.2 A.F.G A.F.inv hJ.1.2.1)
+  exact ⟨F', c', pp, hX, hL⟩
+
+def StrictResolutionAboveRank (A : LocalizedFrame k) (φ : IdealSheaf k A.K) (s : ℕ) : Prop :=
+  ∃ I, A.IsStable I ∧ IsIsoOffLocus A φ I ∧ ∀ ξ r, s + 1 < r → IsStratumGenericPoint A φ ξ r → ∀ R ∈ normalizedBlowup A.space I, R ≤ ξ → GlobalPresentations.IsSimpleNormalCrossingsAt A.boundaryIdeal R
+
+theorem descend_of_isIsoOffLocus (hK : LocalizationPreservesProperties k) (hM : ModelIsBlowupOfFrame k) (A : LocalizedFrame k) {N : ℕ} (φ J : IdealSheaf k A.K) (E : Fin N → IdealSheaf k A.K)
+    (s : ℕ) (hP : IsBoundaryComponentIdeals A φ E) (hJ : IsIsoOffLocus A φ J) (F' : TorusVarietyWithBoundary k A.K A.j) (c' : PresentationChain F' F'.X)
+    (pp : BoundaryIdealPrincipal F') (hL : BallAppending.IsLocalization A.F F' A.c c' J) (hX : F'.X = normalizedBlowup A.space J)
+    (hG : StrictResolutionAboveRank (withFrame A F' c' pp) (pullback A.space φ) s) : StrictResolutionAboveRank A φ s := by
+  obtain ⟨I', hI', hiso, hResolved⟩ := hG
+  obtain ⟨⟨I, hI, hnbl⟩, -⟩ := hM A J F' c' hL hX I' hI'
+  have hk := hK A J F' c' pp hL
+  obtain ⟨-, hiff, hstr⟩ := hk.2.2.2.2.2.2 N E φ hP hJ
+  refine ⟨I, hI, ?_, ?_⟩
+  · intro R hR h1
+    rw [hnbl]
+    have hRX : R ∈ F'.X := hX ▸ hJ R hR h1
+    exact hiso R hRX ((hiff R hRX).2 ⟨hR, h1⟩)
+  · intro ξ r hsr hξ R hR hle
+    have hξX : ξ ∈ F'.X := hX ▸ hJ ξ hξ.1 hξ.2.1
+    rw [hnbl] at hR
+    have h := hResolved ξ r hsr ((hstr ξ r).2 ⟨hξX, hξ⟩) R hR hle
+    exact (isSimpleNormalCrossingsAt_congr (hk.2.2.2.2.1 I' R hR hI'.1.1)).1 h
+
+theorem isSimpleNormalCrossingsAt_of_isBoundaryComponentIdeals (A : LocalizedFrame k) {N : ℕ} {φ : IdealSheaf k A.K} {E : Fin N → IdealSheaf k A.K} (hP : IsBoundaryComponentIdeals A φ E) :
+    ∀ R ∈ A.space, (1 : A.K) ∈ φ R → GlobalPresentations.IsSimpleNormalCrossingsAt A.F.π R := by
+  intro R hR h1
+  obtain ⟨C, -, hC, -⟩ := hP.loc R hR h1
+  exact ⟨C, hC⟩
+end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.ResolveDeepStrata
+
+end StrictResolutionAboveRank
+
+section SncAlongStrata
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.ResolveDeepStrata
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+universe u
+
+variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
+
+theorem isStable_foldr_mulIdeal (hO : StableUnderIdealOps k) (A : LocalizedFrame k) {b : IdealSheaf k A.K} :
+    ∀ {L : List (IdealSheaf k A.K)}, (∀ J ∈ b :: L, A.IsStable J) → A.IsStable (L.foldr mulIdeal b)
+  | [], h => h b (by simp)
+  | a :: L, h => ((hO A.K A.j A.F A.c).2 a _ (h a (by simp))
+      (isStable_foldr_mulIdeal hO A (L := L) fun J hJ => h J (by simp only [List.mem_cons] at hJ ⊢; tauto))).2.1
+
+def SncAlongStrata (A : LocalizedFrame k) (φ : IdealSheaf k A.K) {N : ℕ} (E : Fin N → IdealSheaf k A.K) (m s : ℕ) (D : Set (Subalgebra k A.K)) :
+    Prop :=
+  IsPrincipalBoundaryComponentIdeals A φ E ∧ A.HasCodimLE m ∧ A.ResolvedForSmaller m s ∧ D.Finite ∧
+  ∀ ξ' ∈ D, (∃ r', s + 1 < r' ∧ IsStratumGenericPoint A φ ξ' r') ∧ ∀ R ∈ A.space, R ≤ ξ' → GlobalPresentations.IsSimpleNormalCrossingsAt A.F.π R
+
+def strataOutside (A : LocalizedFrame k) (φ : IdealSheaf k A.K) (s : ℕ) (D : Set (Subalgebra k A.K)) : Set (Subalgebra k A.K) :=
+  {ξ | (∃ r, s + 1 < r ∧ IsStratumGenericPoint A φ ξ r) ∧ ξ ∉ D}
+
+theorem strataOutside_finite (hF : StrataFiniteness k) (A : LocalizedFrame k) (φ : IdealSheaf k A.K) {N : ℕ} (E : Fin N → IdealSheaf k A.K) (s : ℕ)
+    (D : Set (Subalgebra k A.K)) (hP : IsBoundaryComponentIdeals A φ E) : (strataOutside A φ s D).Finite :=
+  (hF A φ hP.phi (isSimpleNormalCrossingsAt_of_isBoundaryComponentIdeals A hP)).2.1.subset (fun _ ⟨⟨r, _, h⟩, _⟩ => ⟨r, h⟩)
+
+theorem of_unresolved_eq_empty (hO : StableUnderIdealOps k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) (A : LocalizedFrame k)
+    (φ : IdealSheaf k A.K) {N : ℕ} (E : Fin N → IdealSheaf k A.K) (m s : ℕ) (D : Set (Subalgebra k A.K))
+    (hinv : SncAlongStrata A φ E m s D) (h0 : strataOutside A φ s D = ∅) : StrictResolutionAboveRank A φ s := by
+  have hv := hN.var A.F.var A.F.idl
+  have heq : normalizedBlowup A.space A.F.π = A.space := hV.eq_of_over hv.1 A.F.var hv.2.1.1
+    (fun R hR => ⟨R, (hN.of_princ A.F.var A.F.idl hR).2 (A.pp R hR), dominates_refl R⟩)
+  refine ⟨A.F.π, (hO A.K A.j A.F A.c).1, fun R hR _ => by rw [heq]; exact hR, ?_⟩
+  intro ξ r hsr hξ R hR hle
+  rw [heq] at hR
+  have hD : ξ ∈ D := by
+    by_contra hn
+    have h : ξ ∈ strataOutside A φ s D := ⟨⟨r, hsr, hξ⟩, hn⟩
+    rw [h0] at h
+    exact h
+  exact (isSimpleNormalCrossingsAt_congr (hI.pull_self A.F.var A.F.idl hR)).2 ((hinv.2.2.2.2 ξ hD).2 R hR hle)
+end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.ResolveDeepStrata
+
+end SncAlongStrata
+
+section ResolutionAboveRankOfSncAlongStrata
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.ResolveDeepStrata
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+universe u
+
+variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
+
+theorem strictResolutionAboveRank_of_sncAlongStrata (hS : ResolveDeepStrataInduction k) (hF : StrataFiniteness k) (hK : LocalizationPreservesProperties k) (hM : ModelIsBlowupOfFrame k) (hO : StableUnderIdealOps k)
+    (hE : ExistsLocalization k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) :
+    ∀ n (A : LocalizedFrame k) (φ : IdealSheaf k A.K) (N : ℕ) (E : Fin N → IdealSheaf k A.K) (m s : ℕ) (D : Set (Subalgebra k A.K)),
+      SncAlongStrata A φ E m s D → (strataOutside A φ s D).ncard = n → StrictResolutionAboveRank A φ s := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro A φ N E m s D hinv hn
+  obtain ⟨hSet, hcod, hsm, hDf, hD⟩ := hinv
+  have hUf := strataOutside_finite hF A φ E s D hSet.1
+  rcases Nat.eq_zero_or_pos n with rfl | hpos
+  · exact of_unresolved_eq_empty hO hN hV hI A φ E m s D ⟨hSet, hcod, hsm, hDf, hD⟩ ((Set.ncard_eq_zero hUf).1 hn)
+  classical
+  let f : Subalgebra k A.K → ℕ := fun ξ => if h : ∃ r, IsStratumGenericPoint A φ ξ r then Classical.choose h else 0
+  have huniq := (hF A φ hSet.1.phi (isSimpleNormalCrossingsAt_of_isBoundaryComponentIdeals A hSet.1)).2.2.1
+  let Rk : Set ℕ := {r | ∃ ξ, s + 1 < r ∧ IsStratumGenericPoint A φ ξ r ∧ ξ ∉ D}
+  have hRkf : Rk.Finite := (hUf.image f).subset (by
+    rintro r ⟨ξ, hsr, hξ, hn'⟩
+    refine ⟨ξ, ⟨⟨r, hsr, hξ⟩, hn'⟩, ?_⟩
+    have h : ∃ r, IsStratumGenericPoint A φ ξ r := ⟨r, hξ⟩
+    simp only [f, dif_pos h]
+    exact huniq ξ _ _ (Classical.choose_spec h) hξ)
+  have hUne : (strataOutside A φ s D).Nonempty := Set.nonempty_of_ncard_ne_zero (by omega)
+  obtain ⟨ξ0, ⟨r0, hsr0, hξ0⟩, hn0⟩ := hUne
+  obtain ⟨r, ⟨ξ, hsr, hξ, hξD⟩, hmax⟩ := Set.exists_max_image Rk id hRkf ⟨r0, ξ0, hsr0, hξ0, hn0⟩
+  have hup : ∀ ξ' r', r < r' → IsStratumGenericPoint A φ ξ' r' → ξ' ∈ D := by
+    intro ξ' r' hr hst
+    by_contra hn'
+    have h := hmax r' ⟨ξ', by omega, hst, hn'⟩
+    simp only [id] at h
+    omega
+  obtain ⟨I, hIst, hiso, hResolved⟩ := hS A φ N E D ξ r m s hSet hcod hsm hξ hsr hDf
+    (fun ξ' h => ⟨by obtain ⟨⟨r', h1, h2⟩, -⟩ := hD ξ' h; exact ⟨r', by omega, h2⟩, (hD ξ' h).2⟩) hup
+  obtain ⟨F', c', pp, hX, hL⟩ := exists_frame_space_eq_normalizedBlowup hE hN hV A I hIst
+  have hk := hK A I F' c' pp hL
+  obtain ⟨hpre', -, hstr⟩ := hk.2.2.2.2.2.2 N E φ hSet.1 hiso
+  have hinF : ∀ ξ' r', IsStratumGenericPoint A φ ξ' r' → ξ' ∈ F'.X := fun ξ' r' h => by
+    rw [hX]; exact hiso ξ' h.1 h.2.1
+  have hU' : strataOutside (withFrame A F' c' pp) (pullback A.space φ) s (insert ξ D) = strataOutside A φ s D \ {ξ} := by
+    ext ξ'
+    constructor
+    · rintro ⟨⟨r', h1, h2⟩, h3⟩
+      exact ⟨⟨⟨r', h1, ((hstr ξ' r').1 h2).2⟩, fun h => h3 (Or.inr h)⟩, fun h => h3 (Or.inl h)⟩
+    · rintro ⟨⟨⟨r', h1, h2⟩, h3⟩, h4⟩
+      refine ⟨⟨r', h1, (hstr ξ' r').2 ⟨hinF ξ' r' h2, h2⟩⟩, ?_⟩
+      rintro (h | h)
+      exacts [h4 h, h3 h]
+  have hξU : ξ ∈ strataOutside A φ s D := ⟨⟨r, hsr, hξ⟩, hξD⟩
+  have hlt : (strataOutside (withFrame A F' c' pp) (pullback A.space φ) s (insert ξ D)).ncard < n := by
+    rw [hU', Set.ncard_sdiff_singleton_of_mem hξU]; omega
+  refine descend_of_isIsoOffLocus hK hM A φ I E s hSet.1 hiso F' c' pp hL hX
+    (ih _ hlt (withFrame A F' c' pp) (pullback A.space φ) N (fun l => pullback A.space (E l)) m s (insert ξ D) ?_ rfl)
+  refine ⟨⟨hpre', fun R hR => ⟨(hk.2.2.1 φ ⟨hSet.1.phi, fun R hR => (hSet.2 R hR).1⟩).2 R hR,
+    fun l => (hk.2.2.1 (E l) ⟨hSet.1.st l, fun R hR => (hSet.2 R hR).2 l⟩).2 R hR⟩⟩,
+    (hk.1 m s hcod hsm).1, (hk.1 m s hcod hsm).2, hDf.insert ξ, ?_⟩
+  intro ξ' hmem
+  have hst : ∃ r', s + 1 < r' ∧ IsStratumGenericPoint A φ ξ' r' := by
+    rcases hmem with h | h
+    · rw [h]; exact ⟨r, hsr, hξ⟩
+    · exact (hD ξ' h).1
+  obtain ⟨r', h1, h2⟩ := hst
+  refine ⟨⟨r', h1, (hstr ξ' r').2 ⟨hinF ξ' r' h2, h2⟩⟩, fun R hR hle => ?_⟩
+  have hR' : R ∈ normalizedBlowup A.space I := by rw [← hX]; exact hR
+  exact (isSimpleNormalCrossingsAt_congr (hk.2.2.2.1 R hR)).2 (hResolved ξ' hmem R hR' hle)
+end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.ResolveDeepStrata
+
+end ResolutionAboveRankOfSncAlongStrata
+
+section DeepStrataResolution
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.ResolveDeepStrata
@@ -65,3 +242,5 @@ theorem resolveDeepStrata_of_resolveDeepStrataInduction {k : Type u} [Field k] [
     (strictResolutionAboveRank_of_sncAlongStrata hS hF hK hM hO hE hN hV hI _ (withFrame A F' c' pp) (pullback A.space φ) N
       (fun l => pullback A.space (E l)) m s ∅ hinv rfl)
 end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts
+
+end DeepStrataResolution

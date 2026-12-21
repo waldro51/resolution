@@ -1,4 +1,266 @@
-import Desingularization.LogResolution.OrthonormalFrames.LiftCoordinateSeries
+import Desingularization.LogResolution.OrthonormalFrames.UnitBallResidueMap
+import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+import Desingularization.BoundedPowerSeries.ImagesClosure
+
+section SubstitutionFiber
+
+open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
+
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.HullTensorLift
+
+section
+variable {P : Type u} [NormedField P]
+
+lemma isSupported_finset_prod {σ ι : Type} [DecidableEq σ] [DecidableEq ι] (s : Finset ι) (n : ι → ℕ)
+    (g : ι → MvPowerSeries σ P) (h : ∀ i ∈ s, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (n i) (g i)) :
+    Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (∑ i ∈ s, n i) (∏ i ∈ s, g i) := by
+  induction s using Finset.induction_on with
+  | empty => simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_zero_one
+  | insert a s ha ih =>
+    rw [Finset.prod_insert ha, Finset.sum_insert ha]
+    exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast.mul (h a (Finset.mem_insert_self a s))
+      (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+
+theorem eq_zero_of_subst_eq_zero {j : ℕ} {τ : Type} {w : Fin j → MvPowerSeries (Fin j) P}
+    (hw0 : ∀ i, constantCoeff (w i) = 0) (hjac : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian w) ≠ 0)
+    {ρ : Fin j → MvPowerSeries τ P} (hρ0 : ∀ l, constantCoeff (ρ l) = 0)
+    (hs : ∀ i, subst ρ (w i) = 0) : ρ = 0 := by
+  classical
+  have ha : HasSubst ρ := hasSubst_of_constantCoeff_zero hρ0
+  set L : Matrix (Fin j) (Fin j) P := Matrix.of fun a b => coeff (Finsupp.single b 1) (w a) with hLdef
+  have hL : L.det ≠ 0 := by
+    have : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian w) = L.det := by
+      unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
+      rw [RingHom.map_det]
+      congr 1
+      ext a b
+      simp [hLdef, RingHom.mapMatrix_apply, Matrix.map_apply, ← coeff_zero_eq_constantCoeff_apply,
+        Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]
+    rwa [this] at hjac
+  suffices H : ∀ d : ℕ, ∀ l J, J.degree = d → coeff J (ρ l) = 0 by
+    funext l; ext J; simpa using H _ l J rfl
+  intro d
+  induction d using Nat.strong_induction_on with
+  | _ d IH =>
+  intro l J hJ
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · have : J = 0 := (Finsupp.degree_eq_zero_iff J).1 hJ
+    subst this
+    simpa [coeff_zero_eq_constantCoeff_apply] using hρ0 l
+  · have hsupp : ∀ s, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast d (ρ s) := fun s J' hJ' => IH _ hJ' s J' rfl
+    have key : ∀ i, ∑ l, L i l * coeff J (ρ l) = 0 := by
+      intro i
+      have h := congrArg (coeff J) (hs i)
+      rw [coeff_subst ha, map_zero] at h
+      rw [← h]
+      symm
+      rw [finsum_eq_sum_of_support_subset _ (s := Finset.univ.image fun l => Finsupp.single l 1) ?_]
+      · rw [Finset.sum_image (fun a _ b _ hab => Finsupp.single_left_injective one_ne_zero hab)]
+        refine Finset.sum_congr rfl fun l _ => ?_
+        simp [hLdef, Finsupp.prod_single_index, smul_eq_mul]
+      · intro D hD
+        simp only [Function.mem_support, ne_eq] at hD
+        simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ]
+        rw [Finsupp.range_single_one]
+        show D.degree = 1
+        by_contra hD1
+        apply hD
+        rcases Nat.lt_or_gt_of_ne hD1 with h0 | h2
+        · have : D = 0 := (Finsupp.degree_eq_zero_iff D).1 (by omega)
+          subst this
+          simp [coeff_zero_eq_constantCoeff_apply, hw0 i]
+        · have hS := isSupported_finset_prod D.support (fun s => d * D s) (fun s => ρ s ^ D s)
+            (fun s _ => (hsupp s).pow (D s))
+          rw [← Finset.mul_sum, ← Finsupp.degree_apply] at hS
+          have : coeff J (D.prod fun s e => ρ s ^ e) = 0 := hS J (by
+            rw [hJ]
+            calc d = d * 1 := (mul_one d).symm
+              _ < d * D.degree := Nat.mul_lt_mul_of_pos_left h2 hd)
+          rw [this, smul_zero]
+    have hv := Matrix.eq_zero_of_mulVec_eq_zero hL (v := fun l => coeff J (ρ l))
+      (by funext i; simpa [Matrix.mulVec, dotProduct] using key i)
+    exact congrFun hv l
+
+end
+
+section
+variable {R : Type u} [CommRing R]
+
+theorem subst_eq_subst_fiber {n j : ℕ} {τ : Type} (ρ : Fin n → MvPowerSeries τ R)
+    (h0 : ∀ l, constantCoeff (ρ l) = 0) (hb : ∀ l : Fin n, (l : ℕ) < j → ρ l = 0)
+    (f : MvPowerSeries (Fin n) R) :
+    subst ρ f = subst (fun v : Desingularization.NonarchimedeanAnalysis.FrameIndex n j => ρ v.1) (restrictToFiber (j := j) f) := by
+  classical
+  have ha : HasSubst ρ := hasSubst_of_constantCoeff_zero h0
+  have hb' : HasSubst (fun v : Desingularization.NonarchimedeanAnalysis.FrameIndex n j => ρ v.1) := hasSubst_of_constantCoeff_zero fun v => h0 _
+  ext e
+  rw [coeff_subst ha, coeff_subst hb']
+  set g := fun D : Fin n →₀ ℕ => coeff D f • coeff e (D.prod fun s k => ρ s ^ k) with hg
+  have hinj : Function.Injective (Finsupp.mapDomain (M := ℕ) (Subtype.val : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Fin n)) :=
+    Finsupp.mapDomain_injective Subtype.val_injective
+  have hsupp : Function.support g ⊆ Set.range (Finsupp.mapDomain (M := ℕ) (Subtype.val : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Fin n)) := by
+    intro D hD
+    by_contra hnot
+    apply hD
+    have hns : ¬ ((D.support : Set (Fin n)) ⊆ Set.range (Subtype.val : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Fin n)) :=
+      fun hsub => hnot ⟨_, Finsupp.mapDomain_comapDomain _ Subtype.val_injective D hsub⟩
+    obtain ⟨s, hs, hsn⟩ := Set.not_subset.1 hns
+    have hsj : (s : ℕ) < j := by
+      by_contra h; exact hsn ⟨⟨s, not_lt.1 h⟩, rfl⟩
+    have hs' : s ∈ D.support := hs
+    simp only [hg]
+    rw [Finsupp.prod, Finset.prod_eq_zero hs' (by rw [hb s hsj, zero_pow (Finsupp.mem_support_iff.1 hs')]),
+      map_zero, smul_zero]
+  calc ∑ᶠ D, g D = ∑ᶠ D ∈ Set.univ, g D := (finsum_mem_univ g).symm
+    _ = ∑ᶠ D ∈ Set.univ ∩ Function.support g, g D := (finsum_mem_inter_support g _).symm
+    _ = ∑ᶠ D ∈ Set.range (Finsupp.mapDomain (M := ℕ) (Subtype.val : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Fin n)) ∩
+          Function.support g, g D := by
+        rw [Set.univ_inter, Set.inter_eq_right.2 hsupp]
+    _ = ∑ᶠ D ∈ Set.range (Finsupp.mapDomain (M := ℕ) (Subtype.val : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Fin n)), g D :=
+        finsum_mem_inter_support g _
+    _ = ∑ᶠ E, g (Finsupp.mapDomain Subtype.val E) := finsum_mem_range hinj
+    _ = _ := by
+        refine finsum_congr fun E => ?_
+        simp only [hg]
+        rw [Finsupp.prod_mapDomain_index_inj Subtype.val_injective]
+        rfl
+
+end
+
+section
+variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
+
+theorem supNorm_subst_le {ι τ : Type} [Fintype ι] {a : ι → MvPowerSeries τ Q}
+    (ha1 : ∀ i, CoeffNormLeOne (a i)) (ha0 : ∀ i, constantCoeff (a i) = 0) {g : MvPowerSeries ι Q}
+    (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst a g) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (subst a g) ≤ Desingularization.NonarchimedeanAnalysis.supNorm g := by
+  have h := fun e => Desingularization.PolydiscAutomorphisms.SubstitutionInverse.norm_coeff_subst_le_of_norm_coeff_le_one (fun i I => ha1 i I) ha0 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg g)
+    (fun I => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hg I) e
+  exact ⟨⟨_, h⟩, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg g) h⟩
+
+end
+end Desingularization.LogResolution.DeckTransformations.HullTensorLift
+
+end SubstitutionFiber
+
+section LiftCoordinateSeries
+
+open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc
+
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.HullTensorLift
+
+section
+variable {Q : Type u} [NormedField Q] {n j : ℕ}
+
+lemma fiberAt_zero_eq_restrictToFiber (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) : restrictToFiberAt hj (0 : Fin j → Q) f = restrictToFiber (j := j) f := by
+  classical
+  ext I
+  show Desingularization.NonarchimedeanAnalysis.evalTsum 0 (fiberCoeff hj f I) = coeff (Finsupp.mapDomain Subtype.val I) f
+  unfold Desingularization.NonarchimedeanAnalysis.evalTsum
+  rw [tsum_eq_single 0]
+  · rw [Finsupp.prod_zero_index, mul_one]
+    show coeff (Finsupp.mapDomain (Fin.castLE hj) 0 + Finsupp.mapDomain Subtype.val I) f = _
+    rw [Finsupp.mapDomain_zero, zero_add]
+  · intro I' hI'
+    obtain ⟨m, hm⟩ : ∃ m, m ∈ I'.support := by
+      by_contra h; push Not at h; exact hI' (Finsupp.support_eq_empty.1 (Finset.eq_empty_of_forall_notMem h))
+    rw [Finsupp.prod, Finset.prod_eq_zero hm (by simp [zero_pow (Finsupp.mem_support_iff.1 hm)]),
+      mul_zero]
+
+lemma restrictToFiber_map {R S : Type u} [CommRing R] [CommRing S] (i : R →+* S) (f : MvPowerSeries (Fin n) R) :
+    restrictToFiber (j := j) (MvPowerSeries.map i f) = MvPowerSeries.map i (restrictToFiber (j := j) f) := by
+  ext I; rw [coeff_map]; exact coeff_map i _ f
+
+end
+
+section
+variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
+  [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ} {hj : j ≤ n} {κ : QuotientKind}
+
+noncomputable def liftCoordSeries (Y : DescentLevel p η t j hj κ) : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P := fun l => subst Y.T.lift (Y.c l)
+
+lemma hasSubst_liftSeries (Y : DescentLevel p η t j hj κ) : HasSubst Y.T.lift :=
+  hasSubst_of_constantCoeff_zero fun a => (Y.T.lift_int a).2
+lemma hasSubst_of_descentLevel (Y : DescentLevel p η t j hj κ) : HasSubst Y.c :=
+  hasSubst_of_constantCoeff_zero fun m => (Y.c_int m).2
+
+lemma constantCoeff_liftCoordSeries (Y : DescentLevel p η t j hj κ) (l : Fin n) : constantCoeff (liftCoordSeries Y l) = 0 :=
+  constantCoeff_subst_eq_zero (hasSubst_liftSeries Y) (fun a => (Y.T.lift_int a).2) (Y.c_int l).2
+
+lemma coeffNormLeOne_liftCoordSeries (Y : DescentLevel p η t j hj κ) (l : Fin n) : CoeffNormLeOne (liftCoordSeries Y l) := fun I =>
+  Desingularization.PolydiscAutomorphisms.SubstitutionInverse.norm_coeff_subst_le_of_norm_coeff_le_one (fun a I => (Y.T.lift_int a).1 I) (fun a => (Y.T.lift_int a).2)
+    zero_le_one (fun I => (Y.c_int l).1 I) I
+
+lemma hasSubst_liftCoordSeries (Y : DescentLevel p η t j hj κ) : HasSubst (liftCoordSeries Y) :=
+  hasSubst_of_constantCoeff_zero (constantCoeff_liftCoordSeries Y)
+
+lemma hull_expansion_eq_subst_liftCoordSeries (Y : DescentLevel p η t j hj κ)
+    (htj : ∀ h : Y.S.M, ∃ hx : η h ∈ Y.KKj, Y.tayj ⟨η h, hx⟩ = Y.S.Φ h) (h : Y.S.M) :
+    Y.T.H.ex ⟨h, trivial⟩ = subst (liftCoordSeries Y) (Y.S.Φ h) := by
+  obtain ⟨hx, he⟩ := htj h
+  rw [← Y.T.lift_L h, ← he]
+  have := Y.taylor_eq_subst_coordSeries_taylorCompleted ⟨η h, hx⟩ (Y.T.L_le h)
+  rw [show (⟨η (h : K), Y.T.L_le h⟩ : Y.T.KK) = ⟨((⟨η h, hx⟩ : Y.KKj) : P), Y.T.L_le h⟩ from rfl, this]
+  exact subst_comp_subst_apply (hasSubst_of_descentLevel Y) (hasSubst_liftSeries Y) _
+
+lemma liftCoordSeries_eq_zero_of_lt (Y : DescentLevel p η t j hj κ) (l : Fin n) (hl : (l : ℕ) < j) : liftCoordSeries Y l = 0 := by
+  have hX : HasSubst (fun m : Fin j => (X (Fin.castLE hj m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) :=
+    hasSubst_of_constantCoeff_zero fun m => by simp
+  have hz := eq_zero_of_subst_eq_zero (w := Y.w) (fun i => (Y.st.quot.1 i).2) Y.st.quot.2.1.1
+    (ρ := fun b : Fin j => liftCoordSeries Y (Fin.castLE hj b)) (fun b => constantCoeff_liftCoordSeries Y _) (fun i => by
+      have h1 := Y.T.lift_st i
+      rw [Y.w_eq i, subst_comp_subst_apply (hasSubst_of_descentLevel Y) (hasSubst_liftSeries Y)] at h1
+      change subst (liftCoordSeries Y) (subst (fun m : Fin j => (X (Fin.castLE hj m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) (Y.w i)) = 0 at h1
+      rw [subst_comp_subst_apply hX (hasSubst_liftCoordSeries Y)] at h1
+      simpa only [subst_X (hasSubst_liftCoordSeries Y)] using h1)
+  have := congrFun hz ⟨l, hl⟩
+  simpa using this
+
+lemma hull_expansion_eq_subst_restrictToFiber (Y : DescentLevel p η t j hj κ)
+    (htj : ∀ h : Y.S.M, ∃ hx : η h ∈ Y.KKj, Y.tayj ⟨η h, hx⟩ = Y.S.Φ h) (h : Y.S.M) :
+    Y.T.H.ex ⟨h, trivial⟩ = subst (fun v : Desingularization.NonarchimedeanAnalysis.FrameIndex n j => liftCoordSeries Y v.1) (restrictToFiber (j := j) (Y.S.Φ h)) :=
+  (hull_expansion_eq_subst_liftCoordSeries Y htj h).trans (subst_eq_subst_fiber _ (constantCoeff_liftCoordSeries Y) (liftCoordSeries_eq_zero_of_lt Y) _)
+
+lemma norm_coeff_restrictToFiber_seriesMap_le (Y : DescentLevel p η t j hj κ) (h : Y.S.M) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
+    ‖coeff I (restrictToFiber (j := j) (Y.S.Φ h))‖ ≤ ‖η h‖ :=
+  Y.S.vc.contr h _
+
+theorem supNorm_hull_combination_le_restrictToFiber (Y : DescentLevel p η t j hj κ)
+    (htj : ∀ h : Y.S.M, ∃ hx : η h ∈ Y.KKj, Y.tayj ⟨η h, hx⟩ = Y.S.Φ h) (E : BigIsometricExtension k P) {r : ℕ}
+    (c : Fin r → E.Q) (h : Fin r → Y.S.M) :
+    Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • MvPowerSeries.map (E.i : P →+* E.Q) (restrictToFiber (j := j) (Y.S.Φ (h s)))) ∧
+    Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, c s • MvPowerSeries.map (E.i : P →+* E.Q) (Y.T.H.ex ⟨h s, trivial⟩)) ≤
+      Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, c s • MvPowerSeries.map (E.i : P →+* E.Q) (restrictToFiber (j := j) (Y.S.Φ (h s)))) := by
+  classical
+  have hiso : ∀ x, ‖(E.i : P →+* E.Q) x‖ = ‖x‖ := fun x => E.iso x
+  set a : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) E.Q := fun v => MvPowerSeries.map (E.i : P →+* E.Q) (liftCoordSeries Y v.1) with ha
+  have ha0 : ∀ v, constantCoeff (a v) = 0 := fun v => by
+    simp [ha, ← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply,
+      constantCoeff_liftCoordSeries]
+  have ha1 : ∀ v, CoeffNormLeOne (a v) := fun v I => by
+    simp only [ha, coeff_map]; rw [hiso]; exact coeffNormLeOne_liftCoordSeries Y _ I
+  have hs : HasSubst a := hasSubst_of_constantCoeff_zero ha0
+  have hρv : HasSubst (fun v : Desingularization.NonarchimedeanAnalysis.FrameIndex n j => liftCoordSeries Y v.1) := hasSubst_of_constantCoeff_zero fun v => constantCoeff_liftCoordSeries Y _
+  have heq : (∑ s, c s • MvPowerSeries.map (E.i : P →+* E.Q) (Y.T.H.ex ⟨h s, trivial⟩)) =
+      subst a (∑ s, c s • MvPowerSeries.map (E.i : P →+* E.Q) (restrictToFiber (j := j) (Y.S.Φ (h s)))) := by
+    rw [← coe_substAlgHom hs, map_sum]
+    refine Finset.sum_congr rfl fun s _ => ?_
+    rw [map_smul, coe_substAlgHom hs, hull_expansion_eq_subst_restrictToFiber Y htj, map_subst hρv]
+  have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • MvPowerSeries.map (E.i : P →+* E.Q) (restrictToFiber (j := j) (Y.S.Φ (h s)))) := by
+    refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ ⟨‖η (h s)‖, fun I => ?_⟩
+    rw [coeff_map, hiso]; exact norm_coeff_restrictToFiber_seriesMap_le Y _ I
+  refine ⟨hb, ?_⟩
+  rw [heq]
+  exact (supNorm_subst_le ha1 ha0 hb).2
+
+end
+end Desingularization.LogResolution.DeckTransformations.HullTensorLift
+
+end LiftCoordinateSeries
+
+section TensorLift
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 open scoped TensorProduct
 
@@ -68,3 +330,5 @@ lemma isRestricted_sum_smul_map {P : Type u} [NormedField P] (i : P →+* Q) (hi
 
 end
 end Desingularization.LogResolution.DeckTransformations.HullTensorLift
+
+end TensorLift

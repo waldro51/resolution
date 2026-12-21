@@ -1,4 +1,253 @@
-import Desingularization.LogResolution.AdditivePolynomials.IsometricDeckExtensionNorm
+import Desingularization.LogResolution.AdditivePolynomials.SubfieldOrthonormalBasis
+
+section OrthonormalSnoc
+
+open scoped NNReal
+open MvPowerSeries
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.FiberAtZero
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.DeckTransformations Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
+
+section
+variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedField P]
+  [IsUltrametricDist P] [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n j : ℕ}
+  {t : Fin n → K} {hj : j ≤ n} (Y : DescentLevel p η t j hj .top)
+
+lemma exists_mem_coeffField_norm_eq (r : ℝ) (hr : 0 ≤ r) : ∃ x ∈ Y.Kj, ‖x‖ = r := by
+  obtain ⟨x, hx, hxr⟩ := Y.T.P₀_onto r hr
+  refine ⟨x, ?_, hxr⟩
+  rw [Y.Kj_eq]; exact (le_sup_left : Y.T.K' ≤ _) (Y.T.le₁ hx)
+
+lemma isOrthonormal_snoc {F : Subfield P} {t' : ℕ} {b : Fin t' → P} (hb : ContractiveFiniteSums.IsOrthonormal F b) {y : P}
+    {c : Fin t' → P} (hc : ∀ l, c l ∈ F)
+    (hmin : ∀ c' : Fin t' → P, (∀ l, c' l ∈ F) → ‖y - ∑ l, c l * b l‖ ≤ ‖y - ∑ l, c' l * b l‖)
+    {lam : P} (hlamK : lam ∈ F) (hlam : ‖y - ∑ l, c l * b l‖ = ‖lam‖) (hd0 : y - ∑ l, c l * b l ≠ 0) :
+    ContractiveFiniteSums.IsOrthonormal F (Fin.snoc (α := fun _ => P) b (lam⁻¹ * (y - ∑ l, c l * b l))) := by
+  set d := y - ∑ l, c l * b l with hd
+  have hlam0 : lam ≠ 0 := by rintro rfl; rw [norm_zero] at hlam; exact hd0 (norm_eq_zero.1 hlam)
+  set bn := lam⁻¹ * d with hbn
+  have hbn1 : ‖bn‖ = 1 := by
+    rw [hbn, norm_mul, norm_inv, ← hlam, inv_mul_cancel₀ (norm_ne_zero_iff.2 hd0)]
+  refine ⟨fun l => ?_, fun c' hc' l => ?_⟩
+  · refine Fin.lastCases ?_ (fun i => ?_) l
+    · rw [Fin.snoc_last, hbn1]
+    · rw [Fin.snoc_castSucc]; exact hb.1 i
+  rw [Fin.sum_univ_castSucc]
+  simp only [Fin.snoc_castSucc, Fin.snoc_last]
+  set s := ∑ i : Fin t', c' (Fin.castSucc i) * b i
+  set γ := c' (Fin.last t')
+  have hγK : γ ∈ F := hc' _
+  have hγ : ‖γ‖ ≤ ‖s + γ * bn‖ := by
+    by_cases hγ0 : γ = 0
+    · rw [hγ0, norm_zero]; exact norm_nonneg _
+    have e : s + γ * bn = (γ * lam⁻¹) * (y - ∑ l, (c l - lam * γ⁻¹ * c' (Fin.castSucc l)) * b l) := by
+      have : ∑ l, (c l - lam * γ⁻¹ * c' (Fin.castSucc l)) * b l =
+          ∑ l, c l * b l - lam * γ⁻¹ * s := by
+        rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl fun l _ => by ring
+      rw [this, hbn]
+      field_simp
+      rw [hd]; ring
+    have hmin' := hmin (fun l => c l - lam * γ⁻¹ * c' (Fin.castSucc l))
+      (fun l => F.sub_mem (hc l) (F.mul_mem (F.mul_mem hlamK (F.inv_mem hγK)) (hc' _)))
+    rw [e, norm_mul, norm_mul, norm_inv, ← hlam]
+    calc ‖γ‖ = ‖γ‖ * ‖d‖⁻¹ * ‖d‖ := by field_simp [norm_ne_zero_iff.2 hd0]
+      _ ≤ _ := mul_le_mul_of_nonneg_left hmin' (by positivity)
+  have hs : ‖s‖ ≤ ‖s + γ * bn‖ := by
+    have : ‖s‖ = ‖(s + γ * bn) + -(γ * bn)‖ := by congr 1; ring
+    rw [this]
+    refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le le_rfl ?_)
+    rw [norm_neg, norm_mul, hbn1, mul_one]; exact hγ
+  refine Fin.lastCases ?_ (fun i => ?_) l
+  · exact hγ
+  · exact (hb.2 (fun i => c' (Fin.castSucc i)) (fun i => hc' _) i).trans hs
+end
+end Desingularization.LogResolution.AnalyticFrames.FiberAtZero
+
+end OrthonormalSnoc
+
+section SubfieldOrthonormalBasisExistence
+
+open scoped NNReal
+open MvPowerSeries
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.FiberAtZero
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.DeckTransformations Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
+
+section
+variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedField P]
+  [IsUltrametricDist P] [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n j : ℕ}
+  {t : Fin n → K} {hj : j ≤ n} (Y : DescentLevel p η t j hj .top)
+
+theorem nonempty_subfieldOrthonormalBasis : ∀ (r : ℕ) (h : Fin r → Y.S.M), Nonempty (SubfieldOrthonormalBasis Y h) := by
+  intro r
+  induction r with
+  | zero =>
+    intro h
+    exact ⟨⟨0, Fin.elim0, fun a => a.elim0, Fin.elim0, fun l => l.elim0,
+      ⟨fun l => l.elim0, fun _ _ l => l.elim0⟩, fun s => s.elim0, fun s => s.elim0, fun s => s.elim0⟩⟩
+  | succ r ih =>
+    intro h
+    obtain ⟨O'⟩ := ih (fun i => h i.castSucc)
+    set y := η (h (Fin.last r)) with hy
+    obtain ⟨c, hc, hmin⟩ := ContractiveFiniteSums.exists_best_approximation Y.Kj_sph O'.b y
+    set d := y - ∑ l, c l * O'.b l with hd
+    by_cases hd0 : d = 0
+    · refine ⟨⟨O'.t', fun l => (O'.ι l).castSucc, O'.A, O'.b, O'.hb, O'.orth,
+        Fin.snoc (α := fun _ => Fin O'.t' → P) (fun i => O'.B i) c, fun s l => ?_, fun s => ?_⟩⟩
+      · refine Fin.lastCases ?_ (fun i => ?_) s
+        · rw [Fin.snoc_last]; exact hc l
+        · rw [Fin.snoc_castSucc]; exact O'.hB i l
+      · refine Fin.lastCases ?_ (fun i => ?_) s
+        · rw [Fin.snoc_last]; exact sub_eq_zero.1 hd0
+        · rw [Fin.snoc_castSucc]; exact O'.hBe i
+    obtain ⟨lam, hlamK, hlam⟩ := exists_mem_coeffField_norm_eq Y ‖d‖ (norm_nonneg _)
+    have hlam0 : lam ≠ 0 := by
+      rintro rfl
+      rw [norm_zero] at hlam
+      exact hd0 (norm_eq_zero.1 hlam.symm)
+    let cK : Fin O'.t' → Y.Kj := fun l => ⟨c l, hc l⟩
+    let lamK : Y.Kj := ⟨lam, hlamK⟩
+    let A : Matrix (Fin (O'.t' + 1)) (Fin (O'.t' + 1)) Y.Kj :=
+      Fin.snoc (α := fun _ => Fin (O'.t' + 1) → Y.Kj)
+        (fun l => Fin.snoc (α := fun _ => Y.Kj) (fun m => O'.A l m) 0)
+        (Fin.snoc (α := fun _ => Y.Kj) (fun m => -(lamK⁻¹ * ∑ l, cK l * O'.A l m)) lamK⁻¹)
+    refine ⟨⟨O'.t' + 1, Fin.snoc (α := fun _ => Fin (r + 1)) (fun l => (O'.ι l).castSucc) (Fin.last r),
+      A, Fin.snoc (α := fun _ => P) O'.b (lam⁻¹ * d), fun l => ?_,
+      isOrthonormal_snoc O'.orth hc hmin hlamK hlam.symm hd0,
+      Fin.snoc (α := fun _ => Fin (O'.t' + 1) → P) (fun i => Fin.snoc (α := fun _ => P) (O'.B i) 0)
+        (Fin.snoc (α := fun _ => P) c lam), fun s l => ?_, fun s => ?_⟩⟩
+    · refine Fin.lastCases ?_ (fun l₀ => ?_) l
+      · rw [Fin.snoc_last, Fin.sum_univ_castSucc]
+        simp only [A, Fin.snoc_last, Fin.snoc_castSucc]
+        have e1 : ∀ x, ((-(lamK⁻¹ * ∑ l, cK l * O'.A l x) : Y.Kj) : P) =
+            -(lam⁻¹ * ∑ l, c l * (O'.A l x : P)) :=
+          fun x => by simp [cK, lamK]
+        have e2 : ((lamK⁻¹ : Y.Kj) : P) = lam⁻¹ := by simp [lamK]
+        simp only [e1, e2]
+        rw [hd]
+        have key : ∑ l, c l * O'.b l =
+            ∑ x, (∑ l, c l * (O'.A l x : P)) * η (h (O'.ι x).castSucc) := by
+          simp only [O'.hb, Finset.mul_sum, Finset.sum_mul]
+          rw [Finset.sum_comm]
+          exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun l _ => by ring
+        rw [key, mul_sub, Finset.mul_sum]
+        simp only [neg_mul, Finset.sum_neg_distrib]
+        have e3 : ∀ x, lam⁻¹ * ((∑ l, c l * (O'.A l x : P)) * η (h (O'.ι x).castSucc)) =
+            lam⁻¹ * (∑ l, c l * (O'.A l x : P)) * η (h (O'.ι x).castSucc) := fun x => by ring
+        simp only [e3]
+        ring
+      · rw [Fin.snoc_castSucc, Fin.sum_univ_castSucc]
+        simp only [A, Fin.snoc_last, Fin.snoc_castSucc, Subfield.coe_zero, zero_mul, add_zero]
+        exact O'.hb l₀
+    · refine Fin.lastCases ?_ (fun i => ?_) s
+      · rw [Fin.snoc_last]
+        refine Fin.lastCases ?_ (fun m => ?_) l
+        · rw [Fin.snoc_last]; exact hlamK
+        · rw [Fin.snoc_castSucc]; exact hc m
+      · rw [Fin.snoc_castSucc]
+        refine Fin.lastCases ?_ (fun m => ?_) l
+        · rw [Fin.snoc_last]; exact Y.Kj.zero_mem
+        · rw [Fin.snoc_castSucc]; exact O'.hB i m
+    · refine Fin.lastCases ?_ (fun i => ?_) s
+      · rw [Fin.snoc_last, Fin.sum_univ_castSucc]
+        simp only [Fin.snoc_last, Fin.snoc_castSucc]
+        rw [← mul_assoc, mul_inv_cancel₀ hlam0, one_mul, hd]
+        ring
+      · rw [Fin.snoc_castSucc, Fin.sum_univ_castSucc]
+        simp only [Fin.snoc_last, Fin.snoc_castSucc, zero_mul, add_zero]
+        exact O'.hBe i
+end
+end Desingularization.LogResolution.AnalyticFrames.FiberAtZero
+
+end SubfieldOrthonormalBasisExistence
+
+section IsometricDeckExtensionNorm
+
+open scoped NNReal
+open MvPowerSeries
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.FiberAtZero
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.DeckTransformations Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
+
+section
+variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedField P]
+  [IsUltrametricDist P] [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n j : ℕ}
+  {t : Fin n → K} {hj : j ≤ n} {Y : DescentLevel p η t j hj .top}
+
+lemma norm_sum_apply_mul_of_isIsometricExtensionOfDeck {δ₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} {d : Y.Kj ≃+* Y.Kj} (hd : IsIsometricExtensionOfDeck Y δ₀ d) {ι : Type*} [Fintype ι]
+    (c : ι → Y.Kj) (h : ι → Y.S.M) :
+    ‖∑ i, (d (c i) : P) * η (h i)‖ = ‖∑ i, (c i : P) * η (h i)‖ := by
+  let e := Fintype.equivFin ι
+  have := hd.2.2 (Fintype.card ι) (fun s => c (e.symm s)) (fun s => h (e.symm s))
+  rwa [e.symm.sum_comp (fun i => (d (c i) : P) * η (h i)), e.symm.sum_comp (fun i => (c i : P) * η (h i))] at this
+
+lemma norm_apply_of_isIsometricExtensionOfDeck {δ₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hdisp : displacement δ₀ < 1) {d : Y.Kj ≃+* Y.Kj} (hd : IsIsometricExtensionOfDeck Y δ₀ d) (x : Y.Kj) :
+    ‖(d x : P)‖ = ‖(x : P)‖ := norm_eq_of_norm_sub_le_mul hdisp (hd.2.1 x)
+
+noncomputable def SubfieldOrthonormalBasis.map {δ₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hdisp : displacement δ₀ < 1) {d : Y.Kj ≃+* Y.Kj}
+    (hd : IsIsometricExtensionOfDeck Y δ₀ d) {r : ℕ} {h : Fin r → Y.S.M} (O : SubfieldOrthonormalBasis Y h) : SubfieldOrthonormalBasis Y h where
+  t' := O.t'
+  ι := O.ι
+  A := fun l l' => d (O.A l l')
+  b := fun l => ∑ l', (d (O.A l l') : P) * η (h (O.ι l'))
+  hb := fun _ => rfl
+  orth := by
+    refine ⟨fun l => ?_, fun c hc l => ?_⟩
+    · rw [norm_sum_apply_mul_of_isIsometricExtensionOfDeck hd (fun l' => O.A l l') (fun l' => h (O.ι l')), ← O.hb l]; exact O.orth.1 l
+    · let c' : Fin O.t' → Y.Kj := fun l => d.symm ⟨c l, hc l⟩
+      have hcc : ∀ l, (d (c' l) : P) = c l := fun l => by simp [c']
+      have e1 : ∑ l, c l * ∑ l', (d (O.A l l') : P) * η (h (O.ι l')) =
+          ∑ q : Fin O.t' × Fin O.t', (d (c' q.1 * O.A q.1 q.2) : P) * η (h (O.ι q.2)) := by
+        rw [Fintype.sum_prod_type]
+        refine Finset.sum_congr rfl fun l _ => ?_
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun l' _ => ?_
+        rw [map_mul, Subfield.coe_mul, hcc]; ring
+      have e2 : ∑ q : Fin O.t' × Fin O.t', ((c' q.1 * O.A q.1 q.2 : Y.Kj) : P) * η (h (O.ι q.2)) =
+          ∑ l, (c' l : P) * O.b l := by
+        rw [Fintype.sum_prod_type]
+        refine Finset.sum_congr rfl fun l _ => ?_
+        rw [O.hb l, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun l' _ => ?_
+        rw [Subfield.coe_mul]; ring
+      rw [e1, norm_sum_apply_mul_of_isIsometricExtensionOfDeck hd (fun q : Fin O.t' × Fin O.t' => c' q.1 * O.A q.1 q.2)
+        (fun q : Fin O.t' × Fin O.t' => h (O.ι q.2)), e2]
+      calc ‖c l‖ = ‖(c' l : P)‖ := by rw [← hcc l, norm_apply_of_isIsometricExtensionOfDeck hdisp hd]
+        _ ≤ _ := O.orth.2 (fun l => (c' l : P)) (fun l => (c' l).2) l
+  B := fun s l => d ⟨O.B s l, O.hB s l⟩
+  hB := fun s l => (d ⟨O.B s l, O.hB s l⟩).2
+  hBe := fun s => by
+    have hsplit : ∀ (f : Fin O.t' → P) (g : Fin O.t' → Fin O.t' → P),
+        ∑ q : Fin O.t' × Fin O.t', -(f q.1 * g q.1 q.2) * η (h (O.ι q.2)) =
+          -∑ l, f l * ∑ l', g l l' * η (h (O.ι l')) := fun f g => by
+      rw [Fintype.sum_prod_type, ← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun l _ => ?_
+      rw [Finset.mul_sum, ← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun l' _ => by ring
+    let c : Option (Fin O.t' × Fin O.t') → Y.Kj := fun o => Option.elim o 1
+      (fun q => -(⟨O.B s q.1, O.hB s q.1⟩ * O.A q.1 q.2))
+    let hh : Option (Fin O.t' × Fin O.t') → Y.S.M := fun o => Option.elim o (h s) (fun q => h (O.ι q.2))
+    have h0 : ∑ o, (c o : P) * η (hh o) = 0 := by
+      rw [Fintype.sum_option]
+      simp only [c, hh, Option.elim, Subfield.coe_one, one_mul, Subfield.coe_neg, Subfield.coe_mul]
+      rw [hsplit (fun l => O.B s l) (fun l l' => (O.A l l' : P))]
+      simp only [← O.hb]
+      rw [← O.hBe s, add_neg_cancel]
+    have h1 := norm_sum_apply_mul_of_isIsometricExtensionOfDeck hd c hh
+    rw [h0, norm_zero, norm_eq_zero, Fintype.sum_option] at h1
+    simp only [c, hh, Option.elim, map_one, Subfield.coe_one, one_mul, map_neg, map_mul, Subfield.coe_neg,
+      Subfield.coe_mul] at h1
+    rw [hsplit (fun l => (d ⟨O.B s l, O.hB s l⟩ : P)) (fun l l' => (d (O.A l l') : P)), ← sub_eq_add_neg,
+      sub_eq_zero] at h1
+    exact h1
+end
+end Desingularization.LogResolution.AnalyticFrames.FiberAtZero
+
+end IsometricDeckExtensionNorm
+
+section SmallDisplacementSameBlock
+
 open scoped NNReal
 open MvPowerSeries
 universe u
@@ -91,3 +340,5 @@ theorem sameBlock_zero_of_displacement_lt_one (hUU : FiberSystems.RingHomUniqueA
         exact hgd ⟨O.B s l, O.hB s l⟩
 end
 end Desingularization.LogResolution.AnalyticFrames.FiberAtZero
+
+end SmallDisplacementSameBlock

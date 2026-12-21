@@ -1,4 +1,474 @@
-import Desingularization.LogResolution.IsometricExtensions.TaylorSubConst
+import Desingularization.LogResolution.IsometricExtensions.MonomialExpansion
+
+section CoeffClose
+
+open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
+
+universe u
+namespace Desingularization.LogResolution.FiberSystems.QuotientPolydiscHomogeneity
+
+section
+variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
+
+lemma hasIntegralCoeffs_mul {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f * g) := fun I => by
+  classical
+  simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_mul_le zero_le_one zero_le_one hf hg I
+
+lemma hasIntegralCoeffs_one : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
+  rw [coeff_one]; split_ifs <;> simp
+
+lemma hasIntegralCoeffs_pow {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (n : ℕ) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f ^ n) := by
+  induction n with
+  | zero => rw [pow_zero]; exact hasIntegralCoeffs_one
+  | succ n ih => rw [pow_succ]; exact hasIntegralCoeffs_mul ih hf
+
+lemma hasIntegralCoeffs_X (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := fun I => by
+  rw [coeff_X]; split_ifs <;> simp
+
+def CoeffClose (ε : ℝ) (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Prop := ∀ I, ‖coeff I (f - g)‖ ≤ ε
+
+lemma coeffClose_refl {ε : ℝ} (hε : 0 ≤ ε) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : CoeffClose ε f f := fun I => by simpa using hε
+
+lemma CoeffClose.mul {ε : ℝ} {f f' g g' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hε : 0 ≤ ε) (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (hg' : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g')
+    (h1 : CoeffClose ε f f') (h2 : CoeffClose ε g g') : CoeffClose ε (f * g) (f' * g') := fun I => by
+  classical
+  have e : f * g - f' * g' = f * (g - g') + (f - f') * g' := by ring
+  rw [e, map_add]
+  refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
+  · simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_mul_le zero_le_one hε hf h2 I
+  · simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_mul_le hε zero_le_one h1 hg' I
+
+lemma CoeffClose.pow {ε : ℝ} {f f' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hε : 0 ≤ ε) (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (hf' : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f')
+    (h : CoeffClose ε f f') (n : ℕ) : CoeffClose ε (f ^ n) (f' ^ n) := by
+  induction n with
+  | zero => simpa using coeffClose_refl hε (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
+  | succ n ih => rw [pow_succ, pow_succ]; exact CoeffClose.mul hε (hasIntegralCoeffs_pow hf n) hf' ih h
+
+lemma monomialSubst_single (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (s : Fin j) (n : ℕ) :
+    Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ (Finsupp.single s n) = τ s ^ n := by
+  simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst, Finsupp.prod_single_index]
+
+lemma hasIntegralCoeffs_monomialSubst {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (τ m)) (I : Fin j →₀ ℕ) :
+    Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I) := by
+  refine Finsupp.induction I ?_ ?_
+  · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero]; exact hasIntegralCoeffs_one
+  · intro s n I _ _ ih
+    rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_add, monomialSubst_single]; exact hasIntegralCoeffs_mul (hasIntegralCoeffs_pow (hτ s) n) ih
+
+lemma coeffClose_monomialSubst {ε : ℝ} (hε : 0 ≤ ε) {τ τ' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (τ m))
+    (hτ' : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (τ' m)) (h : ∀ m, CoeffClose ε (τ m) (τ' m)) (I : Fin j →₀ ℕ) :
+    CoeffClose ε (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ' I) := by
+  refine Finsupp.induction I ?_ ?_
+  · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero]; exact coeffClose_refl hε _
+  · intro s n I _ _ ih
+    rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_add, monomialSubst_single, monomialSubst_single]
+    exact CoeffClose.mul hε (hasIntegralCoeffs_pow (hτ s) n) (hasIntegralCoeffs_monomialSubst hτ' I) (CoeffClose.pow hε (hτ s) (hτ' s) (h s) n) ih
+
+lemma norm_coeff_comp_sub_comp_le [CompleteSpace P] {ρ ε : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hε : 0 ≤ ε)
+    {τ τ' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ) (hτ' : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ') (h : ∀ m, CoeffClose ε (τ m) (τ' m))
+    {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (J : Fin j →₀ ℕ) :
+    ‖coeff J (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f - Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ' f)‖ ≤ ε * Desingularization.NonarchimedeanAnalysis.supNorm f := by
+  rw [map_sub, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp, ← Summable.tsum_sub (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.summable_coeff_mul_coeff_monomialSubst hτ hρ0 hρ1 hf J)
+    (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.summable_coeff_mul_coeff_monomialSubst hτ' hρ0 hρ1 hf J)]
+  refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le (mul_nonneg hε (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f)) fun I => ?_
+  rw [← mul_sub, norm_mul, mul_comm ε]
+  refine mul_le_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf I) ?_ (norm_nonneg _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f)
+  have := coeffClose_monomialSubst hε (fun m => (hτ m).1) (fun m => (hτ' m).1) h I J
+  rwa [map_sub] at this
+
+lemma isAdmissibleSubst_X {ρ : ℝ} (hρ0 : 0 ≤ ρ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := fun m =>
+  ⟨hasIntegralCoeffs_X m, by simpa using hρ0⟩
+
+lemma norm_coeff_comp_sub_self_le [CompleteSpace P] {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
+    (hδ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ δ) (hd : ∀ m, CoeffClose ρ (δ m) (X m)) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (J : Fin j →₀ ℕ) :
+    ‖coeff J (Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ f - f)‖ ≤ ρ * Desingularization.NonarchimedeanAnalysis.supNorm f := by
+  have := norm_coeff_comp_sub_comp_le hρ0 hρ1 hρ0 hδ (isAdmissibleSubst_X hρ0) hd hf J
+  rwa [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self] at this
+
+end
+
+section
+variable {p j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
+
+noncomputable def toGaussField (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : G.E := G.ψ ⟨f, (G.O_eq f).2 hf⟩
+
+lemma norm_toGaussField {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : ‖toGaussField G f hf‖ = Desingularization.NonarchimedeanAnalysis.supNorm f := G.iso _
+
+lemma toGaussField_X (m : Fin j) : toGaussField G (X m) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m) = G.ψ (G.u m) :=
+  congrArg G.ψ (Subtype.ext (G.u_eq m).symm)
+
+lemma toGaussField_sub {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
+    toGaussField G (f - g) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg) = toGaussField G f hf - toGaussField G g hg := by
+  unfold toGaussField; rw [← map_sub]; rfl
+
+lemma toGaussField_congr {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) (h : f = g) : toGaussField G f hf = toGaussField G g hg := by
+  subst h; rfl
+
+lemma toGaussField_coe (f : G.O) : toGaussField G (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ((G.O_eq f).1 f.2) = G.ψ f := rfl
+
+lemma charP_field [hp : Fact p.Prime] [CharP P p] : CharP G.E p := by
+  rw [CharP.charP_iff_prime_eq_zero hp.out]
+  have h0 : ((p : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
+    rw [SubringClass.coe_natCast, ← map_natCast (C : P →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), CharP.cast_eq_zero, map_zero]
+  rw [← map_natCast G.ψ, show (p : G.O) = 0 from Subtype.ext h0, map_zero]
+
+end
+
+section
+variable {σ : Type} {E : Type u} [CommRing E]
+
+lemma coeff_single_one_mul [DecidableEq σ] (b : σ) (F H : MvPowerSeries σ E) :
+    coeff (Finsupp.single b 1) (F * H) =
+      constantCoeff F * coeff (Finsupp.single b 1) H + coeff (Finsupp.single b 1) F * constantCoeff H := by
+  rw [coeff_mul, Finsupp.antidiagonal_single]
+  simp [Finset.Nat.antidiagonal_succ, coeff_zero_eq_constantCoeff_apply]
+
+end
+end Desingularization.LogResolution.FiberSystems.QuotientPolydiscHomogeneity
+
+end CoeffClose
+
+section LinearTaylorSubPderiv
+
+open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
+
+universe u
+namespace Desingularization.LogResolution.FiberSystems.QuotientPolydiscHomogeneity
+
+section
+variable {p j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
+
+lemma mem_boundedSubalgebra_of_hasBoundedCoeffs {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : f ∈ G.O := (G.O_eq f).2 hf
+lemma hasBoundedCoeffs_of_mem_boundedSubalgebra (g : G.O) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := (G.O_eq _).1 g.2
+
+lemma formalPartialDeriv_X (b m : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = if b = m then 1 else 0 := by
+  classical
+  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, pderiv_X]; split_ifs <;> simp_all
+
+noncomputable def linearTaylorSubPderiv (b : Fin j) : G.O →+ G.E where
+  toFun g := coeff (Finsupp.single b 1) (G.taylor (G.ψ g)) -
+    G.ψ ⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b g, mem_boundedSubalgebra_of_hasBoundedCoeffs G (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hasBoundedCoeffs_of_mem_boundedSubalgebra G g) b)⟩
+  map_zero' := by
+    have : (⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b ((0 : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), mem_boundedSubalgebra_of_hasBoundedCoeffs G (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hasBoundedCoeffs_of_mem_boundedSubalgebra G 0) b)⟩ : G.O) = 0 :=
+      Subtype.ext (by ext I; simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv])
+    rw [this]; simp
+  map_add' g h := by
+    have : (⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b ((g + h : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), mem_boundedSubalgebra_of_hasBoundedCoeffs G (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hasBoundedCoeffs_of_mem_boundedSubalgebra G (g + h)) b)⟩ : G.O) =
+        ⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b g, mem_boundedSubalgebra_of_hasBoundedCoeffs G (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hasBoundedCoeffs_of_mem_boundedSubalgebra G g) b)⟩ + ⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b h, mem_boundedSubalgebra_of_hasBoundedCoeffs G (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hasBoundedCoeffs_of_mem_boundedSubalgebra G h) b)⟩ :=
+      Subtype.ext (by simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_add])
+    simp only [this, map_add]; ring
+
+lemma linearTaylorSubPderiv_apply (b : Fin j) (g : G.O) : linearTaylorSubPderiv G b g = coeff (Finsupp.single b 1) (G.taylor (G.ψ g)) -
+    G.ψ ⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b g, mem_boundedSubalgebra_of_hasBoundedCoeffs G (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hasBoundedCoeffs_of_mem_boundedSubalgebra G g) b)⟩ := rfl
+
+lemma linearTaylorSubPderiv_mul (b : Fin j) (g h : G.O) : linearTaylorSubPderiv G b (g * h) = G.ψ g * linearTaylorSubPderiv G b h + G.ψ h * linearTaylorSubPderiv G b g := by
+  classical
+  rw [linearTaylorSubPderiv_apply, linearTaylorSubPderiv_apply, linearTaylorSubPderiv_apply, map_mul, map_mul, coeff_single_one_mul, G.constantCoeff_taylor, G.constantCoeff_taylor]
+  have : (⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b ((g * h : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), mem_boundedSubalgebra_of_hasBoundedCoeffs G (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hasBoundedCoeffs_of_mem_boundedSubalgebra G (g * h)) b)⟩ : G.O) =
+      g * ⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b h, mem_boundedSubalgebra_of_hasBoundedCoeffs G (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hasBoundedCoeffs_of_mem_boundedSubalgebra G h) b)⟩ + h * ⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b g, mem_boundedSubalgebra_of_hasBoundedCoeffs G (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hasBoundedCoeffs_of_mem_boundedSubalgebra G g) b)⟩ :=
+    Subtype.ext (by simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, Derivation.leibniz, smul_eq_mul])
+  rw [this, map_add, map_mul, map_mul]; ring
+
+lemma linearTaylorSubPderiv_one (b : Fin j) : linearTaylorSubPderiv G b 1 = 0 := by
+  have h := linearTaylorSubPderiv_mul G b 1 1
+  simp only [mul_one, one_mul, map_one] at h
+  linear_combination -1 * h
+
+lemma linearTaylorSubPderiv_pow_succ (b : Fin j) (g : G.O) (n : ℕ) :
+    linearTaylorSubPderiv G b (g ^ (n + 1)) = ((n : G.E) + 1) * G.ψ g ^ n * linearTaylorSubPderiv G b g := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ, linearTaylorSubPderiv_mul, ih, map_pow]; push_cast; ring
+
+lemma linearTaylorSubPderiv_pow_of_eq_zero (b : Fin j) {g : G.O} (hg : linearTaylorSubPderiv G b g = 0) (n : ℕ) : linearTaylorSubPderiv G b (g ^ n) = 0 := by
+  cases n with
+  | zero => rw [pow_zero]; exact linearTaylorSubPderiv_one G b
+  | succ n => rw [linearTaylorSubPderiv_pow_succ, hg, mul_zero]
+
+lemma linearTaylorSubPderiv_pow_char [hp : Fact p.Prime] [CharP P p] (b : Fin j) (g : G.O) : linearTaylorSubPderiv G b (g ^ p) = 0 := by
+  have := charP_field G
+  obtain ⟨n, hn⟩ : ∃ n, p = n + 1 := ⟨p - 1, (Nat.succ_pred_eq_of_pos hp.out.pos).symm⟩
+  have e : g ^ p = g ^ (n + 1) := congrArg (fun k => g ^ k) hn
+  rw [e, linearTaylorSubPderiv_pow_succ]
+  have h0 : ((n : G.E) + 1) = 0 := by
+    have h := CharP.cast_eq_zero G.E p
+    have e2 : ((p : ℕ) : G.E) = ((n + 1 : ℕ) : G.E) := congrArg (fun k : ℕ => (k : G.E)) hn
+    rw [e2] at h; push_cast at h; exact h
+  rw [h0, zero_mul, zero_mul]
+
+lemma linearTaylorSubPderiv_coordinate (b m : Fin j) : linearTaylorSubPderiv G b (G.u m) = 0 := by
+  classical
+  rw [linearTaylorSubPderiv_apply, G.taylor_coordinate, map_add, coeff_C, if_neg (by simp [Finsupp.single_eq_zero]), zero_add, coeff_X]
+  have : (⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b ((G.u m : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), mem_boundedSubalgebra_of_hasBoundedCoeffs G (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hasBoundedCoeffs_of_mem_boundedSubalgebra G (G.u m)) b)⟩ : G.O) =
+      if b = m then 1 else 0 := by
+    apply Subtype.ext
+    show Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (G.u m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = _
+    rw [G.u_eq, formalPartialDeriv_X]; split_ifs <;> simp
+  rw [this]
+  by_cases h : b = m
+  · subst h; simp
+  · rw [if_neg h, if_neg (by rw [Finsupp.single_left_inj one_ne_zero]; exact h)]; simp
+
+theorem coeff_single_one_taylor_toGaussField [hp : Fact p.Prime] [CharP P p] [PerfectRing P p] {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f)
+    (b : Fin j) : coeff (Finsupp.single b 1) (G.taylor (toGaussField G f hf)) = toGaussField G (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv hf b) := by
+  classical
+  obtain ⟨a, ha, hdec⟩ := exists_eq_sum_monomialX_mul_pow (p := p) hf
+  let g : G.O := ⟨f, mem_boundedSubalgebra_of_hasBoundedCoeffs G hf⟩
+  let xo : (Fin j → Fin p) → G.O := fun I => ∏ m, G.u m ^ (I m : ℕ)
+  let ao : (Fin j → Fin p) → G.O := fun I => ⟨a I, mem_boundedSubalgebra_of_hasBoundedCoeffs G (ha I).1⟩
+  have hg : g = ∑ I, xo I * ao I ^ p := by
+    apply Subtype.ext
+    simp only [g, xo, ao, AddSubmonoidClass.coe_finset_sum, Subalgebra.coe_mul, SubmonoidClass.coe_pow,
+      SubmonoidClass.coe_finset_prod, G.u_eq]
+    rw [hdec]; rfl
+  have hxo : ∀ I, linearTaylorSubPderiv G b (xo I) = 0 := by
+    intro I
+    simp only [xo]
+    induction (Finset.univ : Finset (Fin j)) using Finset.induction_on with
+    | empty => rw [Finset.prod_empty]; exact linearTaylorSubPderiv_one G b
+    | insert m s hm ih =>
+      rw [Finset.prod_insert hm, linearTaylorSubPderiv_mul, ih, linearTaylorSubPderiv_pow_of_eq_zero G b (linearTaylorSubPderiv_coordinate G b m)]; ring
+  have hD : linearTaylorSubPderiv G b g = 0 := by
+    rw [hg, map_sum]
+    refine Finset.sum_eq_zero fun I _ => ?_
+    rw [linearTaylorSubPderiv_mul, hxo, linearTaylorSubPderiv_pow_char]; ring
+  have := hD; rw [linearTaylorSubPderiv_apply] at this
+  exact sub_eq_zero.1 this
+
+end
+end Desingularization.LogResolution.FiberSystems.QuotientPolydiscHomogeneity
+
+end LinearTaylorSubPderiv
+
+section TaylorSubConst
+
+open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
+
+universe u
+namespace Desingularization.LogResolution.FiberSystems.QuotientPolydiscHomogeneity
+
+section
+variable {j : ℕ} {E : Type u} [NormedField E]
+
+lemma hasOrderAtLeast_zero (n : ℕ) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (0 : MvPowerSeries (Fin j) E) := fun _ _ => by simp
+
+lemma hasOrderAtLeast_sum {ι : Type} (s : Finset ι) (f : ι → MvPowerSeries (Fin j) E) (n : ℕ)
+    (h : ∀ i ∈ s, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (f i)) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (∑ i ∈ s, f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using hasOrderAtLeast_zero n
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha]
+    exact (h a (Finset.mem_insert_self a s)).add (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+
+lemma hasOrderAtLeast_one_iff_constantCoeff_eq_zero (g : MvPowerSeries (Fin j) E) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast 1 g ↔ constantCoeff g = 0 := by
+  constructor
+  · intro h; rw [← coeff_zero_eq_constantCoeff_apply]; exact h 0 (by simp)
+  · intro h J hJ
+    rw [Nat.lt_one_iff, Finsupp.degree_eq_zero_iff] at hJ
+    rw [hJ, coeff_zero_eq_constantCoeff_apply, h]
+
+lemma eq_zero_of_forall_hasOrderAtLeast (g : MvPowerSeries (Fin j) E) (h : ∀ n, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n g) : g = 0 := by
+  ext J; exact h (J.degree + 1) J (Nat.lt_succ_self _)
+
+lemma norm_sum_le_of_forall_norm_le [IsUltrametricDist E] {ι : Type} (s : Finset ι) (f : ι → E) {C : ℝ} (hC : 0 ≤ C)
+    (h : ∀ i ∈ s, ‖f i‖ ≤ C) : ‖∑ i ∈ s, f i‖ ≤ C := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using hC
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha]
+    exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (h a (Finset.mem_insert_self a s))
+      (ih fun i hi => h i (Finset.mem_insert_of_mem hi)))
+
+end
+
+section
+variable {p j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
+  (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
+
+noncomputable def coordMonomial (I : Fin j → Fin p) : G.O := ∏ m, G.u m ^ (I m : ℕ)
+
+lemma exists_eq_sum_coordMonomial_mul_pow [hp : Fact p.Prime] [CharP P p] [PerfectRing P p] (g : G.O) :
+    ∃ ao : (Fin j → Fin p) → G.O,
+    (∀ I, Desingularization.NonarchimedeanAnalysis.supNorm (ao I : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ p ≤ Desingularization.NonarchimedeanAnalysis.supNorm (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) ∧ g = ∑ I, coordMonomial G I * ao I ^ p := by
+  classical
+  obtain ⟨a, ha, hdec⟩ := exists_eq_sum_monomialX_mul_pow (p := p) (hasBoundedCoeffs_of_mem_boundedSubalgebra G g)
+  refine ⟨fun I => ⟨a I, mem_boundedSubalgebra_of_hasBoundedCoeffs G (ha I).1⟩, fun I => (ha I).2, ?_⟩
+  apply Subtype.ext
+  simp only [coordMonomial, AddSubmonoidClass.coe_finset_sum, Subalgebra.coe_mul, SubmonoidClass.coe_pow,
+      SubmonoidClass.coe_finset_prod, G.u_eq]
+  exact hdec
+
+lemma apply_coordMonomial_eq_of_apply_coordinate_eq {R : Type*} [CommRing R] (φ₁ φ₂ : G.O →+* R) (h : ∀ m, φ₁ (G.u m) = φ₂ (G.u m))
+    (I : Fin j → Fin p) : φ₁ (coordMonomial G I) = φ₂ (coordMonomial G I) := by
+  simp [coordMonomial, map_prod, map_pow, h]
+
+variable {ρ : ℝ} {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
+
+noncomputable def compRingHom (hδ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ δ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) : G.O →+* G.O where
+  toFun g := ⟨Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ g, mem_boundedSubalgebra_of_hasBoundedCoeffs G (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp hδ hρ0 hρ1.le (hasBoundedCoeffs_of_mem_boundedSubalgebra G g))⟩
+  map_one' := Subtype.ext (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_one δ)
+  map_mul' g h := Subtype.ext (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_mul hδ hρ0 hρ1 (hasBoundedCoeffs_of_mem_boundedSubalgebra G g) (hasBoundedCoeffs_of_mem_boundedSubalgebra G h))
+  map_zero' := Subtype.ext (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_zero δ)
+  map_add' g h := Subtype.ext (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hδ hρ0 hρ1 (hasBoundedCoeffs_of_mem_boundedSubalgebra G g) (hasBoundedCoeffs_of_mem_boundedSubalgebra G h))
+
+lemma hasBoundedCoeffs_taylor (x : G.E) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (G.taylor x) := ⟨‖x‖, G.norm_coeff_taylor_le x⟩
+
+noncomputable def taylorBounded : G.O →+* Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) G.E :=
+  (G.taylor.comp G.ψ).codRestrict (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) G.E) fun g => hasBoundedCoeffs_taylor G (G.ψ g)
+
+noncomputable def taylorSubConst (hδb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (δ m)) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E :=
+  fun m => G.taylor (toGaussField G (δ m) (hδb m)) - C (G.ψ (G.u m))
+
+lemma isAdmissibleSubst_taylorSubConst (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hδ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ δ) (hd : ∀ m, CoeffClose ρ (δ m) (X m)) :
+    Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (taylorSubConst G hδ.hasBoundedCoeffs) := by
+  intro m
+  have hs : Desingularization.NonarchimedeanAnalysis.supNorm (δ m - X m) ≤ ρ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le hρ0 (hd m)
+  have hsub : G.ψ (G.u m) = toGaussField G (X m) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m) := (toGaussField_X G m).symm
+  have hc : toGaussField G (δ m) (hδ.hasBoundedCoeffs m) - G.ψ (G.u m) = toGaussField G (δ m - X m) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub (hδ.hasBoundedCoeffs m) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m)) := by
+    rw [hsub, toGaussField_sub]
+  constructor
+  · intro I
+    simp only [taylorSubConst]
+    rw [map_sub, coeff_C]
+    split_ifs with hI
+    · subst hI
+      rw [coeff_zero_eq_constantCoeff_apply, G.constantCoeff_taylor, hc, norm_toGaussField]; exact hs.trans hρ1.le
+    · rw [sub_zero]
+      exact (G.norm_coeff_taylor_le _ I).trans (by rw [norm_toGaussField]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one (hδ m).1)
+  · simp only [taylorSubConst]
+    rw [map_sub, constantCoeff_C, G.constantCoeff_taylor, hc, norm_toGaussField]; exact hs
+
+end
+
+section
+variable {p j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
+  [hp : Fact p.Prime] [CharP P p] [PerfectRing P p] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
+  {ρ : ℝ} {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
+
+lemma hasIntegralCoeffs_coordMonomial (I : Fin j → Fin p) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (coordMonomial G I : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
+  classical
+  simp only [coordMonomial, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow, G.u_eq]
+  induction (Finset.univ : Finset (Fin j)) using Finset.induction_on with
+  | empty => rw [Finset.prod_empty]; exact hasIntegralCoeffs_one
+  | insert m s hm ih => rw [Finset.prod_insert hm]; exact hasIntegralCoeffs_mul (hasIntegralCoeffs_pow (hasIntegralCoeffs_X m) _) ih
+
+theorem comp_taylorSubConst_taylor_toGaussField (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hδ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ δ) (hd : ∀ m, CoeffClose ρ (δ m) (X m))
+    {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
+    Desingularization.NonarchimedeanAnalysis.Polydisc.comp (taylorSubConst G hδ.hasBoundedCoeffs) (G.taylor (toGaussField G f hf)) =
+      G.taylor (toGaussField G (Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ f) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp hδ hρ0 hρ1.le hf)) := by
+  classical
+  have hA := isAdmissibleSubst_taylorSubConst G hρ0 hρ1 hδ hd
+  have hchar := charP_field G
+  let A : G.O →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E := (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.substAlgHom hA hρ0 hρ1).toRingHom.comp (taylorBounded G)
+  let B : G.O →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E := (G.taylor.comp G.ψ).comp (compRingHom G hδ hρ0 hρ1)
+  have hAa : ∀ g : G.O, A g = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (taylorSubConst G hδ.hasBoundedCoeffs) (G.taylor (G.ψ g)) := fun g => rfl
+  have hBa : ∀ g : G.O, B g = G.taylor (G.ψ (compRingHom G hδ hρ0 hρ1 g)) := fun g => rfl
+  have hcmpO : ∀ g : G.O, ((compRingHom G hδ hρ0 hρ1 g : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ g := fun g => rfl
+  have hu : ∀ m, A (G.u m) = B (G.u m) := by
+    intro m
+    rw [hAa, hBa, G.taylor_coordinate, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hA hρ0 hρ1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X]
+    have : compRingHom G hδ hρ0 hρ1 (G.u m) = ⟨δ m, mem_boundedSubalgebra_of_hasBoundedCoeffs G (hδ.hasBoundedCoeffs m)⟩ := by
+      apply Subtype.ext; rw [hcmpO, G.u_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X]
+    rw [this]; simp only [taylorSubConst]; rw [add_sub_cancel]; rfl
+  let H₁ : G.O →+* G.E := (constantCoeff : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E →+* G.E).comp A
+  let H₂ : G.O →+* G.E := (constantCoeff : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E →+* G.E).comp B
+  have hH : ∀ m, H₁ (G.u m) = H₂ (G.u m) := fun m => by
+    simp only [H₁, H₂, RingHom.comp_apply, hu m]
+  have hz : ∀ m, ‖constantCoeff (taylorSubConst G hδ.hasBoundedCoeffs m)‖ ≤ ρ := fun m => (hA m).2
+  have hzD : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (fun m => constantCoeff (taylorSubConst G hδ.hasBoundedCoeffs m)) := fun m => (hz m).trans_lt hρ1
+  have hB1 : ∀ g : G.O, H₂ g = G.ψ (compRingHom G hδ hρ0 hρ1 g) := fun g => G.constantCoeff_taylor _
+  have hA1 : ∀ g : G.O, H₁ g = Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => constantCoeff (taylorSubConst G hδ.hasBoundedCoeffs m)) (G.taylor (G.ψ g)) :=
+    fun g => constantCoeff_comp hA hρ0 hρ1 (hasBoundedCoeffs_taylor G _)
+  have b0 : ∀ g : G.O, ‖H₁ g - H₂ g‖ ≤ ρ * Desingularization.NonarchimedeanAnalysis.supNorm (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
+    intro g
+    have e1 : ‖H₁ g - G.ψ g‖ ≤ ρ * Desingularization.NonarchimedeanAnalysis.supNorm (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
+      rw [hA1]
+      have hfil : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ ‖G.ψ g‖ 1 (G.taylor (G.ψ g) - C (G.ψ g)) := by
+        intro J
+        rw [map_sub, coeff_C]
+        split_ifs with hJ
+        · subst hJ; rw [coeff_zero_eq_constantCoeff_apply, G.constantCoeff_taylor, sub_self, norm_zero]; positivity
+        · rw [sub_zero]
+          have : 1 - J.degree = 0 := by
+            have : J.degree ≠ 0 := fun h => hJ ((Finsupp.degree_eq_zero_iff J).1 h)
+            omega
+          rw [this, pow_zero, mul_one]; exact G.norm_coeff_taylor_le _ J
+      have h1 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_of_isCoeffBoundedPow hρ0 hρ1.le hz (norm_nonneg _) hfil
+      rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_sub hzD (hasBoundedCoeffs_taylor G _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C, pow_one, G.iso] at h1
+      rw [mul_comm]; exact h1
+    have e2 : ‖G.ψ g - H₂ g‖ ≤ ρ * Desingularization.NonarchimedeanAnalysis.supNorm (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
+      rw [hB1, ← map_sub, G.iso]
+      refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (mul_nonneg hρ0 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _)) fun J => ?_
+      have := norm_coeff_comp_sub_self_le hρ0 hρ1 hδ hd (hasBoundedCoeffs_of_mem_boundedSubalgebra G g) J
+      show ‖coeff J ((g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ g)‖ ≤ _
+      rw [← neg_sub, map_neg, norm_neg]; exact this
+    calc ‖H₁ g - H₂ g‖ = ‖(H₁ g - G.ψ g) + (G.ψ g - H₂ g)‖ := by ring_nf
+      _ ≤ max ‖H₁ g - G.ψ g‖ ‖G.ψ g - H₂ g‖ := IsUltrametricDist.norm_add_le_max _ _
+      _ ≤ _ := max_le e1 e2
+  have bN : ∀ N (g : G.O), ‖H₁ g - H₂ g‖ ≤ ρ ^ (p ^ N) * Desingularization.NonarchimedeanAnalysis.supNorm (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
+    intro N
+    induction N with
+    | zero => intro g; rw [pow_zero, pow_one]; exact b0 g
+    | succ N ih =>
+      intro g
+      obtain ⟨ao, hao, hg⟩ := exists_eq_sum_coordMonomial_mul_pow G g
+      have hx : ∀ I, H₁ (coordMonomial G I) = H₂ (coordMonomial G I) := apply_coordMonomial_eq_of_apply_coordinate_eq G H₁ H₂ hH
+      have hsum : H₁ g - H₂ g = ∑ I, H₂ (coordMonomial G I) * (H₁ (ao I) - H₂ (ao I)) ^ p := by
+        rw [hg, map_sum, map_sum, ← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl fun I _ => ?_
+        rw [map_mul, map_mul, map_pow, map_pow, hx, sub_pow_char, mul_sub]
+      rw [hsum]
+      refine norm_sum_le_of_forall_norm_le _ _ (mul_nonneg (pow_nonneg hρ0 _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _)) fun I _ => ?_
+      rw [norm_mul, norm_pow]
+      have hxn : ‖H₂ (coordMonomial G I)‖ ≤ 1 := by
+        rw [hB1, G.iso, hcmpO]
+        exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le hδ hρ0 hρ1.le (hasBoundedCoeffs_of_mem_boundedSubalgebra G _)).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one (hasIntegralCoeffs_coordMonomial G I))
+      have hi := ih (ao I)
+      calc ‖H₂ (coordMonomial G I)‖ * ‖H₁ (ao I) - H₂ (ao I)‖ ^ p
+          ≤ 1 * (ρ ^ (p ^ N) * Desingularization.NonarchimedeanAnalysis.supNorm (ao I : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) ^ p :=
+            mul_le_mul hxn (pow_le_pow_left₀ (norm_nonneg _) hi p) (by positivity) zero_le_one
+        _ = ρ ^ (p ^ (N + 1)) * Desingularization.NonarchimedeanAnalysis.supNorm (ao I : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ p := by rw [one_mul, mul_pow, ← pow_mul, pow_succ]
+        _ ≤ ρ ^ (p ^ (N + 1)) * Desingularization.NonarchimedeanAnalysis.supNorm (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
+            mul_le_mul_of_nonneg_left (hao I) (pow_nonneg hρ0 _)
+  have h0 : ∀ g : G.O, H₁ g = H₂ g := by
+    intro g
+    refine sub_eq_zero.1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.eq_zero_of_norm_le_mul_pow hρ0 hρ1 (A := Desingularization.NonarchimedeanAnalysis.supNorm (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) fun N => ?_)
+    refine (bN N g).trans ?_
+    rw [mul_comm]
+    exact mul_le_mul_of_nonneg_left
+      (pow_le_pow_of_le_one hρ0 hρ1.le (Nat.lt_pow_self hp.out.one_lt).le) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _)
+  letI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) p :=
+    charP_of_injective_algebraMap (algebraMap G.E (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E)).injective p
+  have sN : ∀ N (g : G.O), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (p ^ N) (A g - B g) := by
+    intro N
+    induction N with
+    | zero =>
+      intro g; rw [pow_zero, hasOrderAtLeast_one_iff_constantCoeff_eq_zero, map_sub]; exact sub_eq_zero.2 (h0 g)
+    | succ N ih =>
+      intro g
+      obtain ⟨ao, -, hg⟩ := exists_eq_sum_coordMonomial_mul_pow G g
+      have hx : ∀ I, A (coordMonomial G I) = B (coordMonomial G I) := apply_coordMonomial_eq_of_apply_coordinate_eq G A B hu
+      have hsum : A g - B g = ∑ I, B (coordMonomial G I) * (A (ao I) - B (ao I)) ^ p := by
+        rw [hg, map_sum, map_sum, ← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl fun I _ => ?_
+        rw [map_mul, map_mul, map_pow, map_pow, hx, sub_pow_char, mul_sub]
+      rw [hsum]
+      refine hasOrderAtLeast_sum _ _ _ fun I _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast.mul_left ?_ _
+      rw [pow_succ]; exact (ih (ao I)).pow p
+  have key := eq_zero_of_forall_hasOrderAtLeast _ fun n J hJ =>
+    sN n ⟨f, mem_boundedSubalgebra_of_hasBoundedCoeffs G hf⟩ J (lt_of_lt_of_le hJ (Nat.lt_pow_self hp.out.one_lt).le)
+  exact sub_eq_zero.1 key
+
+end
+end Desingularization.LogResolution.FiberSystems.QuotientPolydiscHomogeneity
+
+end TaylorSubConst
+
+section AdmissibleSubstAtZero
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u
@@ -125,3 +595,5 @@ theorem hasConstantNorm_jacobian_of_eq_subst {β β' w : Fin j → Desingulariza
 
 end
 end Desingularization.LogResolution.FiberSystems.QuotientPolydiscHomogeneity
+
+end AdmissibleSubstAtZero

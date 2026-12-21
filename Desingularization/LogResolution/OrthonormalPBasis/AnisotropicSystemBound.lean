@@ -1,4 +1,190 @@
-import Desingularization.LogResolution.OrthonormalPBasis.DescentComponentRoot
+import Desingularization.LogResolution.OrthonormalPBasis.UltrametricAbsValue
+
+section AnisotropicSystemDescent
+
+open Finset Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
+
+universe u
+namespace Desingularization.LogResolution.AdditivePolynomials.AnisotropicDescent
+
+def pBasisMonomial {p : ℕ} {σ : Type} [Fintype σ] {R : Type u} [CommRing R] (w : σ → R) (I : σ → Fin p) : R :=
+  ∏ s, w s ^ (I s : ℕ)
+
+def IsAnisotropicSystem (p : ℕ) {κ : Type u} [Field κ] {ι β : Type} [Fintype ι] (d : ι → ℕ)
+    (α : ι → β → κ) : Prop :=
+  ∀ x : ι → κ, (∀ b, ∑ l, α l b * x l ^ p ^ d l = 0) → x = 0
+
+section
+variable {p : ℕ} {κ : Type u} [Field κ] {j : ℕ} {u : Fin j → κ}
+
+noncomputable def pBasisCoeffsFin (hu : IsPBasis p u) (x : κ) : (Fin j → Fin p) → κ := (hu x).exists.choose
+
+lemma eq_sum_pBasisMonomial_mul_pBasisCoeffsFin_pow (hu : IsPBasis p u) (x : κ) : x = ∑ K, pBasisMonomial u K * pBasisCoeffsFin hu x K ^ p :=
+  (hu x).exists.choose_spec
+
+lemma eq_zero_of_isPBasis_of_sum_pBasisMonomial_mul_pow_eq_zero [NeZero p] (hu : IsPBasis p u) (a : (Fin j → Fin p) → κ)
+    (h : ∑ K, pBasisMonomial u K * a K ^ p = 0) : a = 0 := by
+  obtain ⟨c, -, hc⟩ := hu 0
+  have h1 : a = c := hc a h.symm
+  have h2 : (0 : (Fin j → Fin p) → κ) = c := hc 0 (by simp [zero_pow (NeZero.ne p)])
+  rw [h1, ← h2]
+
+abbrev DescentVars (ι : Type) (d : ι → ℕ) (j p : ℕ) : Type :=
+  ({l : ι // d l = 0} × (Fin j → Fin p)) ⊕ {l : ι // d l ≠ 0}
+
+variable {ι β : Type} (d : ι → ℕ)
+
+def descentDegrees : DescentVars ι d j p → ℕ := Sum.elim (fun _ => 0) (fun l => d l.1 - 1)
+
+noncomputable def descentCoeffs (hu : IsPBasis p u) (α : ι → β → κ) :
+    DescentVars ι d j p → (Fin j → Fin p) × β → κ :=
+  fun q kb => Sum.elim (fun lI => pBasisCoeffsFin hu (α lI.1.1 kb.2 * pBasisMonomial u lI.2) kb.1)
+    (fun l => pBasisCoeffsFin hu (α l.1 kb.2) kb.1) q
+
+lemma sum_pBasisMonomial_mul_descentCoeffs_pow (hu : IsPBasis p u) (α : ι → β → κ) (q : DescentVars ι d j p) (b : β) :
+    ∑ K, pBasisMonomial u K * descentCoeffs d hu α q (K, b) ^ p =
+      Sum.elim (fun lI => α lI.1.1 b * pBasisMonomial u lI.2) (fun l => α l.1 b) q := by
+  cases q with
+  | inl lI => simp only [descentCoeffs, Sum.elim_inl]; exact (eq_sum_pBasisMonomial_mul_pBasisCoeffsFin_pow hu _).symm
+  | inr l => simp only [descentCoeffs, Sum.elim_inr]; exact (eq_sum_pBasisMonomial_mul_pBasisCoeffsFin_pow hu _).symm
+
+lemma isAnisotropicSystem_descent [Fact p.Prime] [CharP κ p] [Fintype ι] (hu : IsPBasis p u) (α : ι → β → κ)
+    (h : IsAnisotropicSystem p d α) : IsAnisotropicSystem p (descentDegrees (j := j) (p := p) d) (descentCoeffs d hu α) := by
+  classical
+  have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
+  have : NeZero p := ⟨hp⟩
+  intro x hx
+  let X : ι → κ := fun l => if h : d l = 0 then ∑ I, pBasisMonomial u I * x (Sum.inl (⟨l, h⟩, I)) ^ p
+    else x (Sum.inr ⟨l, h⟩)
+  have hX : ∀ b, ∑ l, α l b * X l ^ p ^ d l = 0 := by
+    intro b
+    have e2 : ∑ K, pBasisMonomial u K * (∑ q, descentCoeffs d hu α q (K, b) * x q ^ p ^ descentDegrees d q) ^ p = 0 := by
+      simp [hx (_, b), zero_pow hp]
+    rw [← e2]
+    have e3 : ∑ K, pBasisMonomial u K * (∑ q, descentCoeffs d hu α q (K, b) * x q ^ p ^ descentDegrees d q) ^ p =
+        ∑ q, (∑ K, pBasisMonomial u K * descentCoeffs d hu α q (K, b) ^ p) * (x q ^ p ^ descentDegrees d q) ^ p := by
+      simp_rw [sum_pow_char, mul_pow, mul_sum, sum_mul]
+      rw [sum_comm]
+      refine sum_congr rfl fun q _ => sum_congr rfl fun K _ => by ring
+    rw [e3]
+    simp_rw [sum_pBasisMonomial_mul_descentCoeffs_pow]
+    rw [Fintype.sum_sum_type, Fintype.sum_prod_type,
+      ← Fintype.sum_subtype_add_sum_subtype (fun l => d l = 0) (fun l => α l b * X l ^ p ^ d l)]
+    congr 1
+    · refine sum_congr rfl fun l _ => ?_
+      simp only [X, dif_pos l.2, l.2, pow_zero, pow_one, descentDegrees, Sum.elim_inl, mul_sum]
+      refine sum_congr rfl fun I _ => by ring
+    · refine sum_congr rfl fun l _ => ?_
+      simp only [X, dif_neg l.2, descentDegrees, Sum.elim_inr]
+      rw [← pow_mul, ← pow_succ, Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr l.2)]
+  have hX0 := h X hX
+  funext q
+  cases q with
+  | inl lI =>
+    obtain ⟨⟨l, hl⟩, I⟩ := lI
+    have h1 : X l = 0 := congrFun hX0 l
+    simp only [X, dif_pos hl] at h1
+    exact congrFun (eq_zero_of_isPBasis_of_sum_pBasisMonomial_mul_pow_eq_zero hu (fun I => x (Sum.inl (⟨l, hl⟩, I))) h1) I
+  | inr l =>
+    obtain ⟨l, hl⟩ := l
+    have h1 : X l = 0 := congrFun hX0 l
+    simpa only [X, dif_neg hl, Pi.zero_apply] using h1
+end
+
+end Desingularization.LogResolution.AdditivePolynomials.AnisotropicDescent
+
+end AnisotropicSystemDescent
+
+section DescentComponentRoot
+
+open Finset Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
+
+universe u
+namespace Desingularization.LogResolution.AdditivePolynomials.AnisotropicDescent
+
+lemma IsUltrametricAbsValue.pBasisMonomial_le_one {p : ℕ} {E : Type u} [Field E] {N : E → ℝ} (h : IsUltrametricAbsValue N) {σ : Type}
+    [Fintype σ] (w : σ → E) (hw : ∀ s, N (w s) ≤ 1) (Q : σ → Fin p) : N (pBasisMonomial w Q) ≤ 1 := by
+  unfold pBasisMonomial
+  refine Finset.prod_induction _ (fun x => N x ≤ 1) (fun a b ha hb => ?_) (by simp [h.one])
+    (fun s _ => ?_)
+  · rw [h.mul]; exact mul_le_one₀ ha (h.nonneg b) hb
+  · rw [h.map_pow]; exact pow_le_one₀ (h.nonneg _) (hw s)
+
+lemma sum_eq_sum_sum_elim {R : Type u} [AddCommMonoid R] {p j e : ℕ} (F : (Fin j ⊕ Fin e → Fin p) → R) :
+    ∑ Q, F Q = ∑ K, ∑ J, F (Sum.elim K J) := by
+  rw [← (Equiv.sumArrowEquivProdArrow (Fin j) (Fin e) (Fin p)).symm.sum_comp,
+    Fintype.sum_prod_type]
+  rfl
+
+lemma pBasisMonomial_sum_elim {p j e : ℕ} {κ E : Type u} [Field κ] [Field E] (φ : κ →+* E) (u : Fin j → κ)
+    (v : Fin e → E) (K : Fin j → Fin p) (J : Fin e → Fin p) :
+    pBasisMonomial (Sum.elim (fun s => φ (u s)) v) (Sum.elim K J) = φ (pBasisMonomial u K) * pBasisMonomial v J := by
+  simp [pBasisMonomial, Fintype.prod_sum_type, map_prod, map_pow]
+
+section
+variable {p : ℕ} {κ E : Type u} [Field κ] [Field E] (φ : κ →+* E) {j e : ℕ} {u : Fin j → κ}
+  (hu : IsPBasis p u) {ι β : Type} (d : ι → ℕ) (α : ι → β → κ)
+
+def descentUnknowns [NeZero p] (y : ι → E) (z : ι → (Fin j ⊕ Fin e → Fin p) → E) (J : Fin e → Fin p) :
+    DescentVars ι d j p → E :=
+  Sum.elim (fun lI => z lI.1.1 (Sum.elim lI.2 J)) (fun l => if J = 0 then y l.1 else 0)
+
+noncomputable def descentComponentRoot [Fintype ι] [NeZero p] (y : ι → E) (z : ι → (Fin j ⊕ Fin e → Fin p) → E)
+    (K : Fin j → Fin p) (J : Fin e → Fin p) (b : β) : E :=
+  ∑ q, φ (descentCoeffs d hu α q (K, b)) * descentUnknowns d y z J q ^ p ^ descentDegrees d q
+
+lemma sum_mul_pow_pow_eq_sum_descentComponentRoot [Fact p.Prime] [CharP E p] [Fintype ι] [NeZero p] (v : Fin e → E) (y : ι → E)
+    (z : ι → (Fin j ⊕ Fin e → Fin p) → E)
+    (hz : ∀ l, y l = ∑ Q, pBasisMonomial (Sum.elim (fun s => φ (u s)) v) Q * z l Q ^ p) (b : β) :
+    ∑ l, φ (α l b) * y l ^ p ^ d l = ∑ Q, pBasisMonomial (Sum.elim (fun s => φ (u s)) v) Q *
+      descentComponentRoot φ hu d α y z (Q ∘ Sum.inl) (Q ∘ Sum.inr) b ^ p := by
+  classical
+  have hp : p ≠ 0 := NeZero.ne p
+  rw [sum_eq_sum_sum_elim]
+  simp only [Sum.elim_comp_inl, Sum.elim_comp_inr, pBasisMonomial_sum_elim, descentComponentRoot]
+  let Y : (Fin e → Fin p) → DescentVars ι d j p → E := fun J q => (descentUnknowns d y z J q ^ p ^ descentDegrees d q) ^ p
+  have e1 : ∀ K J, φ (pBasisMonomial u K) * pBasisMonomial v J *
+      (∑ q, φ (descentCoeffs d hu α q (K, b)) * descentUnknowns d y z J q ^ p ^ descentDegrees d q) ^ p =
+      ∑ q, pBasisMonomial v J * Y J q * φ (pBasisMonomial u K * descentCoeffs d hu α q (K, b) ^ p) := by
+    intro K J
+    rw [sum_pow_char, mul_sum]
+    refine sum_congr rfl fun q _ => ?_
+    simp only [Y, map_mul, map_pow, mul_pow]; ring
+  simp_rw [e1]
+  rw [show (∑ K, ∑ J, ∑ q, pBasisMonomial v J * Y J q * φ (pBasisMonomial u K * descentCoeffs d hu α q (K, b) ^ p)) =
+      ∑ q, ∑ J, ∑ K, pBasisMonomial v J * Y J q * φ (pBasisMonomial u K * descentCoeffs d hu α q (K, b) ^ p) from by
+    calc _ = ∑ K, ∑ q, ∑ J, pBasisMonomial v J * Y J q * φ (pBasisMonomial u K * descentCoeffs d hu α q (K, b) ^ p) :=
+          sum_congr rfl fun K _ => sum_comm
+      _ = ∑ q, ∑ K, ∑ J, pBasisMonomial v J * Y J q * φ (pBasisMonomial u K * descentCoeffs d hu α q (K, b) ^ p) := sum_comm
+      _ = _ := sum_congr rfl fun q _ => sum_comm]
+  simp_rw [← mul_sum, ← map_sum, sum_pBasisMonomial_mul_descentCoeffs_pow]
+  rw [Fintype.sum_sum_type, Fintype.sum_prod_type,
+    ← Fintype.sum_subtype_add_sum_subtype (fun l => d l = 0) (fun l => φ (α l b) * y l ^ p ^ d l)]
+  congr 1
+  · refine sum_congr rfl fun l _ => ?_
+    rw [l.2, pow_zero, pow_one, hz l, sum_eq_sum_sum_elim, mul_sum]
+    refine sum_congr rfl fun K _ => ?_
+    rw [mul_sum]
+    refine sum_congr rfl fun J _ => ?_
+    simp only [Y, descentUnknowns, descentDegrees, Sum.elim_inl, pow_zero, pow_one, pBasisMonomial_sum_elim, map_mul]; ring
+  · refine sum_congr rfl fun l _ => ?_
+    rw [sum_eq_single (0 : Fin e → Fin p)]
+    · have hd : p ^ (d l.1 - 1) * p = p ^ d l.1 := by
+        rw [← pow_succ, Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr l.2)]
+      simp only [Y, descentUnknowns, descentDegrees, Sum.elim_inr, if_pos rfl, ← pow_mul, hd]
+      simp [pBasisMonomial]; ring
+    · intro J _ hJ
+      simp only [Y, descentUnknowns, descentDegrees, Sum.elim_inr, if_neg hJ]
+      rw [zero_pow (pow_ne_zero _ hp), zero_pow hp]; ring
+    · simp
+end
+
+end Desingularization.LogResolution.AdditivePolynomials.AnisotropicDescent
+
+end DescentComponentRoot
+
+section AnisotropicSystemBound
+
 open Finset Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
 
 universe u
@@ -69,3 +255,5 @@ theorem pow_pow_le_of_isAnisotropicSystem {p : ℕ} [Fact p.Prime] {κ E : Type 
       exact pow_le_pow_left₀ (pow_nonneg (hN.nonneg _) _) h2 p
 
 end Desingularization.LogResolution.AdditivePolynomials.AnisotropicDescent
+
+end AnisotropicSystemBound

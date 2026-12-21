@@ -1,4 +1,228 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.NormalizedBlowupMembership
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.NormalizedBlowupChart
+
+section NormalizedBlowupChartSpec
+
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.NormalizedBlowupProperties
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
+universe u
+variable {k K : Type u} [Field k] [Field K] [Algebra k K]
+
+theorem mem_normalizedBlowup_of_mem_spec_normalizedBlowupChart (hb : SubalgebraSpecProperties k) {W : BirationalSpace k K} {J : IdealSheaf k K} {A : Subalgebra k K} {S : Set K} {s : K}
+    {R' : Subalgebra k K} (hA : spec A ⊆ W) (hJ : ∀ R ∈ spec A, J R = spanIn R S) (hs : s ∈ S) (hs0 : s ≠ 0)
+    (h : R' ∈ spec (normalizedBlowupChart A S s)) : R' ∈ normalizedBlowup W J ∧ A ≤ R' := by
+  have hAR' : A ≤ R' := (le_normalizedBlowupChart A S s).trans (le_of_mem_spec h)
+  have hloc : IsLocalSubalgebra R' := (hb.spec_iff.1 h).1
+  have hn : IsNormal R' := isNormal_of_mem_spec (isNormal_normalization hb _) h
+  obtain ⟨R, ⟨hRA, hd⟩, -⟩ := hb.centre hloc hAR'
+  have hJR := hJ R hRA
+  refine ⟨⟨R, hA hRA, s, ?_, hs0, _, rfl, ?_, hd⟩, hAR'⟩
+  · rw [hJR]; exact subset_spanIn R S hs
+  · refine hb.mid h (normalization_mono hb (adjoin_union_le ?_ ?_)) (normalization_le hb (adjoin_union_le hd.1 ?_) hn)
+    · exact fun x hx => Algebra.subset_adjoin (Or.inl (le_of_mem_spec hRA hx))
+    · rintro _ ⟨x, hx, rfl⟩
+      exact Algebra.subset_adjoin (Or.inr ⟨x, by rw [hJR]; exact subset_spanIn R S hx, rfl⟩)
+    · rintro _ ⟨f, hf, rfl⟩
+      rw [hJR] at hf; show f / s ∈ R'; rw [div_eq_mul_inv]
+      exact mul_mem_of_mem_spanIn hd.1 (fun x hx => by rw [← div_eq_mul_inv]; exact le_of_mem_spec h (div_mem_normalizedBlowupChart A s hx)) hf
+
+theorem exists_mem_spec_normalizedBlowupChart_of_mem_normalizedBlowup (hb : SubalgebraSpecProperties k) (hv : VarietyProperties k) {W : BirationalSpace k K} {J : IdealSheaf k K} {A : Subalgebra k K} {S : Set K}
+    {R' : Subalgebra k K} (hW : IsNormalSeparatedVariety W) (hA : spec A ⊆ W) (hJ : ∀ R ∈ spec A, J R = spanIn R S)
+    (h : R' ∈ normalizedBlowup W J) (hAR' : A ≤ R') : ∃ s ∈ S, s ≠ 0 ∧ R' ∈ spec (normalizedBlowupChart A S s) := by
+  obtain ⟨R₀, hR₀, j, hj, hj0, N, rfl, hN, hd₀⟩ := h
+  have hloc : IsLocalSubalgebra R' := (hb.spec_iff.1 hN).1
+  have hn : IsNormal R' := isNormal_of_mem_spec (isNormal_normalization hb _) hN
+  obtain ⟨R, ⟨hRA, hd⟩, -⟩ := hb.centre hloc hAR'
+  have e : R = R₀ := hv.dom_eq hW (hA hRA) hR₀ hloc hd hd₀
+  subst e
+  have hJR := hJ R hRA
+  have hNR' := le_of_mem_spec hN
+  have hjR' : ∀ f ∈ J R, f / j ∈ R' := fun f hf =>
+    hNR' (le_normalization _ (Algebra.subset_adjoin (Or.inr ⟨f, hf, rfl⟩)))
+  have hspan : spanIn R' S = spanIn R' {j} := by
+    unfold spanIn; congr 1
+    apply le_antisymm
+    · rw [Submodule.span_le]; intro x hx
+      have hxJ : x ∈ J R := by rw [hJR]; exact subset_spanIn R S hx
+      exact Submodule.mem_span_singleton.2 ⟨⟨x / j, hjR' x hxJ⟩, by show x / j * j = x; exact div_mul_cancel₀ x hj0⟩
+    · rw [Submodule.span_le, Set.singleton_subset_iff]
+      exact spanIn_mono hd.1 (by rw [← hJR]; exact hj)
+  obtain ⟨s, hs, hs0, hss⟩ := hb.gen_of_princ hloc hj0 hspan
+  have hsS : ∀ x ∈ S, x / s ∈ R' := fun x hx => div_mem_of_spanIn_eq_singleton hs0 hss hx
+  have hblc : normalizedBlowupChart A S s ≤ R' := normalizedBlowupChart_le hb hAR' hn hsS
+  obtain ⟨R'', ⟨h1, h2⟩, -⟩ := hb.centre hloc hblc
+  have hn'' : IsNormal R'' := isNormal_of_mem_spec (isNormal_normalization hb _) h1
+  have hB'' := le_of_mem_spec h1
+  have hAR'' : A ≤ R'' := (le_normalizedBlowupChart A S s).trans hB''
+  have hRR'' : R ≤ R'' := le_of_isLocalizationOf_of_dominates (hb.spec_iff.1 hRA).2 hAR'' hd.1 h2
+  have hdiv : ∀ f ∈ J R, f / s ∈ R'' := fun f hf => by
+    rw [hJR] at hf; rw [div_eq_mul_inv]
+    exact mul_mem_of_mem_spanIn hRR'' (fun x hx => by rw [← div_eq_mul_inv]; exact hB'' (div_mem_normalizedBlowupChart A s hx)) hf
+  have hsJ : s ∈ J R := by rw [hJR]; exact subset_spanIn R S hs
+  have hu : IsUnitIn R' (j / s) := ⟨h2.1 (hdiv j hj), div_ne_zero hj0 hs0, by rw [inv_div]; exact hjR' s hsJ⟩
+  have hu'' : IsUnitIn R'' (j / s) := isUnitIn_of_dominates h2 (hdiv j hj) hu
+  have hsj : s / j ∈ R'' := by have := hu''.2.2; rwa [inv_div] at this
+  have hN'' : GlobalPresentations.normalization (Algebra.adjoin k ((R : Set K) ∪ (fun f => f / j) '' J R)) ≤ R'' := by
+    refine normalization_le hb (adjoin_union_le hRR'' ?_) hn''
+    rintro _ ⟨f, hf, rfl⟩
+    have : f / j = f / s * (s / j) := by field_simp
+    show f / j ∈ R''; rw [this]; exact mul_mem (hdiv f hf) hsj
+  have := eq_of_mem_spec_of_dominates hb hN hN'' h2
+  rw [this]; exact ⟨s, hs, hs0, h1⟩
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.NormalizedBlowupProperties
+
+end NormalizedBlowupChartSpec
+
+section NormalizedBlowupMembership
+
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.NormalizedBlowupProperties
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
+universe u
+variable {k K : Type u} [Field k] [Field K] [Algebra k K]
+
+theorem fg_adjoin_union_div {A : Subalgebra k K} {S : Set K} (s : K) (hA : A.FG) (hS : S.Finite) :
+    (Algebra.adjoin k ((A : Set K) ∪ (fun f => f / s) '' S)).FG := by
+  obtain ⟨t, ht⟩ := hA
+  refine Subalgebra.fg_def.2 ⟨(t : Set K) ∪ (fun f => f / s) '' S, t.finite_toSet.union (hS.image _), ?_⟩
+  apply le_antisymm
+  · exact Algebra.adjoin_mono (Set.union_subset_union_left _ (by rw [← ht]; exact Algebra.subset_adjoin))
+  · refine Algebra.adjoin_le (Set.union_subset ?_ (Set.subset_union_right.trans Algebra.subset_adjoin))
+    rw [← ht]
+    exact fun x hx => Algebra.adjoin_mono Set.subset_union_left hx
+
+theorem isFractionSubalgebra_mono {A B : Subalgebra k K} (h : A ≤ B) (hA : IsFractionSubalgebra A) : IsFractionSubalgebra B := fun x => by
+  obtain ⟨a, ha, b, hb, hb0, e⟩ := hA x
+  exact ⟨a, h ha, b, h hb, hb0, e⟩
+
+theorem isHomogeneous_div {j : ℕ} {G : TorusGrading k K j} {f s : K} (hf : IsHomogeneous G f) (hs : IsHomogeneous G s) : IsHomogeneous G (f / s) := by
+  obtain ⟨l, hl⟩ := hf
+  obtain ⟨l', hl'⟩ := hs
+  exact ⟨l + -l', by rw [div_eq_mul_inv]; exact G.mul _ _ _ _ hl (G.inv _ _ hl')⟩
+
+theorem isAffineChart_normalizedBlowupChart (hnf : NormalizationFinite k) (hni : NormalizationInvariant k) (hg : GradedSubalgebraProperties k) {A : Subalgebra k K} {S : Set K} {s : K}
+    (hA : IsAffineChart A) (hS : S.Finite) : IsAffineChart (normalizedBlowupChart A S s) ∧ ∀ {j : ℕ} (G : TorusGrading k K j), G.IsGradedSubalgebra A →
+      (∀ f ∈ S, IsHomogeneous G f) → IsHomogeneous G s → G.IsGradedSubalgebra (normalizedBlowupChart A S s) := by
+  have hfg := fg_adjoin_union_div s hA.1 hS
+  have hfr : IsFractionSubalgebra (Algebra.adjoin k ((A : Set K) ∪ (fun f => f / s) '' S)) :=
+    isFractionSubalgebra_mono (fun x hx => Algebra.subset_adjoin (Or.inl hx)) hA.2.1
+  refine ⟨(hnf hfg hfr).1, fun G hGA hGS hGs => hni (hg.adjoin hGA ?_) hfg hfr⟩
+  rintro _ ⟨f, hf, rfl⟩
+  exact isHomogeneous_div (hGS f hf) hGs
+
+theorem spanIn_spanIn {R R' : Subalgebra k K} (h : R ≤ R') (S : Set K) :
+    spanIn R' (spanIn R S) = spanIn R' S := by
+  unfold spanIn
+  rw [span_span_of_le h]
+
+theorem isOpenIn_self (hv : VarietyProperties k) {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) : IsOpenIn W W :=
+  ⟨subset_rfl, fun _ hR => hv.pt hW hR⟩
+
+theorem mem_normalizedBlowup_and_le_iff_of_isGeneratedOn (hb : SubalgebraSpecProperties k) (hv : VarietyProperties k) {W : BirationalSpace k K} {J : IdealSheaf k K} {A R' : Subalgebra k K} {S : Set K}
+    (hW : IsNormalSeparatedVariety W) (hA : spec A ⊆ W) (hS : IsGeneratedOn A J S) :
+    (R' ∈ normalizedBlowup W J ∧ A ≤ R') ↔ ∃ s ∈ S, s ≠ 0 ∧ R' ∈ spec (normalizedBlowupChart A S s) :=
+  ⟨fun h => exists_mem_spec_normalizedBlowupChart_of_mem_normalizedBlowup hb hv hW hA hS.2 h.1 h.2, fun ⟨_, hs, hs0, h⟩ => mem_normalizedBlowup_of_mem_spec_normalizedBlowupChart hb hA hS.2 hs hs0 h⟩
+
+theorem mem_normalizedBlowup_and_le_iff_of_eq_spanIn (hb : SubalgebraSpecProperties k) (hv : VarietyProperties k) (hi : IdealSheafProperties k) {W : BirationalSpace k K} {J : IdealSheaf k K} {R R' : Subalgebra k K}
+    {S : Set K} (hW : IsNormalSeparatedVariety W) (hJ : IsCoherentIdeal W J) (hR : R ∈ W) (hS : J R = spanIn R S) :
+    (R' ∈ normalizedBlowup W J ∧ R ≤ R') ↔ ∃ s ∈ S, s ≠ 0 ∧ R' ∈ spec (normalizedBlowupChart R S s) := by
+  have hsub : spec R ⊆ W := fun R1 h1 => ((hv.gen hW hR).1 h1).1
+  have hJ' : ∀ R1 ∈ spec R, J R1 = spanIn R1 S := fun R1 h1 => by
+    have := (hv.gen hW hR).1 h1
+    rw [hi.gen hW hJ hR this.1 this.2, hS, spanIn_spanIn this.2]
+  constructor
+  · rintro ⟨h, h'⟩
+    exact exists_mem_spec_normalizedBlowupChart_of_mem_normalizedBlowup hb hv hW hsub hJ' h h'
+  · rintro ⟨s, hs, hs0, h⟩
+    exact mem_normalizedBlowup_of_mem_spec_normalizedBlowupChart hb hsub hJ' hs hs0 h
+
+theorem mem_normalizedBlowup_iff_isPrincipalAt (hb : SubalgebraSpecProperties k) (hv : VarietyProperties k) (hi : IdealSheafProperties k) {W : BirationalSpace k K} {J : IdealSheaf k K} {R : Subalgebra k K}
+    (hW : IsNormalSeparatedVariety W) (hJ : IsCoherentIdeal W J) (hR : R ∈ W) : R ∈ normalizedBlowup W J ↔ IsPrincipalAt J R := by
+  obtain ⟨-, hspan, T, -, ⟨f, hfT, hf0⟩, hT⟩ := hi.at_pt (isOpenIn_self hv hW) hJ hR
+  obtain ⟨A, hA, hRA, -⟩ := hv.pt hW hR
+  obtain ⟨hloc, hnR, -⟩ := hb.pt ⟨A, hA, hRA⟩
+  constructor
+  · rintro ⟨R₀, hR₀, j, hj, hj0, N, rfl, hN, hd₀⟩
+    have e : R = R₀ := hv.dom_eq hW hR hR₀ hloc (dominates_refl R) hd₀
+    subst e
+    refine ⟨j, Set.Subset.antisymm (fun x hx => ?_) ?_⟩
+    · have hx' : x / j ∈ R := le_of_mem_spec hN (le_normalization _ (Algebra.subset_adjoin (Or.inr ⟨x, hx, rfl⟩)))
+      exact Submodule.mem_span_singleton.2 ⟨⟨x / j, hx'⟩, by show x / j * j = x; exact div_mul_cancel₀ x hj0⟩
+    · rw [← hspan]
+      unfold spanIn
+      exact fun x hx => Submodule.span_mono (Set.singleton_subset_iff.2 hj) hx
+  · rintro ⟨g, hg⟩
+    have hfJ : f ∈ J R := by rw [hT]; exact subset_spanIn R T hfT
+    have hg0 : g ≠ 0 := by
+      rintro rfl
+      rw [hg] at hfJ
+      obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 hfJ
+      exact hf0 (by rw [← ha, smul_zero])
+    refine ⟨R, hR, g, ?_, hg0, _, rfl, hb.mid (hb.self hloc)
+      (fun x hx => le_normalization _ (Algebra.subset_adjoin (Or.inl hx))) (normalization_le hb (adjoin_union_le le_rfl ?_) hnR),
+      dominates_refl R⟩
+    · rw [hg]
+      exact subset_spanIn R {g} (Set.mem_singleton g)
+    · rintro _ ⟨x, hx, rfl⟩
+      show x / g ∈ R
+      exact div_mem_of_spanIn_eq_singleton hg0 (hspan.trans hg) hx
+
+theorem normalizedBlowup_congr_of_eqOn {W : BirationalSpace k K} {I J : IdealSheaf k K} (h : ∀ R ∈ W, I R = J R) : normalizedBlowup W I = normalizedBlowup W J := by
+  ext R'
+  constructor
+  · rintro ⟨R, hR, j, hj, hj0, N, hN, h1, h2⟩
+    rw [h R hR] at hj hN
+    exact ⟨R, hR, j, hj, hj0, N, hN, h1, h2⟩
+  · rintro ⟨R, hR, j, hj, hj0, N, hN, h1, h2⟩
+    rw [← h R hR] at hj hN
+    exact ⟨R, hR, j, hj, hj0, N, hN, h1, h2⟩
+
+theorem exists_mem_normalizedBlowup_of_dominates (hb : SubalgebraSpecProperties k) (hv : VarietyProperties k) (hi : IdealSheafProperties k) {W : BirationalSpace k K} {J : IdealSheaf k K} {R S : Subalgebra k K}
+    (hW : IsNormalSeparatedVariety W) (hJ : IsCoherentIdeal W J) (hR : R ∈ W) (hS : IsLocalSubalgebra S) (hnS : IsNormal S) (hd : Dominates S R)
+    (hp : ∃ g, spanIn S (J R) = spanIn S {g}) : ∃ R' ∈ normalizedBlowup W J, Dominates S R' := by
+  obtain ⟨g, hg⟩ := hp
+  obtain ⟨-, -, T, -, ⟨f, hfT, hf0⟩, hT⟩ := hi.at_pt (isOpenIn_self hv hW) hJ hR
+  rw [hT, spanIn_spanIn hd.1] at hg
+  have hg0 : g ≠ 0 := by
+    rintro rfl
+    have : f ∈ spanIn S {(0 : K)} := by rw [← hg]; exact subset_spanIn S T hfT
+    obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 this
+    exact hf0 (by rw [← ha, smul_zero])
+  obtain ⟨t, ht, ht0, htS⟩ := hb.gen_of_princ hS hg0 hg
+  have hle : normalizedBlowupChart R T t ≤ S := normalizedBlowupChart_le hb hd.1 hnS fun x hx => div_mem_of_spanIn_eq_singleton ht0 htS hx
+  obtain ⟨R', ⟨h1, h2⟩, -⟩ := hb.centre hS hle
+  exact ⟨R', ((mem_normalizedBlowup_and_le_iff_of_eq_spanIn hb hv hi hW hJ hR hT).2 ⟨t, ht, ht0, h1⟩).1, h2⟩
+
+theorem normalizedBlowup_of_isOpenIn (hb : SubalgebraSpecProperties k) (hv : VarietyProperties k) (hnf : NormalizationFinite k) (hni : NormalizationInvariant k) (hg : GradedSubalgebraProperties k)
+    {W V : BirationalSpace k K} {J : IdealSheaf k K} (hW : IsNormalSeparatedVariety W) (hJ : IsCoherentIdeal W J) (hV : IsOpenIn V W) :
+    normalizedBlowup V J = {R' ∈ normalizedBlowup W J | ∃ R ∈ V, Dominates R' R} ∧ IsOpenIn (normalizedBlowup V J) (normalizedBlowup W J) := by
+  have e : normalizedBlowup V J = {R' ∈ normalizedBlowup W J | ∃ R ∈ V, Dominates R' R} := by
+    ext R'
+    constructor
+    · rintro ⟨R, hRV, j, hj, hj0, N, hN, h1, h2⟩
+      exact ⟨⟨R, hV.1 hRV, j, hj, hj0, N, hN, h1, h2⟩, R, hRV, h2⟩
+    · rintro ⟨⟨R₀, hR₀, j, hj, hj0, N, hN, h1, h2⟩, R, hRV, hd⟩
+      have e : R = R₀ := hv.dom_eq hW (hV.1 hRV) hR₀ (hb.spec_iff.1 h1).1 hd h2
+      subst e
+      exact ⟨R, hRV, j, hj, hj0, N, hN, h1, h2⟩
+  refine ⟨e, ?_, ?_⟩
+  · intro R' h
+    rw [e] at h
+    exact h.1
+  · intro R' h
+    have h0 := h
+    rw [e] at h0
+    obtain ⟨hW', R, hRV, hd⟩ := h0
+    obtain ⟨A, hA, hRA, hAV⟩ := hV.2 R hRV
+    obtain ⟨S, hSf, -, -, hS⟩ := hJ A hA (hAV.trans hV.1)
+    obtain ⟨s, hs, hs0, h1⟩ := exists_mem_spec_normalizedBlowupChart_of_mem_normalizedBlowup hb hv hW (hAV.trans hV.1) hS hW' ((le_of_mem_spec hRA).trans hd.1)
+    exact ⟨normalizedBlowupChart A S s, (isAffineChart_normalizedBlowupChart hnf hni hg hA hSf).1, h1, fun R'' h'' => (mem_normalizedBlowup_of_mem_spec_normalizedBlowupChart hb hAV hS hs hs0 h'').1⟩
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.NormalizedBlowupProperties
+
+end NormalizedBlowupMembership
+
+section NormalizedBlowupSeparated
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.NormalizedBlowupProperties
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
 universe u
@@ -104,3 +328,5 @@ theorem isNormalSeparatedVariety_normalizedBlowup (hb : SubalgebraSpecProperties
       fun R'' h'' => (mem_normalizedBlowup_of_mem_spec_normalizedBlowupChart hb hsub hgen.2 ht ht0 h'').1⟩
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.NormalizedBlowupProperties
+
+end NormalizedBlowupSeparated

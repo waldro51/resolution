@@ -1,4 +1,118 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.SumFinsuppEquivMonomials
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ExtOfPthPowerGenerators
+
+section SubstitutionComposition
+
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesHomExtension
+universe u
+variable {k : Type u} [Field k]
+
+theorem constantCoeff_subst_of_constantCoeff_eq_zero {K : Type u} [Field K] {σ σ' : Type} [Finite σ] (g : σ → MvPowerSeries σ' K)
+    (hg : ∀ i, constantCoeff (g i) = 0) (F : MvPowerSeries σ K) :
+    constantCoeff (subst g F) = constantCoeff F := by
+  have ha := hasSubst_of_constantCoeff_zero hg
+  have h := constantCoeff_subst_eq_zero ha hg (f := F - C (constantCoeff F)) (by simp)
+  rw [subst_sub ha, subst_C, map_sub, constantCoeff_C] at h
+  exact sub_eq_zero.1 h
+
+noncomputable def substAlgHomComp {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} [Finite σ]
+    (g : σ → MvPowerSeries σ' K) (hg : ∀ i, constantCoeff (g i) = 0) (q : PowerSeriesHom k K σ) : PowerSeriesHom k K σ' :=
+  ((substAlgHom (R := K) (hasSubst_of_constantCoeff_zero hg)).restrictScalars (⊥ : Subfield k)).comp q
+
+theorem substAlgHomComp_apply {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} [Finite σ]
+    (g : σ → MvPowerSeries σ' K) (hg : ∀ i, constantCoeff (g i) = 0) (q : PowerSeriesHom k K σ) (f : K) :
+    substAlgHomComp g hg q f = subst g (q f) := by
+  simp [substAlgHomComp]
+
+theorem subst_ite_const_add_mul_X {K : Type u} [Field K] {σ σ' : Type} [Finite σ]
+    (g : σ → MvPowerSeries σ' K) (hg : ∀ i, constantCoeff (g i) = 0) (i : σ) (a T : K) (e : Bool) :
+    subst g (if e then C a * (1 + C T * X i) else C a + C T * X i : MvPowerSeries σ K) =
+      if e then C a * (1 + C T * g i) else C a + C T * g i := by
+  have ha := hasSubst_of_constantCoeff_zero hg
+  have h1 : subst g (1 : MvPowerSeries σ K) = 1 := by
+    rw [← substAlgHom_apply ha, map_one]
+  cases e <;> simp [subst_mul ha, subst_add ha, subst_X ha, subst_C, h1]
+
+theorem apply_eq_subst_apply_of_translates {K : Type u} [Field K] [Algebra k K] {σ σ' ι : Type} [Finite σ] (q : PowerSeriesHom k K σ) (τ : PowerSeriesHom k K σ')
+    (x : σ → K) (ε : σ → Bool) (v : ι → K) (T : K) (g : σ → MvPowerSeries σ' K) : IsConstantCoeffSection q → IsConstantCoeffSection τ →
+    GeneratesOverPthPowers k (Sum.elim x v) → Translates q x ε X T → (∀ b, q (v b) = C (v b) ∧ τ (v b) = C (v b)) →
+    (∀ i, constantCoeff (g i) = 0) →
+    (∀ i, τ (x i) = if ε i then C (x i) * (1 + C T * g i) else C (x i) + C T * g i) → ∀ f, τ f = subst g (q f) := by
+  intro hq hτ hsep htr hv hg hτx f
+  have key : τ = substAlgHomComp g hg q := by
+    refine ext_of_generatesOverPthPowers (Sum.elim x v) _ _ hsep (fun f => ?_) (fun j => ?_)
+    · rw [substAlgHomComp_apply, constantCoeff_subst_of_constantCoeff_eq_zero g hg, hq f, hτ f]
+    · rcases j with i | b
+      · simp only [Sum.elim_inl, substAlgHomComp_apply, htr i, subst_ite_const_add_mul_X g hg, hτx i]
+      · simp only [Sum.elim_inr, substAlgHomComp_apply, (hv b).1, (hv b).2, subst_C]
+  rw [key, substAlgHomComp_apply]
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesHomExtension
+
+end SubstitutionComposition
+
+section SumFinsuppEquivMonomials
+
+open MvPowerSeries Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesHomExtension
+universe u
+
+section
+variable {σ : Type} [DecidableEq σ]
+
+noncomputable abbrev sumFinsuppEquiv (σ : Type) : (σ ⊕ σ →₀ ℕ) ≃ (σ →₀ ℕ) × (σ →₀ ℕ) := Finsupp.sumFinsuppEquivProdFinsupp
+
+theorem sumFinsuppEquiv_symm_zero_zero : (sumFinsuppEquiv σ).symm (0, 0) = 0 := by
+  ext j; rcases j with j | j <;> simp
+
+theorem sumFinsuppEquiv_symm_single_zero (i : σ) : (sumFinsuppEquiv σ).symm (Finsupp.single i 1, 0) = Finsupp.single (Sum.inl i) 1 := by
+  ext j; rcases j with j | j <;> simp [Finsupp.single_apply]
+
+theorem sumFinsuppEquiv_symm_zero_single (i : σ) : (sumFinsuppEquiv σ).symm (0, Finsupp.single i 1) = Finsupp.single (Sum.inr i) 1 := by
+  ext j; rcases j with j | j <;> simp [Finsupp.single_apply]
+
+theorem sumFinsuppEquiv_symm_single_single (i : σ) : (sumFinsuppEquiv σ).symm (Finsupp.single i 1, Finsupp.single i 1) =
+    Finsupp.single (Sum.inl i) 1 + Finsupp.single (Sum.inr i) 1 := by
+  ext j; rcases j with j | j <;> simp [Finsupp.single_apply]
+
+variable {K : Type u} [Field K]
+
+theorem coeff_sumFinsuppEquiv_symm_monomial (a b a' b' : σ →₀ ℕ) (c : K) :
+    coeff ((sumFinsuppEquiv σ).symm (a, b)) (monomial ((sumFinsuppEquiv σ).symm (a', b')) c) = if a = a' ∧ b = b' then c else 0 := by
+  rw [coeff_monomial]
+  exact if_congr ((sumFinsuppEquiv σ).symm.injective.eq_iff.trans Prod.ext_iff) rfl rfl
+
+theorem C_mul_X_eq_monomial {τ : Type} (c : K) (i : τ) : (C c * X i : MvPowerSeries τ K) = monomial (Finsupp.single i 1) c := by
+  rw [X_def, ← monomial_zero_eq_C_apply, monomial_mul_monomial, zero_add, mul_one]
+
+theorem monomial_sumFinsuppEquiv_symm_zero_zero (c : K) : (monomial ((sumFinsuppEquiv σ).symm (0, 0)) c : MvPowerSeries (σ ⊕ σ) K) = C c := by
+  rw [sumFinsuppEquiv_symm_zero_zero, monomial_zero_eq_C_apply]
+
+theorem monomial_sumFinsuppEquiv_symm_single_zero (i : σ) (c : K) : (monomial ((sumFinsuppEquiv σ).symm (Finsupp.single i 1, 0)) c : MvPowerSeries (σ ⊕ σ) K) =
+    C c * X (Sum.inl i) := by rw [sumFinsuppEquiv_symm_single_zero, C_mul_X_eq_monomial]
+
+theorem monomial_sumFinsuppEquiv_symm_zero_single (i : σ) (c : K) : (monomial ((sumFinsuppEquiv σ).symm (0, Finsupp.single i 1)) c : MvPowerSeries (σ ⊕ σ) K) =
+    C c * X (Sum.inr i) := by rw [sumFinsuppEquiv_symm_zero_single, C_mul_X_eq_monomial]
+
+theorem monomial_sumFinsuppEquiv_symm_single_single (i : σ) (c : K) : (monomial ((sumFinsuppEquiv σ).symm (Finsupp.single i 1, Finsupp.single i 1)) c :
+    MvPowerSeries (σ ⊕ σ) K) = C c * X (Sum.inl i) * X (Sum.inr i) := by
+  rw [sumFinsuppEquiv_symm_single_single, X_def, X_def, ← monomial_zero_eq_C_apply, monomial_mul_monomial, monomial_mul_monomial]
+  simp
+
+theorem coeff_sumFinsuppEquiv_symm_compExpansion {σ₁ σ₂ : Type} (τ₁ : K → MvPowerSeries σ₁ K) (τ₂ : K → MvPowerSeries σ₂ K) (f : K)
+    (a : σ₁ →₀ ℕ) (b : σ₂ →₀ ℕ) :
+    coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (a, b)) (compExpansion τ₁ τ₂ f) = coeff a (τ₁ (coeff b (τ₂ f))) := by
+  change compExpansion τ₁ τ₂ f _ = _
+  simp [compExpansion]
+
+end
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesHomExtension
+
+end SumFinsuppEquivMonomials
+
+section GroupLawOfTranslates
+
 open MvPowerSeries Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesHomExtension
 universe u
@@ -88,3 +202,5 @@ theorem isGroupLaw_of_generatesOverPthPowers_of_translates (hA : PowerSeriesMapP
   rw [← hτd, key, substAlgHomComp_apply]
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesHomExtension
+
+end GroupLawOfTranslates

@@ -1,4 +1,254 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ExtensionAlgHom
+import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.RadiusHypotheses
+
+section FlowSubalgebra
+
+open IntermediateField Filter Topology
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
+open Desingularization.LogResolution.LocalMonomialization
+namespace SpecializationExtension
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {L : IntermediateField k Ω}
+
+theorem norm_sub_le_max (x y : Ω) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
+  have := IsUltrametricDist.norm_add_le_max x (-y)
+  rwa [norm_neg, ← sub_eq_add_neg] at this
+
+theorem norm_eq_of_norm_sub_lt {b b' : Ω} (h : ‖b' - b‖ < ‖b‖) : ‖b'‖ = ‖b‖ := by
+  have h1 : ‖b'‖ ≤ max ‖b' - b‖ ‖b‖ := by
+    have := IsUltrametricDist.norm_add_le_max (b' - b) b
+    rwa [sub_add_cancel] at this
+  have h2 : ‖b‖ ≤ max ‖b' - b‖ ‖b'‖ := by
+    have := IsUltrametricDist.norm_add_le_max (-(b' - b)) b'
+    rwa [norm_neg, neg_sub, sub_add_cancel] at this
+  rcases le_total ‖b' - b‖ ‖b‖ with hle | hle
+  · rw [max_eq_right hle] at h1
+    rcases le_total ‖b' - b‖ ‖b'‖ with hle' | hle'
+    · rw [max_eq_right hle'] at h2
+      exact le_antisymm h1 h2
+    · rw [max_eq_left hle'] at h2
+      linarith
+  · linarith
+
+theorem norm_div_sub_div_lt {a a' b b' : Ω} (ha : a ≠ 0) (hb : b ≠ 0) (ha' : ‖a' - a‖ < ‖a‖) (hb' : ‖b' - b‖ < ‖b‖) :
+    ‖a' / b' - a / b‖ < ‖a / b‖ := by
+  have nb := norm_eq_of_norm_sub_lt hb'
+  have hb'0 : b' ≠ 0 := by
+    intro h
+    rw [h, norm_zero] at nb
+    exact hb (norm_eq_zero.1 nb.symm)
+  have e : a' / b' - a / b = ((a' - a) * b - a * (b' - b)) / (b * b') := by
+    field_simp
+    ring
+  rw [e, norm_div, norm_mul, nb, norm_div]
+  have hbpos : 0 < ‖b‖ := norm_pos_iff.2 hb
+  have hapos : 0 < ‖a‖ := norm_pos_iff.2 ha
+  have hnum : ‖(a' - a) * b - a * (b' - b)‖ < ‖a‖ * ‖b‖ := by
+    refine lt_of_le_of_lt (norm_sub_le_max _ _) (max_lt ?_ ?_)
+    · rw [norm_mul]
+      exact mul_lt_mul_of_pos_right ha' hbpos
+    · rw [norm_mul]
+      exact mul_lt_mul_of_pos_left hb' hapos
+  rw [div_lt_div_iff₀ (mul_pos hbpos hbpos) hbpos]
+  calc ‖(a' - a) * b - a * (b' - b)‖ * ‖b‖ < ‖a‖ * ‖b‖ * ‖b‖ :=
+        mul_lt_mul_of_pos_right hnum hbpos
+    _ = ‖a‖ * (‖b‖ * ‖b‖) := by ring
+
+def MemFlowSubalgebra (A : PowerSeriesFlow L) (f : L) : Prop := (f : Ω) ∈ A.Sg
+
+theorem exists_memCenter_eq_div (A : PowerSeriesFlow L) (f : L) : ∃ p q : L, MemFlowSubalgebra A p ∧ MemFlowSubalgebra A q ∧ q ≠ 0 ∧ f = p / q := by
+  obtain ⟨κg, B, hB, hS⟩ := A.Sg_aff
+  obtain ⟨g, hg, h, hh, hf⟩ := (hB.2.2 (f : Ω)).1 f.2
+  have hBL : ∀ y ∈ B, y ∈ L := fun y hy =>
+    (hB.2.2 y).2 ⟨y, hy, 1, one_mem _, (div_one y).symm⟩
+  have hBS : ∀ y ∈ B, y ∈ A.Sg := fun y hy => by
+    have : y ∈ (A.Sg : Set Ω) := by
+      rw [hS]
+      exact ⟨y, hy, 1, one_mem _, map_one _, (div_one y).symm⟩
+    exact this
+  by_cases h0 : h = 0
+  · refine ⟨0, 1, ?_, ?_, one_ne_zero, ?_⟩
+    · show ((0 : L) : Ω) ∈ A.Sg
+      rw [ZeroMemClass.coe_zero]
+      exact zero_mem _
+    · show ((1 : L) : Ω) ∈ A.Sg
+      rw [OneMemClass.coe_one]
+      exact one_mem _
+    · apply Subtype.ext
+      rw [hf, h0, div_zero]
+      simp
+  · refine ⟨⟨g, hBL g hg⟩, ⟨h, hBL h hh⟩, hBS g hg, hBS h hh,
+      fun e => h0 (congrArg Subtype.val e), ?_⟩
+    apply Subtype.ext
+    rw [hf]
+    simp
+
+theorem memCenter_mul {A : PowerSeriesFlow L} {p q : L} (hp : MemFlowSubalgebra A p) (hq : MemFlowSubalgebra A q) : MemFlowSubalgebra A (p * q) := by
+  unfold MemFlowSubalgebra at *
+  rw [MulMemClass.coe_mul]
+  exact mul_mem hp hq
+
+theorem memCenter_add {A : PowerSeriesFlow L} {p q : L} (hp : MemFlowSubalgebra A p) (hq : MemFlowSubalgebra A q) : MemFlowSubalgebra A (p + q) := by
+  unfold MemFlowSubalgebra at *
+  rw [AddMemClass.coe_add]
+  exact add_mem hp hq
+
+theorem memCenter_algebraMap (A : PowerSeriesFlow L) (c : k) : MemFlowSubalgebra A (algebraMap k L c) := by
+  unfold MemFlowSubalgebra
+  rw [IntermediateField.coe_algebraMap_apply]
+  exact Subalgebra.algebraMap_mem _ c
+
+noncomputable def reprNum (A : PowerSeriesFlow L) (f : L) : L := (exists_memCenter_eq_div A f).choose
+noncomputable def reprDen (A : PowerSeriesFlow L) (f : L) : L := (exists_memCenter_eq_div A f).choose_spec.choose
+theorem memCenter_reprNum_and_reprDen (A : PowerSeriesFlow L) (f : L) :
+    MemFlowSubalgebra A (reprNum A f) ∧ MemFlowSubalgebra A (reprDen A f) ∧ reprDen A f ≠ 0 ∧ f = reprNum A f / reprDen A f :=
+  (exists_memCenter_eq_div A f).choose_spec.choose_spec
+
+noncomputable def extensionFun (A : PowerSeriesFlow L) (P : L →ₐ[k] Ω) (x : Ω) (f : L) : Ω :=
+  series A P x (reprNum A f) / series A P x (reprDen A f)
+
+variable {A : PowerSeriesFlow L} {z' : L} [CompleteSpace Ω]
+
+theorem coe_ne_zero {f : L} (h : f ≠ 0) : (f : Ω) ≠ 0 := fun h0 => h (Subtype.ext h0)
+
+theorem extensionFun_eq_series_div (H : RadiusHypotheses A z') {P : L →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) {x : Ω} (hx : ‖x‖ ≤ ‖(z' : Ω)‖)
+    {f p q : L} (hp : MemFlowSubalgebra A p) (hq : MemFlowSubalgebra A q) (hq0 : q ≠ 0) (hf : f = p / q) :
+    extensionFun A P x f = series A P x p / series A P x q := by
+  obtain ⟨hp', hq', hq0', hf'⟩ := memCenter_reprNum_and_reprDen A f
+  set p' := reprNum A f
+  set q' := reprDen A f
+  have e1 : p * q' = p' * q := by
+    rw [hf] at hf'
+    field_simp at hf'
+    linear_combination hf'
+  have m1 := (termsTendstoZero_mul A P x (termsTendstoZero_of_mem_axisRing H hP hx hp) (termsTendstoZero_of_mem_axisRing H hP hx hq')).2
+  have m2 := (termsTendstoZero_mul A P x (termsTendstoZero_of_mem_axisRing H hP hx hp') (termsTendstoZero_of_mem_axisRing H hP hx hq)).2
+  have n1 := series_ne_zero H hP hx (termsTendstoZero_of_mem_axisRing H hP hx hq) (coe_ne_zero hq0)
+  have n2 := series_ne_zero H hP hx (termsTendstoZero_of_mem_axisRing H hP hx hq') (coe_ne_zero hq0')
+  unfold extensionFun
+  rw [div_eq_div_iff n2 n1, ← m2, ← m1, e1]
+
+end SpecializationExtension
+end Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
+
+end FlowSubalgebra
+
+section ExtensionAlgHom
+
+open IntermediateField Filter Topology
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
+open Desingularization.LogResolution.LocalMonomialization
+namespace SpecializationExtension
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {L : IntermediateField k Ω} {A : PowerSeriesFlow L} {z' : L} [CompleteSpace Ω]
+
+theorem series_one (P : L →ₐ[k] Ω) (x : Ω) : series A P x 1 = 1 := by
+  have h := (termsTendstoZero_algebraMap A P x 1).2
+  rwa [map_one, map_one] at h
+
+theorem series_zero (P : L →ₐ[k] Ω) (x : Ω) : series A P x 0 = 0 := by
+  have h := (termsTendstoZero_algebraMap A P x 0).2
+  rwa [map_zero, map_zero] at h
+
+theorem memCenter_one (A : PowerSeriesFlow L) : MemFlowSubalgebra A 1 := by
+  have h := memCenter_algebraMap A 1
+  rwa [map_one] at h
+
+theorem memCenter_zero (A : PowerSeriesFlow L) : MemFlowSubalgebra A 0 := by
+  have h := memCenter_algebraMap A 0
+  rwa [map_zero] at h
+
+noncomputable def extensionAlgHom (H : RadiusHypotheses A z') (P : L →ₐ[k] Ω) (hP : PreservesValuation (normValuation Ω) P) (x : Ω)
+    (hx : ‖x‖ ≤ ‖(z' : Ω)‖) : L →ₐ[k] Ω where
+  toFun := extensionFun A P x
+  map_one' := by
+    rw [extensionFun_eq_series_div H hP hx (memCenter_one A) (memCenter_one A) one_ne_zero (div_one 1).symm, series_one, div_one]
+  map_mul' f g := by
+    obtain ⟨hp, hq, hq0, hf⟩ := memCenter_reprNum_and_reprDen A f
+    obtain ⟨hp', hq', hq0', hg⟩ := memCenter_reprNum_and_reprDen A g
+    have e : f * g = (reprNum A f * reprNum A g) / (reprDen A f * reprDen A g) := by
+      conv_lhs => rw [hf, hg]
+      field_simp
+    rw [extensionFun_eq_series_div H hP hx (memCenter_mul hp hp') (memCenter_mul hq hq') (mul_ne_zero hq0 hq0') e,
+      (termsTendstoZero_mul A P x (termsTendstoZero_of_mem_axisRing H hP hx hp) (termsTendstoZero_of_mem_axisRing H hP hx hp')).2,
+      (termsTendstoZero_mul A P x (termsTendstoZero_of_mem_axisRing H hP hx hq) (termsTendstoZero_of_mem_axisRing H hP hx hq')).2]
+    unfold extensionFun; rw [mul_div_mul_comm]
+  map_zero' := by
+    rw [extensionFun_eq_series_div H hP hx (memCenter_zero A) (memCenter_one A) one_ne_zero (zero_div 1).symm, series_zero, zero_div]
+  map_add' f g := by
+    obtain ⟨hp, hq, hq0, hf⟩ := memCenter_reprNum_and_reprDen A f
+    obtain ⟨hp', hq', hq0', hg⟩ := memCenter_reprNum_and_reprDen A g
+    have e : f + g = (reprNum A f * reprDen A g + reprNum A g * reprDen A f) / (reprDen A f * reprDen A g) := by
+      conv_lhs => rw [hf, hg]
+      field_simp
+    have n1 := termsTendstoZero_of_mem_axisRing H hP hx (memCenter_mul hp hq')
+    have n2 := termsTendstoZero_of_mem_axisRing H hP hx (memCenter_mul hp' hq)
+    rw [extensionFun_eq_series_div H hP hx (memCenter_add (memCenter_mul hp hq') (memCenter_mul hp' hq)) (memCenter_mul hq hq') (mul_ne_zero hq0 hq0') e,
+      series_add A P x n1 n2,
+      (termsTendstoZero_mul A P x (termsTendstoZero_of_mem_axisRing H hP hx hp) (termsTendstoZero_of_mem_axisRing H hP hx hq')).2,
+      (termsTendstoZero_mul A P x (termsTendstoZero_of_mem_axisRing H hP hx hp') (termsTendstoZero_of_mem_axisRing H hP hx hq)).2,
+      (termsTendstoZero_mul A P x (termsTendstoZero_of_mem_axisRing H hP hx hq) (termsTendstoZero_of_mem_axisRing H hP hx hq')).2]
+    have s1 := series_ne_zero H hP hx (termsTendstoZero_of_mem_axisRing H hP hx hq) (coe_ne_zero hq0)
+    have s2 := series_ne_zero H hP hx (termsTendstoZero_of_mem_axisRing H hP hx hq') (coe_ne_zero hq0')
+    unfold extensionFun; field_simp
+  commutes' c := by
+    rw [extensionFun_eq_series_div H hP hx (memCenter_algebraMap A c) (memCenter_one A) one_ne_zero (div_one _).symm, series_one, div_one,
+      (termsTendstoZero_algebraMap A P x c).2]
+
+theorem extensionAlgHom_apply (H : RadiusHypotheses A z') (P : L →ₐ[k] Ω) (hP : PreservesValuation (normValuation Ω) P) (x : Ω) (hx : ‖x‖ ≤ ‖(z' : Ω)‖)
+    (f : L) : extensionAlgHom H P hP x hx f = extensionFun A P x f := rfl
+
+theorem extensionAlgHom_eq_series_of_memCenter (H : RadiusHypotheses A z') (P : L →ₐ[k] Ω) (hP : PreservesValuation (normValuation Ω) P) (x : Ω) (hx : ‖x‖ ≤ ‖(z' : Ω)‖)
+    {f : L} (hf : MemFlowSubalgebra A f) : extensionAlgHom H P hP x hx f = series A P x f := by
+  rw [extensionAlgHom_apply, extensionFun_eq_series_div H hP hx hf (memCenter_one A) one_ne_zero (div_one f).symm, series_one, div_one]
+
+theorem norm_extensionAlgHom_sub_lt (H : RadiusHypotheses A z') (P : L →ₐ[k] Ω) (hP : PreservesValuation (normValuation Ω) P) (x : Ω) (hx : ‖x‖ ≤ ‖(z' : Ω)‖)
+    {f : L} (hf0 : f ≠ 0) : ‖extensionAlgHom H P hP x hx f - P f‖ < ‖P f‖ := by
+  obtain ⟨hp, hq, hq0, hf⟩ := memCenter_reprNum_and_reprDen A f
+  have hp0 : reprNum A f ≠ 0 := by
+    intro h
+    rw [h, zero_div] at hf
+    exact hf0 hf
+  have ePf : P f = P (reprNum A f) / P (reprDen A f) := by rw [← map_div₀, ← hf]
+  rw [extensionAlgHom_apply, ePf]
+  unfold extensionFun
+  have hPp : P (reprNum A f) ≠ 0 := by
+    intro h
+    have h2 := norm_apply_eq_of_preservesValuation hP (reprNum A f)
+    rw [h, norm_zero] at h2
+    exact coe_ne_zero hp0 (norm_eq_zero.1 h2.symm)
+  have hPq : P (reprDen A f) ≠ 0 := by
+    intro h
+    have h2 := norm_apply_eq_of_preservesValuation hP (reprDen A f)
+    rw [h, norm_zero] at h2
+    exact coe_ne_zero hq0 (norm_eq_zero.1 h2.symm)
+  refine norm_div_sub_div_lt hPp hPq ?_ ?_
+  · rw [norm_apply_eq_of_preservesValuation hP]; exact norm_series_sub_lt_norm H hP hx (termsTendstoZero_of_mem_axisRing H hP hx hp) (coe_ne_zero hp0)
+  · rw [norm_apply_eq_of_preservesValuation hP]; exact norm_series_sub_lt_norm H hP hx (termsTendstoZero_of_mem_axisRing H hP hx hq) (coe_ne_zero hq0)
+
+theorem norm_apply_mul_le_norm {P : L →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) {s : Fin 1 → Ω} (hs : ‖s 0‖ ≤ 1) :
+    ‖P z' * s 0‖ ≤ ‖(z' : Ω)‖ := by
+  rw [norm_mul, norm_apply_eq_of_preservesValuation hP]
+  exact mul_le_of_le_one_right (norm_nonneg _) hs
+
+open Classical in
+noncomputable def specializeAt (H : RadiusHypotheses A z') (P : L →ₐ[k] Ω) (s : Fin 1 → Ω) : L →ₐ[k] Ω :=
+  if h : PreservesValuation (normValuation Ω) P ∧ ‖s 0‖ ≤ 1 then extensionAlgHom H P h.1 (P z' * s 0) (norm_apply_mul_le_norm h.1 h.2) else P
+
+theorem specializeAt_eq_extensionAlgHom (H : RadiusHypotheses A z') {P : L →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) {s : Fin 1 → Ω} (hs : ‖s 0‖ ≤ 1) :
+    specializeAt H P s = extensionAlgHom H P hP (P z' * s 0) (norm_apply_mul_le_norm hP hs) := by
+  rw [specializeAt, dif_pos ⟨hP, hs⟩]
+
+end SpecializationExtension
+end Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
+
+end ExtensionAlgHom
+
+section ConjugateAction
+
 open IntermediateField Filter Topology
 open scoped NNReal
 universe u
@@ -73,3 +323,5 @@ theorem norm_specializeAt_sub_lt (H : RadiusHypotheses A z') {P : L →ₐ[k] Ω
 
 end SpecializationExtension
 end Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
+
+end ConjugateAction

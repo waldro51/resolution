@@ -1,4 +1,125 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartRingValuationNorm
+import Desingularization.LogResolution.StableChartRefinement.TestPoints
+import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionOverconvergence
+
+section UnitDescent
+
+open MvPolynomial
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower
+open Desingularization.LogResolution.PushedBall.IsPresentedFunction
+
+section
+variable {k K : Type u} [Field k] [Field K] {γg : Subfield K} [Algebra k K] {v : Valuation K ℝ≥0}
+variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] [Algebra k F]
+
+omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
+theorem restrictPoint_comp_inclusion (P : K →ₐ[k] F) {R R' : Subring K} (h : R' ≤ R) :
+    (restrictPoint P R).comp (Subring.inclusion h) = restrictPoint P R' := RingHom.ext fun _ => rfl
+
+theorem exists_presentedFunction_descent (hγ : ∀ c ∈ γg, c ≠ 0 → v c = 1) {e : ℕ} (f : (MvPolynomial (Fin e) v.integer →+* F) → F) (hf : IsPresentedFunction (groundPolynomial γg v.integer e) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer e) f)
+    (P₀ : K →ₐ[k] F) (hP₀ : IsIsometricPoint v P₀) (s₀ : Fin e → F) (hs₀ : Desingularization.HenselianFunctions.IsGaussPoint (restrictPoint P₀ v.integer) s₀)
+    (θ : ℝ≥0) (ϖ : K) (hϖ1 : v ϖ ≤ 1) (hθ : ‖f (Desingularization.HenselianFunctions.evalPoint (restrictPoint P₀ v.integer) s₀)‖₊ ≤ θ) (hθϖ : θ < v ϖ)
+    (hr : ∃ r : K, r ≠ 0 ∧ v r < 1) :
+    ∃ ρ : ℝ≥0, ρ < 1 ∧ ∀ ν : K, ρ < v ν → v ν ≤ 1 → ∃ S : Finset K, (∀ r ∈ S, v r ≤ 1) ∧
+      ∀ (R : Subring K), R ≤ v.integer → γg.toSubring ≤ R → (↑S : Set K) ⊆ R →
+        ∃ f' : (MvPolynomial (Fin e) R →+* F) → F, IsPresentedFunctionWithResidue (groundPolynomial γg R e) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R e) f' 0 ∧
+          ∀ (P : K →ₐ[k] F) (s : Fin e → F), IsIsometricPoint v P → (∀ i, ‖s i‖ ≤ 1) →
+            f (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) = P ϖ * f' (Desingularization.HenselianFunctions.evalPoint (restrictPoint P R) fun i => P ν * s i) := by
+  obtain ⟨ρ, hρ, h⟩ := presentedFunctionOverconvergence K v γg hγ F e f hf (restrictPoint P₀ v.integer) s₀ θ ⟨ϖ, hϖ1⟩
+    (fun r => hP₀ r) hs₀ hθ hθϖ hr
+  refine ⟨ρ, hρ, fun ν hν hν1 => ?_⟩
+  obtain ⟨S, hS, hS'⟩ := h ⟨ν, hν1⟩ hν
+  refine ⟨S, hS, fun R hR hγR hSR => ?_⟩
+  obtain ⟨f', hf', hf'e⟩ := hS' R hR hγR hSR
+  exact ⟨f', hf', fun P s hP hs => by
+    rw [hf'e (restrictPoint P v.integer) s (fun r => hP r) hs, restrictPoint_comp_inclusion]; rfl⟩
+
+def UnitDescendsToChart (γ : Subfield K) {e : ℕ} (ℓ : ParametrizedPointMap k v F e) (R : Subring K) (x ν : K) : Prop :=
+  ∃ c ∈ R, ∃ f' : (MvPolynomial (Fin e) R →+* F) → F, IsPresentedFunctionWithResidue (groundPolynomial γ R e) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R e) f' 0 ∧
+    ∀ (P : K →ₐ[k] F) (s : Fin e → F), IsIsometricPoint v P → (∀ l, ‖s l‖ ≤ 1) →
+      ℓ.act P s x = P x * (P c + f' (Desingularization.HenselianFunctions.evalPoint (restrictPoint P R) fun l => P ν * s l))
+
+theorem exists_unitDescendsToChart {e : ℕ} (ℓ : ParametrizedPointMap k v F e) (x : K) (hx : x ≠ 0)
+    (P₀ : K →ₐ[k] F) (hP₀ : IsIsometricPoint v P₀) (s₀ : Fin e → F) (hs₀ : Desingularization.HenselianFunctions.IsGaussPoint (restrictPoint P₀ v.integer) s₀)
+    (hr : ∃ r : K, r ≠ 0 ∧ v r < 1) :
+    ∃ ρ : ℝ≥0, ρ < 1 ∧ ∀ ν : K, ρ < v ν → v ν ≤ 1 → ∃ S : Finset K, (∀ r ∈ S, v r ≤ 1) ∧
+      ∀ (R : Subring K), R ≤ v.integer → ℓ.gr.toSubring ≤ R → (↑S : Set K) ⊆ R → UnitDescendsToChart ℓ.gr ℓ R x ν := by
+  classical
+  obtain ⟨c, hc1, g, hg, hge⟩ := ℓ.hf x hx
+  have hf : IsPresentedFunctionWithResidue (groundPolynomial ℓ.gr v.integer e) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer e) (fun π => g π - π (C c)) 0 :=
+    of_sub_mem (Desingularization.LogResolution.PushedBall.IsPresentedFunction.congr (add hg (neg (const (C c)))) (fun _ _ => by ring)) (by simp)
+  have hadm := Desingularization.HenselianFunctions.Overconvergence.isAdmissible_evalPoint (F := F) v v.integer le_rfl (restrictPoint P₀ v.integer) (fun r => hP₀ r) s₀ hs₀.1
+  have hb := (norm_sub_lt_one_and_norm_le_one hf _ hadm).1
+  simp only [map_zero, sub_zero] at hb
+  have hb' : ‖g (Desingularization.HenselianFunctions.evalPoint (restrictPoint P₀ v.integer) s₀) - (Desingularization.HenselianFunctions.evalPoint (restrictPoint P₀ v.integer) s₀) (C c)‖₊ < 1 := by
+    exact_mod_cast hb
+  obtain ⟨ρ, hρ, h⟩ := exists_presentedFunction_descent (valuation_eq_one_of_forall_le_one ℓ.gr_ok.2) _ ⟨0, hf⟩ P₀ hP₀ s₀ hs₀ _ 1 (by simp)
+    le_rfl (by simpa using hb') hr
+  refine ⟨ρ, hρ, fun ν hν hν1 => ?_⟩
+  obtain ⟨S, hS, hS'⟩ := h ν hν hν1
+  refine ⟨insert (c : K) S, ?_, fun R hR hγR hSR => ?_⟩
+  · intro r hr'
+    rcases Finset.mem_insert.1 hr' with rfl | hr'
+    · exact c.2
+    · exact hS r hr'
+  obtain ⟨f', hf', hfe⟩ := hS' R hR hγR (fun r hr' => hSR (Finset.mem_insert_of_mem hr'))
+  refine ⟨c, hSR (Finset.mem_insert_self _ _), f', hf', fun P s hP hs => ?_⟩
+  rw [hge P s hP hs]
+  have := hfe P s hP hs
+  simp only [map_one, one_mul] at this
+  rw [← this]
+  simp [Desingularization.HenselianFunctions.evalPoint, restrictPoint]
+
+end
+end Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower
+
+end UnitDescent
+
+section ChartRingValuationNorm
+
+open MvPolynomial
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower
+
+section
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ≥0}
+variable {F : Type u} [NormedField F] [Algebra k F] (𝒜 : ChartAtlas k K v)
+
+theorem exists_le_chartRing_nnnorm_eq_valuation (i : 𝒜.ι) (Ψ : Finset K) (hΨ : ∀ ψ ∈ Ψ, v ψ ≤ 1) :
+    ∃ j, 𝒜.le i j ∧ ∀ ψ ∈ Ψ, ∃ h : ψ ∈ 𝒜.R j, ∀ π ∈ 𝒜.centredPoints F j, ‖π ⟨ψ, h⟩‖₊ = v ψ := by
+  classical
+  obtain ⟨j, hij, hj⟩ := 𝒜.elu i (Ψ.erase 0) (Finset.notMem_erase 0 Ψ)
+  refine ⟨j, hij, fun ψ hψ => ?_⟩
+  by_cases h0 : ψ = 0
+  · subst h0
+    refine ⟨(𝒜.R j).zero_mem, fun π _ => ?_⟩
+    have hz : (⟨0, (𝒜.R j).zero_mem⟩ : 𝒜.R j) = 0 := rfl
+    rw [hz, map_zero]
+    simp
+  have hm : ψ ∈ Ψ.erase 0 := Finset.mem_erase.2 ⟨h0, hψ⟩
+  obtain ⟨h1, u, hu, hv, a, ha⟩ := hj ψ hm
+  have hR := h1 (hΨ ψ hψ)
+  exact ⟨hR, fun π hπ => PointExtension.nnnorm_eq_valuation_of_eq_unit_mul_monomial 𝒜 hπ hR hu hv a ha⟩
+
+theorem isLetterExtension_comp_inclusion {e : ℕ} (ℓ : ParametrizedPointMap k v F e) {i' i j : 𝒜.ι} (h : 𝒜.le i' i) {ν : 𝒜.R j}
+    {T : (MvPolynomial (Fin e) (𝒜.R j) →+* F) → (𝒜.R i →+* F)} (hT : IsLetterExtension 𝒜 ℓ i j ν T) :
+    IsLetterExtension 𝒜 ℓ i' j ν (fun π => (T π).comp (Subring.inclusion (𝒜.le_R i' i h))) := by
+  obtain ⟨⟨τ, h1, h2, h3, h6, h7⟩, h4, h5⟩ := hT
+  refine ⟨⟨τ.comp (Subring.inclusion (𝒜.le_R i' i h)), fun b a ha => h1 _ a ha, fun b hb => h2 _ hb,
+    fun b => h3 _, fun c hc => h6 c hc, h7⟩, fun π hπ σ hσ => PointExtension.comp_inclusion_mem_centredPoints 𝒜 h (h4 π hπ σ hσ),
+    fun P s hP hs => ?_⟩
+  simp only
+  rw [h5 P s hP hs, restrictPoint_comp_inclusion]
+
+end
+end Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower
+
+end ChartRingValuationNorm
+
+section LetterExtensionDescent
+
 open MvPolynomial
 open scoped NNReal
 universe u
@@ -89,3 +210,5 @@ theorem exists_letterExtends_unitDescendsToChart (hE : LetterExtendsUpTower.{u})
 
 end
 end Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower
+
+end LetterExtensionDescent

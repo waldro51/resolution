@@ -1,4 +1,344 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ValuationChartHenselization
+import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.FiniteTypeCenterPBasis
+import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PointExtensionInCharP
+import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
+
+section PMonomialExpansion
+
+open IntermediateField
+open scoped NNReal
+universe u
+
+namespace Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
+open Desingularization.LogResolution.PushedBall (normValuation adjoinTuple IsGaussTuple)
+
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Desingularization.LogResolution.ThickLocalUniformization.MonomialDenominators
+variable {κ : Subfield Ω} {K K' : IntermediateField k Ω}
+
+def regularParamIndices (r c s : ℕ) : Finset (Fin r ⊕ Fin c ⊕ Fin s) := Finset.univ.filter fun i => ∀ l, i ≠ .inr (.inr l)
+def extendByZero {r c s p : ℕ} [NeZero p] (J : Fin s → Fin p) : Fin r ⊕ Fin c ⊕ Fin s → Fin p := Sum.elim 0 (Sum.elim 0 J)
+
+omit [IsUltrametricDist Ω] in
+theorem sum_pMonomial_filter_eq_sum_extendByZero {r c s p : ℕ} [NeZero p] (t : Fin r ⊕ Fin c ⊕ Fin s → Ω) (a : (Fin r ⊕ Fin c ⊕ Fin s → Fin p) → Ω) :
+    ∑ I ∈ Finset.univ.filter (fun I : Fin r ⊕ Fin c ⊕ Fin s → Fin p => ∀ i ∈ regularParamIndices r c s, (I i : ℕ) = 0), pMonomial p t I * a I ^ p =
+      ∑ J : Fin s → Fin p, (∏ l, t (.inr (.inr l)) ^ (J l : ℕ)) * a (extendByZero J) ^ p := by
+  symm
+  refine Finset.sum_bij' (fun J _ => extendByZero J) (fun I _ l => I (.inr (.inr l))) (fun J _ => ?_) (fun _ _ => Finset.mem_univ _)
+    (fun J _ => rfl) (fun I hI => ?_) fun J _ => ?_
+  · refine Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩
+    rintro (i | j | l) h
+    exacts [rfl, rfl, absurd rfl ((Finset.mem_filter.1 h).2 l)]
+  · have := (Finset.mem_filter.1 hI).2
+    funext i
+    rcases i with i | j | l
+    · exact Fin.ext (this _ (by simp [regularParamIndices])).symm
+    · exact Fin.ext (this _ (by simp [regularParamIndices])).symm
+    · rfl
+  · simp [pMonomial, extendByZero, Fintype.prod_sum_type]
+
+omit [IsUltrametricDist Ω] in
+theorem sum_regularParamIndices {r c s : ℕ} (f : Fin r ⊕ Fin c ⊕ Fin s → Ω) : ∑ i ∈ regularParamIndices r c s, f i = ∑ i, f (.inl i) + ∑ j, f (.inr (.inl j)) := by
+  simp [regularParamIndices, Finset.sum_filter, Fintype.sum_sum_type]
+
+variable [CompleteSpace Ω]
+
+omit [CompleteSpace Ω] in
+theorem normValuation_lt_one_of_sum_residueCoords_lt_one (C : ValuationChart (normValuation Ω) K) (hd : IsNoetherianLocalClosure (ringExpChar Ω) C) (W : Fin C.s → Ω) (hW : ∀ l, W l ∈ centerRingClosure C)
+    (hW' : ∀ l, ‖W l - C.W l‖ < 1) (g : (Fin C.s → Fin (ringExpChar Ω)) → Ω) (hg : ∀ J, g J ∈ centerRingClosure C)
+    (h : normValuation Ω (∑ J, (∏ l, W l ^ (J l : ℕ)) * g J ^ ringExpChar Ω) < 1) (J) : normValuation Ω (g J) < 1 := by
+  choose r hr using fun J => hd.res ⟨g J, hg J⟩
+  have ms := fun a : centerRingClosure C => mem_normLtOneIdeal_iff hd.loc.le a
+  have : Ideal.Quotient.mk (normLtOneIdeal (centerRingClosure C)) (∑ J, (∏ l, (⟨W l, hW l⟩ : centerRingClosure C) ^ (J l : ℕ)) * ⟨g J, hg J⟩ ^ ringExpChar Ω) =
+      Ideal.Quotient.mk _ (∑ J, (∏ l, toCenterRingClosure C ⟨C.W l, C.W_mem l⟩ ^ (J l : ℕ)) * toCenterRingClosure C (r J) ^ ringExpChar Ω) := by
+    simp only [map_sum, map_mul, map_prod, map_pow]
+    refine Finset.sum_congr rfl fun J _ => ?_
+    rw [Ideal.Quotient.eq.2 ((ms (⟨g J, hg J⟩ - toCenterRingClosure C (r J))).2 (hr J))]
+    congr 1
+    exact Finset.prod_congr rfl fun l _ => by rw [Ideal.Quotient.eq.2 ((ms (⟨W l, hW l⟩ - toCenterRingClosure C ⟨C.W l, C.W_mem l⟩)).2 (hW' l))]
+  have h2 := (ms _).1 (Ideal.Quotient.eq.1 this)
+  have e : ∀ x : C.R, ((toCenterRingClosure C x : centerRingClosure C) : Ω) = x := fun _ => rfl
+  push_cast [e] at h2
+  have h3 := C.res_pind (fun J => r J) (fun J => (r J).2) (by
+    rw [← sub_sub_cancel (∑ J, (∏ l, W l ^ (J l : ℕ)) * g J ^ ringExpChar Ω) (∑ J, _)]
+    exact lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt h (normValuation_lt_one_iff.2 h2))) J
+  rw [show g J = (g J - r J) + r J by ring]
+  exact lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt (normValuation_lt_one_iff.2 (hr J)) h3)
+
+omit [CompleteSpace Ω] in
+theorem monomialCoords_dvd_or_dvd_of_dvd_mul (p : ℕ) [Fact p.Prime] [CharP Ω p] (C : ValuationChart (normValuation Ω) K) (hd : IsNoetherianLocalClosure p C) (i : Fin C.r) :
+    ∀ a ∈ centerRingClosure C, ∀ b ∈ centerRingClosure C, (∃ y ∈ centerRingClosure C, a * b = C.x i * y) → (∃ y ∈ centerRingClosure C, a = C.x i * y) ∨ ∃ y ∈ centerRingClosure C, b = C.x i * y := by
+  classical
+  haveI := hd.noeth
+  haveI := isLocalRing_of_isValuationLocal hd.loc
+  haveI : CharP (centerRingClosure C) p := RingHom.charP (centerRingClosure C).subtype Subtype.val_injective p
+  have hte : coordInClosure C ∘ (paramToIdx C ∘ finSumFinEquiv.symm) = toCenterRingClosure C ∘ paramInRing C := funext fun j => Subtype.ext (params_eq_coords_paramToIdx C _).symm
+  have h := (Desingularization.LogResolution.ThickLocalUniformization.ChartPrimeIdeals.isPrime_span_image_and_not_mem (coordInClosure C) hd.pb (paramToIdx C ∘ finSumFinEquiv.symm) ((paramToIdx_injective C).comp finSumFinEquiv.symm.injective) (by
+    rw [hte, maximalIdeal_eq_normLtOneIdeal hd.loc]
+    refine le_antisymm (Ideal.span_le.2 ?_) fun s hs => hd.max s ((mem_normLtOneIdeal_iff hd.loc.le s).1 hs)
+    rintro _ ⟨j, rfl⟩; exact (mem_normLtOneIdeal_iff hd.loc.le _).2 (normValuation_lt_one_iff.1 (C.params_mem_and_valuation_lt_one _).2)) (fun j => j = finSumFinEquiv (.inl i))).1
+  have e : (coordInClosure C ∘ (paramToIdx C ∘ finSumFinEquiv.symm)) '' {j | j = finSumFinEquiv (.inl i)} = {coordInClosure C (.inl i)} := by
+    rw [Set.setOf_eq_eq_singleton, Set.image_singleton]; simp [paramToIdx]
+  rw [e] at h
+  rintro a ha b hb ⟨y, hy, e⟩
+  have := h.mem_or_mem (x := ⟨a, ha⟩) (y := ⟨b, hb⟩) (Ideal.mem_span_singleton'.2 ⟨⟨y, hy⟩, Subtype.ext (by
+    change y * C.x i = a * b; rw [e, mul_comm])⟩)
+  refine this.imp (fun h => ?_) fun h => ?_ <;>
+  · obtain ⟨z, hz⟩ := Ideal.mem_span_singleton'.1 h
+    exact ⟨z, z.2, by rw [mul_comm]; exact (congrArg Subtype.val hz).symm⟩
+
+omit [CompleteSpace Ω] in
+theorem eq_zero_of_sum_pMonomial_eq_zero_of_mem_closure (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
+    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) (a : (C.CoordinateIndex → Fin p) → Ω) (ha : ∀ I, a I ∈ closure (K : Set Ω))
+    (h : ∑ I, pMonomial p C.coords I * a I ^ p = 0) (I) : a I = 0 := by
+  classical
+  obtain ⟨c, hc, hb⟩ := AdmissibleGaussIdeals.exists_pos_mul_valuation_pow_le_sum_pMonomial (isThickPBasisRing_comap_chartRing p hk C hT)
+  let E := (finIdxEquiv C).arrowCongr (Equiv.refl (Fin p))
+  have hcl : IsClosed {a : (C.CoordinateIndex → Fin p) → Ω | (c : ℝ) * ‖a I‖ ^ p ≤ ‖∑ I, pMonomial p C.coords I * a I ^ p‖} :=
+    isClosed_le (by fun_prop) (by fun_prop)
+  have hsub : Set.pi Set.univ (fun _ => (K : Set Ω)) ⊆ {a : (C.CoordinateIndex → Fin p) → Ω | (c : ℝ) * ‖a I‖ ^ p ≤ ‖∑ I, pMonomial p C.coords I * a I ^ p‖} := by
+    intro b hb'
+    have := hb (fun J => ⟨b (E J), hb' _ trivial⟩) (E.symm I)
+    have e : ((∑ J, pMonomial p (coordInField C ∘ finIdxEquiv C) J * (⟨b (E J), hb' _ trivial⟩ : K) ^ p : K) : Ω) = ∑ I, pMonomial p C.coords I * b I ^ p := by
+      push_cast
+      refine Fintype.sum_equiv E _ _ fun J => ?_
+      congr 1
+      simp only [pMonomial]; push_cast
+      exact Fintype.prod_equiv (finIdxEquiv C) _ _ fun i => by simp [E, coordInField]
+    have h2 : c * normValuation Ω (b (E (E.symm I))) ^ p ≤ normValuation Ω ((_ : K) : Ω) := this
+    rw [e, Equiv.apply_symm_apply] at h2
+    exact_mod_cast h2
+  have := closure_minimal hsub hcl (by rw [closure_pi_set]; exact fun J _ => ha J)
+  rw [Set.mem_setOf_eq, h, norm_zero] at this
+  have hc' : (0 : ℝ) < c := hc
+  have : ‖a I‖ ^ p ≤ 0 := by nlinarith [pow_nonneg (norm_nonneg (a I)) p]
+  exact norm_eq_zero.1 (pow_eq_zero_iff (Fact.out : p.Prime).ne_zero |>.1 (le_antisymm this (by positivity)))
+
+omit [CompleteSpace Ω] in
+theorem centerRingClosure_le_topologicalClosure {p : ℕ} (C : ValuationChart (normValuation Ω) K) (hd : IsNoetherianLocalClosure p C) (R : Subring Ω) (hR : R ≤ centerRingClosure C)
+    (h0 : ∀ f ∈ C.R, ∃ g ∈ R, ‖f - g‖ < 1)
+    (h1 : ∀ j, ∃ g : centerRingClosure C, (g : Ω) ∈ R ∧ (toCenterRingClosure C ∘ paramInRing C) j - g ∈ Ideal.span (Set.range (toCenterRingClosure C ∘ paramInRing C)) ^ 2) :
+    centerRingClosure C ≤ R.topologicalClosure := by
+  set J := Ideal.span (Set.range (toCenterRingClosure C ∘ paramInRing C))
+  have P0 : ∀ f : centerRingClosure C, ∃ g : centerRingClosure C, (g : Ω) ∈ R ∧ f - g ∈ J := fun f => by
+    obtain ⟨r, hr⟩ := hd.res f
+    obtain ⟨g, hg, h⟩ := h0 r r.2
+    refine ⟨⟨g, hR hg⟩, hg, hd.max _ ?_⟩
+    change ‖(f : Ω) - g‖ < 1
+    rw [show (f : Ω) - g = (f - r) + (r - g) by ring]
+    exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hr h)
+  have P1 : ∀ f ∈ J, ∃ g ∈ J, (g : Ω) ∈ R ∧ f - g ∈ J ^ 2 := fun f hf => by
+    induction hf using Submodule.span_induction with
+    | mem x hx =>
+      obtain ⟨j, rfl⟩ := hx
+      obtain ⟨g, hg, h⟩ := h1 j
+      refine ⟨g, ?_, hg, h⟩
+      rw [← sub_sub_cancel ((toCenterRingClosure C ∘ paramInRing C) j) g]
+      exact J.sub_mem (Ideal.subset_span ⟨j, rfl⟩) (Ideal.pow_le_self two_ne_zero h)
+    | zero => exact ⟨0, J.zero_mem, R.zero_mem, by simp⟩
+    | add x y _ _ ix iy =>
+      obtain ⟨g, a1, a2, a3⟩ := ix; obtain ⟨g', b1, b2, b3⟩ := iy
+      exact ⟨g + g', J.add_mem a1 b1, R.add_mem a2 b2, by rw [add_sub_add_comm]; exact Ideal.add_mem _ a3 b3⟩
+    | smul a x _ ix =>
+      obtain ⟨g, a1, a2, a3⟩ := ix; obtain ⟨g', b2, b3⟩ := P0 a
+      refine ⟨g' * g, J.mul_mem_left _ a1, R.mul_mem b2 a2, ?_⟩
+      rw [smul_eq_mul, show a * x - g' * g = a * (x - g) + (a - g') * g by ring]
+      exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ a3) (pow_two J ▸ Ideal.mul_mem_mul b3 a1)
+  have PN : ∀ N : ℕ, ∀ f ∈ J ^ N, ∃ g ∈ J ^ N, (g : Ω) ∈ R ∧ f - g ∈ J ^ (N + 1) := fun N => by
+    induction N with
+    | zero => intro f _; obtain ⟨g, a, b⟩ := P0 f; exact ⟨g, by simp, a, by simpa using b⟩
+    | succ N ih =>
+      intro f hf
+      rw [pow_succ] at hf
+      refine Submodule.mul_induction_on hf (fun a ha b hb => ?_) ?_
+      · obtain ⟨g, a1, a2, a3⟩ := ih a ha; obtain ⟨g', b1, b2, b3⟩ := P1 b hb
+        refine ⟨g * g', pow_succ J N ▸ Ideal.mul_mem_mul a1 b1, R.mul_mem a2 b2, ?_⟩
+        rw [show a * b - g * g' = (a - g) * b + g * (b - g') by ring]
+        exact Ideal.add_mem _ (pow_succ J (N + 1) ▸ Ideal.mul_mem_mul a3 hb) (pow_add J N 2 ▸ Ideal.mul_mem_mul a1 b3)
+      · rintro x y ⟨g, a1, a2, a3⟩ ⟨g', b1, b2, b3⟩
+        exact ⟨g + g', Ideal.add_mem _ a1 b1, R.add_mem a2 b2, by rw [add_sub_add_comm]; exact Ideal.add_mem _ a3 b3⟩
+  have Q : ∀ (N : ℕ) (f : centerRingClosure C), ∃ g : centerRingClosure C, (g : Ω) ∈ R ∧ f - g ∈ J ^ N := fun N f => by
+    induction N with
+    | zero => exact ⟨0, R.zero_mem, by simp⟩
+    | succ N ih =>
+      obtain ⟨g, a, b⟩ := ih; obtain ⟨g', -, a', b'⟩ := PN N _ b
+      exact ⟨g + g', R.add_mem a a', by rw [← sub_sub]; exact b'⟩
+  obtain ⟨δ, d0, d1, hδ⟩ := exists_norm_le_lt_one (F := Ω) (fun j => ((toCenterRingClosure C ∘ paramInRing C) j : Ω)) fun j => normValuation_lt_one_iff.1 (C.params_mem_and_valuation_lt_one _).2
+  intro f hf
+  refine Metric.mem_closure_iff.2 fun ε hε => ?_
+  obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hε d1
+  obtain ⟨g, a, b⟩ := Q N ⟨f, hf⟩
+  exact ⟨g, a, by rw [dist_eq_norm]; exact (norm_le_pow_of_mem_span_pow (centerRingClosure C).subtype (fun x => hd.loc.le x x.2) _ d0 hδ N _ b).trans_lt hN⟩
+
+omit [CompleteSpace Ω] in
+theorem exists_eq_add_pow_mul_of_mem_centerRingClosure {p : ℕ} (C₂ : ValuationChart (normValuation Ω) K) (hd : IsNoetherianLocalClosure p C₂) (S : Subring Ω) (hS : centerRingClosure C₂ ≤ S) {μ : Ω}
+    (hμ : ∀ f ∈ C₂.R, ‖f‖ < 1 → ∃ s ∈ S, f = μ * s) (N : ℕ) {z : Ω} (hz : z ∈ centerRingClosure C₂) :
+    ∃ r ∈ C₂.R, ∃ s ∈ S, z = r + μ ^ N * s := by
+  set J := Ideal.span (Set.range (toCenterRingClosure C₂ ∘ paramInRing C₂))
+  have h1 : ∀ f ∈ J, ∃ s ∈ S, (f : Ω) = μ * s := fun f hf => by
+    induction hf using Submodule.span_induction with
+    | mem x hx => obtain ⟨j, rfl⟩ := hx; exact hμ _ (paramInRing C₂ j).2 (normValuation_lt_one_iff.1 (C₂.params_mem_and_valuation_lt_one _).2)
+    | zero => exact ⟨0, S.zero_mem, by simp⟩
+    | add x y _ _ ix iy =>
+      obtain ⟨s, a, b⟩ := ix; obtain ⟨s', a', b'⟩ := iy
+      exact ⟨s + s', S.add_mem a a', by rw [Subring.coe_add, b, b', mul_add]⟩
+    | smul c x _ ix =>
+      obtain ⟨s, a, b⟩ := ix
+      exact ⟨c * s, S.mul_mem (hS c.2) a, by rw [smul_eq_mul, Subring.coe_mul, b]; ring⟩
+  have h2 : ∀ N : ℕ, ∀ f ∈ J ^ N, ∃ s ∈ S, (f : Ω) = μ ^ N * s := fun N => by
+    induction N with
+    | zero => exact fun f _ => ⟨f, hS f.2, by simp⟩
+    | succ N ih =>
+      intro f hf
+      rw [pow_succ] at hf
+      refine Submodule.mul_induction_on hf (fun a ha b hb => ?_) ?_
+      · obtain ⟨s, a1, a2⟩ := ih a ha; obtain ⟨s', b1, b2⟩ := h1 b hb
+        exact ⟨s * s', S.mul_mem a1 b1, by rw [Subring.coe_mul, a2, b2]; ring⟩
+      · rintro x y ⟨s, a, b⟩ ⟨s', a', b'⟩
+        exact ⟨s + s', S.add_mem a a', by rw [Subring.coe_add, b, b', mul_add]⟩
+  obtain ⟨r, hr⟩ := hd.dec N ⟨z, hz⟩
+  obtain ⟨s, a, b⟩ := h2 N _ hr
+  exact ⟨r, r.2, s, a, by rw [← b]; change z = r + (z - r); ring⟩
+
+end Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
+
+end PMonomialExpansion
+
+section ValuationChartHenselization
+
+open IntermediateField
+open scoped NNReal
+universe u
+
+namespace Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
+open Desingularization.LogResolution.PushedBall (normValuation adjoinTuple IsGaussTuple)
+
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Desingularization.LogResolution.ThickLocalUniformization.MonomialDenominators
+
+theorem exists_valuationChart_localHenselization_eq [CompleteSpace Ω] [IsAlgClosed Ω] [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)]
+    (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {κ κ' : Subfield Ω} {K : IntermediateField k Ω} {A₁ A₂ A' : Subalgebra k Ω}
+    {C₂ C₀ : ValuationChart (normValuation Ω) K} {ϑ : K →ₐ[k] Ω} {hκ : ∀ c : κ, (c : Ω) ∈ K} {C' : ValuationChart (normValuation Ω) ϑ.fieldRange} {S' : Finset Ω}
+    (hκ' : ∀ z, z ∈ κ' ↔ ∃ c : κ, ϑ ⟨c, hκ c⟩ = z) (hlk : ∃ ρ : ℝ, ρ < 1 ∧ ∀ c : κ, ‖ϑ ⟨c, hκ c⟩ - c‖ ≤ ρ)
+    (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) (hT' : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) ϑ.fieldRange) (hr0 : 0 < C'.r) (hA₂ : IsAffineModel κ (normValuation Ω) K A₂)
+    (hR₂ : C₂.R = centerSubalgebra (normValuation Ω) A₂) (hG' : C'.IsCenterOfFiniteType κ') (hG₀ : C₀.IsCenterOfFiniteType κ) (h20 : C₂.R ≤ C₀.R) (hr : C'.r = C₀.r)
+    (hϑ : ∀ f : K, (f : Ω) ∈ A₁ → ϑ f ∈ localHenselization κ C₂.R) (h2l : C₂.R ≤ (isBoundedAlgebraOverGround_centerRing (p := ringExpChar Ω) hG').henselizationSubalgebra)
+    (hDen : C'.HasMonomialDenominators ((A₁.comap K.val).map ϑ)) (hS' : A' = Algebra.adjoin k ((κ' : Set Ω) ∪ S'))
+    (hR' : C'.R = centerSubalgebra (normValuation Ω) A') (h0H : ∀ f ∈ C₀.R, f ∈ centerRingClosure C')
+    (hmono : ∀ b ∈ C₀.R, IsUnitTimesMonomial (normValuation Ω) (centerRingClosure C') C'.x b → C₀.IsMonomial b)
+    (hden : ∀ f ∈ C₀.R, ∃ b ∈ C₂.R, IsUnitTimesMonomial (normValuation Ω) (centerRingClosure C') C'.x b ∧ f * b ∈ C₂.R)
+    (hx₂ : ∀ i, IsUnitTimesMonomial (normValuation Ω) (centerRingClosure C') C'.x (C₂.x i)) (hS'q : ∀ f ∈ S', ∃ g ∈ C₀.R, ‖f - g‖ < 1)
+    (hκl : ∀ c : κ, ϑ ⟨c, hκ c⟩ ∈ localHenselization κ C₂.R)
+    (htt : ∀ i, ∃ g ∈ C₀.R, ∃ z ∈ centerRingClosure C', g = C'.coords i + (∏ l, C'.x l) ^ ringExpChar Ω * z)
+    (hun : ∀ i, ∃ e ∈ centerRingClosure C', normValuation Ω e = 1 ∧ C₀.x (Fin.cast hr i) = C'.x i * e) :
+    ∃ C₀ : ValuationChart (normValuation Ω) K, C₀.IsCenterOfFiniteType κ ∧ C₀.HasMonomialDenominators A₂ ∧ C₂.IsDominatedBy C₀ ∧ localHenselization κ C₀.R = localHenselization κ' C'.R ∧
+      ∃ hr : C'.r = C₀.r, ∀ i, C'.x i / C₀.x (Fin.cast hr i) ∈ localHenselization κ C₀.R ∧ ‖C'.x i / C₀.x (Fin.cast hr i)‖ = 1 := by
+  classical
+  set H' := isBoundedAlgebraOverGround_centerRing (p := ringExpChar Ω) hG'
+  have H₀ : IsBoundedAlgebraOverGround (ringExpChar Ω) κ C₀.R := isBoundedAlgebraOverGround_centerRing hG₀
+  have hd' := isNoetherianLocalClosure_centerRing hk (ringExpChar Ω) C' hT'
+  have hD₂ : C₀.HasMonomialDenominators C₂.R := ⟨h20, fun f hf => by
+    obtain ⟨b, hb, h1, h2⟩ := hden f hf; exact ⟨b, hb, hmono b (h20 hb) h1, h2⟩⟩
+  have hA2 : A₂ ≤ C₂.R := hR₂ ▸ le_centerSubalgebra A₂
+  have hDA : C₀.HasMonomialDenominators A₂ := hD₂.of_hasMonomialDenIn (hA2.trans h20) fun g hg => by
+    rw [hR₂] at hg
+    obtain ⟨u, hu, d, hd, h1, rfl⟩ := hg
+    exact ⟨d, hd, C₀.isMonomial_of_valuation_eq_one (h20 (hA2 hd)) h1, by rw [div_mul_cancel₀ _ (ne_zero_of_valuation_eq_one h1)]; exact hu⟩
+  have hHH : centerRingClosure C' ≤ centerRingClosure C₀ := by
+    refine centerRingClosure_le_topologicalClosure C' hd' C₀.R.toSubring h0H ?_ fun j => ?_
+    · let T : Subalgebra k Ω :=
+        { carrier := {f | ‖f‖ ≤ 1 ∧ ∃ g ∈ C₀.R, ‖f - g‖ < 1}
+          mul_mem' := by
+            rintro a b ⟨a1, g, hg, a2⟩ ⟨b1, g', hg', b2⟩
+            refine ⟨by rw [norm_mul]; exact mul_le_one₀ a1 (norm_nonneg _) b1, g * g', mul_mem hg hg', ?_⟩
+            rw [show a * b - g * g' = a * (b - g') + (a - g) * g' by ring]
+            refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_) <;> rw [norm_mul]
+            exacts [(mul_le_of_le_one_left (norm_nonneg _) a1).trans_lt b2,
+              (mul_le_of_le_one_right (norm_nonneg _) (H₀.le _ hg')).trans_lt a2]
+          add_mem' := by
+            rintro a b ⟨a1, g, hg, a2⟩ ⟨b1, g', hg', b2⟩
+            refine ⟨DualDerivations.norm_add_le_of_le a1 b1, g + g', add_mem hg hg', ?_⟩
+            rw [add_sub_add_comm]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt a2 b2)
+          algebraMap_mem' := fun c => ⟨H₀.le _ (C₀.R.algebraMap_mem c), _, C₀.R.algebraMap_mem c, by simp⟩ }
+      have hA'R : A' ≤ C'.R := hR' ▸ le_centerSubalgebra A'
+      have hA : A' ≤ T := by
+        rw [hS'] at hA'R ⊢
+        refine Algebra.adjoin_le fun x hx => ⟨H'.le _ (hA'R (Algebra.subset_adjoin hx)), ?_⟩
+        rcases hx with hx | hx
+        · obtain ⟨c, rfl⟩ := (hκ' x).1 hx
+          obtain ⟨ρ, h1, h2⟩ := hlk
+          exact ⟨c, H₀.gr _ c.2, (h2 c).trans_lt h1⟩
+        · exact hS'q x hx
+      intro f hf
+      rw [hR'] at hf
+      obtain ⟨u, hu, d, hd, h1, rfl⟩ := hf
+      obtain ⟨-, g, hg, h2⟩ := hA hd
+      have d1 := normValuation_eq_one_iff.1 h1
+      have g1 := norm_eq_one_of_norm_sub_lt_one d1 h2
+      have d0 : d ≠ 0 := ne_zero_of_valuation_eq_one h1
+      have g0 : g ≠ 0 := norm_ne_zero_iff.1 (by rw [g1]; exact one_ne_zero)
+      have : d⁻¹ ∈ T := ⟨by rw [norm_inv, d1, inv_one], g⁻¹, C₀.inv_mem hg (normValuation_eq_one_iff.2 g1), by
+        rw [show d⁻¹ - g⁻¹ = -(d - g) * (d⁻¹ * g⁻¹) by field_simp; ring, norm_mul, norm_neg, norm_mul, norm_inv, norm_inv, d1, g1]
+        simpa using h2⟩
+      rw [div_eq_mul_inv]; exact (mul_mem (hA hu) this).2
+    · obtain ⟨g, hg, z, hz, e⟩ := htt (paramToIdx C' (finSumFinEquiv.symm j))
+      refine ⟨⟨g, h0H g hg⟩, hg, ?_⟩
+      let xH : Fin C'.r → centerRingClosure C' := fun l => toCenterRingClosure C' (paramInRing C' (finSumFinEquiv (.inl l)))
+      have ex : ∀ l, (xH l : Ω) = C'.x l := fun l => by
+        change C'.params (finSumFinEquiv.symm (finSumFinEquiv (.inl l))) = _
+        rw [Equiv.symm_apply_apply]; rfl
+      have : (toCenterRingClosure C' ∘ paramInRing C') j - ⟨g, h0H g hg⟩ = -((∏ l, xH l) ^ ringExpChar Ω * ⟨z, hz⟩) := Subtype.ext (by
+        push_cast [ex]
+        rw [e, ← params_eq_coords_paramToIdx]; change C'.params _ - _ = _; ring)
+      rw [this]
+      refine neg_mem (Ideal.mul_mem_right _ _ (Ideal.pow_le_pow_right (Fact.out : (ringExpChar Ω).Prime).two_le
+        (Ideal.pow_mem_pow ?_ _)))
+      rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ ⟨0, hr0⟩)]
+      exact Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨_, rfl⟩)
+  have h0l : C₀.R ≤ H'.henselizationSubalgebra := fun f hf => by
+    obtain ⟨b, hb, h1, h2⟩ := hden f hf
+    have b0 : b ≠ 0 := (hmono b (h20 hb) h1).ne_zero
+    rw [← mul_div_cancel_right₀ f b0]
+    exact H'.mem_henselizationSubalgebra_iff.2 (div_mem_localHenselization_of_mem_closure hk _ hG' hT' (H'.mem_henselizationSubalgebra_iff.1 (h2l h2)) (H'.mem_henselizationSubalgebra_iff.1 (h2l hb)) (by rw [mul_div_cancel_right₀ f b0]; exact h0H f hf))
+  have hC'H : ∀ f ∈ C'.R, f ∈ centerRingClosure C' := fun f hf => C'.R.toSubring.le_topologicalClosure hf
+  have h'l : C'.R ≤ H₀.henselizationSubalgebra := fun f hf => by
+    obtain ⟨_, ⟨b, hb, rfl⟩, mb, a, ha, hab⟩ := hDen.2 f hf
+    have e : f = ϑ a / ϑ b := (eq_div_iff (show ϑ b ≠ 0 from mb.ne_zero)).2 hab.symm
+    rw [e]
+    exact H₀.mem_henselizationSubalgebra_iff.2 (div_mem_localHenselization_of_mem_closure hk _ hG₀ hT (localHenselization_mono κ h20 (hϑ a ha)) (localHenselization_mono κ h20 (hϑ b hb)) (e ▸ hHH (hC'H f hf)))
+  let lam : κ →+* Ω := ϑ.toRingHom.comp (κ.subtype.codRestrict K.toSubfield hκ)
+  have hlam : lam.fieldRange = κ' := by ext z; rw [hκ']; rfl
+  let E : κ ≃+* κ' := lam.rangeRestrictFieldEquiv.trans (RingEquiv.subfieldCongr hlam)
+  let lam' : κ' →+* Ω := κ.subtype.comp E.symm.toRingHom
+  have hlam' : lam'.fieldRange = κ := by
+    ext z
+    exact ⟨fun ⟨c, hc⟩ => hc ▸ (E.symm c).2, fun hz => ⟨E ⟨z, hz⟩, by simp [lam']⟩⟩
+  have heq : localHenselization κ C₀.R = localHenselization κ' C'.R := by
+    apply Set.Subset.antisymm
+    · have := H'.localHenselization_fieldRange_subset lam' (hlk.imp fun ρ h => ⟨h.1, fun c => by
+        obtain ⟨c, rfl⟩ := E.surjective c
+        have : lam' (E c) = c := by simp [lam']
+        rw [this, norm_sub_rev]; exact h.2 c⟩) (fun c => h0l (H₀.gr _ (E.symm c).2)) h0l
+      rwa [hlam'] at this
+    · have := H₀.localHenselization_fieldRange_subset lam hlk (fun c => H₀.mem_henselizationSubalgebra_iff.2 (localHenselization_mono κ h20 (hκl c))) h'l
+      rwa [hlam] at this
+  refine ⟨C₀, hG₀, hDA, ⟨hD₂, fun i => hmono _ (h20 (C₂.x_mem i).1) (hx₂ i)⟩, heq, hr, fun i => ?_⟩
+  obtain ⟨e, he, h1, h⟩ := hun i
+  have e' : C'.x i / C₀.x (Fin.cast hr i) = e⁻¹ := by
+    have := C'.monomialCoords_ne_zero i
+    have := ne_zero_of_valuation_eq_one h1
+    rw [h]; field_simp
+  refine ⟨div_mem_localHenselization_of_denominator_mem hk _ hG₀ hT (H₀.mem_henselizationSubalgebra_iff.1 (h'l (C'.x_mem i).1)) (C₀.mem_of_mem_centerRing (C₀.x_mem _).1) ?_, ?_⟩
+  · rw [e']; exact hHH (hd'.loc.inv e he (normValuation_eq_one_iff.1 h1))
+  · rw [e', norm_inv, normValuation_eq_one_iff.1 h1, inv_one]
+
+end Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
+
+end ValuationChartHenselization
+
+section ChartDescentOfMonomials
+
 open IntermediateField
 open scoped NNReal
 universe u
@@ -241,3 +581,5 @@ theorem existsChartDescent_of_monomialProperties [CompleteSpace Ω] [IsAlgClosed
     (fun i => by obtain ⟨z, hz, e⟩ := htt i; exact ⟨t i, (mR _).2 (htR i), z, hz, e⟩) hun
 
 end Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
+
+end ChartDescentOfMonomials

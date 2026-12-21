@@ -1,4 +1,324 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ResidueImage
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.RestrictionToStratumClosure
+
+section UnitsAndRadicalsInSubalgebra
+
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.SncOnChartAfterBlowup
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Submodule
+universe u
+variable {k K : Type u} [Field k] [Field K] [Algebra k K]
+
+theorem mul_mem_nonUnitsIn {ξ : Subalgebra k K} {r x : K} (hr : r ∈ ξ) (hx : x ∈ nonUnitsIn ξ) : r * x ∈ nonUnitsIn ξ := by
+  obtain ⟨hx1, hx2⟩ := hx
+  refine ⟨ξ.mul_mem hr hx1, fun ⟨_, h0, hi⟩ => hx2 ⟨hx1, right_ne_zero_of_mul h0, ?_⟩⟩
+  have : x⁻¹ = r * (r * x)⁻¹ := by rw [mul_inv, mul_inv_cancel_left₀ (left_ne_zero_of_mul h0)]
+  rw [this]; exact ξ.mul_mem hr hi
+
+theorem zero_mem_nonUnitsIn (ξ : Subalgebra k K) : (0 : K) ∈ nonUnitsIn ξ := ⟨ξ.zero_mem, fun h => h.2.1 rfl⟩
+
+theorem add_mem_nonUnitsIn {ξ : Subalgebra k K} (hξ : IsLocalSubalgebra ξ) {x y : K} (hx : x ∈ nonUnitsIn ξ) (hy : y ∈ nonUnitsIn ξ) :
+    x + y ∈ nonUnitsIn ξ := by
+  obtain ⟨hx1, hx2⟩ := hx
+  obtain ⟨hy1, hy2⟩ := hy
+  refine ⟨ξ.add_mem hx1 hy1, fun ⟨_, h0, hi⟩ => ?_⟩
+  rcases hξ (x * (x + y)⁻¹) (ξ.mul_mem hx1 hi) with h | h
+  · rw [mul_comm] at h; exact (mul_mem_nonUnitsIn hi ⟨hx1, hx2⟩).2 h
+  · have e : 1 - x * (x + y)⁻¹ = (x + y)⁻¹ * y := by field_simp; ring
+    rw [e] at h; exact (mul_mem_nonUnitsIn hi ⟨hy1, hy2⟩).2 h
+
+theorem isUnitIn_mul {R : Subalgebra k K} {a b : K} (ha : IsUnitIn R a) (hb : IsUnitIn R b) : IsUnitIn R (a * b) :=
+  ⟨R.mul_mem ha.1 hb.1, mul_ne_zero ha.2.1 hb.2.1, by rw [mul_inv]; exact R.mul_mem ha.2.2 hb.2.2⟩
+
+theorem isUnitIn_inv {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) : IsUnitIn R a⁻¹ :=
+  ⟨ha.2.2, inv_ne_zero ha.2.1, by rw [inv_inv]; exact ha.1⟩
+
+theorem isUnitIn_mono {B ξ : Subalgebra k K} (h : B ≤ ξ) {a : K} (ha : IsUnitIn B a) : IsUnitIn ξ a :=
+  ⟨h ha.1, ha.2.1, h ha.2.2⟩
+
+theorem isUnitIn_sub_of_mem_nonUnitsIn {B ξ : Subalgebra k K} (hB : IsLocalSubalgebra B) (hBξ : B ≤ ξ) {t p : K} (ht : IsUnitIn B t)
+    (hp : p ∈ nonUnitsIn ξ) (hpB : p ∈ B) : IsUnitIn B (t - p) := by
+  rcases hB (p * t⁻¹) (B.mul_mem hpB ht.2.2) with h | h
+  · rw [mul_comm] at h; exact absurd (isUnitIn_mono hBξ h) (mul_mem_nonUnitsIn (hBξ ht.2.2) hp).2
+  · have e : t - p = (1 - p * t⁻¹) * t := by field_simp [ht.2.1]
+    rw [e]; exact isUnitIn_mul h ht
+
+theorem mem_closureIdeal_iff {ξ B : Subalgebra k K} (h : B ≤ ξ) {x : K} : x ∈ closureIdeal ξ B ↔ x ∈ B ∧ x ∈ nonUnitsIn ξ :=
+  ⟨fun ⟨a, b⟩ => ⟨a, b h⟩, fun ⟨a, b⟩ => ⟨a, fun _ => b⟩⟩
+
+theorem pow_le_one_of_le_one {O : Subalgebra k K} {J : Submodule O K} (hJ : J ≤ 1) (n : ℕ) : J ^ n ≤ 1 := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [pow_succ]; exact (mul_le_mul' ih hJ).trans (by simp)
+
+theorem mem_of_mem_one {O : Subalgebra k K} {x : K} (h : x ∈ (1 : Submodule O K)) : x ∈ O := by
+  obtain ⟨y, rfl⟩ := Submodule.mem_one.1 h; exact y.2
+
+theorem mem_one_of_mem {O : Subalgebra k K} {x : K} (h : x ∈ O) : x ∈ (1 : Submodule O K) :=
+  Submodule.mem_one.2 ⟨⟨x, h⟩, rfl⟩
+
+theorem exists_eq_div_pow_of_mem_adjoin {O : Subalgebra k K} {J : Submodule O K} {j : K} (hj : j ∈ J) (hj0 : j ≠ 0) :
+    ∀ z ∈ Algebra.adjoin k ((O : Set K) ∪ (fun f => f / j) '' (J : Set K)),
+      ∃ n, ∃ g ∈ J ^ n, z = g / j ^ n := by
+  intro z hz
+  induction hz using Algebra.adjoin_induction with
+  | mem x hx =>
+    rcases hx with hx | ⟨f, hf, rfl⟩
+    · exact ⟨0, x, by rw [pow_zero]; exact mem_one_of_mem hx, by simp⟩
+    · exact ⟨1, f, by simpa using hf, by simp⟩
+  | algebraMap r => exact ⟨0, algebraMap k K r, by rw [pow_zero]; exact mem_one_of_mem (O.algebraMap_mem r), by simp⟩
+  | add x y _ _ a b =>
+    obtain ⟨n, g, hg, rfl⟩ := a
+    obtain ⟨m, g', hg', rfl⟩ := b
+    refine ⟨n + m, g * j ^ m + g' * j ^ n, add_mem ?_ ?_, ?_⟩
+    · rw [pow_add]; exact Submodule.mul_mem_mul hg (Submodule.pow_mem_pow _ hj m)
+    · rw [add_comm, pow_add]; exact Submodule.mul_mem_mul hg' (Submodule.pow_mem_pow _ hj n)
+    · field_simp; ring
+  | mul x y _ _ a b =>
+    obtain ⟨n, g, hg, rfl⟩ := a
+    obtain ⟨m, g', hg', rfl⟩ := b
+    refine ⟨n + m, g * g', ?_, ?_⟩
+    · rw [pow_add]; exact Submodule.mul_mem_mul hg hg'
+    · rw [pow_add, div_mul_div_comm]
+
+theorem div_pow_mem_adjoin_of_mem_pow {O : Subalgebra k K} {J : Submodule O K} {j : K} :
+    ∀ n, ∀ g ∈ J ^ n, g / j ^ n ∈ Algebra.adjoin k ((O : Set K) ∪ (fun f => f / j) '' (J : Set K)) := by
+  intro n
+  induction n with
+  | zero =>
+    intro g hg
+    simp only [pow_zero, div_one] at hg ⊢
+    exact Algebra.subset_adjoin (Or.inl (mem_of_mem_one hg))
+  | succ n ih =>
+    intro g hg
+    rw [pow_succ] at hg
+    refine Submodule.mul_induction_on hg (fun m hm f hf => ?_) (fun x y a b => ?_)
+    · have e : m * f / j ^ (n + 1) = m / j ^ n * (f / j) := by rw [pow_succ, div_mul_div_comm]
+      rw [e]; exact Subalgebra.mul_mem _ (ih m hm) (Algebra.subset_adjoin (Or.inr ⟨f, hf, rfl⟩))
+    · rw [add_div]; exact add_mem a b
+
+theorem le_of_mem_spec {S ξ' : Subalgebra k K} (h : ξ' ∈ spec S) : S ≤ ξ' := by
+  obtain ⟨p, _, rfl⟩ := h; intro x hx; exact Algebra.subset_adjoin (Or.inl hx)
+
+theorem mem_spanIn_singleton_iff {R : Subalgebra k K} {p x : K} :
+    x ∈ spanIn R {p} ↔ ∃ a ∈ R, x = a * p := by
+  unfold spanIn
+  rw [SetLike.mem_coe, Submodule.mem_span_singleton]
+  constructor
+  · rintro ⟨a, rfl⟩; exact ⟨a, a.2, by rw [Subalgebra.smul_def, smul_eq_mul]⟩
+  · rintro ⟨a, ha, rfl⟩; exact ⟨⟨a, ha⟩, by rw [Subalgebra.smul_def, smul_eq_mul]⟩
+
+theorem mem_radicalIn_singleton_iff {R : Subalgebra k K} {p f : K} :
+    f ∈ radicalIn R {p} ↔ f ∈ R ∧ ∃ n : ℕ, ∃ a ∈ R, f ^ n = a * p := by
+  unfold radicalIn; simp only [Set.mem_ofPred_eq, mem_spanIn_singleton_iff]
+
+theorem mem_radicalIn_iff_mem_radical {R : Subalgebra k K} {p f : K} (hp : p ∈ R) (hf : f ∈ R) :
+    f ∈ radicalIn R {p} ↔ (⟨f, hf⟩ : R) ∈ (Ideal.span {(⟨p, hp⟩ : R)}).radical := by
+  rw [mem_radicalIn_singleton_iff, Ideal.mem_radical_iff]
+  constructor
+  · rintro ⟨_, n, a, ha, h⟩
+    refine ⟨n, Ideal.mem_span_singleton'.2 ⟨⟨a, ha⟩, Subtype.ext ?_⟩⟩
+    simp [h]
+  · rintro ⟨n, h⟩
+    obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.1 h
+    refine ⟨hf, n, a, a.2, ?_⟩
+    have := congrArg Subtype.val ha
+    simpa using this.symm
+
+theorem add_mem_radicalIn {R : Subalgebra k K} {p f g : K} (hp : p ∈ R) (hf : f ∈ radicalIn R {p}) (hg : g ∈ radicalIn R {p}) :
+    f + g ∈ radicalIn R {p} := by
+  have hf' := (mem_radicalIn_iff_mem_radical hp hf.1).1 hf
+  have hg' := (mem_radicalIn_iff_mem_radical hp hg.1).1 hg
+  exact (mem_radicalIn_iff_mem_radical hp (R.add_mem hf.1 hg.1)).2 (Ideal.add_mem _ hf' hg')
+
+theorem mul_mem_radicalIn {R : Subalgebra k K} {p a f : K} (hp : p ∈ R) (ha : a ∈ R) (hf : f ∈ radicalIn R {p}) :
+    a * f ∈ radicalIn R {p} := by
+  have hf' := (mem_radicalIn_iff_mem_radical hp hf.1).1 hf
+  exact (mem_radicalIn_iff_mem_radical hp (R.mul_mem ha hf.1)).2 (Ideal.mul_mem_left _ (⟨a, ha⟩ : R) hf')
+
+theorem mem_radicalIn_of_pow_mem {R : Subalgebra k K} {p f : K} (hf : f ∈ R) {n : ℕ} (h : f ^ n ∈ radicalIn R {p}) :
+    f ∈ radicalIn R {p} := by
+  obtain ⟨_, m, a, ha, e⟩ := mem_radicalIn_singleton_iff.1 h
+  exact mem_radicalIn_singleton_iff.2 ⟨hf, n * m, a, ha, by rw [pow_mul, e]⟩
+
+theorem mem_radicalIn_trans {R : Subalgebra k K} {a b f : K} (ha : a ∈ radicalIn R {b}) (hf : f ∈ radicalIn R {a}) :
+    f ∈ radicalIn R {b} := by
+  obtain ⟨_, n, c, hc, e⟩ := mem_radicalIn_singleton_iff.1 hf
+  obtain ⟨_, m, d, hd, e'⟩ := mem_radicalIn_singleton_iff.1 ha
+  refine mem_radicalIn_singleton_iff.2 ⟨hf.1, n * m, c ^ m * d, R.mul_mem (R.pow_mem hc m) hd, ?_⟩
+  rw [pow_mul, e, mul_pow, e']; ring
+
+theorem radicalIn_eq_of_mem_of_mem {R : Subalgebra k K} {a b : K} (ha : a ∈ radicalIn R {b}) (hb : b ∈ radicalIn R {a}) :
+    radicalIn R {a} = radicalIn R {b} :=
+  Set.ext fun _ => ⟨fun h => mem_radicalIn_trans ha h, fun h => mem_radicalIn_trans hb h⟩
+
+theorem radicalIn_mono {R R' : Subalgebra k K} (h : R ≤ R') {p f : K} (hf : f ∈ radicalIn R {p}) : f ∈ radicalIn R' {p} := by
+  obtain ⟨hf, n, a, ha, e⟩ := mem_radicalIn_singleton_iff.1 hf
+  exact mem_radicalIn_singleton_iff.2 ⟨h hf, n, a, h ha, e⟩
+
+theorem exists_pow_mem_spanIn_of_forall_spec (hB : SubalgebraSpecProperties k) {O : Subalgebra k K} (hO : GlobalPresentations.IsAffineChart O) {φ : K} (hφ : φ ∈ O)
+    (hφ0 : φ ≠ 0) {S : Set K} (h : ∀ R ∈ spec O, IsUnitIn R φ → ∃ b ∈ S, IsUnitIn R b) :
+    ∃ n : ℕ, φ ^ n ∈ spanIn O S := by
+  have hsp := (hB.away_chart hO hφ hφ0).2
+  have h1 : (1 : K) ∈ spanIn (localizationAway O φ) S := by
+    rw [hB.span_local]
+    intro R hR
+    rw [hsp] at hR
+    obtain ⟨b, hbS, hb⟩ := h R hR.1 hR.2
+    have e : (1 : K) = b⁻¹ * b := by rw [inv_mul_cancel₀ hb.2.1]
+    rw [e]
+    exact (Submodule.span R S).smul_mem (⟨b⁻¹, hb.2.2⟩ : R) (Submodule.subset_span hbS)
+  obtain ⟨n, hn⟩ := (hB.span_away hφ hφ0).1 h1
+  exact ⟨n, by simpa using hn⟩
+
+theorem le_of_forall_not_isUnitIn (hB : SubalgebraSpecProperties k) {O R ξ : Subalgebra k K} (hR : R ∈ spec O) (hOξ : O ≤ ξ)
+    (h : ∀ i ∈ O, ¬ IsUnitIn ξ i → ¬ IsUnitIn R i) : R ≤ ξ := by
+  obtain ⟨p, _, hp, hRe, _⟩ := hB.atPrime (le_of_mem_spec hR) hR
+  rw [hRe]; unfold localizationAt
+  refine Algebra.adjoin_le (Set.union_subset (fun x hx => hOξ hx) ?_)
+  rintro x ⟨b, hb, rfl⟩
+  have hU : IsUnitIn R b := by by_contra hc; exact hb ((hp b).2 hc)
+  by_contra hc
+  exact h b b.2 (fun hU' => hc hU'.2.2) hU
+end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.SncOnChartAfterBlowup
+
+end UnitsAndRadicalsInSubalgebra
+
+section ResidueImage
+
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.SncOnChartAfterBlowup
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Submodule
+universe u
+variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra k K']
+
+theorem mem_residueImage_iff {ξ R : Subalgebra k K} {ρ : ξ →ₐ[k] K'} {z : K'} :
+    z ∈ residueImage ρ R ↔ ∃ w : ξ, (w : K) ∈ R ∧ ρ w = z := by
+  unfold residueImage; simp [Subalgebra.mem_map, Subalgebra.mem_comap]
+
+theorem residueImage_mono {ξ R R' : Subalgebra k K} {ρ : ξ →ₐ[k] K'} (h : R ≤ R') : residueImage ρ R ≤ residueImage ρ R' := by
+  intro z hz
+  obtain ⟨w, hw, rfl⟩ := mem_residueImage_iff.1 hz
+  exact mem_residueImage_iff.2 ⟨w, h hw, rfl⟩
+
+theorem isIntegral_of_mem_normalization (hB : SubalgebraSpecProperties k) {A : Subalgebra k K'} {x : K'} (hx : x ∈ GlobalPresentations.normalization A) :
+    IsIntegral A x := by
+  rw [hB.normal_val]
+  intro V hV hAV
+  have : GlobalPresentations.normalization A ≤ V := Algebra.adjoin_le (fun y hy => (hB.normal_val.1 hy) V hV hAV)
+  exact this hx
+
+theorem isIntegral_mono (hB : SubalgebraSpecProperties k) {A A' : Subalgebra k K'} (h : A ≤ A') {x : K'} (hx : IsIntegral A x) :
+    IsIntegral A' x := by
+  rw [hB.normal_val] at hx ⊢
+  exact fun V hV hA'V => hx V hV (h.trans hA'V)
+
+theorem residueImage_eq_range {ξ O : Subalgebra k K} (ρ : ξ →ₐ[k] K') (h : O ≤ ξ) :
+    residueImage ρ O = (ρ.comp (Subalgebra.inclusion h)).range := by
+  ext z
+  rw [mem_residueImage_iff, AlgHom.mem_range]
+  constructor
+  · rintro ⟨w, hw, rfl⟩; exact ⟨⟨w, hw⟩, rfl⟩
+  · rintro ⟨o, rfl⟩; exact ⟨Subalgebra.inclusion h o, o.2, rfl⟩
+
+theorem residueImage_fg {ξ O : Subalgebra k K} (ρ : ξ →ₐ[k] K') (h : O ≤ ξ) (hO : O.FG) : (residueImage ρ O).FG := by
+  rw [residueImage_eq_range ρ h, ← Algebra.map_top]
+  exact ((Subalgebra.fg_top O).2 hO).map _
+
+theorem map_ne_zero_of_isUnitIn {ξ : Subalgebra k K} {ρ : ξ →ₐ[k] K'} (hρ : IsResidueMap ξ ρ) {b : ξ} (hb : IsUnitIn ξ (b : K)) :
+    ρ b ≠ 0 := fun h => ((hρ.2 b).1 h) hb
+
+theorem map_eq_zero_of_not_isUnitIn {ξ : Subalgebra k K} {ρ : ξ →ₐ[k] K'} (hρ : IsResidueMap ξ ρ) {b : ξ} (hb : ¬ IsUnitIn ξ (b : K)) :
+    ρ b = 0 := (hρ.2 b).2 hb
+
+theorem map_div_of_isResidueMap {ξ : Subalgebra k K} {ρ : ξ →ₐ[k] K'} (hρ : IsResidueMap ξ ρ) {a b w : ξ} (hb : IsUnitIn ξ (b : K))
+    (h : (w : K) = a / b) : ρ w = ρ a / ρ b := by
+  have hb0 := map_ne_zero_of_isUnitIn hρ hb
+  have e : a = w * b := Subtype.ext (by simp [h, hb.2.1])
+  rw [e, map_mul, mul_div_cancel_right₀ _ hb0]
+
+theorem isFractionSubalgebra_residueImage (hB : SubalgebraSpecProperties k) {ξ O : Subalgebra k K} {ρ : ξ →ₐ[k] K'} (hξ : ξ ∈ spec O) (hρ : IsResidueMap ξ ρ) :
+    IsFractionSubalgebra (residueImage ρ O) := by
+  intro z
+  obtain ⟨w, rfl⟩ := hρ.1 z
+  have hOξ := le_of_mem_spec hξ
+  obtain ⟨a, haO, b, hbO, hbU, hw⟩ := (hB.spec_iff.1 hξ).2.2 w w.2
+  refine ⟨ρ ⟨a, hOξ haO⟩, mem_residueImage_iff.2 ⟨_, haO, rfl⟩, ρ ⟨b, hOξ hbO⟩, mem_residueImage_iff.2 ⟨_, hbO, rfl⟩,
+    map_ne_zero_of_isUnitIn hρ (b := ⟨b, hOξ hbO⟩) hbU, map_div_of_isResidueMap hρ (b := ⟨b, hOξ hbO⟩) hbU hw⟩
+
+theorem exists_mul_mem_residueImage_of_mem_spanIn {ξ O : Subalgebra k K} {ρ : ξ →ₐ[k] K'} (hOξ : O ≤ ξ) (τ : K') :
+    ∀ f ∈ spanIn O {a | ∃ h : a ∈ ξ, a ∈ O ∧ ρ ⟨a, h⟩ * τ ∈ residueImage ρ O},
+      ∃ h : f ∈ ξ, ρ ⟨f, h⟩ * τ ∈ residueImage ρ O := by
+  intro f hf
+  induction hf using Submodule.span_induction with
+  | mem x hx => obtain ⟨h, _, h2⟩ := hx; exact ⟨h, h2⟩
+  | zero => exact ⟨ξ.zero_mem, by
+      have : ρ ⟨0, ξ.zero_mem⟩ = 0 := map_zero ρ
+      rw [this, zero_mul]; exact Subalgebra.zero_mem _⟩
+  | add x y _ _ a b =>
+    obtain ⟨hx, ax⟩ := a
+    obtain ⟨hy, ay⟩ := b
+    refine ⟨ξ.add_mem hx hy, ?_⟩
+    have : ρ ⟨x + y, ξ.add_mem hx hy⟩ = ρ ⟨x, hx⟩ + ρ ⟨y, hy⟩ := by rw [← map_add]; rfl
+    rw [this, add_mul]; exact Subalgebra.add_mem _ ax ay
+  | smul r x _ hx =>
+    obtain ⟨h, a⟩ := hx
+    rw [Subalgebra.smul_def, smul_eq_mul]
+    have hr : (r : K) ∈ ξ := hOξ r.2
+    refine ⟨ξ.mul_mem hr h, ?_⟩
+    have : ρ ⟨r * x, ξ.mul_mem hr h⟩ = ρ ⟨r, hr⟩ * ρ ⟨x, h⟩ := by rw [← map_mul]; rfl
+    rw [this, mul_assoc]
+    exact Subalgebra.mul_mem _ (mem_residueImage_iff.2 ⟨_, r.2, rfl⟩) a
+
+theorem exists_pow_mul_mem_residueImage_of_mem_normalization (hB : SubalgebraSpecProperties k) (hNF : NormalizationFinite k) {O ξ : Subalgebra k K} {ρ : ξ →ₐ[k] K'}
+    (hO : GlobalPresentations.IsAffineChart O) (hξ : ξ ∈ spec O) (hρ : IsResidueMap ξ ρ) (φ : ξ) (hφO : (φ : K) ∈ O)
+    (hφ : IsUnitIn ξ (φ : K)) (hnorm : ∀ R ∈ spec O, R ≤ ξ → IsUnitIn R (φ : K) → IsNormal (residueImage ρ R)) :
+    ∃ t : ℕ, ∀ z ∈ GlobalPresentations.normalization (residueImage ρ O), ρ φ ^ t * z ∈ residueImage ρ O := by
+  have hOξ := le_of_mem_spec hξ
+  obtain ⟨_, T, hTf, hT⟩ := hNF (residueImage_fg ρ hOξ hO.1) (isFractionSubalgebra_residueImage hB hξ hρ)
+  have hφbar : ρ φ ∈ residueImage ρ O := mem_residueImage_iff.2 ⟨φ, hφO, rfl⟩
+  have key : ∀ τ ∈ T, ∃ n : ℕ, ρ φ ^ n * τ ∈ residueImage ρ O := by
+    intro τ hτ
+    have hτN : τ ∈ GlobalPresentations.normalization (residueImage ρ O) := by
+      rw [← SetLike.mem_coe, hT]; exact Submodule.subset_span hτ
+    have hint := isIntegral_of_mem_normalization hB hτN
+    obtain ⟨n, hn⟩ := exists_pow_mem_spanIn_of_forall_spec hB hO (φ := (φ : K)) hφO hφ.2.1
+      (S := {a | ∃ h : a ∈ ξ, a ∈ O ∧ ρ ⟨a, h⟩ * τ ∈ residueImage ρ O}) (by
+      intro R hR hRφ
+      by_cases hc : ∃ i ∈ O, ¬ IsUnitIn ξ i ∧ IsUnitIn R i
+      · obtain ⟨i, hiO, hiξ, hiR⟩ := hc
+        refine ⟨i, ⟨hOξ hiO, hiO, ?_⟩, hiR⟩
+        rw [map_eq_zero_of_not_isUnitIn hρ (b := ⟨i, hOξ hiO⟩) hiξ, zero_mul]; exact Subalgebra.zero_mem _
+      · push_neg at hc
+        have hRξ := le_of_forall_not_isUnitIn hB hR hOξ (fun i hi h1 h2 => hc i hi h1 h2)
+        have hτR : τ ∈ residueImage ρ R :=
+          hnorm R hR hRξ hRφ τ (isIntegral_mono hB (residueImage_mono (le_of_mem_spec hR)) hint)
+        obtain ⟨w, hwR, hwτ⟩ := mem_residueImage_iff.1 hτR
+        obtain ⟨a, haO, b, hbO, hbU, hwab⟩ := (hB.spec_iff.1 hR).2.2 w hwR
+        refine ⟨b, ⟨hOξ hbO, hbO, ?_⟩, hbU⟩
+        have hbξ : IsUnitIn ξ b := isUnitIn_mono hRξ hbU
+        have e := map_div_of_isResidueMap hρ (a := ⟨a, hOξ haO⟩) (b := ⟨b, hOξ hbO⟩) hbξ hwab
+        rw [← hwτ, e, mul_div_cancel₀ _ (map_ne_zero_of_isUnitIn hρ (b := ⟨b, hOξ hbO⟩) hbξ)]
+        exact mem_residueImage_iff.2 ⟨_, haO, rfl⟩)
+    obtain ⟨h, hρn⟩ := exists_mul_mem_residueImage_of_mem_spanIn hOξ τ _ hn
+    refine ⟨n, ?_⟩
+    have : ρ ⟨(φ : K) ^ n, h⟩ = ρ φ ^ n := by rw [← map_pow]; rfl
+    rwa [this] at hρn
+  choose! nf hnf using key
+  refine ⟨hTf.toFinset.sup nf, fun z hz => ?_⟩
+  rw [← SetLike.mem_coe, hT] at hz
+  induction hz using Submodule.span_induction with
+  | mem x hx =>
+    have hle : nf x ≤ hTf.toFinset.sup nf := Finset.le_sup (hTf.mem_toFinset.2 hx)
+    rw [← Nat.sub_add_cancel hle, pow_add, mul_assoc]
+    exact Subalgebra.mul_mem _ (Subalgebra.pow_mem _ hφbar _) (hnf x hx)
+  | zero => rw [mul_zero]; exact Subalgebra.zero_mem _
+  | add x y _ _ a b => rw [mul_add]; exact Subalgebra.add_mem _ a b
+  | smul r x _ hx =>
+    rw [Subalgebra.smul_def, smul_eq_mul, mul_left_comm]; exact Subalgebra.mul_mem _ r.2 hx
+end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.SncOnChartAfterBlowup
+
+end ResidueImage
+
+section NonunitProducts
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.SncOnChartAfterBlowup
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Submodule
@@ -190,3 +510,5 @@ theorem exists_pow_mem_spanIn_of_prod_mem_radicalIn (hB : SubalgebraSpecProperti
     field_simp
     ring
 end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.SncOnChartAfterBlowup
+
+end NonunitProducts

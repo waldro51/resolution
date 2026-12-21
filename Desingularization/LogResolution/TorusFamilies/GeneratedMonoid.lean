@@ -1,4 +1,475 @@
-import Desingularization.LogResolution.TorusFamilies.FreePartProjection
+import Mathlib
+import Desingularization.CommutativeAlgebra.Saturation
+import Desingularization.LogResolution.TorusFamilies.TorificCharts
+
+section WeightZeroClosure
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.Torification.TorificationLatticeSplitting
+
+variable {Λ : Type} [AddCommGroup Λ]
+
+theorem zsmul_mem_of_neg_mem {P : AddSubmonoid Λ} {ν : Λ} (h1 : ν ∈ P) (h2 : -ν ∈ P) (k : ℤ) : k • ν ∈ P := by
+  rcases Int.eq_nat_or_neg k with ⟨n, rfl | rfl⟩
+  · rw [natCast_zsmul]; exact P.nsmul_mem h1 n
+  · rw [neg_smul, ← smul_neg, natCast_zsmul]; exact P.nsmul_mem h2 n
+
+theorem exists_sub_eq_of_mem_closure {P : AddSubmonoid Λ} {x : Λ} (hx : x ∈ AddSubgroup.closure (P : Set Λ)) :
+    ∃ a ∈ P, ∃ b ∈ P, x = a - b := by
+  induction hx using AddSubgroup.closure_induction with
+  | mem x hx => exact ⟨x, hx, 0, P.zero_mem, by simp⟩
+  | zero => exact ⟨0, P.zero_mem, 0, P.zero_mem, by simp⟩
+  | add x y _ _ hx hy =>
+    obtain ⟨a, ha, b, hb, rfl⟩ := hx
+    obtain ⟨c, hc, d, hd, rfl⟩ := hy
+    exact ⟨a + c, P.add_mem ha hc, b + d, P.add_mem hb hd, by abel⟩
+  | neg x _ hx =>
+    obtain ⟨a, ha, b, hb, rfl⟩ := hx
+    exact ⟨b, hb, a, ha, by abel⟩
+
+theorem exists_finite_residues_mod_closure_weight_zero (P : AddSubmonoid Λ) (hfg : P.FG) (wt : Λ →+ ℤ) (ν : Λ) (h1 : ν ∈ P) (h2 : -ν ∈ P)
+    (q : ℤ) (M : ℕ) (hq : q * wt ν = M) (hM : 0 < M) :
+    ∃ G : Set Λ, G.Finite ∧ (∀ x ∈ G, x ∈ P ∧ wt x = 0) ∧ ∀ l : ℤ, ∃ S : Set Λ, S.Finite ∧
+      (∀ s ∈ S, s ∈ P ∧ wt s = l) ∧ ∀ m ∈ P, wt m = l → ∃ s ∈ S, m - s ∈ AddSubmonoid.closure G := by
+  classical
+  obtain ⟨s, hs⟩ := hfg
+  have hsP : ∀ h ∈ s, h ∈ P := fun h hh => hs ▸ AddSubmonoid.subset_closure hh
+  have hlam : wt ν ≠ 0 := by
+    intro h0; rw [h0, mul_zero] at hq; omega
+  let gen : Λ → Λ := fun h => M • h - (q * wt h) • ν
+  have hgen0 : ∀ h, wt (gen h) = 0 := by
+    intro h
+    simp only [gen, map_sub, map_nsmul, map_zsmul, smul_eq_mul, nsmul_eq_mul]
+    linear_combination (-(wt h)) * hq
+  have hgenP : ∀ h ∈ P, gen h ∈ P := by
+    intro h hh
+    simp only [gen, sub_eq_add_neg, ← neg_smul]
+    exact P.add_mem (P.nsmul_mem hh M) (zsmul_mem_of_neg_mem h1 h2 _)
+  refine ⟨gen '' (s : Set Λ), s.finite_toSet.image _, ?_, ?_⟩
+  · rintro _ ⟨h, hh, rfl⟩
+    exact ⟨hgenP h (hsP h hh), hgen0 h⟩
+  intro l
+  let red : (s → Fin M) → Λ := fun f =>
+    (∑ i : s, (f i : ℕ) • (i : Λ)) + ((l - wt (∑ i : s, (f i : ℕ) • (i : Λ))) / wt ν) • ν
+  refine ⟨Set.range red ∩ {x | x ∈ P ∧ wt x = l}, (Set.finite_range red).subset Set.inter_subset_left,
+    fun x hx => hx.2, ?_⟩
+  intro m hm hml
+  rw [← hs, AddSubmonoid.mem_closure_finset'] at hm
+  obtain ⟨a, rfl⟩ := hm
+  let f : s → Fin M := fun i => ⟨a i % M, Nat.mod_lt _ hM⟩
+  let t : s → ℕ := fun i => a i / M
+  let K : ℤ := ∑ i : s, (t i : ℤ) * (q * wt (i : Λ))
+  have hdec : ∑ i : s, a i • (i : Λ) = (∑ i : s, (f i : ℕ) • (i : Λ)) + ∑ i : s, t i • (M • (i : Λ)) := by
+    rw [← Finset.sum_add_distrib]; refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [f, t]
+    rw [← mul_smul, ← add_smul, Nat.mod_add_div']
+  have hKν : K • ν = ∑ i : s, t i • ((q * wt (i : Λ)) • ν) := by
+    simp only [K, Finset.sum_smul]; refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← natCast_zsmul, smul_smul]
+  have hdiff : (∑ i : s, a i • (i : Λ)) - ((∑ i : s, (f i : ℕ) • (i : Λ)) + K • ν) = ∑ i : s, t i • gen i := by
+    rw [hdec, hKν]; simp only [gen, smul_sub, Finset.sum_sub_distrib]; abel
+  have hrP : (∑ i : s, (f i : ℕ) • (i : Λ)) + K • ν ∈ P :=
+    P.add_mem (AddSubmonoid.sum_mem _ fun i _ => P.nsmul_mem (hsP _ i.2) _) (zsmul_mem_of_neg_mem h1 h2 K)
+  have hwd : wt (∑ i : s, t i • gen i) = 0 := by
+    rw [map_sum]; refine Finset.sum_eq_zero fun i _ => ?_; rw [map_nsmul, hgen0 i, smul_zero]
+  have hwr : wt ((∑ i : s, (f i : ℕ) • (i : Λ)) + K • ν) = l := by
+    have := congrArg wt hdiff; rw [map_sub, hml, hwd] at this; linarith
+  have hK : K = (l - wt (∑ i : s, (f i : ℕ) • (i : Λ))) / wt ν := by
+    apply Int.eq_ediv_of_mul_eq_right hlam
+    rw [map_add, map_zsmul, smul_eq_mul] at hwr; linarith
+  refine ⟨_, ⟨⟨f, ?_⟩, hrP, hwr⟩, ?_⟩
+  · simp only [red]; rw [← hK]
+  · rw [hdiff]
+    exact AddSubmonoid.sum_mem _ fun i _ => AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure (Set.mem_image_of_mem gen (Finset.mem_coe.2 i.2))) _
+
+theorem fg_inf_ker (P : AddSubmonoid Λ) (hfg : P.FG) (wt : Λ →+ ℤ) (ν : Λ) (h1 : ν ∈ P) (h2 : -ν ∈ P)
+    (q : ℤ) (M : ℕ) (hq : q * wt ν = M) (hM : 0 < M) :
+    (P ⊓ wt.ker.toAddSubmonoid).FG := by
+  obtain ⟨G, hGf, hG, hS⟩ := exists_finite_residues_mod_closure_weight_zero P hfg wt ν h1 h2 q M hq hM
+  obtain ⟨S, hSf, hSP, hSm⟩ := hS 0
+  rw [AddSubmonoid.fg_iff]
+  refine ⟨G ∪ S, le_antisymm ?_ ?_, hGf.union hSf⟩
+  · rw [AddSubmonoid.closure_le]; rintro x (hx | hx)
+    · exact AddSubmonoid.mem_inf.2 ⟨(hG x hx).1, AddMonoidHom.mem_ker.2 (hG x hx).2⟩
+    · exact AddSubmonoid.mem_inf.2 ⟨(hSP x hx).1, AddMonoidHom.mem_ker.2 (hSP x hx).2⟩
+  · intro m hm
+    obtain ⟨hmP, hm0⟩ := AddSubmonoid.mem_inf.1 hm
+    obtain ⟨s', hs', hms⟩ := hSm m hmP (AddMonoidHom.mem_ker.1 hm0)
+    have : m = s' + (m - s') := by abel
+    rw [this]
+    exact add_mem (AddSubmonoid.subset_closure (Or.inr hs'))
+      (AddSubmonoid.closure_mono Set.subset_union_left hms)
+
+theorem exists_weight_zero_sub_eq_of_mem_closure (P : AddSubmonoid Λ) (wt : Λ →+ ℤ) (ν : Λ) (h1 : ν ∈ P) (h2 : -ν ∈ P)
+    (q : ℤ) (M : ℕ) (hq : q * wt ν = M) (hM : 0 < M) {x : Λ}
+    (hx : x ∈ AddSubgroup.closure (P : Set Λ)) (hx0 : wt x = 0) :
+    ∃ a ∈ P, ∃ b ∈ P, wt a = 0 ∧ wt b = 0 ∧ x = a - b := by
+  obtain ⟨m, hm, m', hm', rfl⟩ := exists_sub_eq_of_mem_closure hx
+  have hw : wt m = wt m' := by rw [map_sub] at hx0; linarith
+  have hM1 : ((M - 1 : ℕ) : ℤ) = (M : ℤ) - 1 := by omega
+  have hc : (M - 1) • m + (-(q * wt m')) • ν ∈ P := P.add_mem (P.nsmul_mem hm _) (zsmul_mem_of_neg_mem h1 h2 _)
+  refine ⟨m + ((M - 1) • m + (-(q * wt m')) • ν), P.add_mem hm hc,
+    m' + ((M - 1) • m + (-(q * wt m')) • ν), P.add_mem hm' hc, ?_, ?_, by abel⟩
+  · simp only [map_add, map_nsmul, map_zsmul, smul_eq_mul, nsmul_eq_mul, hM1, hw]
+    linear_combination (-(wt m')) * hq
+  · simp only [map_add, map_nsmul, map_zsmul, smul_eq_mul, nsmul_eq_mul, hM1, hw]
+    linear_combination (-(wt m')) * hq
+
+theorem exists_orderUnit_of_fg (P : AddSubmonoid Λ) (hfg : P.FG) : ∃ u ∈ P, ∀ a ∈ P, ∃ n : ℕ, n • u - a ∈ P := by
+  classical
+  obtain ⟨s, rfl⟩ := hfg
+  refine ⟨∑ x ∈ s, x, AddSubmonoid.sum_mem _ fun x hx => AddSubmonoid.subset_closure hx, fun a ha => ?_⟩
+  induction ha using AddSubmonoid.closure_induction with
+  | mem x hx =>
+    refine ⟨1, ?_⟩
+    rw [one_smul, ← Finset.sum_erase_add _ _ hx, add_sub_cancel_right]
+    exact AddSubmonoid.sum_mem _ fun y hy => AddSubmonoid.subset_closure (Finset.mem_of_mem_erase hy)
+  | zero => exact ⟨0, by simp⟩
+  | add x y _ _ hx hy =>
+    obtain ⟨n, hn⟩ := hx; obtain ⟨m, hm⟩ := hy
+    refine ⟨n + m, ?_⟩
+    have : (n + m) • (∑ x ∈ s, x) - (x + y) = (n • (∑ x ∈ s, x) - x) + (m • (∑ x ∈ s, x) - y) := by
+      rw [add_smul]; abel
+    rw [this]; exact add_mem hn hm
+
+theorem nsmul_sub_mem_of_sub_nsmul_mem (P : AddSubmonoid Λ) {u b : Λ} (hu : u ∈ P) {N n : ℕ} (hn : 0 < n) (h : N • u - n • b ∈ P) :
+    n • (N • u - b) ∈ P := by
+  obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
+  have : (k + 1) • (N • u - b) = (N • u - (k + 1) • b) + (k * N) • u := by
+    simp only [add_smul, one_smul, smul_sub, mul_smul]; abel
+  rw [this]; exact add_mem h (P.nsmul_mem hu _)
+
+end Desingularization.LogResolution.Torification.TorificationLatticeSplitting
+
+end WeightZeroClosure
+
+section SplitWithOrderUnit
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.Torification.TorificationLatticeSplitting
+open Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation
+
+theorem fg_comap_subtype {Λ : Type} [AddCommGroup Λ] (T : AddSubgroup Λ) (P : AddSubmonoid Λ)
+    (hPT : ∀ x ∈ P, x ∈ T) (hfg : P.FG) : (P.comap T.subtype).FG := by
+  classical
+  obtain ⟨s, hs⟩ := hfg
+  rw [AddSubmonoid.fg_iff]
+  refine ⟨T.subtype ⁻¹' (s : Set Λ), le_antisymm ?_ ?_,
+    s.finite_toSet.preimage (fun a _ b _ h => Subtype.ext h)⟩
+  · rw [AddSubmonoid.closure_le]; intro x hx
+    show (x : Λ) ∈ P
+    rw [← hs]; exact AddSubmonoid.subset_closure hx
+  · intro x hx
+    have hx' : (x : Λ) ∈ AddSubmonoid.closure (s : Set Λ) := by rw [hs]; exact hx
+    suffices H : ∀ y (hy : y ∈ AddSubmonoid.closure (s : Set Λ)) (hyT : y ∈ T),
+        (⟨y, hyT⟩ : T) ∈ AddSubmonoid.closure (T.subtype ⁻¹' (s : Set Λ)) from H _ hx' x.2
+    intro y hy
+    induction hy using AddSubmonoid.closure_induction with
+    | mem y hy => intro hyT; exact AddSubmonoid.subset_closure hy
+    | zero => intro _; exact zero_mem _
+    | add y z hy hz ihy ihz =>
+      intro _
+      have hyT := hPT y (hs ▸ hy)
+      have hzT := hPT z (hs ▸ hz)
+      exact add_mem (ihy hyT) (ihz hzT)
+
+theorem exists_addEquiv_fin_int {Λ₀ : Type} [AddCommGroup Λ₀] [Module.Free ℤ Λ₀] [Module.Finite ℤ Λ₀]
+    (T : AddSubgroup Λ₀) : ∃ n : ℕ, Nonempty (T ≃+ (Fin n → ℤ)) := by
+  obtain ⟨n, b⟩ := Submodule.basisOfPid (Module.Free.chooseBasis ℤ Λ₀) (AddSubgroup.toIntSubmodule T)
+  let e0 : T ≃+ AddSubgroup.toIntSubmodule T :=
+    { toFun := fun x => ⟨x.1, x.2⟩, invFun := fun x => ⟨x.1, x.2⟩, left_inv := fun _ => rfl,
+      right_inv := fun _ => rfl, map_add' := fun _ _ => rfl }
+  exact ⟨n, ⟨e0.trans b.equivFun.toAddEquiv⟩⟩
+
+theorem isSplitWithOrderUnit_of_addEquiv_prod {Λ' Λ'' ι : Type} [AddCommGroup Λ'] [AddCommGroup Λ''] [Fintype ι] {n : ℕ}
+    (e : Λ' ≃+ Λ'' × (ι → ℤ)) (e'' : Λ'' ≃+ (Fin n → ℤ)) (P : AddSubmonoid Λ'') (hfg : P.FG)
+    (hgen : ∀ x : Λ'', ∃ a ∈ P, ∃ b ∈ P, x = a - b) (Q' : Set Λ')
+    (hQ : ∀ x, x ∈ Q' ↔ ∃ m : ℕ, 0 < m ∧ (e (m • x)).1 ∈ P ∧ ∀ j, 0 ≤ (e (m • x)).2 j) (a₀ : Λ')
+    (h2 : (e a₀).2 = 0) (h1 : (e a₀).1 ∈ P) (hu : ∀ a ∈ P, ∃ N : ℕ, N • (e a₀).1 - a ∈ P) :
+    IsSplitWithOrderUnit Q' a₀ := by
+  classical
+  let eι : (ι → ℤ) ≃+ (Fin (Fintype.card ι) → ℤ) :=
+    { toFun := fun t => t ∘ (Fintype.equivFin ι).symm, invFun := fun s => s ∘ Fintype.equivFin ι,
+      left_inv := fun t => by funext j; simp, right_inv := fun s => by funext j; simp,
+      map_add' := fun _ _ => rfl }
+  let ψ : Λ' ≃+ (Fin n → ℤ) × (Fin (Fintype.card ι) → ℤ) := e.trans (AddEquiv.prodCongr e'' eι)
+  have hψ1 : ∀ x, (ψ x).1 = e'' (e x).1 := fun _ => rfl
+  have hψ2 : ∀ x j, (ψ x).2 j = (e x).2 ((Fintype.equivFin ι).symm j) := fun _ _ => rfl
+  let P' : AddSubmonoid (Fin n → ℤ) := P.map e''.toAddMonoidHom
+  have hP' : ∀ z, z ∈ P' ↔ e''.symm z ∈ P := fun z => AddSubmonoid.mem_map_equiv
+  refine ⟨n, Fintype.card ι, ψ, Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.saturation P', Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.fg_saturation _ (hfg.map _), Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.mem_saturation_of_nsmul_mem _, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [eq_top_iff]; intro z _
+    obtain ⟨a, ha, b, hb, hz⟩ := hgen (e''.symm z)
+    have : z = e'' a - e'' b := by rw [← map_sub, ← hz]; simp
+    rw [this]
+    exact AddSubgroup.sub_mem _ (AddSubgroup.subset_closure (Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.le_saturation _ ((hP' _).2 (by simpa using ha))))
+      (AddSubgroup.subset_closure (Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.le_saturation _ ((hP' _).2 (by simpa using hb))))
+  · intro x
+    rw [hQ, hψ1, Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.mem_saturation]
+    constructor
+    · rintro ⟨m, hm, hP, hnn⟩
+      refine ⟨⟨m, hm, (hP' _).2 ?_⟩, fun j => ?_⟩
+      · rw [← map_nsmul, AddEquiv.symm_apply_apply]; rwa [map_nsmul] at hP
+      · rw [hψ2]
+        have := hnn ((Fintype.equivFin ι).symm j)
+        rw [map_nsmul, Prod.smul_snd, Pi.smul_apply, nsmul_eq_mul] at this
+        exact (mul_nonneg_iff_of_pos_left (by exact_mod_cast hm)).1 this
+    · rintro ⟨⟨m, hm, hP⟩, hnn⟩
+      refine ⟨m, hm, ?_, fun j => ?_⟩
+      · rw [hP', ← map_nsmul, AddEquiv.symm_apply_apply] at hP; rwa [map_nsmul]
+      · have := hnn (Fintype.equivFin ι j)
+        rw [hψ2, Equiv.symm_apply_apply] at this
+        rw [map_nsmul, Prod.smul_snd, Pi.smul_apply, nsmul_eq_mul]
+        exact mul_nonneg (by positivity) this
+  · funext j; rw [hψ2, h2]; rfl
+  · exact Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.le_saturation _ ((hP' _).2 (by rw [hψ1]; simpa using h1))
+  · rintro a ⟨m, hm, ha⟩
+    rw [hP'] at ha
+    obtain ⟨N, hN⟩ := hu _ (show m • e''.symm a ∈ P by rwa [map_nsmul] at ha)
+    refine ⟨N, m, hm, (hP' _).2 ?_⟩
+    rw [hψ1, map_nsmul, map_sub, map_nsmul, AddEquiv.symm_apply_apply]
+    exact nsmul_sub_mem_of_sub_nsmul_mem P h1 hm hN
+
+theorem isSplitWithOrderUnit_of_addSubgroup_prod {Λ₀ : Type} [AddCommGroup Λ₀] [Module.Free ℤ Λ₀] [Module.Finite ℤ Λ₀] {Λ' ι : Type}
+    [AddCommGroup Λ'] [Fintype ι] (T : AddSubgroup Λ₀) (e : Λ' ≃+ T × (ι → ℤ)) (P : AddSubmonoid Λ₀)
+    (hPT : ∀ x ∈ P, x ∈ T) (hfg : P.FG) (hgen : ∀ x ∈ T, ∃ a ∈ P, ∃ b ∈ P, x = a - b) (Q' : Set Λ')
+    (hQ : ∀ x, x ∈ Q' ↔ ∃ m : ℕ, 0 < m ∧ ((e (m • x)).1 : Λ₀) ∈ P ∧ ∀ j, 0 ≤ (e (m • x)).2 j) (a₀ : Λ')
+    (h2 : (e a₀).2 = 0) (h1 : ((e a₀).1 : Λ₀) ∈ P)
+    (hu : ∀ a ∈ P, ∃ N : ℕ, N • ((e a₀).1 : Λ₀) - a ∈ P) : IsSplitWithOrderUnit Q' a₀ := by
+  obtain ⟨n, ⟨e''⟩⟩ := exists_addEquiv_fin_int T
+  refine isSplitWithOrderUnit_of_addEquiv_prod e e'' (P.comap T.subtype) (fg_comap_subtype T P hPT hfg) ?_ Q' hQ a₀ h2 h1 ?_
+  · intro x
+    obtain ⟨a, ha, b, hb, hx⟩ := hgen x x.2
+    exact ⟨⟨a, hPT a ha⟩, ha, ⟨b, hPT b hb⟩, hb, Subtype.ext hx⟩
+  · intro a ha
+    obtain ⟨N, hN⟩ := hu a ha
+    exact ⟨N, hN⟩
+
+end Desingularization.LogResolution.Torification.TorificationLatticeSplitting
+
+end SplitWithOrderUnit
+
+section ConeVanishingOn
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.Torification.TorificationLatticeSplitting
+
+variable {r c : ℕ}
+
+def nu (r c : ℕ) : ExponentLattice r c := (0, 0, 1)
+
+def yBasis (r : ℕ) {c : ℕ} (j : Fin c) : ExponentLattice r c := (0, Pi.single j 1, 0)
+
+def coneVanishingOn (Q : AddSubmonoid (Fin r → ℤ)) (c : ℕ) (F : Set (Fin c)) : AddSubmonoid (ExponentLattice r c) where
+  carrier := {x | x ∈ extendedMonoid Q c ∧ ∀ j ∈ F, x.2.1 j = 0}
+  zero_mem' := ⟨⟨Q.zero_mem, fun _ => le_refl _⟩, fun _ _ => rfl⟩
+  add_mem' := by
+    rintro a b ⟨⟨ha1, ha2⟩, ha3⟩ ⟨⟨hb1, hb2⟩, hb3⟩
+    refine ⟨⟨Q.add_mem ha1 hb1, fun j => ?_⟩, fun j hj => ?_⟩
+    · show 0 ≤ a.2.1 j + b.2.1 j; linarith [ha2 j, hb2 j]
+    · show a.2.1 j + b.2.1 j = 0; rw [ha3 j hj, hb3 j hj, add_zero]
+
+theorem mem_coneVanishingOn {Q : AddSubmonoid (Fin r → ℤ)} {F : Set (Fin c)} {x : ExponentLattice r c} :
+    x ∈ coneVanishingOn Q c F ↔ x.1 ∈ Q ∧ (∀ j, 0 ≤ x.2.1 j) ∧ ∀ j ∈ F, x.2.1 j = 0 := by
+  show (x.1 ∈ Q ∧ ∀ j, 0 ≤ x.2.1 j) ∧ _ ↔ _; exact and_assoc
+
+theorem nu_mem_coneVanishingOn (Q : AddSubmonoid (Fin r → ℤ)) (F : Set (Fin c)) : nu r c ∈ coneVanishingOn Q c F :=
+  mem_coneVanishingOn.2 ⟨Q.zero_mem, fun _ => le_refl _, fun _ _ => rfl⟩
+
+theorem neg_nu_mem_coneVanishingOn (Q : AddSubmonoid (Fin r → ℤ)) (F : Set (Fin c)) : -nu r c ∈ coneVanishingOn Q c F :=
+  mem_coneVanishingOn.2 ⟨by simp [nu], fun _ => by simp [nu], fun _ _ => by simp [nu]⟩
+
+theorem eq_add_sum_yBasis_add_nu (x : ExponentLattice r c) (h : ∀ j, 0 ≤ x.2.1 j) :
+    x = ((x.1, 0, 0) : ExponentLattice r c) + (∑ j, (x.2.1 j).toNat • yBasis r j) + x.2.2 • nu r c := by
+  ext
+  · simp [yBasis, nu, Prod.fst_sum]
+  · rename_i j
+    simp [yBasis, nu, Prod.snd_sum, Prod.fst_sum, Finset.sum_apply, Pi.single_apply, h j]
+  · simp [yBasis, nu, Prod.snd_sum]
+
+theorem coneVanishingOn_fg {Q : AddSubmonoid (Fin r → ℤ)} (hfg : Q.FG) (F : Set (Fin c)) : (coneVanishingOn Q c F).FG := by
+  classical
+  obtain ⟨s, hs⟩ := hfg
+  rw [AddSubmonoid.fg_iff]
+  let emb : (Fin r → ℤ) → ExponentLattice r c := fun a => (a, 0, 0)
+  let G : Set (ExponentLattice r c) := emb '' (s : Set (Fin r → ℤ)) ∪ (yBasis r '' {j | j ∉ F}) ∪ {nu r c, -nu r c}
+  refine ⟨G, le_antisymm ?_ ?_, ?_⟩
+  · rw [AddSubmonoid.closure_le]
+    rintro x ((⟨a, ha, rfl⟩ | ⟨j, hj, rfl⟩) | hx)
+    · exact mem_coneVanishingOn.2 ⟨hs ▸ AddSubmonoid.subset_closure ha, fun _ => le_refl _, fun _ _ => rfl⟩
+    · refine mem_coneVanishingOn.2 ⟨Q.zero_mem, fun j' => ?_, fun j' hj' => ?_⟩
+      · simp only [yBasis, Pi.single_apply]; split_ifs <;> norm_num
+      · have : j' ≠ j := fun h => hj (h ▸ hj')
+        simp [yBasis, this]
+    · rcases hx with rfl | rfl
+      · exact nu_mem_coneVanishingOn Q F
+      · exact neg_nu_mem_coneVanishingOn Q F
+  · intro x hx
+    obtain ⟨h1, h2, h3⟩ := mem_coneVanishingOn.1 hx
+    have hemb : ∀ a ∈ Q, emb a ∈ AddSubmonoid.closure G := by
+      intro a ha; rw [← hs] at ha
+      induction ha using AddSubmonoid.closure_induction with
+      | mem a ha => exact AddSubmonoid.subset_closure (Or.inl (Or.inl ⟨a, ha, rfl⟩))
+      | zero => exact zero_mem _
+      | add a b _ _ ha hb =>
+        have : emb (a + b) = emb a + emb b := by simp [emb]
+        rw [this]; exact add_mem ha hb
+    have hn1 : nu r c ∈ AddSubmonoid.closure G := AddSubmonoid.subset_closure (Or.inr (Or.inl rfl))
+    have hn2 : -nu r c ∈ AddSubmonoid.closure G := AddSubmonoid.subset_closure (Or.inr (Or.inr rfl))
+    rw [eq_add_sum_yBasis_add_nu x h2]
+    refine add_mem (add_mem (hemb _ h1) (AddSubmonoid.sum_mem _ fun j _ => ?_)) (zsmul_mem_of_neg_mem hn1 hn2 _)
+    by_cases hj : j ∈ F
+    · rw [h3 j hj]; simp
+    · exact AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure (show yBasis r j ∈ G from Or.inl (Or.inr (Set.mem_image_of_mem (yBasis r) hj)))) _
+  · exact ((s.finite_toSet.image _).union ((Set.toFinite _).image _)).union (Set.toFinite _)
+
+theorem exists_sub_eq_coneVanishingOn {Q : AddSubmonoid (Fin r → ℤ)} (hgen : AddSubgroup.closure (Q : Set (Fin r → ℤ)) = ⊤)
+    (F : Set (Fin c)) (x : ExponentLattice r c) (hx : ∀ j ∈ F, x.2.1 j = 0) :
+    ∃ a ∈ coneVanishingOn Q c F, ∃ b ∈ coneVanishingOn Q c F, x = a - b := by
+  obtain ⟨a1, ha1, b1, hb1, h1⟩ := exists_sub_eq_of_mem_closure (P := Q) (x := x.1) (by rw [hgen]; trivial)
+  refine ⟨(a1, fun j => max (x.2.1 j) 0, x.2.2),
+    mem_coneVanishingOn.2 ⟨ha1, fun j => le_max_right _ _, fun j hj => by simp [hx j hj]⟩,
+    (b1, fun j => max (-x.2.1 j) 0, 0),
+    mem_coneVanishingOn.2 ⟨hb1, fun j => le_max_right _ _, fun j hj => by simp [hx j hj]⟩, ?_⟩
+  ext
+  · simp [h1]
+  · simp
+  · simp
+
+theorem mem_extendedMonoid_of_nsmul_mem {Q : AddSubmonoid (Fin r → ℤ)} (hsat : IsSaturated Q) (x : ExponentLattice r c) (m : ℕ) (hm : 0 < m)
+    (h : m • x ∈ extendedMonoid Q c) : x ∈ extendedMonoid Q c := by
+  obtain ⟨h1, h2⟩ := h
+  refine ⟨hsat _ m hm h1, fun j => ?_⟩
+  have := h2 j
+  change 0 ≤ m • x.2.1 j at this
+  rw [nsmul_eq_mul] at this
+  exact (mul_nonneg_iff_of_pos_left (by exact_mod_cast hm)).1 this
+
+theorem mem_extendedMonoid_of_mem_coneVanishingOn {Q : AddSubmonoid (Fin r → ℤ)} {F : Set (Fin c)} {x : ExponentLattice r c} (h : x ∈ coneVanishingOn Q c F) :
+    x ∈ extendedMonoid Q c := ⟨(mem_coneVanishingOn.1 h).1, (mem_coneVanishingOn.1 h).2.1⟩
+
+theorem exists_finite_residues_extendedMonoid_weight {Q : AddSubmonoid (Fin r → ℤ)} (hfg : Q.FG) (wt : ExponentLattice r c →+ ℤ) (q : ℤ) (M : ℕ)
+    (hq : q * wt (0, 0, 1) = M) (hM : 0 < M) (l : ℤ) :
+    ∃ S : Set (ExponentLattice r c), S.Finite ∧ (∀ s ∈ S, s ∈ extendedMonoid Q c ∧ wt s = l) ∧
+      ∀ m ∈ extendedMonoid Q c, wt m = l → ∃ s ∈ S, m - s ∈ extendedMonoid Q c := by
+  obtain ⟨G, -, hG, hS⟩ := exists_finite_residues_mod_closure_weight_zero (coneVanishingOn Q c ∅) (coneVanishingOn_fg hfg ∅) wt (nu r c) (nu_mem_coneVanishingOn Q ∅) (neg_nu_mem_coneVanishingOn Q ∅) q M hq hM
+  obtain ⟨S, hSf, hSP, hSm⟩ := hS l
+  refine ⟨S, hSf, fun s hs => ⟨mem_extendedMonoid_of_mem_coneVanishingOn (hSP s hs).1, (hSP s hs).2⟩, fun m hm hml => ?_⟩
+  obtain ⟨s, hs, hms⟩ := hSm m (mem_coneVanishingOn.2 ⟨hm.1, hm.2, fun _ h => h.elim⟩) hml
+  refine ⟨s, hs, ?_⟩
+  have : AddSubmonoid.closure G ≤ coneVanishingOn Q c ∅ := AddSubmonoid.closure_le.2 fun x hx => (hG x hx).1
+  exact mem_extendedMonoid_of_mem_coneVanishingOn (this hms)
+
+theorem exists_isSplitWithOrderUnit_ker {Q : AddSubmonoid (Fin r → ℤ)} (hfg : Q.FG) (hsat : IsSaturated Q)
+    (hgen : AddSubgroup.closure (Q : Set (Fin r → ℤ)) = ⊤) (wt : ExponentLattice r c →+ ℤ) (q : ℤ) (M : ℕ)
+    (hq : q * wt (0, 0, 1) = M) (hM : 0 < M) :
+    ∃ a : wt.ker, IsSplitWithOrderUnit {x : wt.ker | (x : ExponentLattice r c) ∈ extendedMonoid Q c} a := by
+  let P := coneVanishingOn Q c ∅ ⊓ wt.ker.toAddSubmonoid
+  have hPfg : P.FG := fg_inf_ker _ (coneVanishingOn_fg hfg ∅) wt (nu r c) (nu_mem_coneVanishingOn Q ∅) (neg_nu_mem_coneVanishingOn Q ∅) q M hq hM
+  obtain ⟨u, huP, hu⟩ := exists_orderUnit_of_fg P hPfg
+  have huk : u ∈ wt.ker := (AddSubmonoid.mem_inf.1 huP).2
+  let e : wt.ker ≃+ wt.ker × (Fin 0 → ℤ) := AddEquiv.prodUnique.symm
+  have he : ∀ y, (e y).1 = y := fun y => rfl
+  refine ⟨⟨u, huk⟩, isSplitWithOrderUnit_of_addSubgroup_prod wt.ker e P (fun x hx => (AddSubmonoid.mem_inf.1 hx).2) hPfg ?_ _ ?_ _
+    (Subsingleton.elim _ _) huP hu⟩
+  · intro x hx
+    have hxc : x ∈ AddSubgroup.closure ((coneVanishingOn Q c ∅ : AddSubmonoid (ExponentLattice r c)) : Set (ExponentLattice r c)) := by
+      obtain ⟨a, ha, b, hb, rfl⟩ := exists_sub_eq_coneVanishingOn hgen ∅ x (fun _ h => h.elim)
+      exact AddSubgroup.sub_mem _ (AddSubgroup.subset_closure ha) (AddSubgroup.subset_closure hb)
+    obtain ⟨a, ha, b, hb, ha0, hb0, rfl⟩ := exists_weight_zero_sub_eq_of_mem_closure _ wt (nu r c) (nu_mem_coneVanishingOn Q ∅) (neg_nu_mem_coneVanishingOn Q ∅) q M hq hM
+      hxc (AddMonoidHom.mem_ker.1 hx)
+    exact ⟨a, AddSubmonoid.mem_inf.2 ⟨ha, AddMonoidHom.mem_ker.2 ha0⟩, b,
+      AddSubmonoid.mem_inf.2 ⟨hb, AddMonoidHom.mem_ker.2 hb0⟩, rfl⟩
+  · intro x
+    constructor
+    · intro hx
+      refine ⟨1, one_pos, ?_, fun j => j.elim0⟩
+      rw [one_smul, he]
+      exact AddSubmonoid.mem_inf.2 ⟨mem_coneVanishingOn.2 ⟨hx.1, hx.2, fun _ h => h.elim⟩, x.2⟩
+    · rintro ⟨m, hm, hP, -⟩
+      rw [he] at hP
+      obtain ⟨h1, -⟩ := AddSubmonoid.mem_inf.1 hP
+      exact mem_extendedMonoid_of_nsmul_mem hsat _ m hm (mem_extendedMonoid_of_mem_coneVanishingOn h1)
+
+end Desingularization.LogResolution.Torification.TorificationLatticeSplitting
+
+end ConeVanishingOn
+
+section FreePartProjection
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.Torification.TorificationLatticeSplitting
+
+variable {r c M : ℕ} (wt : ExponentLattice r c →+ ℤ) (g : Fin M → ExponentLattice r c) (q : ℤ) (hM : 0 < M)
+
+def zeroDirections : Finset (Fin c) := Finset.univ.filter fun j => ∀ l, (g l).2.1 j = 0
+
+theorem mem_zeroDirections {g : Fin M → ExponentLattice r c} {j : Fin c} : j ∈ zeroDirections g ↔ ∀ l, (g l).2.1 j = 0 := by
+  simp [zeroDirections]
+
+def weightResidue (j : Fin c) : Fin M :=
+  ⟨(wt (yBasis r j) % (M : ℤ)).toNat, by
+    have h1 := Int.emod_lt_of_pos (wt (yBasis r j)) (by exact_mod_cast hM : (0 : ℤ) < M)
+    have h2 := Int.emod_nonneg (wt (yBasis r j)) (by omega : (M : ℤ) ≠ 0)
+    omega⟩
+
+theorem coe_weightResidue (j : Fin c) : (((weightResidue wt hM j : ℕ)) : ℤ) = wt (yBasis r j) % (M : ℤ) := by
+  have h2 := Int.emod_nonneg (wt (yBasis r j)) (by omega : (M : ℤ) ≠ 0)
+  simp [weightResidue, Int.toNat_of_nonneg h2]
+
+def shiftedGenerator (j : Fin c) : ExponentLattice r c := g (weightResidue wt hM j) + ((wt (yBasis r j) / M) * q) • nu r c
+
+def adjustedY (j : Fin c) : ExponentLattice r c := yBasis r j - shiftedGenerator wt g q hM j
+
+theorem weight_shiftedGenerator (hg : ∀ l, wt (g l) = (l : ℕ)) (hq : q * wt (nu r c) = M) (j : Fin c) :
+    wt (shiftedGenerator wt g q hM j) = wt (yBasis r j) := by
+  simp only [shiftedGenerator, map_add, map_zsmul, smul_eq_mul, hg, coe_weightResidue]
+  have := Int.emod_add_ediv_mul (wt (yBasis r j)) (M : ℤ)
+  linear_combination this + (wt (yBasis r j) / M) * hq
+
+theorem weight_adjustedY (hg : ∀ l, wt (g l) = (l : ℕ)) (hq : q * wt (nu r c) = M) (j : Fin c) :
+    wt (adjustedY wt g q hM j) = 0 := by
+  simp [adjustedY, weight_shiftedGenerator wt g q hM hg hq]
+
+theorem adjustedY_coord {i : Fin c} (hi : i ∈ zeroDirections g) (j : Fin c) :
+    (adjustedY wt g q hM j).2.1 i = if i = j then 1 else 0 := by
+  have := (mem_zeroDirections.1 hi) (weightResidue wt hM j)
+  simp [adjustedY, shiftedGenerator, yBasis, nu, Pi.single_apply, this]
+
+theorem sum_adjustedY_coord (t : Fin c → ℤ) {i : Fin c} (hi : i ∈ zeroDirections g) :
+    (∑ j ∈ zeroDirections g, t j • adjustedY wt g q hM j).2.1 i = t i := by
+  simp only [Prod.snd_sum, Prod.fst_sum, Finset.sum_apply, Prod.smul_snd, Prod.smul_fst, Pi.smul_apply,
+    adjustedY_coord wt g q hM hi, smul_eq_mul, mul_ite, mul_one, mul_zero]
+  rw [Finset.sum_ite_eq]; simp [hi]
+
+def projFreePart : ExponentLattice r c →+ ExponentLattice r c where
+  toFun x := x - ∑ j ∈ zeroDirections g, x.2.1 j • adjustedY wt g q hM j
+  map_zero' := by simp
+  map_add' x y := by
+    simp only [Prod.snd_add, Prod.fst_add, Pi.add_apply, add_smul, Finset.sum_add_distrib]; abel
+
+theorem projFreePart_apply (x : ExponentLattice r c) : projFreePart wt g q hM x = x - ∑ j ∈ zeroDirections g, x.2.1 j • adjustedY wt g q hM j := rfl
+
+theorem projFreePart_coord_eq_zero (x : ExponentLattice r c) {i : Fin c} (hi : i ∈ zeroDirections g) : (projFreePart wt g q hM x).2.1 i = 0 := by
+  rw [projFreePart_apply, Prod.snd_sub, Prod.fst_sub, Pi.sub_apply, sum_adjustedY_coord wt g q hM (fun j => x.2.1 j) hi, sub_self]
+
+theorem projFreePart_of_coord_eq_zero {x : ExponentLattice r c} (hx : ∀ i ∈ zeroDirections g, x.2.1 i = 0) : projFreePart wt g q hM x = x := by
+  rw [projFreePart_apply, Finset.sum_eq_zero fun j hj => by rw [hx j hj, zero_smul], sub_zero]
+
+theorem projFreePart_add_sum (x : ExponentLattice r c) : projFreePart wt g q hM x + ∑ j ∈ zeroDirections g, x.2.1 j • adjustedY wt g q hM j = x := by
+  rw [projFreePart_apply, sub_add_cancel]
+
+theorem weight_projFreePart (hg : ∀ l, wt (g l) = (l : ℕ)) (hq : q * wt (nu r c) = M) (x : ExponentLattice r c) :
+    wt (projFreePart wt g q hM x) = wt x := by
+  rw [projFreePart_apply, map_sub, map_sum,
+    Finset.sum_eq_zero (fun j _ => by rw [map_zsmul, weight_adjustedY wt g q hM hg hq, smul_zero]), sub_zero]
+
+end Desingularization.LogResolution.Torification.TorificationLatticeSplitting
+
+end FreePartProjection
+
+section GeneratedMonoid
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.Torification.TorificationLatticeSplitting
 
@@ -95,3 +566,5 @@ theorem mem_generatedMonoid_iff (hgQ : ∀ l, g l ∈ extendedMonoid Q c) (hg : 
     rw [this]; exact AddSubmonoid.nsmul_mem _ (adjustedY_mem_generatedMonoid Q wt g q hM hq j) _
 
 end Desingularization.LogResolution.Torification.TorificationLatticeSplitting
+
+end GeneratedMonoid

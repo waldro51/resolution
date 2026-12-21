@@ -1,4 +1,206 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.MonomialCubePresentationFamily
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.AlgHomExt
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.LiftedPresentationAdapted
+
+section ReparametrizationMapCoeffs
+
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeFamilyLifts
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+universe u
+
+variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] {ι : Type}
+
+theorem isReparametrization_mapCoeffs (i : K →ₐ[k] K') {R : Subalgebra k K} {R' : Subalgebra k K'} (hRR : R.map i ≤ R')
+    {n n' : ℕ} (c : Fin n → MvPowerSeries (Fin n') K) (hc : IsReparametrization R c) :
+    IsReparametrization R' (fun j => mapCoeffs i (c j)) := by
+  obtain ⟨hc1, hN, hdet⟩ := hc
+  refine ⟨fun j => ⟨fun d => ?_, ?_⟩, hN, ?_⟩
+  · rw [coeff_mapCoeffs]
+    exact hRR ⟨_, (hc1 j).1 d, rfl⟩
+  · rw [constantCoeff_mapCoeffs, (hc1 j).2, map_zero]
+  · have e : Matrix.det (Matrix.of fun j l : Fin n => coeff (Finsupp.single (Fin.cast hN.symm l) 1) (mapCoeffs i (c j))) =
+        i (Matrix.det (Matrix.of fun j l : Fin n => coeff (Finsupp.single (Fin.cast hN.symm l) 1) (c j))) := by
+      rw [AlgHom.map_det]
+      congr 1
+    rw [e]
+    have hU := isUnitIn_map i hdet
+    exact ⟨hRR hU.1, hU.2.1, hRR hU.2.2⟩
+
+theorem eq_subst_mapCoeffs_of_eq_subst (hPowerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k) (i : K →ₐ[k] K') (v : ι → K')
+    (hQ2 : IntermediateField.adjoin k (Set.range i ∪ Set.range v) = ⊤) {n n' : ℕ}
+    (τ₁ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin n) K) (τ₂ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin n') K)
+    (τ₁' : K' →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin n) K') (τ₂' : K' →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin n') K')
+    (c : Fin n → MvPowerSeries (Fin n') K) (hc0 : ∀ j, constantCoeff (c j) = 0)
+    (hc : ∀ f, τ₂ f = subst c (τ₁ f)) (hi₁ : ∀ f, τ₁' (i f) = mapCoeffs i (τ₁ f)) (hi₂ : ∀ f, τ₂' (i f) = mapCoeffs i (τ₂ f))
+    (hv₁ : ∀ a, τ₁' (v a) = C (v a)) (hv₂ : ∀ a, τ₂' (v a) = C (v a)) :
+    ∀ f, τ₂' f = subst (fun j => mapCoeffs i (c j)) (τ₁' f) := by
+  classical
+  haveI : IsDomain (MvPowerSeries (Fin n') K') := NoZeroDivisors.to_isDomain _
+  have hs : HasSubst c := hasSubst_of_constantCoeff_zero hc0
+  have hs' : HasSubst (fun j => mapCoeffs i (c j)) :=
+    hasSubst_of_constantCoeff_zero (fun j => by rw [constantCoeff_mapCoeffs, hc0, map_zero])
+  let ψ : K' →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin n') K' :=
+    ((substAlgHom hs').restrictScalars (⊥ : Subfield k)).comp τ₁'
+  have hψ : ∀ f, ψ f = subst (fun j => mapCoeffs i (c j)) (τ₁' f) := fun f => by simp [ψ]
+  have key := hPowerSeriesHomExtensionLaws.algHom_ext_of_range_algebraMap_subset (Set.range i ∪ Set.range v) τ₂' ψ hQ2 (by
+    rintro _ (⟨a, rfl⟩ | ⟨a, rfl⟩)
+    · rw [hψ, hi₂, hi₁, hc, mapCoeffs_eq_map, map_subst hs, mapCoeffs_eq_map]
+      congr 1
+    · rw [hψ, hv₂, hv₁]
+      have e : (C (v a) : MvPowerSeries (Fin n) K') = algebraMap K' _ (v a) := by
+        rw [MvPowerSeries.algebraMap_apply]
+        simp
+      rw [e, ← coe_substAlgHom hs', AlgHom.commutes, MvPowerSeries.algebraMap_apply]
+      simp)
+  intro f
+  rw [key, hψ]
+
+theorem isAffineChart_cubeChartOfGenerator_localizationAway (hB : SubalgebraSpecProperties k) (hCubeChartsOverChart : CubeChartsOverChart k) (i : K →ₐ[k] K') [Fintype ι] (v : ι → K') (N : ι → ℕ)
+    (hQ : IsCubeVariables i v N) {X : BirationalSpace k K} {π : IdealSheaf k K} (hX : IsNormalSeparatedVariety X) (hI : IsCoherentIdeal X π)
+    {A₀ : Subalgebra k K} (hA₀ : GlobalPresentations.IsAffineChart A₀) (hA₀X : spec A₀ ⊆ X) {h : K} (hh : h ∈ A₀) (h0 : h ≠ 0)
+    {g : K} (hg : g ∈ localizationAway A₀ h) (hg0 : g ≠ 0) (hπ : ∀ R ∈ spec (localizationAway A₀ h), π R = spanIn R {g}) :
+    GlobalPresentations.IsAffineChart (localizationAway A₀ h) ∧ spec (localizationAway A₀ h) = {R ∈ spec A₀ | IsUnitIn R h} ∧ GlobalPresentations.IsAffineChart (cubeChartOfGenerator i (localizationAway A₀ h) g v N) ∧
+      spec (cubeChartOfGenerator i (localizationAway A₀ h) g v N) =
+        {R' | R' ∈ monomialCube i X π v N ∧ ∃ R ∈ spec (localizationAway A₀ h), Dominates R' (R.map i)} := by
+  obtain ⟨hc, hs⟩ := hB.away_chart hA₀ hh h0
+  have hsX : spec (localizationAway A₀ h) ⊆ X := fun R hR => hA₀X (hs ▸ hR : R ∈ {R ∈ spec A₀ | IsUnitIn R h}).1
+  obtain ⟨h1, h2, -⟩ := hCubeChartsOverChart i ι v N X π (localizationAway A₀ h) g hQ hX hI hc hsX hg hg0 hπ
+  exact ⟨hc, hs, h1, h2⟩
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeFamilyLifts
+
+end ReparametrizationMapCoeffs
+
+section ChartAlgebraPrincipalPieces
+
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeFamilyLifts
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+universe u
+
+variable {k : Type u} [Field k]
+
+theorem exists_finite_principal_pieces_chartAlgebra (hB : SubalgebraSpecProperties k) (A : LocalizedFrame k) (m : PresentationFamily A.F.X) :
+    ∃ (J : Type) (_ : Finite J) (lab : J → m.ι) (h g : J → A.K),
+      (∀ s, h s ∈ m.A (lab s) ∧ h s ≠ 0 ∧ g s ∈ localizationAway (m.A (lab s)) (h s) ∧ g s ≠ 0 ∧
+        ∀ R ∈ spec (localizationAway (m.A (lab s)) (h s)), A.F.π R = spanIn R {g s}) ∧
+      ∀ l, ∀ R ∈ spec (m.A l), ∃ s, lab s = l ∧ IsUnitIn R (h s) := by
+  classical
+  choose T hTf hTA hTcov hTg using fun l => exists_finite_principal_cover_of_isAffineChart hB A.F.idl A.pp (m.chart l).1 (m.chart l).2.1
+  choose n ef hef using fun l => (hTf l).fin_embedding
+  have hH : ∀ s : (Σ l, Fin (n l)), ef s.1 s.2 ∈ T s.1 := fun s => hef s.1 ▸ ⟨s.2, rfl⟩
+  have hfin : Finite m.ι := m.fin
+  choose hT0 gg hgg using hTg
+  refine ⟨Σ l, Fin (n l), inferInstance, Sigma.fst, fun s => ef s.1 s.2, fun s => gg s.1 _ (hH s),
+    fun s => ⟨hTA s.1 (hH s), hT0 s.1 _ (hH s), (hgg s.1 _ (hH s)).1, (hgg s.1 _ (hH s)).2.1,
+      (hgg s.1 _ (hH s)).2.2⟩, ?_⟩
+  intro l R hR
+  obtain ⟨h, hh, hU⟩ := hTcov l R hR
+  rw [← hef l] at hh
+  obtain ⟨j, rfl⟩ := hh
+  exact ⟨⟨l, j⟩, rfl, hU⟩
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeFamilyLifts
+
+end ChartAlgebraPrincipalPieces
+
+section MonomialCubePresentationFamily
+
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeFamilyLifts
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+universe u
+
+variable {k : Type u} [Field k]
+
+theorem exists_presentationFamily_monomialCube (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hKp : PreservationProperties k) (hSA : PowerSeriesMapProperties k) (hPowerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k) (hAB : CarrierBaseChange k)
+    (hChF : ChainProperties k) (hCubeChartsOverChart : CubeChartsOverChart k) (A : LocalizedFrame k) {K' : Type u} [Field K'] [Algebra k K'] (i : A.K →ₐ[k] K')
+    (ι : Type) [Fintype ι] (v : ι → K') (N : ι → ℕ) {j' : ℕ} (F' : TorusVarietyWithBoundary k K' j') (hQ : IsCubeVariables i v N)
+    (hX : F'.X = monomialCube i A.F.X A.F.π v N) (m : PresentationFamily A.F.X) (hm : m ∈ A.c.M) :
+    ∃ (m' : PresentationFamily F'.X) (lab : m'.ι → m.ι) (A₁ : m'.ι → Subalgebra k A.K) (gs : m'.ι → A.K),
+      (∀ s, m'.p s = liftPres hPowerSeriesHomExtensionLaws i v N hQ (m.p (lab s))) ∧
+      (∀ s, spec (m'.A s) = {R' | R' ∈ monomialCube i A.F.X A.F.π v N ∧ ∃ R ∈ spec (A₁ s), Dominates R' (R.map i)}) ∧
+      (∀ s, spec (A₁ s) ⊆ spec (m.A (lab s))) ∧
+      (∀ s, ∀ R ∈ spec (A₁ s), A.F.π R = spanIn R {gs s}) ∧ (∀ s, gs s ≠ 0) ∧
+      (∀ s, IsUnitMultiple (A₁ s : Set A.K) (m.p (lab s)).τ (gs s)) ∧
+      (∀ s, Preserves (m'.p s).τ (m'.A s)) ∧
+      (∀ l, ∀ R ∈ spec (m.A l), ∃ s, lab s = l ∧ R ∈ spec (A₁ s)) := by
+  classical
+  obtain ⟨J, hJ, lab, hs, gs, hd, hcov⟩ := exists_finite_principal_pieces_chartAlgebra hB A m
+  have P : ∀ s, GlobalPresentations.IsAffineChart (localizationAway (m.A (lab s)) (hs s)) ∧
+      spec (localizationAway (m.A (lab s)) (hs s)) = {R ∈ spec (m.A (lab s)) | IsUnitIn R (hs s)} ∧
+      GlobalPresentations.IsAffineChart (cubeChartOfGenerator i (localizationAway (m.A (lab s)) (hs s)) (gs s) v N) ∧
+      spec (cubeChartOfGenerator i (localizationAway (m.A (lab s)) (hs s)) (gs s) v N) =
+        {R' | R' ∈ monomialCube i A.F.X A.F.π v N ∧ ∃ R ∈ spec (localizationAway (m.A (lab s)) (hs s)), Dominates R' (R.map i)} :=
+    fun s => isAffineChart_cubeChartOfGenerator_localizationAway hB hCubeChartsOverChart i v N hQ A.F.var A.F.idl (m.chart (lab s)).1 (m.chart (lab s)).2.1 (hd s).1
+      (hd s).2.1 (hd s).2.2.1 (hd s).2.2.2.1 (hd s).2.2.2.2
+  have Psub : ∀ s, spec (localizationAway (m.A (lab s)) (hs s)) ⊆ spec (m.A (lab s)) := fun s R hR =>
+    ((P s).2.1 ▸ hR : R ∈ {R ∈ spec (m.A (lab s)) | IsUnitIn R (hs s)}).1
+  have PX : ∀ s, spec (localizationAway (m.A (lab s)) (hs s)) ⊆ A.F.X := fun s R hR => (m.chart (lab s)).2.1 (Psub s hR)
+  have Psc : ∀ s, IsUnitMultiple (localizationAway (m.A (lab s)) (hs s) : Set A.K) (m.p (lab s)).τ (gs s) := by
+    intro s
+    refine isUnitMultiple_of_pullback_hasCoeffsIn hB hV hKp A.F.var (P s).1 (PX s) (hd s).2.2.1 (hd s).2.2.2.1 (hd s).2.2.2.2 ?_
+    intro R hR f hf
+    exact A.c.πst m hm R (PX s hR) (m.p (lab s)) ⟨lab s, rfl, R, Psub s hR, dominates_refl R⟩ f hf
+  have Ploc : ∀ s, IsLocalizationOf (m.A (lab s)) (localizationAway (m.A (lab s)) (hs s)) := fun s =>
+    isLocalizationOf_localizationAway hB (hd s).1 (hd s).2.1
+  have Pkp : ∀ s, Preserves (m.p (lab s)).τ (localizationAway (m.A (lab s)) (hs s) : Set A.K) := fun s =>
+    hKp.kloc (m.p (lab s)).τ (m.p (lab s)).id0 (hKp.kalg (m.chart (lab s)).2.2.1).1 (Ploc s)
+  have Pkeep : ∀ s, Preserves (liftPres hPowerSeriesHomExtensionLaws i v N hQ (m.p (lab s))).τ (cubeChartOfGenerator i (localizationAway (m.A (lab s)) (hs s)) (gs s) v N) :=
+    fun s => preserves_liftPres_cubeChartOfGenerator hPowerSeriesHomExtensionLaws hKp i v N hQ (m.p (lab s)) (P s).1 (Pkp s) (Psc s)
+  let m' : PresentationFamily F'.X :=
+    { ι := J
+      fin := hJ
+      A := fun s => cubeChartOfGenerator i (localizationAway (m.A (lab s)) (hs s)) (gs s) v N
+      p := fun s => liftPres hPowerSeriesHomExtensionLaws i v N hQ (m.p (lab s))
+      chart := fun s => ⟨(P s).2.2.1, by rw [(P s).2.2.2, hX]; exact fun R' hR' => hR'.1,
+        isAdaptedToChart_liftPres_cubeChartOfGenerator hPowerSeriesHomExtensionLaws hAB hKp i v N hQ (m.p (lab s)) (m.chart (lab s)).2.2.1 (m.chart (lab s)).1
+          (Ploc s).1 (P s).2.2.1 (Pkeep s),
+        isGroupLaw_liftPres hSA hPowerSeriesHomExtensionLaws i v N hQ (m.p (lab s)) (m.chart (lab s)).2.2.2⟩
+      cover := by
+        intro R' hR'
+        have hR'c := hR'
+        rw [hX] at hR'c
+        obtain ⟨R, hRX, hdom, -⟩ := hR'c
+        obtain ⟨l, hl⟩ := m.cover R hRX
+        obtain ⟨s, rfl, hU⟩ := hcov l R hl
+        refine ⟨s, ?_⟩
+        show R' ∈ spec (cubeChartOfGenerator i (localizationAway (m.A (lab s)) (hs s)) (gs s) v N)
+        rw [(P s).2.2.2]
+        refine ⟨hX ▸ hR', R, ?_, hdom⟩
+        rw [(P s).2.1]; exact ⟨hl, hU⟩
+      compat := by
+        intro s s' R' ⟨h1, h2⟩
+        change R' ∈ spec (cubeChartOfGenerator i (localizationAway (m.A (lab s)) (hs s)) (gs s) v N) at h1
+        change R' ∈ spec (cubeChartOfGenerator i (localizationAway (m.A (lab s')) (hs s')) (gs s') v N) at h2
+        have hR'l : IsLocalSubalgebra R' := (hB.spec_iff.mp h1).1
+        rw [(P s).2.2.2] at h1
+        rw [(P s').2.2.2] at h2
+        obtain ⟨-, R₁, hR₁, hd₁⟩ := h1
+        obtain ⟨-, R₂, hR₂, hd₂⟩ := h2
+        have e12 : R₁ = R₂ := hV.dom_eq A.F.var (PX s hR₁) (PX s' hR₂) (isLocalSubalgebra_comap i hR'l)
+          (dominates_comap i hd₁) (dominates_comap i hd₂)
+        subst e12
+        obtain ⟨hT, c, hc, hcf⟩ := m.compat (lab s) (lab s') R₁ ⟨Psub s hR₁, Psub s' hR₂⟩
+        refine ⟨by show i _ = i _; rw [hT], fun j => mapCoeffs i (c j), isReparametrization_mapCoeffs i hd₁.1 c hc, ?_⟩
+        exact eq_subst_mapCoeffs_of_eq_subst hPowerSeriesHomExtensionLaws i v hQ.2.2 (m.p (lab s)).τ (m.p (lab s')).τ (liftPres hPowerSeriesHomExtensionLaws i v N hQ (m.p (lab s))).τ
+          (liftPres hPowerSeriesHomExtensionLaws i v N hQ (m.p (lab s'))).τ c (fun j => (hc.1 j).2) hcf (liftPres_expansion_map hPowerSeriesHomExtensionLaws i v N hQ _)
+          (liftPres_expansion_map hPowerSeriesHomExtensionLaws i v N hQ _) (liftPres_expansion_var hPowerSeriesHomExtensionLaws i v N hQ _) (liftPres_expansion_var hPowerSeriesHomExtensionLaws i v N hQ _) }
+  refine ⟨m', lab, fun s => localizationAway (m.A (lab s)) (hs s), gs, fun s => rfl, fun s => (P s).2.2.2, Psub,
+    fun s => (hd s).2.2.2.2, fun s => (hd s).2.2.2.1, Psc, Pkeep, ?_⟩
+  intro l R hR
+  obtain ⟨s, rfl, hU⟩ := hcov l R hR
+  exact ⟨s, rfl, by rw [(P s).2.1]; exact ⟨hR, hU⟩⟩
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeFamilyLifts
+
+end MonomialCubePresentationFamily
+
+section CubeFamilyLift
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
@@ -108,3 +310,5 @@ theorem cubeFamilyLifts (k : Type u) [Field k] [Desingularization.LogResolution.
       rw [mul_pow, ← map_pow, he, map_mul]; ring
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
+
+end CubeFamilyLift

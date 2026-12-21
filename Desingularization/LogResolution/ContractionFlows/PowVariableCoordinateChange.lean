@@ -1,4 +1,465 @@
-import Desingularization.LogResolution.ContractionFlows.PthRootCoeffSeries
+import Desingularization.LogResolution.UniformizationStates.TangentModels
+import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+section CoeffEqZeroBelowTotalDegree
+
+open MvPowerSeries
+
+universe u
+namespace Desingularization.LogResolution.ArtinSchreierFlows.SubstitutionInverseLimit
+
+section
+variable {σ : Type} {R : Type u} [CommRing R]
+
+def CoeffEqZeroBelowTotalDegree (n : ℕ) (h : MvPowerSeries σ R) : Prop := ∀ I : σ →₀ ℕ, I.degree < n → coeff I h = 0
+
+lemma CoeffEqZeroBelowTotalDegree.zero (n : ℕ) : CoeffEqZeroBelowTotalDegree n (0 : MvPowerSeries σ R) := fun _ _ => by simp
+
+lemma CoeffEqZeroBelowTotalDegree.add {n : ℕ} {f g : MvPowerSeries σ R} (hf : CoeffEqZeroBelowTotalDegree n f) (hg : CoeffEqZeroBelowTotalDegree n g) : CoeffEqZeroBelowTotalDegree n (f + g) :=
+  fun I hI => by rw [map_add, hf I hI, hg I hI, add_zero]
+
+lemma CoeffEqZeroBelowTotalDegree.neg {n : ℕ} {f : MvPowerSeries σ R} (hf : CoeffEqZeroBelowTotalDegree n f) : CoeffEqZeroBelowTotalDegree n (-f) :=
+  fun I hI => by rw [map_neg, hf I hI, neg_zero]
+
+lemma CoeffEqZeroBelowTotalDegree.sub {n : ℕ} {f g : MvPowerSeries σ R} (hf : CoeffEqZeroBelowTotalDegree n f) (hg : CoeffEqZeroBelowTotalDegree n g) : CoeffEqZeroBelowTotalDegree n (f - g) :=
+  fun I hI => by rw [map_sub, hf I hI, hg I hI, sub_zero]
+
+lemma CoeffEqZeroBelowTotalDegree.mono {m n : ℕ} {f : MvPowerSeries σ R} (hf : CoeffEqZeroBelowTotalDegree n f) (h : m ≤ n) : CoeffEqZeroBelowTotalDegree m f :=
+  fun I hI => hf I (lt_of_lt_of_le hI h)
+
+lemma CoeffEqZeroBelowTotalDegree.zero_left (f : MvPowerSeries σ R) : CoeffEqZeroBelowTotalDegree 0 f := fun _ hI => absurd hI (Nat.not_lt_zero _)
+
+lemma CoeffEqZeroBelowTotalDegree.mul {a b : ℕ} {f g : MvPowerSeries σ R} (hf : CoeffEqZeroBelowTotalDegree a f) (hg : CoeffEqZeroBelowTotalDegree b g) : CoeffEqZeroBelowTotalDegree (a + b) (f * g) := by
+  classical
+  intro I hI
+  rw [coeff_mul]
+  apply Finset.sum_eq_zero
+  rintro ⟨J, K⟩ hJK
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hJK
+  have hd : J.degree + K.degree = I.degree := by rw [← hJK, map_add]
+  by_cases hJ : J.degree < a
+  · simp [hf J hJ]
+  · have : K.degree < b := by omega
+    simp [hg K this]
+
+lemma CoeffEqZeroBelowTotalDegree.pow {a : ℕ} {f : MvPowerSeries σ R} (hf : CoeffEqZeroBelowTotalDegree a f) (k : ℕ) : CoeffEqZeroBelowTotalDegree (a * k) (f ^ k) := by
+  induction k with
+  | zero => exact CoeffEqZeroBelowTotalDegree.zero_left _
+  | succ k ih => rw [pow_succ, mul_add, mul_one]; exact ih.mul hf
+
+lemma CoeffEqZeroBelowTotalDegree.sum {ι : Type*} (s : Finset ι) {n : ℕ} (f : ι → MvPowerSeries σ R) (h : ∀ i ∈ s, CoeffEqZeroBelowTotalDegree n (f i)) :
+    CoeffEqZeroBelowTotalDegree n (∑ i ∈ s, f i) := fun I hI => by
+  rw [map_sum]; exact Finset.sum_eq_zero fun i hi => h i hi I hI
+
+lemma CoeffEqZeroBelowTotalDegree.prod {ι : Type*} (s : Finset ι) (n : ι → ℕ) (f : ι → MvPowerSeries σ R)
+    (h : ∀ i ∈ s, CoeffEqZeroBelowTotalDegree (n i) (f i)) : CoeffEqZeroBelowTotalDegree (∑ i ∈ s, n i) (∏ i ∈ s, f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact CoeffEqZeroBelowTotalDegree.zero_left _
+  | insert j s hj ih =>
+    rw [Finset.sum_insert hj, Finset.prod_insert hj]
+    exact (h j (Finset.mem_insert_self _ _)).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+
+lemma coeffEqZeroBelowTotalDegree_one_iff {f : MvPowerSeries σ R} : CoeffEqZeroBelowTotalDegree 1 f ↔ constantCoeff f = 0 := by
+  constructor
+  · intro h; rw [← coeff_zero_eq_constantCoeff_apply]; exact h 0 (by simp)
+  · intro h I hI
+    have : I = 0 := by
+      have h0 : I.degree = 0 := by omega
+      ext m
+      have : I m ≤ I.degree := by
+        rw [Finsupp.degree]
+        by_cases hm : m ∈ I.support
+        · exact Finset.single_le_sum (f := fun x => I x) (fun _ _ => Nat.zero_le _) hm
+        · simp [Finsupp.notMem_support_iff.1 hm]
+      simp; omega
+    rw [this, coeff_zero_eq_constantCoeff_apply, h]
+
+lemma coeffEqZeroBelowTotalDegree_one_X (m : σ) : CoeffEqZeroBelowTotalDegree 1 (X m : MvPowerSeries σ R) := coeffEqZeroBelowTotalDegree_one_iff.2 (by simp)
+
+lemma eq_of_forall_coeffEqZeroBelowTotalDegree_sub {f g : MvPowerSeries σ R} (h : ∀ n, CoeffEqZeroBelowTotalDegree n (f - g)) : f = g := by
+  ext I
+  have := h (I.degree + 1) I (Nat.lt_succ_self _)
+  rwa [map_sub, sub_eq_zero] at this
+
+end
+
+section
+variable {σ : Type} [Fintype σ] [DecidableEq σ] {R : Type u} [CommRing R]
+
+noncomputable def updateVariable (i : σ) (y : MvPowerSeries σ R) : σ → MvPowerSeries σ R :=
+  fun m => if m = i then y else X m
+
+lemma constantCoeff_updateVariable {i : σ} {y : MvPowerSeries σ R} (hy : constantCoeff y = 0) :
+    ∀ m, constantCoeff (updateVariable i y m) = 0 := by
+  intro m; unfold updateVariable; split_ifs <;> simp [hy]
+
+lemma hasSubst_updateVariable {i : σ} {y : MvPowerSeries σ R} (hy : constantCoeff y = 0) : HasSubst (updateVariable i y) :=
+  hasSubst_of_constantCoeff_zero (constantCoeff_updateVariable hy)
+
+lemma coeffEqZeroBelowTotalDegree_subst_sub_subst {a a' : σ → MvPowerSeries σ R} (ha : HasSubst a) (ha' : HasSubst a')
+    (u : MvPowerSeries σ R) (N : ℕ)
+    (h : ∀ d : σ →₀ ℕ, coeff d u ≠ 0 →
+      CoeffEqZeroBelowTotalDegree N ((d.prod fun s e => a s ^ e) - d.prod fun s e => a' s ^ e)) :
+    CoeffEqZeroBelowTotalDegree N (subst a u - subst a' u) := by
+  intro I hI
+  rw [map_sub, coeff_subst ha, coeff_subst ha',
+    ← finsum_sub_distrib (coeff_subst_finite ha u I) (coeff_subst_finite ha' u I)]
+  apply finsum_eq_zero_of_forall_eq_zero
+  intro d
+  by_cases hd : coeff d u = 0
+  · simp [hd]
+  · rw [← smul_sub, ← map_sub, h d hd I hI, smul_zero]
+
+lemma finsuppProd_updateVariable_pow (i : σ) (y : MvPowerSeries σ R) (d : σ →₀ ℕ) :
+    (d.prod fun s e => updateVariable i y s ^ e) =
+      y ^ d i * ∏ s ∈ Finset.univ.erase i, (X s : MvPowerSeries σ R) ^ d s := by
+  rw [Finsupp.prod_fintype _ _ (fun s => pow_zero _), ← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
+  congr 1
+  · simp [updateVariable]
+  · apply Finset.prod_congr rfl; intro s hs; simp [updateVariable, Finset.ne_of_mem_erase hs]
+
+lemma coeffEqZeroBelowTotalDegree_pow_sub_pow {n : ℕ} {y y' : MvPowerSeries σ R} (hy : CoeffEqZeroBelowTotalDegree 1 y) (hy' : CoeffEqZeroBelowTotalDegree 1 y') (h : CoeffEqZeroBelowTotalDegree n (y - y'))
+    (k : ℕ) : CoeffEqZeroBelowTotalDegree (n + (k - 1)) (y ^ k - y' ^ k) := by
+  rw [← geom_sum₂_mul y y' k, add_comm]
+  apply CoeffEqZeroBelowTotalDegree.mul _ h
+  apply CoeffEqZeroBelowTotalDegree.sum; intro j hj
+  rw [Finset.mem_range] at hj
+  exact ((hy.pow j).mul (hy'.pow (k - 1 - j))).mono (by simp only [one_mul]; omega)
+
+lemma coeffEqZeroBelowTotalDegree_subst_updateVariable_sub (i : σ) (u : MvPowerSeries σ R)
+    (hu : ∀ d : σ →₀ ℕ, coeff d u ≠ 0 → 1 ≤ d i → 2 ≤ d.degree)
+    {y y' : MvPowerSeries σ R} (hy : constantCoeff y = 0) (hy' : constantCoeff y' = 0) {n : ℕ}
+    (h : CoeffEqZeroBelowTotalDegree n (y - y')) : CoeffEqZeroBelowTotalDegree (n + 1) (subst (updateVariable i y) u - subst (updateVariable i y') u) := by
+  apply coeffEqZeroBelowTotalDegree_subst_sub_subst (hasSubst_updateVariable hy) (hasSubst_updateVariable hy') u
+  intro d hd
+  rw [finsuppProd_updateVariable_pow, finsuppProd_updateVariable_pow, ← sub_mul]
+  by_cases hdi : d i = 0
+  · rw [hdi, pow_zero, pow_zero, sub_self, zero_mul]; exact CoeffEqZeroBelowTotalDegree.zero _
+  · have h2 := hu d hd (Nat.one_le_iff_ne_zero.2 hdi)
+    have hX : CoeffEqZeroBelowTotalDegree (∑ s ∈ Finset.univ.erase i, d s)
+        (∏ s ∈ Finset.univ.erase i, (X s : MvPowerSeries σ R) ^ d s) :=
+      CoeffEqZeroBelowTotalDegree.prod _ _ _ (fun s _ => by simpa using (coeffEqZeroBelowTotalDegree_one_X (R := R) s).pow (d s))
+    have hdeg : d.degree = d i + ∑ s ∈ Finset.univ.erase i, d s := by
+      rw [Finsupp.degree_eq_sum, Finset.add_sum_erase _ _ (Finset.mem_univ i)]
+    exact ((coeffEqZeroBelowTotalDegree_pow_sub_pow (coeffEqZeroBelowTotalDegree_one_iff.2 hy) (coeffEqZeroBelowTotalDegree_one_iff.2 hy') h (d i)).mul hX).mono (by omega)
+
+end
+
+section
+variable {σ : Type} [Fintype σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
+
+lemma norm_coeff_mul_le_one {f g : MvPowerSeries σ P} (hf : ∀ I, ‖coeff I f‖ ≤ 1) (hg : ∀ I, ‖coeff I g‖ ≤ 1) :
+    ∀ I, ‖coeff I (f * g)‖ ≤ 1 := by
+  classical
+  intro I
+  rw [coeff_mul]
+  apply IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one
+  intro p _
+  rw [norm_mul]
+  exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
+
+lemma norm_coeff_one_le_one : ∀ I, ‖coeff I (1 : MvPowerSeries σ P)‖ ≤ 1 := by
+  classical
+  intro I; rw [coeff_one]; split_ifs <;> simp
+
+lemma norm_coeff_pow_le_one {f : MvPowerSeries σ P} (hf : ∀ I, ‖coeff I f‖ ≤ 1) (k : ℕ) :
+    ∀ I, ‖coeff I (f ^ k)‖ ≤ 1 := by
+  induction k with
+  | zero => simpa using norm_coeff_one_le_one
+  | succ k ih => rw [pow_succ]; exact norm_coeff_mul_le_one ih hf
+
+lemma norm_coeff_finsuppProd_pow_le_one {a : σ → MvPowerSeries σ P} (ha : ∀ s I, ‖coeff I (a s)‖ ≤ 1) (d : σ →₀ ℕ) :
+    ∀ I, ‖coeff I (d.prod fun s e => a s ^ e)‖ ≤ 1 := by
+  unfold Finsupp.prod
+  exact Finset.prod_induction _ (fun x : MvPowerSeries σ P => ∀ I, ‖coeff I x‖ ≤ 1)
+    (fun x y hx hy => norm_coeff_mul_le_one hx hy) norm_coeff_one_le_one (fun s _ => norm_coeff_pow_le_one (ha s) _)
+
+lemma norm_coeff_subst_le {a : σ → MvPowerSeries σ P} (ha0 : ∀ s, constantCoeff (a s) = 0)
+    (ha1 : ∀ s I, ‖coeff I (a s)‖ ≤ 1) {f : MvPowerSeries σ P} {B : ℝ} (hB : 0 ≤ B)
+    (hf : ∀ I, ‖coeff I f‖ ≤ B) (e : σ →₀ ℕ) : ‖coeff e (subst a f)‖ ≤ B := by
+  have ha : HasSubst a := hasSubst_of_constantCoeff_zero ha0
+  rw [coeff_subst ha, finsum_eq_sum _ (coeff_subst_finite ha f e)]
+  apply IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hB
+  intro d _
+  rw [smul_eq_mul, norm_mul]
+  calc _ ≤ B * 1 := mul_le_mul (hf d) (norm_coeff_finsuppProd_pow_le_one ha1 d e) (norm_nonneg _) hB
+    _ = B := mul_one B
+
+end
+
+end Desingularization.LogResolution.ArtinSchreierFlows.SubstitutionInverseLimit
+
+end CoeffEqZeroBelowTotalDegree
+
+section SubstInverseLimit
+
+open MvPowerSeries
+
+universe u
+namespace Desingularization.LogResolution.ArtinSchreierFlows.SubstitutionInverseLimit
+
+section
+variable {σ : Type} [Fintype σ] [DecidableEq σ] {R : Type u} [CommRing R] (i : σ) (u : MvPowerSeries σ R)
+
+noncomputable def substInverseIterate : ℕ → MvPowerSeries σ R
+  | 0 => X i
+  | n + 1 => X i - subst (updateVariable i (substInverseIterate n)) u
+
+noncomputable def substInverseLimit : MvPowerSeries σ R := fun J => coeff J (substInverseIterate i u J.degree)
+
+lemma coeff_substInverseLimit (J : σ →₀ ℕ) : coeff J (substInverseLimit i u) = coeff J (substInverseIterate i u J.degree) := rfl
+
+variable {i u}
+
+lemma updateVariable_X : updateVariable i (X i : MvPowerSeries σ R) = X := by
+  funext m; unfold updateVariable; split_ifs with h <;> simp [h]
+
+lemma constantCoeff_substInverseIterate (hu0 : constantCoeff u = 0) : ∀ n, constantCoeff (substInverseIterate i u n) = 0
+  | 0 => by simp [substInverseIterate]
+  | n + 1 => by
+    rw [substInverseIterate, map_sub, constantCoeff_subst_eq_zero (hasSubst_updateVariable (constantCoeff_substInverseIterate hu0 n)) (constantCoeff_updateVariable (constantCoeff_substInverseIterate hu0 n)) hu0]
+    simp
+
+variable (hu0 : constantCoeff u = 0) (hu : ∀ d : σ →₀ ℕ, coeff d u ≠ 0 → 1 ≤ d i → 2 ≤ d.degree)
+include hu0 hu
+
+lemma coeffEqZeroBelowTotalDegree_substInverseIterate_succ_sub : ∀ n, CoeffEqZeroBelowTotalDegree (n + 1) (substInverseIterate i u (n + 1) - substInverseIterate i u n)
+  | 0 => by
+    simp only [substInverseIterate]
+    rw [updateVariable_X, subst_self, id, sub_sub_cancel_left]
+    exact (coeffEqZeroBelowTotalDegree_one_iff.2 hu0).neg
+  | n + 1 => by
+    have h := coeffEqZeroBelowTotalDegree_subst_updateVariable_sub i u hu (constantCoeff_substInverseIterate hu0 (n + 1)) (constantCoeff_substInverseIterate hu0 n) (coeffEqZeroBelowTotalDegree_substInverseIterate_succ_sub n)
+    have e : substInverseIterate i u (n + 1 + 1) - substInverseIterate i u (n + 1) =
+        -(subst (updateVariable i (substInverseIterate i u (n + 1))) u - subst (updateVariable i (substInverseIterate i u n)) u) := by
+      rw [substInverseIterate, substInverseIterate]; ring
+    rw [e]; exact h.neg
+
+lemma coeffEqZeroBelowTotalDegree_substInverseIterate_sub_of_le (L : ℕ) : ∀ n, L ≤ n → CoeffEqZeroBelowTotalDegree L (substInverseIterate i u n - substInverseIterate i u L)
+  | 0 => fun h => by rw [Nat.le_zero.1 h, sub_self]; exact CoeffEqZeroBelowTotalDegree.zero _
+  | n + 1 => fun h => by
+    rcases Nat.lt_or_ge n L with h' | h'
+    · rw [show n + 1 = L by omega, sub_self]; exact CoeffEqZeroBelowTotalDegree.zero _
+    · have e : substInverseIterate i u (n + 1) - substInverseIterate i u L = (substInverseIterate i u (n + 1) - substInverseIterate i u n) + (substInverseIterate i u n - substInverseIterate i u L) := by
+        ring
+      rw [e]
+      exact ((coeffEqZeroBelowTotalDegree_substInverseIterate_succ_sub hu0 hu n).mono (by omega)).add (coeffEqZeroBelowTotalDegree_substInverseIterate_sub_of_le L n h')
+
+lemma coeffEqZeroBelowTotalDegree_substInverseLimit_sub (n : ℕ) : CoeffEqZeroBelowTotalDegree (n + 1) (substInverseLimit i u - substInverseIterate i u n) := by
+  intro I hI
+  rw [map_sub, coeff_substInverseLimit, sub_eq_zero]
+  rcases Nat.lt_or_ge I.degree n with h | h
+  · have h1 := coeffEqZeroBelowTotalDegree_substInverseIterate_sub_of_le hu0 hu (I.degree + 1) n (by omega) I (by omega)
+    have h2 := coeffEqZeroBelowTotalDegree_substInverseIterate_succ_sub hu0 hu I.degree I (by omega)
+    rw [map_sub, sub_eq_zero] at h1 h2
+    rw [h1, h2]
+  · rw [show I.degree = n by omega]
+
+lemma constantCoeff_substInverseLimit : constantCoeff (substInverseLimit i u) = 0 := by
+  rw [← coeff_zero_eq_constantCoeff_apply, coeff_substInverseLimit]
+  simp [substInverseIterate]
+
+lemma coeff_single_one_eq_zero : coeff (Finsupp.single i 1) u = 0 := by
+  by_contra h
+  have h2 := hu _ h (by simp)
+  simp [Finsupp.degree_single] at h2
+
+lemma coeff_single_one_substInverseLimit : coeff (Finsupp.single i 1) (substInverseLimit i u) = 1 := by
+  rw [coeff_substInverseLimit, Finsupp.degree_single]
+  simp only [substInverseIterate]
+  rw [map_sub, updateVariable_X, subst_self, id, coeff_single_one_eq_zero hu0 hu]
+  simp
+
+lemma subst_updateVariable_substInverseLimit : subst (updateVariable i (substInverseLimit i u)) (X i + u) = X i := by
+  have hs := hasSubst_updateVariable (i := i) (constantCoeff_substInverseLimit hu0 hu)
+  have hx : subst (updateVariable i (substInverseLimit i u)) (X i : MvPowerSeries σ R) = substInverseLimit i u := by
+    rw [subst_X hs]; simp [updateVariable]
+  rw [subst_add hs, hx]
+  apply eq_of_forall_coeffEqZeroBelowTotalDegree_sub
+  intro n
+  apply CoeffEqZeroBelowTotalDegree.mono _ (Nat.le_succ n)
+  have e : substInverseLimit i u + subst (updateVariable i (substInverseLimit i u)) u - X i =
+      (substInverseLimit i u - substInverseIterate i u n) + (subst (updateVariable i (substInverseLimit i u)) u - subst (updateVariable i (substInverseIterate i u n)) u) -
+        (substInverseIterate i u (n + 1) - substInverseIterate i u n) := by
+    rw [substInverseIterate]; ring
+  rw [e]
+  exact ((coeffEqZeroBelowTotalDegree_substInverseLimit_sub hu0 hu n).add ((coeffEqZeroBelowTotalDegree_subst_updateVariable_sub i u hu (constantCoeff_substInverseLimit hu0 hu) (constantCoeff_substInverseIterate hu0 n)
+    (coeffEqZeroBelowTotalDegree_substInverseLimit_sub hu0 hu n)).mono (by omega))).sub (coeffEqZeroBelowTotalDegree_substInverseIterate_succ_sub hu0 hu n)
+
+end
+
+section
+variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
+  {i : σ} {u : MvPowerSeries σ P}
+
+lemma norm_sub_le_max (x y : P) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
+  rw [sub_eq_add_neg, ← norm_neg y]; exact IsUltrametricDist.norm_add_le_max x (-y)
+
+lemma norm_coeff_X_le_one (m : σ) : ∀ I, ‖coeff I (X m : MvPowerSeries σ P)‖ ≤ 1 := by
+  intro I; rw [coeff_X]; split_ifs <;> simp
+
+lemma norm_coeff_substInverseIterate_le_one (hu0 : constantCoeff u = 0) (h1 : ∀ I, ‖coeff I u‖ ≤ 1) :
+    ∀ n I, ‖coeff I (substInverseIterate i u n)‖ ≤ 1
+  | 0 => norm_coeff_X_le_one i
+  | n + 1 => fun I => by
+    rw [substInverseIterate, map_sub]
+    refine (norm_sub_le_max _ _).trans (max_le (norm_coeff_X_le_one i I) ?_)
+    refine norm_coeff_subst_le (constantCoeff_updateVariable (constantCoeff_substInverseIterate hu0 n)) (fun s => ?_) zero_le_one h1 I
+    unfold updateVariable; split_ifs
+    · exact norm_coeff_substInverseIterate_le_one hu0 h1 n
+    · exact norm_coeff_X_le_one s
+
+lemma norm_coeff_substInverseLimit_le_one (hu0 : constantCoeff u = 0) (h1 : ∀ I, ‖coeff I u‖ ≤ 1) :
+    ∀ I, ‖coeff I (substInverseLimit i u)‖ ≤ 1 := fun I => norm_coeff_substInverseIterate_le_one hu0 h1 I.degree I
+
+end
+
+end Desingularization.LogResolution.ArtinSchreierFlows.SubstitutionInverseLimit
+
+end SubstInverseLimit
+
+section PthRootCoeffSeries
+
+open MvPowerSeries
+
+universe u
+namespace Desingularization.LogResolution.ArtinSchreierFlows.SubstitutionInverseLimit
+
+section
+variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] {p : ℕ} [Fact p.Prime]
+  [CharP P p]
+
+lemma coeff_nsmul_pow_eq_coeff_pow (h : MvPowerSeries σ P) (I : σ →₀ ℕ) : coeff (p • I) (h ^ p) = coeff I h ^ p := by
+  have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
+  rw [← map_frobenius_expand p hp, coeff_map, coeff_expand_smul, frobenius_def]
+
+lemma coeff_pow_eq_zero_of_not_dvd (h : MvPowerSeries σ P) {J : σ →₀ ℕ} {m : σ} (hm : ¬ p ∣ J m) :
+    coeff J (h ^ p) = 0 := by
+  have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
+  rw [← map_frobenius_expand p hp, coeff_map, coeff_expand_of_not_dvd p hp h hm, map_zero]
+
+lemma exists_eq_nsmul_of_dvd {J : σ →₀ ℕ} (h : ∀ m, p ∣ J m) : ∃ I : σ →₀ ℕ, J = p • I :=
+  ⟨J.mapRange (· / p) (Nat.zero_div p), by ext m; simp [Nat.mul_div_cancel' (h m)]⟩
+
+variable (p) in
+noncomputable def pthRootCoeffSeries (rt : P → P) (f : MvPowerSeries σ P) : MvPowerSeries σ P :=
+  fun I => rt (coeff (p • I) f)
+
+variable {rt : P → P} (hrt : ∀ x, rt x ^ p = x) (f : MvPowerSeries σ P)
+include hrt
+
+lemma coeff_pthRootCoeffSeries_pow_of_dvd {J : σ →₀ ℕ} (h : ∀ m, p ∣ J m) : coeff J (pthRootCoeffSeries p rt f ^ p) = coeff J f := by
+  obtain ⟨I, rfl⟩ := exists_eq_nsmul_of_dvd h
+  rw [coeff_nsmul_pow_eq_coeff_pow]
+  exact hrt _
+
+variable (p) in
+noncomputable def remainderDivSeries (rt : P → P) (f : MvPowerSeries σ P) (κ : P) : MvPowerSeries σ P :=
+  C κ⁻¹ * (f - pthRootCoeffSeries p rt f ^ p)
+
+omit hrt in
+lemma eq_C_mul_remainderDivSeries_add_pow {κ : P} (hκ : κ ≠ 0) : f = C κ * remainderDivSeries p rt f κ + pthRootCoeffSeries p rt f ^ p := by
+  unfold remainderDivSeries
+  rw [← mul_assoc, ← map_mul, mul_inv_cancel₀ hκ, map_one, one_mul, sub_add_cancel]
+
+lemma coeff_remainderDivSeries_of_dvd (κ : P) {J : σ →₀ ℕ} (h : ∀ m, p ∣ J m) : coeff J (remainderDivSeries p rt f κ) = 0 := by
+  rw [remainderDivSeries, coeff_C_mul, map_sub, coeff_pthRootCoeffSeries_pow_of_dvd hrt f h, sub_self, mul_zero]
+
+omit hrt in
+lemma coeff_remainderDivSeries_of_not_dvd (κ : P) {J : σ →₀ ℕ} {m : σ} (hm : ¬ p ∣ J m) :
+    coeff J (remainderDivSeries p rt f κ) = κ⁻¹ * coeff J f := by
+  rw [remainderDivSeries, coeff_C_mul, map_sub, coeff_pow_eq_zero_of_not_dvd _ hm, sub_zero]
+
+end
+
+section
+variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
+  {p : ℕ} [Fact p.Prime] [CharP P p]
+
+lemma eq_single_of_degree_lt_two {d : σ →₀ ℕ} {i : σ} (h1 : 1 ≤ d i) (h2 : d.degree < 2) :
+    d = Finsupp.single i 1 := by
+  have hdeg : d.degree = d i + ∑ s ∈ Finset.univ.erase i, d s := by
+    rw [Finsupp.degree_eq_sum, Finset.add_sum_erase _ _ (Finset.mem_univ i)]
+  have hz : ∑ s ∈ Finset.univ.erase i, d s = 0 := by omega
+  rw [Finset.sum_eq_zero_iff] at hz
+  ext m
+  by_cases hm : m = i
+  · subst hm; simp; omega
+  · rw [Finsupp.single_apply, if_neg (Ne.symm hm)]
+    exact hz m (Finset.mem_erase.2 ⟨hm, Finset.mem_univ _⟩)
+
+variable {rt : P → P} (hrt : ∀ x, rt x ^ p = x) (f : MvPowerSeries σ P) (i : σ)
+include hrt
+
+lemma constantCoeff_remainderDivSeries_sub_X : constantCoeff (remainderDivSeries p rt f (coeff (Finsupp.single i 1) f) - X i) = 0 := by
+  rw [map_sub, constantCoeff_X, sub_zero, ← coeff_zero_eq_constantCoeff_apply,
+    coeff_remainderDivSeries_of_dvd hrt f _ (fun m => by simp)]
+
+omit hrt in
+lemma two_le_degree_of_coeff_remainderDivSeries_sub_X_ne_zero (hκ : coeff (Finsupp.single i 1) f ≠ 0) :
+    ∀ d : σ →₀ ℕ, coeff d (remainderDivSeries p rt f (coeff (Finsupp.single i 1) f) - X i) ≠ 0 → 1 ≤ d i →
+      2 ≤ d.degree := by
+  intro d hd h1
+  by_contra h2
+  push Not at h2
+  obtain rfl := eq_single_of_degree_lt_two h1 h2
+  apply hd
+  have hnd : ¬ p ∣ (Finsupp.single i 1 : σ →₀ ℕ) i := by
+    simpa using (Fact.out : p.Prime).not_dvd_one
+  rw [map_sub, coeff_remainderDivSeries_of_not_dvd f _ hnd, coeff_X, if_pos rfl, inv_mul_cancel₀ hκ, sub_self]
+
+lemma norm_coeff_remainderDivSeries_le_one (hκ : coeff (Finsupp.single i 1) f ≠ 0)
+    (hpd : ∀ m I, ‖coeff I (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m f)‖ ≤ ‖coeff (Finsupp.single i 1) f‖)
+    (hnat : ∀ n : ℕ, ¬ p ∣ n → ‖(n : P)‖ = 1) :
+    ∀ J, ‖coeff J (remainderDivSeries p rt f (coeff (Finsupp.single i 1) f))‖ ≤ 1 := by
+  intro J
+  by_cases h : ∀ m, p ∣ J m
+  · rw [coeff_remainderDivSeries_of_dvd hrt f _ h]; simp
+  · push Not at h
+    obtain ⟨m, hm⟩ := h
+    rw [coeff_remainderDivSeries_of_not_dvd f _ hm, norm_mul, norm_inv]
+    have hJm : 1 ≤ J m := Nat.pos_of_ne_zero (fun h0 => hm (h0 ▸ dvd_zero p))
+    have hle : Finsupp.single m 1 ≤ J := Finsupp.single_le_iff.2 hJm
+    obtain ⟨J', hJ⟩ : ∃ J' : σ →₀ ℕ, J' + Finsupp.single m 1 = J :=
+      ⟨_, tsub_add_cancel_of_le hle⟩
+    have hJ'm : J' m + 1 = J m := by
+      have := congrArg (fun K : σ →₀ ℕ => K m) hJ
+      simpa using this
+    have := hpd m J'
+    change ‖((J' m + 1 : ℕ) : P) * coeff (J' + Finsupp.single m 1) f‖ ≤ _ at this
+    rw [hJ, hJ'm, norm_mul, hnat _ hm, one_mul] at this
+    rw [inv_mul_le_iff₀ (norm_pos_iff.2 hκ), mul_one]
+    exact this
+
+lemma norm_coeff_remainderDivSeries_sub_X_le_one (hκ : coeff (Finsupp.single i 1) f ≠ 0)
+    (hpd : ∀ m I, ‖coeff I (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m f)‖ ≤ ‖coeff (Finsupp.single i 1) f‖)
+    (hnat : ∀ n : ℕ, ¬ p ∣ n → ‖(n : P)‖ = 1) :
+    ∀ J, ‖coeff J (remainderDivSeries p rt f (coeff (Finsupp.single i 1) f) - X i)‖ ≤ 1 := fun J => by
+  rw [map_sub]
+  exact (norm_sub_le_max _ _).trans (max_le (norm_coeff_remainderDivSeries_le_one hrt f i hκ hpd hnat J) (norm_coeff_X_le_one i J))
+
+omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
+lemma norm_coeff_pthRootCoeffSeries_le {B : ℝ} (hB : ∀ I, ‖coeff I f‖ ≤ B) : ∀ I, ‖coeff I (pthRootCoeffSeries p rt f)‖ ≤ max 1 B := by
+  intro I
+  change ‖rt (coeff (p • I) f)‖ ≤ _
+  by_cases h : ‖rt (coeff (p • I) f)‖ ≤ 1
+  · exact h.trans (le_max_left _ _)
+  · push Not at h
+    have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
+    calc ‖rt (coeff (p • I) f)‖ ≤ ‖rt (coeff (p • I) f)‖ ^ p := le_self_pow₀ h.le hp
+      _ = ‖coeff (p • I) f‖ := by rw [← norm_pow, hrt]
+      _ ≤ B := hB _
+      _ ≤ max 1 B := le_max_right _ _
+
+end
+
+end Desingularization.LogResolution.ArtinSchreierFlows.SubstitutionInverseLimit
+
+end PthRootCoeffSeries
+
+section PowVariableCoordinateChange
+
 open MvPowerSeries
 
 universe u
@@ -134,3 +595,5 @@ theorem exists_coordinate_change_pow_eq_subst (rt : P → P) (hrt : ∀ x, rt x 
 end
 
 end Desingularization.LogResolution.ArtinSchreierFlows.SubstitutionInverseLimit
+
+end PowVariableCoordinateChange

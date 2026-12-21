@@ -1,4 +1,161 @@
-import Desingularization.LogResolution.StableChartRefinement.CloseOnChart
+import Desingularization.LogResolution.StableChartRefinement.ExtensionTower
+
+section NearWordComparison
+
+open MvPolynomial
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower
+open Desingularization.LogResolution.PushedBall.IsPresentedFunction
+
+section
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ≥0}
+variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] [Algebra k F]
+variable (𝒜 : ChartAtlas k K v) {n e M M' D : ℕ}
+variable {W : WordRelations k v F n e M M' D} {j : ℕ → 𝒜.ι} {ν : ℕ → Option (Fin n) → K} {Ψe : ℕ → Finset K}
+  {rm : ℝ≥0} {mm : Fin n → (Fin e → F) → (𝒜.R (j 0) →+* F) → (𝒜.R (j 0) →+* F)}
+
+theorem norm_evalWord_nearRight_sub_nearLeft_lt_one (hT : IsExtensionTower 𝒜 W j ν Ψe rm mm) (S₀ : Fin (M + M') → F)
+    (hS₀ : Desingularization.HenselianFunctions.IsGaussPoint (restrictPoint W.P₀ v.integer) S₀) (r : Fin W.nr)
+    (LoD : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) (𝒜.R (j D))))
+    (hLoD : ∀ l, MvPolynomial.map (MvPolynomial.map (Subring.inclusion (𝒜.R_le (j D)))) (LoD l) = W.Lo r l)
+    (ρ : ℝ≥0) (hρ : ρ * rm ≤ 1) (h : 𝒜.R (j 0) ≤ 𝒜.R (j (D+1))) (π : 𝒜.R (j (D+1)) →+* F)
+    (hπ : π ∈ 𝒜.centredPoints F (j (D+1))) (z : Fin M → F) (z' : Fin M' → F) (hz : ∀ a, ‖z a‖₊ ≤ ρ)
+    (hz' : ∀ a, ‖z' a‖₊ ≤ ρ)
+    (hrel : ∀ l, z' l ^ W.q + MvPolynomial.eval₂ (Desingularization.HenselianFunctions.evalPoint π z) z'
+      (MvPolynomial.map (MvPolynomial.map (Subring.inclusion (𝒜.le_R _ _ (hT.hle D (by omega))))) (LoD l)) = 0)
+    (f : 𝒜.R (j 0)) :
+    ‖evalWord mm (W.N₂ r) (Fin.append z z') (π.comp (Subring.inclusion h)) f -
+      evalWord mm (W.N₁ r) (Fin.append z z') (π.comp (Subring.inclusion h)) f‖ < 1 := by
+  obtain ⟨hμ, jc₁, Y₁, Pt₁, U₁, hS₁⟩ := exists_chainState 𝒜 hT S₀ hS₀ (W.N₁ r) (W.N_len r).1
+  obtain ⟨hμ', jc₂, Y₂, Pt₂, U₂, hS₂⟩ := exists_chainState 𝒜 hT S₀ hS₀ (W.N₂ r) (W.N_len r).2
+  obtain ⟨hμ0, hμn, hμρ⟩ := lastParameter_ne_zero_and_nnnorm_eq_valuation 𝒜 hT hμ
+  have hdegs := fun l => degree_bounds_of_map_inclusion (𝒜.R_le (j D)) (LoD l) (by rw [hLoD l]; exact W.Lo_deg r l)
+  have hπD := PointExtension.comp_inclusion_mem_centredPoints 𝒜 (hT.hle D (by omega)) hπ
+  have hrelD : ∀ l, z' l ^ W.q + MvPolynomial.eval₂ (Desingularization.HenselianFunctions.evalPoint (π.comp (Subring.inclusion (𝒜.le_R _ _ (hT.hle D (by omega))))) z) z'
+      (LoD l) = 0 := fun l => by rw [← eval₂_map_inclusion]; exact hrel l
+  have hfv : v (f : K) ≤ 1 := 𝒜.R_le _ f.2
+  have key := norm_append_sub_lt_one_of_relation 𝒜 hS₁ hS₂ hμ0 hμn hμρ W.P₀ W.P₀_iso W.z₀ W.gauss.1 W.q_pos LoD
+    (fun l => (hdegs l).1) (fun l => (hdegs l).2) f (fun z'' hz'' _ => by
+      have h1 := W.near r z'' (fun l => by rw [← hLoD l, eval₂_restrictPoint_map_inclusion]; exact hz'' l) f
+      have h2 : W.θ * v (f : K) < 1 :=
+        lt_of_le_of_lt (mul_le_of_le_one_right zero_le hfv) W.θ_lt
+      have h3 := lt_of_le_of_lt h1 h2
+      exact_mod_cast h3) ρ hρ _ hπD z z' hz hz' hrelD hS₁.h0t
+  rw [norm_sub_rev]
+  exact key
+
+theorem exists_lt_one_norm_evalWord_near_sub_le (hT : IsExtensionTower 𝒜 W j ν Ψe rm mm) (S₀ : Fin (M + M') → F)
+    (hS₀ : Desingularization.HenselianFunctions.IsGaussPoint (restrictPoint W.P₀ v.integer) S₀) (r : Fin W.nr)
+    (LoD : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) (𝒜.R (j D))))
+    (hLoD : ∀ l, MvPolynomial.map (MvPolynomial.map (Subring.inclusion (𝒜.R_le (j D)))) (LoD l) = W.Lo r l)
+    (ρ : ℝ≥0) (hρ : ρ * rm ≤ 1) (h : 𝒜.R (j 0) ≤ 𝒜.R (j (D+1))) (π : 𝒜.R (j (D+1)) →+* F)
+    (hπ : π ∈ 𝒜.centredPoints F (j (D+1))) (z : Fin M → F) (z' : Fin M' → F) (hz : ∀ a, ‖z a‖₊ ≤ ρ)
+    (hz' : ∀ a, ‖z' a‖₊ ≤ ρ)
+    (hrel : ∀ l, z' l ^ W.q + MvPolynomial.eval₂ (Desingularization.HenselianFunctions.evalPoint π z) z'
+      (MvPolynomial.map (MvPolynomial.map (Subring.inclusion (𝒜.le_R _ _ (hT.hle D (by omega))))) (LoD l)) = 0) :
+    ∃ θ : ℝ, θ < 1 ∧ ∀ f, ‖evalWord mm (W.N₂ r) (Fin.append z z') (π.comp (Subring.inclusion h)) f -
+      evalWord mm (W.N₁ r) (Fin.append z z') (π.comp (Subring.inclusion h)) f‖ ≤ θ := by
+  obtain ⟨hμ, jc₁, Y₁, Pt₁, U₁, hS₁⟩ := exists_chainState 𝒜 hT S₀ hS₀ (W.N₁ r) (W.N_len r).1
+  obtain ⟨hμ', jc₂, Y₂, Pt₂, U₂, hS₂⟩ := exists_chainState 𝒜 hT S₀ hS₀ (W.N₂ r) (W.N_len r).2
+  obtain ⟨-, hμn, hμρ⟩ := lastParameter_ne_zero_and_nnnorm_eq_valuation 𝒜 hT hμ
+  exact exists_uniform_norm_sub_le_lt_one 𝒜 hS₁ hS₂ hμn hμρ ρ hρ _ (PointExtension.comp_inclusion_mem_centredPoints 𝒜 (hT.hle D (by omega)) hπ) _
+    (nnnorm_append_le z z' ρ hz hz') hS₁.h0t (norm_evalWord_nearRight_sub_nearLeft_lt_one 𝒜 hT S₀ hS₀ r LoD hLoD ρ hρ h π hπ z z' hz hz' hrel)
+end
+end Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower
+
+end NearWordComparison
+
+section NearWordValuationBound
+
+open MvPolynomial
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower
+open Desingularization.LogResolution.PushedBall.IsPresentedFunction
+
+section
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ≥0}
+variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] [Algebra k F]
+variable (𝒜 : ChartAtlas k K v) {n e M M' D : ℕ}
+variable {W : WordRelations k v F n e M M' D} {j : ℕ → 𝒜.ι} {ν : ℕ → Option (Fin n) → K} {Ψe : ℕ → Finset K}
+  {rm : ℝ≥0} {mm : Fin n → (Fin e → F) → (𝒜.R (j 0) →+* F) → (𝒜.R (j 0) →+* F)}
+
+theorem nnnorm_evalWord_near_sub_le_valuation (hT : IsExtensionTower 𝒜 W j ν Ψe rm mm) (S₀ : Fin (M + M') → F)
+    (hS₀ : Desingularization.HenselianFunctions.IsGaussPoint (restrictPoint W.P₀ v.integer) S₀) (r : Fin W.nr)
+    (LoD : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) (𝒜.R (j D))))
+    (hLoD : ∀ l, MvPolynomial.map (MvPolynomial.map (Subring.inclusion (𝒜.R_le (j D)))) (LoD l) = W.Lo r l)
+    (x : K) (hx : x ∈ 𝒜.R (j 0)) (ϖb : K) (hϖb : IsSeenByPoints F 𝒜 (j (D+1)) ϖb) (ρb : ℝ≥0) (Sf : K → Finset K)
+    (hMonicRelationWithDescents : HasDescendingIntegralEquation 𝒜.gr (fun P Z => evalWord (fun i s Q => (W.ℓ i).act Q s) (W.N₁ r) Z P x -
+        evalWord (fun i s Q => (W.ℓ i).act Q s) (W.N₂ r) Z P x) W.q (W.Lo r) ϖb ρb Sf)
+    (hτ : ρb < v (ν D none)) (hSf : ∀ ψ ∈ Sf (ν D none), IsSeenByPoints F 𝒜 (j (D+1)) ψ)
+    (ρ : ℝ≥0) (hρ : ρ * rm ≤ 1) (h : 𝒜.R (j 0) ≤ 𝒜.R (j (D+1))) (π : 𝒜.R (j (D+1)) →+* F)
+    (hπ : π ∈ 𝒜.centredPoints F (j (D+1))) (z : Fin M → F) (z' : Fin M' → F) (hz : ∀ a, ‖z a‖₊ ≤ ρ)
+    (hz' : ∀ a, ‖z' a‖₊ ≤ ρ)
+    (hrel : ∀ l, z' l ^ W.q + MvPolynomial.eval₂ (Desingularization.HenselianFunctions.evalPoint π z) z'
+      (MvPolynomial.map (MvPolynomial.map (Subring.inclusion (𝒜.le_R _ _ (hT.hle D (by omega))))) (LoD l)) = 0) :
+    ‖evalWord mm (W.N₂ r) (Fin.append z z') (π.comp (Subring.inclusion h)) ⟨x, hx⟩ -
+      evalWord mm (W.N₁ r) (Fin.append z z') (π.comp (Subring.inclusion h)) ⟨x, hx⟩‖₊ ≤ v ϖb := by
+  obtain ⟨hμ, jc₁, Y₁, Pt₁, U₁, hS₁⟩ := exists_chainState 𝒜 hT S₀ hS₀ (W.N₁ r) (W.N_len r).1
+  obtain ⟨hμ', jc₂, Y₂, Pt₂, U₂, hS₂⟩ := exists_chainState 𝒜 hT S₀ hS₀ (W.N₂ r) (W.N_len r).2
+  obtain ⟨hμ0, hμn, hμρ⟩ := lastParameter_ne_zero_and_nnnorm_eq_valuation 𝒜 hT hμ
+  obtain ⟨-, h1, h2, hνS, hxtop, -, -⟩ := hT.hlev D (by omega)
+  have hν0 : ν D none ≠ 0 := fun h0 => by rw [h0, map_zero] at h1; exact absurd h1 (not_lt.2 zero_le)
+  have hμ5 : IsSeenByPoints F 𝒜 (j (D+1)) (ν (D - 1) none / ν D none) :=
+    hxtop _ (mem_chosenBelow_iff.2 ⟨D - 1, by have := hT.hD; omega, none, rfl⟩)
+  obtain ⟨-, N, c, hSolutionBound, hdesc⟩ := hMonicRelationWithDescents
+  obtain ⟨-, hR⟩ := hdesc (ν D none) hτ h2.le
+  obtain ⟨f', hf'0, hf'e⟩ := hR (𝒜.R (j (D+1))) (𝒜.R_le _) (groundField_le_chartRing 𝒜 _) (fun ψ hψ => (hSf ψ hψ).1)
+  have hD5 : 𝒜.R (j D) ≤ 𝒜.R (j (D+1)) := 𝒜.le_R _ _ (hT.hle D (by omega))
+  set Lo5 := fun l => MvPolynomial.map (MvPolynomial.map (Subring.inclusion hD5)) (LoD l)
+  have hLo5 : ∀ l, MvPolynomial.map (MvPolynomial.map (Subring.inclusion (𝒜.R_le (j (D+1))))) (Lo5 l) = W.Lo r l :=
+    fun l => by simp only [Lo5]; rw [map_inclusion_map_inclusion]; exact hLoD l
+  have hdegs := fun l => degree_bounds_of_map_inclusion (𝒜.R_le (j (D+1))) (Lo5 l) (by rw [hLo5 l]; exact W.Lo_deg r l)
+  have hρν : ρ * v (ν D none) ≤ 1 := (mul_le_mul_of_nonneg_left (hT.hrm D (by omega) none) ρ.2).trans hρ
+  have key := nnnorm_append_sub_le_of_integral_relation 𝒜 hS₁ hS₂ hμn hμρ W.P₀ W.P₀_iso W.z₀ W.gauss W.q_pos (W.Lo r)
+    (fun l d hd => (W.Lo_deg r l d hd).1) ⟨x, hx⟩ N c hSolutionBound (hT.hle D (by omega)) hνS hν0 hμ5 ϖb hϖb f' hf'0 hf'e
+    Lo5 hLo5 (fun l => (hdegs l).1) (fun l => (hdegs l).2) ρ hρ hρν π hπ z z' hz hz' hrel h
+  rw [← nnnorm_neg, neg_sub]
+  exact key
+
+end
+end Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower
+
+end NearWordValuationBound
+
+section CloseOnChart
+
+open MvPolynomial
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower
+open Desingularization.LogResolution.PushedBall.IsPresentedFunction
+
+section
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] {v : Valuation K ℝ≥0}
+variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] [Algebra k F]
+variable (𝒜 : ChartAtlas k K v) {n e M M' D : ℕ}
+
+theorem coeff_coeff_mem_of_forall_mem_support {R : Subring K} {M M' : ℕ} (p : MvPolynomial (Fin M') (MvPolynomial (Fin M) v.integer))
+    (h : ∀ d ∈ p.support, ∀ a ∈ (p.coeff d).support, (((p.coeff d).coeff a : v.integer) : K) ∈ R) :
+    ∀ d a, (((p.coeff d).coeff a : v.integer) : K) ∈ R := by
+  intro d a
+  by_cases hd : d ∈ p.support
+  · by_cases ha : a ∈ (p.coeff d).support
+    · exact h d hd a ha
+    · rw [MvPolynomial.notMem_support_iff.1 ha]; exact R.zero_mem
+  · rw [MvPolynomial.notMem_support_iff.1 hd]; simp only [MvPolynomial.coeff_zero]; exact R.zero_mem
+
+theorem isCloseOnChart_self (i : 𝒜.ι) (tt : Finset (𝒜.R i)) (θ' : ℝ≥0) (Q : 𝒜.R i →+* F) : IsCloseOnChart 𝒜 i tt θ' Q Q :=
+  ⟨⟨0, zero_lt_one, fun f => by simp⟩, fun t _ => by simp, fun x hx => by simp⟩
+
+end
+end Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower
+
+end CloseOnChart
+
+section InducedPointMaps
+
 open MvPolynomial
 open scoped NNReal
 universe u
@@ -112,3 +269,5 @@ theorem exists_induced_pointMaps_of_isTowerLevel (W : WordRelations k v F n e M 
 
 end
 end Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower
+
+end InducedPointMaps

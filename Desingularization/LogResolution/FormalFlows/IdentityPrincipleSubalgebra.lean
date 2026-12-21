@@ -1,4 +1,183 @@
-import Desingularization.LogResolution.FormalFlows.ChartDataOfEmbeddings
+import Desingularization.LogResolution.HahnFieldEmbeddings.PullbackIdentityPrinciple
+
+section CenterSubalgebraAdjoin
+
+open IntermediateField MvPolynomial
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.AdditiveWords
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions Desingularization.LogResolution.PushedBall.ChartDynamics.UnitBallMoves Desingularization.LogResolution.AdditiveWords.EvaluationAlongAlgHom
+namespace FieldRangeComposition
+noncomputable section
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+
+theorem ne_zero_of_norm_eq_one {z : Ω} (h : ‖z‖ = 1) : z ≠ 0 := fun h0 => by rw [h0, norm_zero] at h; exact zero_ne_one h
+
+theorem exists_eq_div_aeval_of_mem_centerSubalgebraAdjoin {B₀ : Subalgebra k Ω} {L : IntermediateField k Ω} (R : ValuationChart (normValuation Ω) L)
+    (hR : (R.R : Set Ω) = centerLocalization (normValuation Ω) B₀) {M : ℕ} (d : Fin M → Ω) {u : Ω} (hu : u ∈ centerSubalgebraSupAdjoin R d) :
+    ∃ p q : MvPolynomial (Fin M) B₀, ‖aevalOverSubalgebra B₀ d q‖ = 1 ∧ u = aevalOverSubalgebra B₀ d p / aevalOverSubalgebra B₀ d q := by
+  obtain ⟨pg, ph, hh, rfl⟩ := exists_eq_div_aevalOverSubalgebra hu
+  have hc : ∀ (pp : MvPolynomial (Fin M) R.R) α, ∃ g h : B₀, ‖B₀.val h‖ = 1 ∧
+      ((pp.coeff α : R.R) : Ω) = B₀.val g / B₀.val h := by
+    intro pp α
+    have hm : ((pp.coeff α : R.R) : Ω) ∈ centerLocalization (normValuation Ω) B₀ := by rw [← hR]; exact (pp.coeff α).2
+    obtain ⟨g, hg, h, hh', w1, e⟩ := hm
+    exact ⟨⟨g, hg⟩, ⟨h, hh'⟩, norm_eq_one_of_normValuation_eq_one w1, e⟩
+  obtain ⟨e1, p, he1, hp⟩ := exists_clear_denominators d B₀.val pg (hc pg)
+  obtain ⟨e2, q, he2, hq⟩ := exists_clear_denominators d B₀.val ph (hc ph)
+  rw [← aevalOverSubalgebra_eq_evalAlongAlgHom] at hp hq
+  have n1 : ((e1 : B₀) : Ω) ≠ 0 := ne_zero_of_norm_eq_one he1
+  have n2 : ((e2 : B₀) : Ω) ≠ 0 := ne_zero_of_norm_eq_one he2
+  have nh : aevalOverSubalgebra R.R d ph ≠ 0 := ne_zero_of_norm_eq_one hh
+  refine ⟨p * MvPolynomial.C e2, q * MvPolynomial.C e1, ?_, ?_⟩
+  · rw [map_mul, aevalOverSubalgebra_C, hq, norm_mul, norm_mul]
+    have h1' : ‖((e1 : B₀) : Ω)‖ = 1 := he1
+    rw [he2, hh, h1']; norm_num
+  · rw [map_mul, map_mul, aevalOverSubalgebra_C, aevalOverSubalgebra_C, hp, hq]
+    simp only [Subalgebra.coe_val]
+    field_simp
+
+end
+end FieldRangeComposition
+end Desingularization.LogResolution.AdditiveWords
+
+end CenterSubalgebraAdjoin
+
+section CompSymmFieldRange
+
+open IntermediateField MvPolynomial
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.AdditiveWords
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions Desingularization.LogResolution.PushedBall.ChartDynamics.UnitBallMoves Desingularization.LogResolution.AdditiveWords.EvaluationAlongAlgHom
+namespace FieldRangeComposition
+noncomputable section
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {L : IntermediateField k Ω}
+
+def equivFieldRange (Qb : L →ₐ[k] Ω) : L ≃ₐ[k] Qb.fieldRange := AlgEquiv.ofInjectiveField Qb
+
+def compSymmFieldRange (Qb ϑ : L →ₐ[k] Ω) : Qb.fieldRange →ₐ[k] Ω := ϑ.comp (equivFieldRange Qb).symm.toAlgHom
+
+theorem compSymmFieldRange_apply (Qb ϑ : L →ₐ[k] Ω) (x : Qb.fieldRange) (y : L) (h : (x : Ω) = Qb y) :
+    compSymmFieldRange Qb ϑ x = ϑ y := by
+  have e : x = equivFieldRange Qb y := Subtype.ext (by rw [h]; rfl)
+  show ϑ ((equivFieldRange Qb).symm x) = ϑ y
+  rw [e, AlgEquiv.symm_apply_apply]
+
+theorem mem_adjoin_image_iff (φ : L →ₐ[k] Ω) (s : Set L) {x : Ω} :
+    x ∈ Algebra.adjoin k ((fun f => φ f) '' s) ↔ ∃ y ∈ Algebra.adjoin k s, φ y = x := by
+  rw [show (fun f => φ f) = (φ : L → Ω) from rfl, ← AlgHom.map_adjoin]
+  exact Subalgebra.mem_map
+
+theorem mem_centerLocalization_of_mem {B : Subalgebra k Ω} {x : Ω} (hx : x ∈ B) : x ∈ centerLocalization (normValuation Ω) B :=
+  ⟨x, hx, 1, one_mem _, map_one _, (div_one x).symm⟩
+
+theorem compSymmFieldRange_mem_fieldRange (Qb ϑ : L →ₐ[k] Ω) (x : Qb.fieldRange) : compSymmFieldRange Qb ϑ x ∈ ϑ.fieldRange :=
+  AlgHom.mem_fieldRange.2 ⟨_, rfl⟩
+
+theorem exists_compSymmFieldRange_eq (Qb ϑ : L →ₐ[k] Ω) (y : Ω) (hy : y ∈ ϑ.fieldRange) : ∃ x, compSymmFieldRange Qb ϑ x = y := by
+  obtain ⟨f, rfl⟩ := AlgHom.mem_fieldRange.1 hy
+  exact ⟨⟨Qb f, AlgHom.mem_fieldRange.2 ⟨f, rfl⟩⟩, compSymmFieldRange_apply Qb ϑ _ f rfl⟩
+
+variable (Qb ϑ : L →ₐ[k] Ω) (H₀ : Set L)
+  (B₀ : Subalgebra k Ω) (hB₀ : B₀ = Algebra.adjoin k ((fun f => Qb f) '' H₀))
+  (hle : ∀ y ∈ Algebra.adjoin k H₀, ‖ϑ y‖ ≤ 1)
+  (hlt : ∀ y ∈ Algebra.adjoin k H₀, ‖Qb y‖ < 1 → ‖ϑ y‖ < 1)
+  (F : IntermediateField k Ω) (C' : ValuationChart (normValuation Ω) F)
+  (hC' : (C'.R : Set Ω) = centerLocalization (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' H₀)))
+
+include hB₀ in
+theorem mem_fieldRange_of_mem_subalgebra (x : Ω) (hx : x ∈ B₀) : x ∈ Qb.fieldRange := by
+  rw [hB₀, mem_adjoin_image_iff] at hx
+  obtain ⟨y, -, rfl⟩ := hx
+  exact AlgHom.mem_fieldRange.2 ⟨y, rfl⟩
+
+include hB₀ hle hlt in
+theorem norm_compSymmFieldRange_le_one (x : Qb.fieldRange) (hx : (x : Ω) ∈ B₀) :
+    ‖compSymmFieldRange Qb ϑ x‖ ≤ 1 ∧ (‖(x : Ω)‖ < 1 → ‖compSymmFieldRange Qb ϑ x‖ < 1) := by
+  rw [hB₀, mem_adjoin_image_iff] at hx
+  obtain ⟨y, hy, hyx⟩ := hx
+  rw [compSymmFieldRange_apply Qb ϑ x y hyx.symm]
+  exact ⟨hle y hy, fun h1 => hlt y hy (by rw [hyx]; exact h1)⟩
+
+include hB₀ hC' in
+theorem compSymmFieldRange_mem_centerRing (x : Qb.fieldRange) (hx : (x : Ω) ∈ B₀) : compSymmFieldRange Qb ϑ x ∈ C'.R := by
+  rw [hB₀, mem_adjoin_image_iff] at hx
+  obtain ⟨y, hy, hyx⟩ := hx
+  rw [compSymmFieldRange_apply Qb ϑ x y hyx.symm]
+  have : ϑ y ∈ (C'.R : Set Ω) := by
+    rw [hC']
+    exact mem_centerLocalization_of_mem ((mem_adjoin_image_iff ϑ _).2 ⟨y, hy, rfl⟩)
+  exact this
+
+include hB₀ hC' in
+theorem exists_eq_div_compSymmFieldRange_of_mem_centerRing (y : Ω) (hy : y ∈ C'.R) : ∃ g h : Qb.fieldRange, (g : Ω) ∈ B₀ ∧ (h : Ω) ∈ B₀ ∧
+    ‖compSymmFieldRange Qb ϑ h‖ = 1 ∧ y = compSymmFieldRange Qb ϑ g / compSymmFieldRange Qb ϑ h := by
+  have hy' : y ∈ (C'.R : Set Ω) := hy
+  rw [hC'] at hy'
+  obtain ⟨g', hg', h', hh', hw, rfl⟩ := hy'
+  obtain ⟨g0, hg0, rfl⟩ := (mem_adjoin_image_iff ϑ _).1 hg'
+  obtain ⟨h0, hh0, rfl⟩ := (mem_adjoin_image_iff ϑ _).1 hh'
+  refine ⟨⟨Qb g0, AlgHom.mem_fieldRange.2 ⟨g0, rfl⟩⟩,
+    ⟨Qb h0, AlgHom.mem_fieldRange.2 ⟨h0, rfl⟩⟩, ?_, ?_, ?_, ?_⟩
+  · rw [hB₀]; exact (mem_adjoin_image_iff Qb _).2 ⟨g0, hg0, rfl⟩
+  · rw [hB₀]; exact (mem_adjoin_image_iff Qb _).2 ⟨h0, hh0, rfl⟩
+  · rw [compSymmFieldRange_apply Qb ϑ _ h0 rfl]; exact norm_eq_one_of_normValuation_eq_one hw
+  · exact (congrArg₂ (· / ·) (compSymmFieldRange_apply Qb ϑ _ g0 rfl) (compSymmFieldRange_apply Qb ϑ _ h0 rfl)).symm
+
+end
+end FieldRangeComposition
+end Desingularization.LogResolution.AdditiveWords
+
+end CompSymmFieldRange
+
+section ChartDataOfEmbeddings
+
+open IntermediateField MvPolynomial
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.AdditiveWords
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions Desingularization.LogResolution.PushedBall.ChartDynamics.UnitBallMoves Desingularization.LogResolution.AdditiveWords.EvaluationAlongAlgHom
+namespace FieldRangeComposition
+noncomputable section
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {L : IntermediateField k Ω}
+
+def chartDataOfEmbeddings (Qb ϑ : L →ₐ[k] Ω) (H₀ : Set L)
+    (B₀ : Subalgebra k Ω) (hB₀ : B₀ = Algebra.adjoin k ((fun f => Qb f) '' H₀))
+    (hB1 : ∀ x ∈ B₀, ‖x‖ ≤ 1) (hle : ∀ y ∈ Algebra.adjoin k H₀, ‖ϑ y‖ ≤ 1)
+    (hlt : ∀ y ∈ Algebra.adjoin k H₀, ‖Qb y‖ < 1 → ‖ϑ y‖ < 1)
+    (C' : ValuationChart (normValuation Ω) ϑ.fieldRange)
+    (hC' : (C'.R : Set Ω) = centerLocalization (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' H₀)))
+    {M : ℕ} (d d0 : Fin M → Ω) (hGd : IsGaussTuple (normValuation Ω) Qb.fieldRange.val d 1)
+    (hGd0 : IsGaussTuple (normValuation Ω) ϑ.fieldRange.val d0 1) : ExtensionData k Ω where
+  L₁ := Qb.fieldRange
+  M := M
+  d := d
+  d0 := d0
+  σ := compSymmFieldRange Qb ϑ
+  F := ϑ.fieldRange
+  C := C'
+  B₀ := B₀
+  hGd := hGd
+  hGd0 := hGd0
+  hσF := compSymmFieldRange_mem_fieldRange Qb ϑ
+  hFσ := exists_compSymmFieldRange_eq Qb ϑ
+  hB₀L := mem_fieldRange_of_mem_subalgebra Qb H₀ B₀ hB₀
+  hB₀1 := hB1
+  hσB := norm_compSymmFieldRange_le_one Qb ϑ H₀ B₀ hB₀ hle hlt
+  hCB := compSymmFieldRange_mem_centerRing Qb ϑ H₀ B₀ hB₀ ϑ.fieldRange C' hC'
+  hCR := exists_eq_div_compSymmFieldRange_of_mem_centerRing Qb ϑ H₀ B₀ hB₀ ϑ.fieldRange C' hC'
+
+end
+end FieldRangeComposition
+end Desingularization.LogResolution.AdditiveWords
+
+end ChartDataOfEmbeddings
+
+section IdentityPrincipleSubalgebra
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u
@@ -73,3 +252,5 @@ theorem exists_subalgebra_hasIdentityPrinciple_isAdmissible [Desingularization.L
 end
 end FieldRangeComposition
 end Desingularization.LogResolution.AdditiveWords
+
+end IdentityPrincipleSubalgebra

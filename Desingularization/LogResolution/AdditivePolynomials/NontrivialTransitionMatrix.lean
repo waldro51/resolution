@@ -1,4 +1,466 @@
-import Desingularization.LogResolution.AdditivePolynomials.TransitionMatrixCoefficients
+import Desingularization.LogResolution.AdditivePolynomials.ReducedDerivativeMatrix
+
+section FrameEvaluationNorm
+
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.ReducedConstants
+
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition MvPolynomial
+
+section
+variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedField P]
+  [IsUltrametricDist P] [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {j : ℕ}
+  {U : FramedSeriesSetting k p η j} (B : FormalFlowData U)
+
+variable (U) in
+noncomputable def integersToAffinoid : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K' →+* U.AA :=
+  (integersToField U.K').codRestrict U.AA fun a => mem_adjoinRangeClosure_of_mem_coeffField (a : U.K').2
+
+variable (U) in
+noncomputable def evalFrame : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K') →+* U.AA := eval₂Hom (integersToAffinoid U) (frameAffinoid U)
+
+lemma coe_evalFrame (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) : (evalFrame U G : P) = eval₂ (integersToField U.K') U.x G := by
+  induction G using MvPolynomial.induction_on with
+  | C o => rw [evalFrame, coe_eval₂Hom, eval₂_C, eval₂_C]; rfl
+  | add G G' h h' => rw [map_add, AddMemClass.coe_add, h, h', eval₂_add]
+  | mul_X G a h =>
+    rw [map_mul, MulMemClass.coe_mul, h, eval₂_mul, eval₂_X, evalFrame, coe_eval₂Hom, eval₂_X]; rfl
+
+lemma norm_evalFrame_le (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) {c : ℝ} (hc : 0 ≤ c)
+    (h : ∀ β, ‖integersToField U.K' (G.coeff β)‖ ≤ c) : ‖(evalFrame U G : P)‖ ≤ c := by
+  rw [coe_evalFrame, eval₂_eq]
+  refine norm_sum_le_of_forall_le _ _ hc fun β _ => ?_
+  rw [norm_mul]
+  calc _ ≤ c * 1 := by
+        refine mul_le_mul (h β) ?_ (norm_nonneg _) hc
+        rw [norm_prod]
+        exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun a _ => by
+          rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (norm_frame_le_one a)
+    _ = c := mul_one c
+
+lemma norm_evalFrame_lt_one (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K'))
+    (h : ∀ β, ‖integersToField U.K' (G.coeff β)‖ < 1) : ‖(evalFrame U G : P)‖ < 1 := by
+  rw [coe_evalFrame, eval₂_eq]
+  refine norm_sum_lt_of_forall_lt _ _ one_pos fun β _ => ?_
+  rw [norm_mul]
+  calc _ ≤ ‖integersToField U.K' (G.coeff β)‖ * 1 := by
+        refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
+        rw [norm_prod]
+        exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun a _ => by
+          rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (norm_frame_le_one a)
+    _ < 1 := by rw [mul_one]; exact h β
+
+lemma norm_evalFrame_le_one (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) : ‖(evalFrame U G : P)‖ ≤ 1 :=
+  norm_evalFrame_le G zero_le_one fun β => norm_integersToField_le_one _
+
+lemma norm_evalFrame_lt_one_of_map_residue_eq_zero (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K'))
+    (h : map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) G = 0) : ‖(evalFrame U G : P)‖ < 1 := by
+  refine norm_evalFrame_lt_one G fun β => ?_
+  have := congrArg (coeff β) h
+  rw [coeff_map, coeff_zero, residue_eq_zero_iff_norm_lt_one] at this
+  exact this
+
+variable (U) in
+noncomputable def evalFramePowerSeries : MvPolynomial (Fin U.M) (PowerSeries (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) →+* PowerSeries P :=
+  eval₂Hom (PowerSeries.map (integersToField U.K')) fun a => PowerSeries.C (U.x a)
+
+lemma evalFramePowerSeries_sum_eq_flow_frameAffinoid (a : Fin U.M) : evalFramePowerSeries U (∑ l, C (derivativeMatrixSeries B a l) * X l) = B.ψ (frameAffinoid U a) := by
+  ext n
+  rw [coeff_flow_frameAffinoid, map_sum, map_sum]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  simp [evalFramePowerSeries, derivativeMatrixSeries, PowerSeries.coeff_mul_C]
+
+lemma coeff_evalFramePowerSeries (n : ℕ) (Q : MvPolynomial (Fin U.M) (PowerSeries (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K'))) :
+    PowerSeries.coeff n (evalFramePowerSeries U Q) = eval₂ (integersToField U.K') U.x (coeffwiseCoeff n Q) := by
+  classical
+  induction Q using MvPolynomial.induction_on' with
+  | monomial β f =>
+    have hcn : coeffwiseCoeff n (monomial β f) = monomial β (PowerSeries.coeff n f) := by
+      ext γ; rw [coeff_coeffwiseCoeff, coeff_monomial, coeff_monomial]; split_ifs <;> simp
+    have hpr : (β.prod fun a e => (PowerSeries.C (U.x a)) ^ e) =
+        PowerSeries.C (β.prod fun a e => U.x a ^ e) := by
+      simp [Finsupp.prod, map_prod, map_pow]
+    rw [hcn, eval₂_monomial, evalFramePowerSeries, coe_eval₂Hom, eval₂_monomial, hpr, PowerSeries.coeff_mul_C,
+      PowerSeries.coeff_map]
+  | add Q Q' hQ hQ' => rw [map_add, map_add, hQ, hQ', map_add, eval₂_add]
+
+lemma coeffsNormLtOne_flow_evalFrame_sub (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) :
+    CoeffsNormLtOne (B.ψ (evalFrame U G) - evalFramePowerSeries U (WoundFrames.linearSubst (derivativeMatrixSeries B) (map PowerSeries.C G))) := by
+  induction G using MvPolynomial.induction_on with
+  | C o =>
+    intro n
+    rw [evalFrame, coe_eval₂Hom, eval₂_C, map_C, WoundFrames.linearSubst, aeval_C, evalFramePowerSeries, coe_eval₂Hom,
+      algebraMap_eq, eval₂_C, PowerSeries.map_C, map_sub, PowerSeries.coeff_C]
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · rw [B.zero, if_pos rfl]
+      show ‖(integersToField U.K' o) - integersToField U.K' o‖ < 1
+      rw [sub_self, norm_zero]; exact one_pos
+    · rw [if_neg hn.ne', sub_zero]
+      exact norm_coeff_flow_ofSubfield_lt_one B (o : U.K') (norm_integersToField_le_one o) n hn
+  | add G G' hG hG' =>
+    rw [map_add, map_add, map_add, map_add, map_add, add_sub_add_comm]
+    exact coeffsNormLtOne_add hG hG'
+  | mul_X G a hG =>
+    rw [map_mul, map_mul, map_mul, map_mul, map_X, WoundFrames.linearSubst, aeval_X, ← WoundFrames.linearSubst, map_mul, evalFramePowerSeries_sum_eq_flow_frameAffinoid]
+    have : B.ψ (evalFrame U G) * B.ψ (evalFrame U (X a)) - evalFramePowerSeries U (WoundFrames.linearSubst (derivativeMatrixSeries B) (map PowerSeries.C G)) * B.ψ (frameAffinoid U a) =
+        (B.ψ (evalFrame U G) - evalFramePowerSeries U (WoundFrames.linearSubst (derivativeMatrixSeries B) (map PowerSeries.C G))) * B.ψ (frameAffinoid U a) := by
+      rw [evalFrame, coe_eval₂Hom, eval₂_X]; ring
+    rw [this]
+    exact coeffsNormLtOne_mul_of_coeffsNormLeOne hG fun n => (norm_coeff_flow_le B n _).trans (norm_frame_le_one a)
+
+lemma norm_coeff_flow_evalFrame_sub_lt_one (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) (n : ℕ) :
+    ‖PowerSeries.coeff n (B.ψ (evalFrame U G)) - (evalFrame U (coeffwiseCoeff n (WoundFrames.linearSubst (derivativeMatrixSeries B) (map PowerSeries.C G))) : P)‖ < 1 := by
+  have := coeffsNormLtOne_flow_evalFrame_sub B G n
+  rwa [map_sub, coeff_evalFramePowerSeries, ← coe_evalFrame] at this
+
+lemma map_residue_coeffwiseCoeff_linearSubst (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) (n : ℕ) :
+    map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) (coeffwiseCoeff n (WoundFrames.linearSubst (derivativeMatrixSeries B) (map PowerSeries.C G))) =
+      coeffwiseCoeff n (WoundFrames.linearSubst (reducedDerivativeMatrix B) (map PowerSeries.C (map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) G))) := by
+  rw [← coeffwiseCoeff_map, map_linearSubst, map_map, map_map]
+  have : (PowerSeries.map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K'))).comp (PowerSeries.C (R := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) =
+      (PowerSeries.C).comp (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) := RingHom.ext fun o => by simp
+  rw [this]; rfl
+
+end
+
+end Desingularization.LogResolution.AnalyticFrames.ReducedConstants
+
+end FrameEvaluationNorm
+
+section ReducedConstants
+
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.ReducedConstants
+
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition MvPolynomial
+
+section
+variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedField P]
+  [IsUltrametricDist P] [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {j : ℕ}
+  {U : FramedSeriesSetting k p η j} (B : FormalFlowData U)
+
+omit [Algebra k P] [CharP P p] in
+lemma norm_sub_le_max (x y : P) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
+  rw [sub_eq_add_neg, ← norm_neg y]; exact IsUltrametricDist.norm_add_le_max _ _
+
+lemma norm_evalFrame_sub_lt_one_of_map_residue_eq {G G' : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')}
+    (h : map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) G = map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) G') :
+    ‖(evalFrame U G : P) - evalFrame U G'‖ < 1 := by
+  have := norm_evalFrame_lt_one_of_map_residue_eq_zero (U := U) (G - G') (by rw [map_sub, h, sub_self])
+  rwa [map_sub, AddSubgroupClass.coe_sub] at this
+
+lemma isReduction_map_subtype (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) :
+    Desingularization.NonarchimedeanAnalysis.IsReduction ((map (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K').subtype G : MvPolynomial (Fin U.M) U.K') : MvPowerSeries (Fin U.M) U.K')
+      (map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) G) :=
+  fun I => ⟨G.coeff I, by rw [MvPolynomial.coeff_coe, coeff_map]; rfl, by rw [coeff_map]⟩
+
+lemma evalCoeffField_map_subtype (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) :
+    evalCoeffField U.K' U.x (map (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K').subtype G) = evalFrame U G := by
+  rw [evalCoeffField, eval₂_map, coe_evalFrame]; rfl
+
+lemma exists_integral_lift_of_isReduction {G : MvPolynomial (Fin U.M) U.K'} {Gb : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')}
+    (h : Desingularization.NonarchimedeanAnalysis.IsReduction (G : MvPowerSeries (Fin U.M) U.K') Gb) :
+    ∃ G₀ : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K'), map (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K').subtype G₀ = G ∧
+      map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) G₀ = Gb := by
+  classical
+  choose a ha1 ha2 using h
+  refine ⟨∑ β ∈ G.support, monomial β (a β), ?_, ?_⟩
+  all_goals
+    ext γ
+    rw [coeff_map, coeff_sum]
+    simp only [coeff_monomial, Finset.sum_ite_eq', mem_support_iff]
+    have h1 := ha1 γ
+    have h2 := ha2 γ
+    rw [MvPolynomial.coeff_coe] at h1
+  · split_ifs with hγ
+    · exact congrArg Subtype.val h1
+    · push Not at hγ; rw [hγ]; rfl
+  · split_ifs with hγ
+    · exact h2
+    · push Not at hγ
+      have : a γ = 0 := Subtype.ext (by rw [h1, hγ]; rfl)
+      rw [← h2, this, map_zero]
+
+lemma map_residue_mem_residueIdeal_iff (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) :
+    map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) G ∈ U.I ↔ ‖(evalFrame U G : P)‖ < 1 := by
+  rw [U.I_eq]
+  constructor
+  · rintro ⟨G', hred, hG'⟩
+    obtain ⟨G₁, rfl, h₁⟩ := exists_integral_lift_of_isReduction hred
+    rw [evalCoeffField_map_subtype] at hG'
+    have := norm_evalFrame_sub_lt_one_of_map_residue_eq (U := U) (G := G) (G' := G₁) h₁.symm
+    calc ‖(evalFrame U G : P)‖ = ‖((evalFrame U G : P) - evalFrame U G₁) + evalFrame U G₁‖ := by rw [sub_add_cancel]
+      _ ≤ max _ _ := IsUltrametricDist.norm_add_le_max _ _
+      _ < 1 := max_lt this hG'
+  · intro h
+    exact ⟨_, isReduction_map_subtype G, by rwa [evalCoeffField_map_subtype]⟩
+
+section
+variable (N : ℕ)
+
+def reducedConstantsSet : Set (MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')) :=
+  {Gb | ∃ G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K'), map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) G = Gb ∧
+    ∃ y ∈ constantsSubring B N, ‖(evalFrame U G : P) - y‖ < 1}
+
+lemma algebraMap_mem_reducedConstantsSet (hι : ∀ o : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K', ∃ y ∈ constantsSubring B N, ‖integersToField U.K' o - y‖ < 1)
+    (r : Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') : algebraMap (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') _ r ∈ reducedConstantsSet B N := by
+  obtain ⟨o, rfl⟩ := IsLocalRing.residue_surjective r
+  obtain ⟨y, hy, hoy⟩ := hι o
+  refine ⟨C o, by rw [map_C]; rfl, y, hy, ?_⟩
+  rw [coe_evalFrame, eval₂_C]; exact hoy
+
+lemma mul_mem_reducedConstantsSet {a b : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')} (ha : a ∈ reducedConstantsSet B N)
+    (hb : b ∈ reducedConstantsSet B N) :
+    a * b ∈ reducedConstantsSet B N := by
+  obtain ⟨G, rfl, y, hy, hGy⟩ := ha
+  obtain ⟨G', rfl, y', hy', hGy'⟩ := hb
+  refine ⟨G * G', by rw [map_mul], y * y', mul_mem hy hy', ?_⟩
+  have hy'1 : ‖y'‖ ≤ 1 := by
+    calc ‖y'‖ = ‖(evalFrame U G' : P) - ((evalFrame U G' : P) - y')‖ := by rw [sub_sub_cancel]
+      _ ≤ max _ _ := norm_sub_le_max _ _
+      _ ≤ 1 := max_le (norm_evalFrame_le_one G') hGy'.le
+  have e : (evalFrame U (G * G') : P) - y * y' =
+      (evalFrame U G : P) * ((evalFrame U G' : P) - y') + ((evalFrame U G : P) - y) * y' := by
+    rw [map_mul, MulMemClass.coe_mul]; ring
+  rw [e]
+  refine lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ?_ ?_)
+  · rw [norm_mul]
+    calc _ ≤ 1 * ‖(evalFrame U G' : P) - y'‖ :=
+          mul_le_mul_of_nonneg_right (norm_evalFrame_le_one G) (norm_nonneg _)
+      _ < 1 := by rw [one_mul]; exact hGy'
+  · rw [norm_mul]
+    calc _ ≤ ‖(evalFrame U G : P) - y‖ * 1 := mul_le_mul_of_nonneg_left hy'1 (norm_nonneg _)
+      _ < 1 := by rw [mul_one]; exact hGy
+
+lemma add_mem_reducedConstantsSet {a b : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')} (ha : a ∈ reducedConstantsSet B N)
+    (hb : b ∈ reducedConstantsSet B N) :
+    a + b ∈ reducedConstantsSet B N := by
+  obtain ⟨G, rfl, y, hy, hGy⟩ := ha
+  obtain ⟨G', rfl, y', hy', hGy'⟩ := hb
+  refine ⟨G + G', by rw [map_add], y + y', add_mem hy hy', ?_⟩
+  rw [map_add, AddMemClass.coe_add, add_sub_add_comm]
+  exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt hGy hGy')
+
+def reducedConstants (hι : ∀ o : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K', ∃ y ∈ constantsSubring B N, ‖integersToField U.K' o - y‖ < 1) :
+    Subalgebra (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') (MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')) where
+  carrier := reducedConstantsSet B N
+  mul_mem' := mul_mem_reducedConstantsSet B N
+  add_mem' := add_mem_reducedConstantsSet B N
+  algebraMap_mem' := algebraMap_mem_reducedConstantsSet B N hι
+
+lemma map_residue_mem_reducedConstants_iff (hι : ∀ o : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K', ∃ y ∈ constantsSubring B N, ‖integersToField U.K' o - y‖ < 1)
+    (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) :
+    map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) G ∈ reducedConstants B N hι ↔
+      ∃ y ∈ constantsSubring B N, ‖(evalFrame U G : P) - y‖ < 1 := by
+  constructor
+  · rintro ⟨G₁, h₁, y, hy, hG₁⟩
+    refine ⟨y, hy, ?_⟩
+    have := norm_evalFrame_sub_lt_one_of_map_residue_eq (U := U) (G := G) (G' := G₁) h₁.symm
+    calc ‖(evalFrame U G : P) - y‖ = ‖((evalFrame U G : P) - evalFrame U G₁) + ((evalFrame U G₁ : P) - y)‖ := by ring_nf
+      _ ≤ max _ _ := IsUltrametricDist.norm_add_le_max _ _
+      _ < 1 := max_lt this hG₁
+  · rintro ⟨y, hy, h⟩; exact ⟨G, rfl, y, hy, h⟩
+
+lemma mem_reducedConstants_of_mem_residueIdeal (hι : ∀ o : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K', ∃ y ∈ constantsSubring B N, ‖integersToField U.K' o - y‖ < 1)
+    (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')) (hG : G ∈ U.I) : G ∈ reducedConstants B N hι := by
+  obtain ⟨G₀, rfl⟩ := map_surjective _ (IsLocalRing.residue_surjective (R := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) G
+  rw [map_residue_mem_residueIdeal_iff] at hG
+  exact (map_residue_mem_reducedConstants_iff B N hι G₀).2 ⟨0, zero_mem _, by rwa [sub_zero]⟩
+
+lemma mem_reducedConstants_iff_exists_isReduction (hι : ∀ o : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K', ∃ y ∈ constantsSubring B N, ‖integersToField U.K' o - y‖ < 1)
+    (Gb : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')) : Gb ∈ reducedConstants B N hι ↔
+    ∃ G : MvPolynomial (Fin U.M) U.K', Desingularization.NonarchimedeanAnalysis.IsReduction (G : MvPowerSeries (Fin U.M) U.K') Gb ∧
+      ∃ y ∈ constantsSubring B N, ‖evalCoeffField U.K' U.x G - y‖ < 1 := by
+  constructor
+  · rintro ⟨G₀, rfl, y, hy, h⟩
+    exact ⟨_, isReduction_map_subtype G₀, y, hy, by rwa [evalCoeffField_map_subtype]⟩
+  · rintro ⟨G, hred, y, hy, h⟩
+    obtain ⟨G₀, rfl, rfl⟩ := exists_integral_lift_of_isReduction hred
+    exact ⟨G₀, rfl, y, hy, by rwa [← evalCoeffField_map_subtype]⟩
+
+end
+
+end
+
+end Desingularization.LogResolution.AnalyticFrames.ReducedConstants
+
+end ReducedConstants
+
+section LinearSubstitutionResidue
+
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.ReducedConstants
+
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition MvPolynomial
+
+section
+variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedField P]
+  [IsUltrametricDist P] [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {j : ℕ}
+  {U : FramedSeriesSetting k p η j} (B : FormalFlowData U)
+
+lemma norm_sub_le_max_norm (x y : P) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
+  rw [sub_eq_add_neg, ← norm_neg y]
+  exact IsUltrametricDist.norm_add_le_max _ _
+
+lemma norm_sub_lt_one_trans {x y z : P} (h1 : ‖x - y‖ < 1) (h2 : ‖y - z‖ < 1) : ‖x - z‖ < 1 := by
+  have e : x - z = (x - y) + (y - z) := by ring
+  rw [e]
+  exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt h1 h2)
+
+lemma exists_map_residue_eq (Gb : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')) :
+    ∃ G₀ : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K'), map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) G₀ = Gb :=
+  map_surjective _ (IsLocalRing.residue_surjective (R := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) Gb
+
+variable (N : ℕ) (hι : ∀ o : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K', ∃ y ∈ constantsSubring B N, ‖integersToField U.K' o - y‖ < 1)
+
+lemma coeffwiseCoeff_linearSubst_mem_reducedConstants (Gb : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')) (hGb : Gb ∈ reducedConstants B N hι) (n : ℕ) :
+    coeffwiseCoeff n (WoundFrames.linearSubst (reducedDerivativeMatrix B) (map PowerSeries.C Gb)) ∈ reducedConstants B N hι ∧
+      (¬ p ^ N ∣ n → coeffwiseCoeff n (WoundFrames.linearSubst (reducedDerivativeMatrix B) (map PowerSeries.C Gb)) ∈ U.I) := by
+  have hGb' : Gb ∈ reducedConstantsSet B N := hGb
+  obtain ⟨G₀, rfl, y, hy, h⟩ := hGb'
+  rw [← map_residue_coeffwiseCoeff_linearSubst]
+  set H := coeffwiseCoeff n (WoundFrames.linearSubst (derivativeMatrixSeries B) (map PowerSeries.C G₀))
+  set yA : U.AA := ⟨y, constantsSubring_le_adjoinRangeClosure B N hy⟩
+  have hyA : IsConstantUpTo B N yA := (coe_mem_constantsSubring_iff B).1 hy
+  have h1 := norm_coeff_flow_evalFrame_sub_lt_one B G₀ n
+  have h2 : ‖PowerSeries.coeff n (B.ψ (evalFrame U G₀)) - PowerSeries.coeff n (B.ψ yA)‖ < 1 :=
+    lt_of_le_of_lt (norm_coeff_flow_sub_le B n _ _) h
+  have h3 : ‖(evalFrame U H : P) - PowerSeries.coeff n (B.ψ yA)‖ < 1 := by
+    rw [← norm_neg, neg_sub] at h1
+    exact norm_sub_lt_one_trans h1 h2
+  refine ⟨(map_residue_mem_reducedConstants_iff B N hι H).2 ⟨_, (coe_mem_constantsSubring_iff B).2 (isConstantUpTo_hasseDerivative B hyA n), h3⟩, fun hn => ?_⟩
+  rw [coeff_flow_eq_zero_of_not_dvd B hyA hn, sub_zero] at h3
+  exact (map_residue_mem_residueIdeal_iff H).2 h3
+
+lemma coeffwiseCoeff_linearSubst_mem_residueIdeal (Gb : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')) (hGb : Gb ∈ U.I) (n : ℕ) :
+    coeffwiseCoeff n (WoundFrames.linearSubst (reducedDerivativeMatrix B) (map PowerSeries.C Gb)) ∈ U.I := by
+  obtain ⟨G₀, rfl⟩ := exists_map_residue_eq Gb
+  rw [map_residue_mem_residueIdeal_iff] at hGb
+  rw [← map_residue_coeffwiseCoeff_linearSubst, map_residue_mem_residueIdeal_iff]
+  have h1 := norm_coeff_flow_evalFrame_sub_lt_one B G₀ n
+  have h2 : ‖PowerSeries.coeff n (B.ψ (evalFrame U G₀))‖ < 1 := lt_of_le_of_lt (norm_coeff_flow_le B n _) hGb
+  calc _ = ‖PowerSeries.coeff n (B.ψ (evalFrame U G₀)) -
+        (PowerSeries.coeff n (B.ψ (evalFrame U G₀)) -
+          (evalFrame U (coeffwiseCoeff n (WoundFrames.linearSubst (derivativeMatrixSeries B) (map PowerSeries.C G₀))) : P))‖ := by
+        rw [sub_sub_cancel]
+    _ ≤ max _ _ := norm_sub_le_max_norm _ _
+    _ < 1 := max_lt h2 h1
+
+omit hι in
+lemma linearSubst_mem_map_residueIdeal (Gb : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')) (hGb : Gb ∈ U.I) :
+    WoundFrames.linearSubst (reducedDerivativeMatrix B) (map PowerSeries.C Gb) ∈ U.I.map (map (PowerSeries.C (R := Desingularization.NonarchimedeanAnalysis.NormResidueField U.K'))) := by
+  have := mem_span_of_coeffwiseCoeff_mem (U.I.restrictScalars (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')) _ (fun n => coeffwiseCoeff_linearSubst_mem_residueIdeal B Gb hGb n)
+  exact Submodule.span_le_restrictScalars (PowerSeries (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K'))
+    (MvPolynomial (Fin U.M) (PowerSeries (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K'))) _ this
+
+lemma linearSubst_mem_span_reducedConstants (Gb : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')) (hGb : Gb ∈ reducedConstants B N hι) :
+    WoundFrames.linearSubst (reducedDerivativeMatrix B) (map PowerSeries.C Gb) ∈ Submodule.span (PowerSeries (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K'))
+      (map PowerSeries.C '' ((reducedConstants B N hι : Subalgebra _ _) : Set (MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')))) :=
+  mem_span_of_coeffwiseCoeff_mem (Subalgebra.toSubmodule (reducedConstants B N hι)) _ fun n => (coeffwiseCoeff_linearSubst_mem_reducedConstants B N hι Gb hGb n).1
+
+end
+
+section
+variable {κ : Type u} [Field κ] {M : ℕ}
+
+lemma linearSubst_one (G : MvPolynomial (Fin M) κ) : WoundFrames.linearSubst (1 : Matrix (Fin M) (Fin M) κ) G = G := by
+  have e : (fun a : Fin M => ∑ l, C ((1 : Matrix (Fin M) (Fin M) κ) a l) * X l) = X := by
+    funext a
+    simp [Matrix.one_apply]
+  rw [WoundFrames.linearSubst, e, aeval_X_left_apply]
+
+lemma coeffwiseCoeff_zero_eq_map_constantCoeff (Q : MvPolynomial (Fin M) (PowerSeries κ)) :
+    coeffwiseCoeff 0 Q = map PowerSeries.constantCoeff Q := by
+  ext β
+  rw [coeff_coeffwiseCoeff, coeff_map, PowerSeries.coeff_zero_eq_constantCoeff_apply]
+
+lemma coeffwiseCoeff_zero_linearSubst_eq_self (g : Matrix (Fin M) (Fin M) (PowerSeries κ)) (hg : g.map (PowerSeries.coeff 0) = 1)
+    (G : MvPolynomial (Fin M) κ) : coeffwiseCoeff 0 (WoundFrames.linearSubst g (map PowerSeries.C G)) = G := by
+  rw [coeffwiseCoeff_zero_eq_map_constantCoeff, map_linearSubst, map_map]
+  have h1 : g.map PowerSeries.constantCoeff = 1 := by
+    rw [← hg]
+    ext a l
+    simp [PowerSeries.coeff_zero_eq_constantCoeff_apply]
+  have h2 : (PowerSeries.constantCoeff).comp (PowerSeries.C (R := κ)) = RingHom.id κ :=
+    RingHom.ext fun c => by simp
+  rw [h1, h2, map_id, linearSubst_one]
+
+end
+
+end Desingularization.LogResolution.AnalyticFrames.ReducedConstants
+
+end LinearSubstitutionResidue
+
+section TransitionMatrixCoefficients
+
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.ReducedConstants
+
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition MvPolynomial
+
+section
+variable {P : Type u} [CommRing P] {p : ℕ} [Fact p.Prime] [CharP P p]
+
+lemma coeff_pow_prime_pow_eq_coeff_one_pow (f : PowerSeries P) (N : ℕ) :
+    PowerSeries.coeff (p ^ N) (f ^ p ^ N) = (PowerSeries.coeff 1 f) ^ p ^ N := by
+  have hq : p ^ N ≠ 0 := (pow_pos (Fact.out : p.Prime).pos N).ne'
+  conv_lhs => rw [PowerSeries.eq_X_mul_shift_add_const f]
+  rw [add_pow_char_pow, mul_pow, map_add, PowerSeries.coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self,
+    ← map_pow PowerSeries.C, PowerSeries.coeff_C, if_neg hq, add_zero,
+    PowerSeries.coeff_zero_eq_constantCoeff_apply, map_pow, ← PowerSeries.coeff_zero_eq_constantCoeff_apply,
+    PowerSeries.coeff_mk]
+
+end
+
+section
+variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedField P]
+  [IsUltrametricDist P] [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {j : ℕ}
+  {U : FramedSeriesSetting k p η j} (B : FormalFlowData U)
+
+variable (N : ℕ) (hι : ∀ o : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K', ∃ y ∈ constantsSubring B N, ‖integersToField U.K' o - y‖ < 1)
+  (F : WeightEchelonBasis U.I (reducedConstants B N hι)) (Θ : Matrix (Fin F.m) (Fin F.m) (PowerSeries (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')))
+  (hΘ : ∀ i, WoundFrames.linearSubst (reducedDerivativeMatrix B) (map PowerSeries.C (F.y i)) -
+    ∑ i', C (Θ i i') * map PowerSeries.C (F.y i') ∈ U.I.map (map (PowerSeries.C (R := Desingularization.NonarchimedeanAnalysis.NormResidueField U.K'))))
+
+include hΘ in
+lemma coeffwiseCoeff_linearSubst_basis_sub_transitionMatrix_mem (i : Fin F.m) (n : ℕ) :
+    coeffwiseCoeff n (WoundFrames.linearSubst (reducedDerivativeMatrix B) (map PowerSeries.C (F.y i))) -
+      ∑ i', C (PowerSeries.coeff n (Θ i i')) * F.y i' ∈ U.I := by
+  have := coeffwiseCoeff_mem_of_mem_map U.I n (hΘ i)
+  rwa [map_sub, map_sum, Finset.sum_congr rfl fun i' _ => coeffwiseCoeff_C_mul_map_C n (Θ i i') (F.y i')] at this
+
+include hΘ in
+lemma transitionMatrix_coeff_zero : Θ.map (PowerSeries.coeff 0) = 1 := by
+  ext i i'
+  have h := coeffwiseCoeff_linearSubst_basis_sub_transitionMatrix_mem B N hι F Θ hΘ i 0
+  rw [coeffwiseCoeff_zero_linearSubst_eq_self _ (reducedDerivativeMatrix_coeff_zero B)] at h
+  have hyi : F.y i = ∑ i'', C (if i = i'' then (1 : Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') else 0) * F.y i'' := by
+    simp [apply_ite C]
+  rw [hyi, ← Finset.sum_sub_distrib] at h
+  simp_rw [← sub_mul, ← map_sub] at h
+  have := congrFun (eq_zero_of_sum_C_mul_basis_mem F _ h) i'
+  rw [Matrix.map_apply, Matrix.one_apply]
+  simp only [Pi.zero_apply, sub_eq_zero] at this
+  rw [← this]
+
+include hΘ in
+lemma prime_pow_dvd_of_coeff_transitionMatrix_ne_zero (i i' : Fin F.m) (n : ℕ) (hn : PowerSeries.coeff n (Θ i i') ≠ 0) : p ^ N ∣ n := by
+  by_contra hdvd
+  have h1 := (coeffwiseCoeff_linearSubst_mem_reducedConstants B N hι (F.y i) (F.mem i) n).2 hdvd
+  have h := coeffwiseCoeff_linearSubst_basis_sub_transitionMatrix_mem B N hι F Θ hΘ i n
+  have h2 : ∑ i'', C (PowerSeries.coeff n (Θ i i'')) * F.y i'' ∈ U.I := by
+    have := U.I.sub_mem h1 h
+    rwa [sub_sub_cancel] at this
+  exact hn (congrFun (eq_zero_of_sum_C_mul_basis_mem F _ h2) i')
+
+end
+
+end Desingularization.LogResolution.AnalyticFrames.ReducedConstants
+
+end TransitionMatrixCoefficients
+
+section NontrivialTransitionMatrix
+
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.ReducedConstants
 
@@ -93,3 +555,5 @@ lemma transitionMatrix_ne_one : Θ ≠ 1 := by
 end
 
 end Desingularization.LogResolution.AnalyticFrames.ReducedConstants
+
+end NontrivialTransitionMatrix

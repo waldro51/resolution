@@ -1,4 +1,137 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.RoundingFrameRestriction
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.LogRegularCenterRoundedIdeal
+
+section CoordinateIdealOnRounding
+
+open scoped BigOperators Pointwise
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates
+universe u
+namespace SliceConditionOfLowerCodim
+variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
+
+namespace InductionStepData
+variable {A : LocalizedFrame k} {t W : IdealSheaf k A.K} (D : InductionStepData A t W)
+
+abbrev frameWithBallChain : LocalizedFrame k := ⟨D.B'.K, D.B'.j, D.Cf, D.c₁, D.round.pp⟩
+
+abbrev frameWithInitialChain : LocalizedFrame k := ⟨D.B'.K, D.B'.j, D.Cf, D.c₀, D.round.pp⟩
+
+abbrev coordinateIdealOnRounding : IdealSheaf k D.B'.K := pullback D.B'.space (pullbackIdeal D.i' D.B.space (principalIdeal D.lam))
+
+theorem isPrincipalAt_coordinate_of_mem_dominatingSpace (L : CommutativeAlgebraHypotheses k) : ∀ y ∈ D.dominatingSpace, IsPrincipalAt (pullback D.B.space (principalIdeal D.lam)) y := by
+  intro y hy
+  obtain ⟨R₀, hR₀, hyR₀⟩ := exists_dominates_of_mem_normalizedBlowup hy.1
+  have hv := (L.localResolutionHypotheses.nv _ _ D.B.F D.B.space D.s' D.B.F.var D.B.F.inv D.st_s'.1.1 D.st_s'.1.2.1).1
+  exact ⟨D.lam, (principalIdeal_isGeneratedByMonomials L D.B hR₀ (isLocalSubalgebra_of_mem L hv hy.1) hyR₀ (D.lam_mono R₀ hR₀)).2⟩
+
+theorem isPrincipalAt_pullbackIdeal_coordinate (L : CommutativeAlgebraHypotheses k) (h4 : RoundTubeProperties k) : ∀ z ∈ D.Cf.X, IsPrincipalAt (pullback D.B'.space (pullbackIdeal D.i' D.B.space (principalIdeal D.lam))) z :=
+  (h4 D.B D.B' D.i' D.T D.N' D.s' D.dominatingSpace D.twistedPullbackWeightIdeal D.a D.b D.c D.M 0 D.Cf D.c₀ D.c₁ D.round).2.2.2.2.2.1 (principalIdeal D.lam)
+    D.lam_st.1 (D.isPrincipalAt_coordinate_of_mem_dominatingSpace L)
+
+theorem isStable_coordinateIdealOnRounding (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (h4 : RoundTubeProperties k) : D.frameWithBallChain.IsStable D.coordinateIdealOnRounding :=
+  (h4 D.B D.B' D.i' D.T D.N' D.s' D.dominatingSpace D.twistedPullbackWeightIdeal D.a D.b D.c D.M 0 D.Cf D.c₀ D.c₁ D.round).2.2.2.1 _
+    (D.isStable_pullbackIdeal Fm D.lam_st) (D.isPrincipalAt_pullbackIdeal_coordinate L h4)
+
+theorem exists_dominates_of_mem_roundingTorusVariety : ∀ R' ∈ D.Cf.X, ∃ R ∈ D.B'.space, Dominates R' R := by
+  intro R' hR'
+  have h := hR'
+  rw [D.round.X_eq] at h
+  exact exists_dominates_of_mem_normalizedBlowup h.1
+
+theorem isDominatedAt_oneIdeal_and_coordinateIdealOnRounding (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (h4 : RoundTubeProperties k) {u' : D.B'.Point}
+    (hu'C : u' ∈ D.Cf.tube D.Cf.X) {zc : Subalgebra k D.B'.K} (hzRI : IsCenterOnBlowup D.B'.F D.roundedIdeal u' zc) (gz : IsLogRegular D.B'.boundaryIdeal zc) :
+    D.frameWithBallChain.IsDominatedAt D.frameWithBallChain.oneIdeal D.frameWithBallChain.oneIdeal u' ∧ D.frameWithBallChain.IsDominatedAt D.frameWithBallChain.oneIdeal D.coordinateIdealOnRounding u' := by
+  have rt := h4 D.B D.B' D.i' D.T D.N' D.s' D.dominatingSpace D.twistedPullbackWeightIdeal D.a D.b D.c D.M 0 D.Cf D.c₀ D.c₁ D.round
+  have hz : zc ∈ D.Cf.X ∧ u'.HasCenterOn zc := ((rt.2.2.2.2.2.2 u' hu'C zc).1).2 hzRI
+  have hCone : IsCenterOnBlowup D.Cf D.frameWithBallChain.oneIdeal u' zc := ((rt.2.2.2.2.2.2 u' hu'C zc).2).1 hz
+  have lf := Fm.localizationProperties D.B' D.roundedIdeal D.Cf D.c₀ D.round.set.loc
+  have locz := L.valuation_point.cen_loc hz.2
+  have e : pullback D.Cf.X D.Cf.π zc = D.B'.boundaryIdeal zc := (lf.2.2.2.1 zc locz ⟨zc, hz.1, dominates_refl _⟩).1
+  have gd : IsLogRegularAtCenter D.Cf D.frameWithBallChain.oneIdeal u' := ⟨zc, hCone, by unfold IsLogRegular; rw [e]; exact gz⟩
+  have q1 := (isStable_oneIdeal C D.frameWithBallChain).1
+  have ops := C.see.ops D.frameWithBallChain D.frameWithBallChain.oneIdeal D.frameWithBallChain.oneIdeal D.frameWithBallChain.oneIdeal q1 q1 q1 u' hu'C
+  refine ⟨ops.2.2.2.1.2 gd, ?_⟩
+  have epp : pullback D.Cf.X D.coordinateIdealOnRounding zc = pullback D.B'.space (pullbackIdeal D.i' D.B.space (principalIdeal D.lam)) zc :=
+    L.idls.pull_pull D.B'.F.var D.Cf.var D.exists_dominates_of_mem_roundingTorusVariety locz ⟨zc, hz.1, dominates_refl _⟩
+  have pr : IsPrincipalAtCenter D.Cf D.frameWithBallChain.oneIdeal D.coordinateIdealOnRounding u' := ⟨zc, hCone, by unfold IsPrincipalAt; rw [epp]; exact D.isPrincipalAt_pullbackIdeal_coordinate L h4 zc hz.1⟩
+  exact C.cn.pr_see D.round.pp q1 (D.isStable_coordinateIdealOnRounding L Fm h4).1 hu'C gd pr
+end InductionStepData
+
+end SliceConditionOfLowerCodim
+end Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+
+end CoordinateIdealOnRounding
+
+section RoundingFrameRestriction
+
+open scoped BigOperators Pointwise
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates
+universe u
+namespace SliceConditionOfLowerCodim
+variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
+
+namespace InductionStepData
+variable {A : LocalizedFrame k} {t W : IdealSheaf k A.K} (D : InductionStepData A t W)
+
+theorem exists_point_roundingFrame_isRestriction (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (h4 : RoundTubeProperties k) {u : D.B.Point} (hu : u ∈ D.B.F.normalizedTube)
+    (hgs : IsLogRegularAtCenter D.B.F D.s u) {ys y' : Subalgebra k D.B.K} (hys : IsCenterOnBlowup D.B.F D.s u ys) (gys : IsLogRegular D.B.boundaryIdeal ys)
+    (hy' : IsCenterOnBlowup D.B.F D.s' u y') (dy'ys : Dominates y' ys) :
+    ∃ u', IsRestriction D.i' u' u ∧ u' ∈ D.B'.F.tube D.B'.space ∧ u' ∈ D.Cf.tube D.Cf.X ∧ u' ∈ D.frameWithBallChain.F.normalizedTube ∧
+      0 ≤ u'.v D.T ∧ u'.v D.T ≤ 1 ∧ u'.v D.T ^ D.M * D.B.idealNorm D.b u = D.B.idealNorm D.a u ∧
+      D.frameWithBallChain.logIdealNorm D.coordinateIdealOnRounding u' - D.frameWithBallChain.logIdealNorm D.frameWithBallChain.oneIdeal u' = Real.log (u.v D.lam) := by
+  have rt := h4 D.B D.B' D.i' D.T D.N' D.s' D.dominatingSpace D.twistedPullbackWeightIdeal D.a D.b D.c D.M 0 D.Cf D.c₀ D.c₁ D.round
+  have hu1 := hu.1
+  have hwV : u ∈ D.B.F.tube D.dominatingSpace := ⟨hu1.1, hu1.2.1, y', ⟨hy'.1, ys, hys.1, gys, dy'ys⟩, hy'.2⟩
+  have hnb := idealNorm_pos_of_isLogRegularAtCenter C D.B hu1 D.st_s D.st_b hgs
+  have hnb1 := idealNorm_le_one L D.B hu1 D.st_b
+  have hna0 := idealNorm_nonneg L D.B hu1 D.st_a
+  set Λ := (D.B.idealNorm D.a u / D.B.idealNorm D.b u) ^ ((D.M : ℝ)⁻¹) with hΛdef
+  have hΛ0 : 0 ≤ Λ := Real.rpow_nonneg (div_nonneg hna0 hnb.le) _
+  have hΛM : Λ ^ D.M = D.B.idealNorm D.a u / D.B.idealNorm D.b u :=
+    Real.rpow_inv_natCast_pow (div_nonneg hna0 hnb.le) D.M_pos.ne'
+  have hΛeq : Λ ^ D.M * D.B.idealNorm D.b u = D.B.idealNorm D.a u := by rw [hΛM, div_mul_cancel₀ _ hnb.ne']
+  have hΛ1 : Λ ≤ 1 := (D.rad.num u hwV Λ hΛ0 hΛeq).1
+  have hπN : D.B.idealNorm D.B.F.π u ^ D.N' ≤ Λ :=
+    calc D.B.idealNorm D.B.F.π u ^ D.N' ≤ D.B.idealNorm D.a u := D.hN' u hu1
+      _ ≤ D.B.idealNorm D.a u / D.B.idealNorm D.b u := le_div_self hna0 hnb hnb1
+      _ = Λ ^ D.M := hΛM.symm
+      _ ≤ Λ := pow_le_of_le_one hΛ0 hΛ1 D.M_pos.ne'
+  have cf' := Fm.cubeProperties D.B D.B' D.i' Unit (fun _ => D.T) (fun _ => D.N') D.cube'
+  obtain ⟨u', hu'B, hr', hT⟩ := cf'.2.2.2.2.2.2.2.1 u hu1 (fun _ => Λ) (fun _ => ⟨hπN, hΛ1⟩)
+  have hT' : u'.v D.T = Λ := hT ()
+  have hu'C : u' ∈ D.Cf.tube D.Cf.X :=
+    (rt.2.2.1 u').2 ⟨u, hwV, hu'B, hu1, hr', by rw [hT']; exact hΛeq⟩
+  have hu'L : u' ∈ D.frameWithBallChain.F.normalizedTube := by
+    show u' ∈ D.Cf.normalizedTube
+    rw [rt.2.1]
+    refine ⟨⟨hu'B, ?_⟩, hu'C⟩
+    have := (idealNorm_eq_of_isCube Fm D.cube' hu'B hr').1
+    exact this.trans hu.2
+  refine ⟨u', hr', hu'B, hu'C, hu'L, hT' ▸ hΛ0, hT' ▸ hΛ1, by rw [hT']; exact hΛeq, ?_⟩
+  obtain ⟨zc, hzc, hczc⟩ := hu'C.2.2
+  have q1 := (isStable_oneIdeal C D.frameWithBallChain).1
+  have hone : D.frameWithBallChain.idealNorm D.frameWithBallChain.oneIdeal u' = 1 :=
+    ((L.valuation_point.norm_ops D.Cf.var q1.1 q1.1 ⟨zc, hzc, hczc⟩).2.2.2.2.2.2 zc hzc hczc).2 (one_mem zc)
+  have hψ : D.frameWithBallChain.idealNorm D.coordinateIdealOnRounding u' = u.v D.lam := by
+    show idealNorm D.Cf.X (pullback D.B'.space (pullbackIdeal D.i' D.B.space (principalIdeal D.lam))) u' = _
+    rw [rt.2.2.2.2.1 _ (D.isStable_pullbackIdeal Fm D.lam_st).1 u' hu'C,
+      (idealNorm_eq_of_isCube Fm D.cube' hu'B hr').2 _ D.lam_st.1.1]
+    obtain ⟨R₀, hR₀, hcR₀⟩ := hu1.2.2
+    exact idealNorm_principalIdeal L D.B.F.var hR₀ hcR₀ (D.lam_mono R₀ hR₀).1
+  show Real.log (D.frameWithBallChain.idealNorm D.coordinateIdealOnRounding u') - Real.log (D.frameWithBallChain.idealNorm D.frameWithBallChain.oneIdeal u') = _
+  rw [hone, hψ, Real.log_one, sub_zero]
+end InductionStepData
+
+end SliceConditionOfLowerCodim
+end Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+
+end RoundingFrameRestriction
+
+section CoordinateNormBounds
+
 open scoped BigOperators Pointwise
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
@@ -82,3 +215,5 @@ end InductionStepData
 
 end SliceConditionOfLowerCodim
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
+
+end CoordinateNormBounds

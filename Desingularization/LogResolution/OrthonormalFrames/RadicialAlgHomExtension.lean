@@ -1,4 +1,229 @@
-import Desingularization.LogResolution.OrthonormalFrames.BoundedSeriesMap
+import Desingularization.LogResolution.OrthonormalFrames.SeriesEmbeddingCompletion
+
+section RadicialBasisFieldRange
+
+open MvPowerSeries
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.VerticalExpansion
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.DeckTransformations
+
+section
+variable {p n j : ℕ} {P : Type u} [NormedField P] (hj : j ≤ n) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (Gn : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p n P)
+  {N H H2 Q : Type u} [NormedField N] [NormedField H] [NormedField H2] [NormedField Q]
+  (f' : G.E →+* H) (hf' : ∀ x, ‖f' x‖ = ‖x‖)
+  (O2 : Subring (MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) H)) (hO2 : ∀ f, f ∈ O2 ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (ζ : O2 →+* H2)
+  (χ : H2 →+* Q) (f : G.E →+* N) (σ' : N →+* H) (σ : G.E →+* G.E) (hcomm : f'.comp σ = σ'.comp f)
+  {d : ℕ} (bas : Fin d → G.O)
+
+lemma fieldRange_eq_sup_closure (hspanH : ∀ x : H, ∃ c : Fin d → N, x = ∑ i, σ' (c i) * f' (G.ψ (bas i))) :
+    (χ.comp (constCompletion O2 hO2 ζ)).fieldRange = (χ.comp ((constCompletion O2 hO2 ζ).comp σ')).fieldRange ⊔
+      Subfield.closure {x | ∃ (F : Gn.O) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) = baseToAll hj g ∧
+        x = χ (seriesEmbeddingCompletion hj G Gn f' hf' O2 hO2 ζ F)} := by
+  apply le_antisymm
+  · rintro x ⟨h, rfl⟩
+    obtain ⟨c, hc⟩ := hspanH h
+    rw [RingHom.comp_apply, hc, map_sum, map_sum]
+    refine Subfield.sum_mem _ fun i _ => ?_
+    rw [map_mul, map_mul]
+    refine Subfield.mul_mem _ (le_sup_left (b := Subfield.closure _) (⟨c i, rfl⟩ :
+      χ (constCompletion O2 hO2 ζ (σ' (c i))) ∈ (χ.comp ((constCompletion O2 hO2 ζ).comp σ')).fieldRange)) (le_sup_right
+        (a := (χ.comp ((constCompletion O2 hO2 ζ).comp σ')).fieldRange) (Subfield.subset_closure ?_))
+    have hB := (G.O_eq _).1 (bas i).2
+    refine ⟨⟨baseToAll hj (bas i : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), (Gn.O_eq _).2 (Desingularization.LogResolution.AnalyticFrames.BlockHomogeneity.hasBoundedCoeffs_baseToAll hj hB)⟩, bas i, rfl, ?_⟩
+    rw [seriesEmbeddingCompletion_of_eq_baseToAll hj G Gn f' hf' O2 hO2 ζ _ (bas i) rfl]
+  · refine sup_le ?_ ((Subfield.closure_le).2 ?_)
+    · rintro x ⟨y, rfl⟩
+      exact ⟨σ' y, rfl⟩
+    · rintro x ⟨F, g, hF, rfl⟩
+      have hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g := hasBoundedCoeffs_of_baseToAll hj (hF ▸ (Gn.O_eq _).1 F.2)
+      rw [seriesEmbeddingCompletion_of_eq_baseToAll hj G Gn f' hf' O2 hO2 ζ F ⟨g, (G.O_eq _).2 hg⟩ hF]
+      exact ⟨_, rfl⟩
+
+include hcomm hf' in
+lemma exists_orthonormal_radicial_basis_fieldRange (hχ : ∀ x, ‖χ x‖ = ‖x‖)
+    (hζ : ∀ f : O2, ‖ζ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm (f : MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) H)) (hσ'i : ∀ x, ‖σ' x‖ = ‖x‖) (e : ℕ)
+    (hradG : ∀ i, ∃ g : G.O, ‖G.ψ (bas i) ^ p ^ e - σ (G.ψ g)‖ < 1) (hbas1 : ∀ i, ‖G.ψ (bas i)‖ ≤ 1)
+    (hspanH : ∀ x : H, ∃ c : Fin d → N, x = ∑ i, σ' (c i) * f' (G.ψ (bas i)))
+    (horthH : ∀ (c : Fin d → N) i, ‖c i‖ ≤ ‖∑ i', σ' (c i') * f' (G.ψ (bas i'))‖) :
+    ∃ (d e : ℕ) (b : Fin d → Q), (∀ i, b i ∈ (χ.comp (constCompletion O2 hO2 ζ)).fieldRange ∧ ‖b i‖ ≤ 1 ∧
+      ∃ c ∈ (χ.comp ((constCompletion O2 hO2 ζ).comp σ')).fieldRange, ‖b i ^ p ^ e - c‖ < 1) ∧
+    (∀ x ∈ (χ.comp (constCompletion O2 hO2 ζ)).fieldRange, ∃ c : Fin d → Q,
+      (∀ i, c i ∈ (χ.comp ((constCompletion O2 hO2 ζ).comp σ')).fieldRange) ∧ x = ∑ i, c i * b i) ∧
+    ∀ c : Fin d → Q, (∀ i, c i ∈ (χ.comp ((constCompletion O2 hO2 ζ).comp σ')).fieldRange) →
+      ∀ i, ‖c i‖ ≤ ‖∑ i', c i' * b i'‖ := by
+  have hk : ∀ y, ‖χ (constCompletion O2 hO2 ζ y)‖ = ‖y‖ := fun y => by rw [hχ, norm_constCompletion O2 hO2 ζ hζ]
+  refine ⟨d, e, fun i => χ (constCompletion O2 hO2 ζ (f' (G.ψ (bas i)))), fun i => ⟨⟨_, rfl⟩, ?_, ?_⟩, ?_, ?_⟩
+  · rw [hk, hf']
+    exact hbas1 i
+  · obtain ⟨g, hg⟩ := hradG i
+    refine ⟨χ (constCompletion O2 hO2 ζ (σ' (f (G.ψ g)))), ⟨_, rfl⟩, ?_⟩
+    have : σ' (f (G.ψ g)) = f' (σ (G.ψ g)) := by
+      rw [← RingHom.comp_apply σ' f, ← hcomm, RingHom.comp_apply]
+    rw [this, ← map_pow, ← map_pow, ← map_sub, ← map_pow, ← map_sub, hk, ← map_sub, hf']
+    exact hg
+  · rintro x ⟨h, rfl⟩
+    obtain ⟨c, hc⟩ := hspanH h
+    refine ⟨fun i => χ (constCompletion O2 hO2 ζ (σ' (c i))), fun i => ⟨_, rfl⟩, ?_⟩
+    rw [RingHom.comp_apply, hc, map_sum, map_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [map_mul, map_mul]
+  · intro c hc i
+    choose y hy using hc
+    have e1 : ∑ i', c i' * χ (constCompletion O2 hO2 ζ (f' (G.ψ (bas i')))) =
+        χ (constCompletion O2 hO2 ζ (∑ i', σ' (y i') * f' (G.ψ (bas i')))) := by
+      rw [map_sum, map_sum]
+      refine Finset.sum_congr rfl fun l _ => ?_
+      rw [← hy l, map_mul, map_mul]
+      rfl
+    rw [e1, hk, ← hy i]
+    show ‖χ (constCompletion O2 hO2 ζ (σ' (y i)))‖ ≤ _
+    rw [hk, hσ'i]
+    exact horthH y i
+
+end
+
+end Desingularization.LogResolution.DeckTransformations.VerticalExpansion
+
+end RadicialBasisFieldRange
+
+section BoundedSeriesMap
+
+open MvPowerSeries
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.VerticalExpansion
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.DeckTransformations
+
+lemma hasBoundedCoeffs_map_of_isometry {σ : Type} {A B : Type*} [NormedField A] [NormedField B] (φ : A →+* B)
+    (hφ : ∀ x, ‖φ x‖ = ‖x‖) {g : MvPowerSeries σ A} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map φ g) := by
+  obtain ⟨C', hC⟩ := hg
+  exact ⟨C', fun I => by rw [coeff_map, hφ]; exact hC I⟩
+
+lemma supNorm_map_of_isometry {σ : Type} {A B : Type*} [NormedField A] [NormedField B] (φ : A →+* B)
+    (hφ : ∀ x, ‖φ x‖ = ‖x‖) (g : MvPowerSeries σ A) : Desingularization.NonarchimedeanAnalysis.supNorm (map φ g) = Desingularization.NonarchimedeanAnalysis.supNorm g := by
+  unfold Desingularization.NonarchimedeanAnalysis.supNorm; simp_rw [coeff_map, hφ]
+
+section
+variable {p n j : ℕ} {P : Type u} [NormedField P] (hj : j ≤ n) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (Gn : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p n P)
+  {H H2 Q : Type u} [NormedField H] [NormedField H2] [NormedField Q]
+  (f' : G.E →+* H) (hf' : ∀ x, ‖f' x‖ = ‖x‖)
+  (O2 : Subring (MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) H)) (hO2 : ∀ f, f ∈ O2 ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (ζ : O2 →+* H2)
+  (χ : H2 →+* Q) (hχ : ∀ x, ‖χ x‖ = ‖x‖) (hζ : ∀ f : O2, ‖ζ f‖ = Desingularization.NonarchimedeanAnalysis.supNorm (f : MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) H))
+
+noncomputable def constRangeEquiv : H ≃+* (χ.comp (constCompletion O2 hO2 ζ)).fieldRange :=
+  (χ.comp (constCompletion O2 hO2 ζ)).rangeRestrictFieldEquiv
+
+include hχ hζ in
+lemma norm_constRangeEquiv (y : H) : ‖constRangeEquiv O2 hO2 ζ χ y‖ = ‖y‖ := by
+  show ‖χ (constCompletion O2 hO2 ζ y)‖ = _; rw [hχ, norm_constCompletion O2 hO2 ζ hζ]
+
+include hχ hζ in
+lemma norm_constRangeEquiv_symm (x : (χ.comp (constCompletion O2 hO2 ζ)).fieldRange) : ‖(constRangeEquiv O2 hO2 ζ χ).symm x‖ = ‖x‖ := by
+  conv_rhs => rw [← (constRangeEquiv O2 hO2 ζ χ).apply_symm_apply x]
+  rw [norm_constRangeEquiv O2 hO2 ζ χ hχ hζ]
+
+noncomputable def boundedSeriesMap (F : {g : MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) (χ.comp (constCompletion O2 hO2 ζ)).fieldRange // Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g}) :
+    χ.fieldRange :=
+  ⟨χ (ζ ⟨map (constRangeEquiv O2 hO2 ζ χ).symm.toRingHom F.1,
+    (hO2 _).2 (hasBoundedCoeffs_map_of_isometry _ (norm_constRangeEquiv_symm O2 hO2 ζ χ hχ hζ) F.2)⟩), ⟨_, rfl⟩⟩
+
+lemma coe_boundedSeriesMap (F : {g : MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) (χ.comp (constCompletion O2 hO2 ζ)).fieldRange // Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g}) :
+    ((boundedSeriesMap O2 hO2 ζ χ hχ hζ F : χ.fieldRange) : Q) = χ (ζ ⟨map (constRangeEquiv O2 hO2 ζ χ).symm.toRingHom F.1,
+      (hO2 _).2 (hasBoundedCoeffs_map_of_isometry _ (norm_constRangeEquiv_symm O2 hO2 ζ χ hχ hζ) F.2)⟩) := rfl
+
+lemma boundedSeriesMap_of_eq_add (F F' F'' : {g : MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) (χ.comp (constCompletion O2 hO2 ζ)).fieldRange // Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g})
+    (h : F''.1 = F.1 + F'.1) :
+    boundedSeriesMap O2 hO2 ζ χ hχ hζ F'' = boundedSeriesMap O2 hO2 ζ χ hχ hζ F + boundedSeriesMap O2 hO2 ζ χ hχ hζ F' := by
+  apply Subtype.ext
+  show χ (ζ _) = χ (ζ _) + χ (ζ _)
+  rw [← map_add χ, ← map_add ζ]
+  congr 2
+  apply Subtype.ext
+  show map _ F''.1 = map _ F.1 + map _ F'.1
+  rw [h, map_add]
+
+lemma boundedSeriesMap_of_eq_mul (F F' F'' : {g : MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) (χ.comp (constCompletion O2 hO2 ζ)).fieldRange // Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g})
+    (h : F''.1 = F.1 * F'.1) :
+    boundedSeriesMap O2 hO2 ζ χ hχ hζ F'' = boundedSeriesMap O2 hO2 ζ χ hχ hζ F * boundedSeriesMap O2 hO2 ζ χ hχ hζ F' := by
+  apply Subtype.ext
+  show χ (ζ _) = χ (ζ _) * χ (ζ _)
+  rw [← map_mul χ, ← map_mul ζ]
+  congr 2
+  apply Subtype.ext
+  show map _ F''.1 = map _ F.1 * map _ F'.1
+  rw [h, map_mul]
+
+lemma norm_boundedSeriesMap (F : {g : MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) (χ.comp (constCompletion O2 hO2 ζ)).fieldRange // Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g}) :
+    ‖boundedSeriesMap O2 hO2 ζ χ hχ hζ F‖ = Desingularization.NonarchimedeanAnalysis.supNorm F.1 := by
+  show ‖χ (ζ _)‖ = _
+  rw [hχ, hζ]
+  exact supNorm_map_of_isometry _ (norm_constRangeEquiv_symm O2 hO2 ζ χ hχ hζ) F.1
+
+lemma boundedSeriesMap_of_eq_C (c : (χ.comp (constCompletion O2 hO2 ζ)).fieldRange)
+    (F : {g : MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) (χ.comp (constCompletion O2 hO2 ζ)).fieldRange // Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g}) (h : F.1 = C c) :
+    ((boundedSeriesMap O2 hO2 ζ χ hχ hζ F : χ.fieldRange) : Q) = c := by
+  rw [coe_boundedSeriesMap]
+  have : (⟨map (constRangeEquiv O2 hO2 ζ χ).symm.toRingHom F.1,
+      (hO2 _).2 (hasBoundedCoeffs_map_of_isometry _ (norm_constRangeEquiv_symm O2 hO2 ζ χ hχ hζ) F.2)⟩ : O2) =
+      constBounded O2 hO2 ((constRangeEquiv O2 hO2 ζ χ).symm c) := by
+    apply Subtype.ext
+    rw [coe_constBounded]; show map _ F.1 = _; rw [h, map_C]; rfl
+  rw [this]
+  show (χ.comp (constCompletion O2 hO2 ζ)) ((constRangeEquiv O2 hO2 ζ χ).symm c) = c
+  exact RingHom.rangeRestrictFieldEquiv_apply_symm_apply _ c
+
+lemma boundedSeriesMap_of_coeff_eq (g : Gn.O) (F : {g : MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) (χ.comp (constCompletion O2 hO2 ζ)).fieldRange // Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g})
+    (h : ∀ I (a : Gn.O), (a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) = baseToAll hj (fiberCoeff hj (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) I) →
+      ((coeff I F.1 : (χ.comp (constCompletion O2 hO2 ζ)).fieldRange) : Q) = χ (seriesEmbeddingCompletion hj G Gn f' hf' O2 hO2 ζ a)) :
+    ((boundedSeriesMap O2 hO2 ζ χ hχ hζ F : χ.fieldRange) : Q) = χ (seriesEmbeddingCompletion hj G Gn f' hf' O2 hO2 ζ g) := by
+  have hcf : ∀ I, (constRangeEquiv O2 hO2 ζ χ).symm (coeff I F.1) = f' (G.ψ (fiberCoeffInBoundedSubalgebra hj G Gn g I)) := by
+    intro I
+    have hb := (G.O_eq _).1 (fiberCoeffInBoundedSubalgebra hj G Gn g I).2
+    have h1 := h I ⟨baseToAll hj (fiberCoeff hj (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) I), (Gn.O_eq _).2 (Desingularization.LogResolution.AnalyticFrames.BlockHomogeneity.hasBoundedCoeffs_baseToAll hj hb)⟩ rfl
+    rw [seriesEmbeddingCompletion_of_eq_baseToAll hj G Gn f' hf' O2 hO2 ζ _ (fiberCoeffInBoundedSubalgebra hj G Gn g I) rfl] at h1
+    have h2 : coeff I F.1 = constRangeEquiv O2 hO2 ζ χ (f' (G.ψ (fiberCoeffInBoundedSubalgebra hj G Gn g I))) := Subtype.ext h1
+    rw [h2, RingEquiv.symm_apply_apply]
+  rw [coe_boundedSeriesMap]
+  simp only [seriesEmbeddingCompletion, RingHom.comp_apply]
+  congr 2
+  apply Subtype.ext
+  rw [coe_verticalExpansionHom]
+  refine MvPowerSeries.ext fun I => ?_
+  show coeff I (map _ F.1) = _
+  rw [coeff_map, coeff_verticalExpansion]
+  exact hcf I
+
+lemma exists_norm_sub_boundedSeriesMap_div_lt [IsUltrametricDist Q]
+    (hdense : ∀ (x : H2) (e : ℝ), 0 < e → ∃ a b : O2, ‖x - ζ a / ζ b‖ < e)
+    (x : χ.fieldRange) (e : ℝ) (he : 0 < e) :
+    ∃ F F', ‖x - boundedSeriesMap O2 hO2 ζ χ hχ hζ F / boundedSeriesMap O2 hO2 ζ χ hχ hζ F'‖ < e := by
+  obtain ⟨y, hy⟩ := x.2
+  obtain ⟨a, b, hab⟩ := hdense y e he
+  let lift : O2 → {g : MvPowerSeries (Desingularization.NonarchimedeanAnalysis.FrameIndex n j) (χ.comp (constCompletion O2 hO2 ζ)).fieldRange // Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g} :=
+    fun a => ⟨map (constRangeEquiv O2 hO2 ζ χ).toRingHom a.1,
+      hasBoundedCoeffs_map_of_isometry _ (norm_constRangeEquiv O2 hO2 ζ χ hχ hζ) ((hO2 _).1 a.2)⟩
+  have hl : ∀ a : O2, ((boundedSeriesMap O2 hO2 ζ χ hχ hζ (lift a) : χ.fieldRange) : Q) = χ (ζ a) := by
+    intro a
+    rw [coe_boundedSeriesMap]
+    congr 2
+    apply Subtype.ext
+    refine MvPowerSeries.ext fun I => ?_
+    show coeff I (map _ (map _ a.1)) = _
+    rw [coeff_map, coeff_map]
+    exact (constRangeEquiv O2 hO2 ζ χ).symm_apply_apply _
+  refine ⟨lift a, lift b, ?_⟩
+  show ‖(x : Q) - ((boundedSeriesMap O2 hO2 ζ χ hχ hζ (lift a) : χ.fieldRange) : Q) /
+    ((boundedSeriesMap O2 hO2 ζ χ hχ hζ (lift b) : χ.fieldRange) : Q)‖ < e
+  rw [hl, hl, ← hy, ← map_div₀, ← map_sub, hχ]
+  exact hab
+
+end
+
+end Desingularization.LogResolution.DeckTransformations.VerticalExpansion
+
+end BoundedSeriesMap
+
+section RadicialAlgHomExtension
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.DeckTransformations.VerticalExpansion
@@ -125,3 +350,5 @@ lemma exists_algHom_extension_of_radicial {k K Q : Type*} [Field k] [Field K] [F
   exact this
 
 end Desingularization.LogResolution.DeckTransformations.VerticalExpansion
+
+end RadicialAlgHomExtension

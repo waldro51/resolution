@@ -1,4 +1,407 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.MaxMultiplicityStratum
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.OrderAndMonomials
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.RelabelLattice
+
+section OrderLattice
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.OrderLattices
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
+universe u
+variable {k K : Type u} [Field k] [Field K] [Algebra k K]
+
+def orderLattice (π : IdealSheaf k K) (S : Set (Subalgebra k K)) (M : Set K) : AddSubgroup (S → ℤ) :=
+  AddSubgroup.closure ((fun m (ξ : S) => ord π ξ.1 m) '' M)
+
+theorem monomialLattice_eq_orderLattice (V : BirationalSpace k K) (π : IdealSheaf k K) (R : Subalgebra k K) : monomialLattice V π R = orderLattice π (components V π R) (monomials π R) := rfl
+
+theorem orderLattice_index_dvd (π : IdealSheaf k K) : ∀ (S S' : Set (Subalgebra k K)) (_ : S = S') (M M' : Set K),
+    (∀ m ∈ M', ∃ m₀ ∈ M, ∀ ξ ∈ S, ord π ξ m = ord π ξ m₀) → (orderLattice π S M).index ∣ (orderLattice π S' M').index := by
+  intro S S' h M M' hM
+  subst h
+  apply AddSubgroup.index_dvd_of_le
+  rw [orderLattice, AddSubgroup.closure_le]
+  rintro x ⟨m, hm, rfl⟩
+  obtain ⟨m₀, hm₀, he⟩ := hM m hm
+  apply AddSubgroup.subset_closure
+  exact ⟨m₀, hm₀, funext fun ξ => (he ξ.1 ξ.2).symm⟩
+
+theorem orderLattice_index_congr (π : IdealSheaf k K) : ∀ (S S' : Set (Subalgebra k K)) (_ : S = S') (M : Set K),
+    (orderLattice π S M).index = (orderLattice π S' M).index ∧ ((orderLattice π S M).FiniteIndex ↔ (orderLattice π S' M).FiniteIndex) := by
+  intro S S' h M
+  subst h
+  exact ⟨rfl, Iff.rfl⟩
+
+noncomputable def extendWeightsByZero {V W : BirationalSpace k K} {π : IdealSheaf k K} {η R : Subalgebra k K} (w : components V π η → ℚ)
+    (j : components W π R) : ℚ := by
+  classical
+  exact if h : j.1 ∈ components V π η then w ⟨j.1, h⟩ else 0
+
+theorem weightedOrder_eq_sum_extendWeightsByZero {V W : BirationalSpace k K} {π : IdealSheaf k K} {η R : Subalgebra k K} (hsub : components V π η ⊆ components W π R)
+    [Fintype (components W π R)] (w : components V π η → ℚ) (m : K) :
+    weightedOrder V π η w m = ∑ j : components W π R, extendWeightsByZero w j * (ord π j.1 m : ℚ) := by
+  classical
+  let F : Subalgebra k K → ℚ := fun ξ => (if h : ξ ∈ components V π η then w ⟨ξ, h⟩ else 0) * (ord π ξ m : ℚ)
+  have e1 : weightedOrder V π η w m = ∑ᶠ ξ : components V π η, F ξ := by
+    unfold weightedOrder
+    apply finsum_congr
+    intro ξ
+    simp [F, ξ.2]
+  rw [e1, finsum_set_coe_eq_finsum_mem]
+  rw [finsum_mem_inter_support_eq' F (components V π η) (components W π R) ?_]
+  · rw [← finsum_set_coe_eq_finsum_mem, finsum_eq_sum_of_fintype]
+    apply Finset.sum_congr rfl
+    intro j _
+    simp [F, extendWeightsByZero]
+  · intro x hx
+    constructor
+    · intro h
+      exact hsub h
+    · intro _
+      by_contra hn
+      exact hx (by simp [F, hn])
+
+section
+variable {X : BirationalSpace k K} {π₀ : IdealSheaf k K}
+
+theorem exists_stratum_le_components_eq_index_dvd (hL : LocalToricProperties k) (hI : IdealSheafProperties k) {V : BirationalSpace k K} (hG : IsGoodOver X π₀ V) {R : Subalgebra k K}
+    (hR : R ∈ V) : ∃ η ∈ strata V (pullback X π₀), R ≤ η ∧ components V (pullback X π₀) η = components V (pullback X π₀) R ∧
+      (monomialLattice V (pullback X π₀) R).index ∣ (monomialLattice V (pullback X π₀) η).index := by
+  obtain ⟨η, hη, hRη, hst, -, hc⟩ := hL.face K X π₀ V hG R hR 1 (one_mem_monomials hI hG hR)
+  have hcomps : components V (pullback X π₀) η = components V (pullback X π₀) R := by
+    ext ξ
+    constructor
+    · rintro ⟨h1, h2, h3⟩
+      exact ⟨h1, hRη.trans h2, h3⟩
+    · intro hξ
+      refine ⟨hξ.1, ?_, hξ.2.2⟩
+      exact (hc ξ hξ).2 (ord_one hL (isPoint_of_mem hG.2.2.1 hξ.1) hξ.2.2 (one_mem_monomials hI hG hξ.1))
+  refine ⟨η, ⟨hη, hst⟩, hRη, hcomps, ?_⟩
+  rw [monomialLattice_eq_orderLattice, monomialLattice_eq_orderLattice]
+  refine orderLattice_index_dvd _ _ _ hcomps.symm _ _ ?_
+  intro m hm
+  obtain ⟨m₀, hm₀, hu⟩ := (hL.gen K X π₀ V hG R hR η hη hRη).2 m hm
+  refine ⟨m₀, hm₀, fun ξ hξ => ?_⟩
+  have hξ' : ξ ∈ components V (pullback X π₀) η := hcomps ▸ hξ
+  exact ord_eq_of_isUnitIn_div hL (isPoint_of_mem hG.2.2.1 hξ'.1) hξ'.2.2 hm₀.2.1 (isUnitIn_of_le hξ'.2.1 hu)
+
+theorem strata_finite (hL : LocalToricProperties k) {V : BirationalSpace k K} (hG : IsGoodOver X π₀ V) : (strata V (pullback X π₀)).Finite :=
+  hL.strata K X π₀ V hG
+
+theorem index_monomialLattice_le_maxMultiplicity (hL : LocalToricProperties k) {V : BirationalSpace k K} (hG : IsGoodOver X π₀ V) {R : Subalgebra k K}
+    (hR : R ∈ strata V (pullback X π₀)) : (monomialLattice V (pullback X π₀) R).index ≤ maxMultiplicity V (pullback X π₀) :=
+  le_csSup ((strata_finite hL hG).image _).bddAbove ⟨R, hR, rfl⟩
+
+theorem exists_index_monomialLattice_eq_maxMultiplicity (hL : LocalToricProperties k) {V : BirationalSpace k K} (hG : IsGoodOver X π₀ V) (hne : (strata V (pullback X π₀)).Nonempty) :
+    ∃ R ∈ strata V (pullback X π₀), (monomialLattice V (pullback X π₀) R).index = maxMultiplicity V (pullback X π₀) := by
+  obtain ⟨R, hR, he⟩ :=
+    Nat.sSup_mem (hne.image (fun R => (monomialLattice V (pullback X π₀) R).index)) ((strata_finite hL hG).image _).bddAbove
+  exact ⟨R, hR, he⟩
+end
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.OrderLattices
+
+end OrderLattice
+
+section MonomialLatticeIndexDecrease
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.OrderLattices
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
+universe u
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] {X : BirationalSpace k K} {π₀ : IdealSheaf k K}
+
+theorem sum_mul_intCast_sub {C C' : Type u} [Fintype C] (Φ : C' → C → ℚ) (ξ : C') (a b : C → ℤ) :
+    ∑ j, Φ ξ j * (((a - b) j : ℤ) : ℚ) = ∑ j, Φ ξ j * (a j : ℚ) - ∑ j, Φ ξ j * (b j : ℚ) := by
+  simp [mul_sub, Finset.sum_sub_distrib]
+
+theorem sum_mul_intCast_add {C C' : Type u} [Fintype C] (Φ : C' → C → ℚ) (ξ : C') (a b : C → ℤ) :
+    ∑ j, Φ ξ j * (((a + b) j : ℤ) : ℚ) = ∑ j, Φ ξ j * (a j : ℚ) + ∑ j, Φ ξ j * (b j : ℚ) := by
+  simp [mul_add, Finset.sum_add_distrib]
+
+theorem sum_mul_intCast_neg {C C' : Type u} [Fintype C] (Φ : C' → C → ℚ) (ξ : C') (a : C → ℤ) :
+    ∑ j, Φ ξ j * (((-a) j : ℤ) : ℚ) = - ∑ j, Φ ξ j * (a j : ℚ) := by
+  simp [Finset.sum_neg_distrib]
+
+theorem index_monomialLattice_lt_of_dominates (hB : SubalgebraSpecProperties k) (hI : IdealSheafProperties k) (hL : LocalToricProperties k) (hS : StarSubdivisionIndexLT) {V W : BirationalSpace k K}
+    (hG : IsGoodOver X π₀ V) (hGW : IsGoodOver X π₀ W) {η : Subalgebra k K} (w : components V (pullback X π₀) η → ℚ)
+    (hw0 : ∀ ξ, 0 < w ξ) (hw1 : ∀ ξ, w ξ < 1) {R R' : Subalgebra k K} (hR : R ∈ V) (hRη : R ≤ η)
+    (hSR : IsSimplicial V (pullback X π₀) R) (hR' : R' ∈ W) (hd : Dominates R' R)
+    (hmono : ∀ m' ∈ monomials (pullback X π₀) R', ∃ m₁ ∈ monomials (pullback X π₀) R, ∃ m₂ ∈ monomials (pullback X π₀) R,
+      IsUnitIn R' (m' * m₂ / m₁))
+    {ρ : Subalgebra k K} (hRρ : R ≤ ρ) (hnot : ¬ components V (pullback X π₀) η ⊆ components V (pullback X π₀) ρ)
+    {ξ' : Subalgebra k K} {c : ℕ} (hc : 0 < c) (hcomps : components W (pullback X π₀) R' = insert ξ' (components V (pullback X π₀) ρ))
+    (hord : ∀ m ∈ monomials (pullback X π₀) R, (c : ℚ) * (ord (pullback X π₀) ξ' m : ℚ) = weightedOrder V (pullback X π₀) η w m) :
+    (monomialLattice W (pullback X π₀) R').FiniteIndex ∧ (monomialLattice W (pullback X π₀) R').index < (monomialLattice V (pullback X π₀) R).index := by
+  classical
+  letI : Fintype (components V (pullback X π₀) R) := (hL.fin K X π₀ V hG R hR).fintype
+  letI : Fintype (components W (pullback X π₀) R') := (hL.fin K X π₀ W hGW R' hR').fintype
+  have hsubη : components V (pullback X π₀) η ⊆ components V (pullback X π₀) R := fun ξ h => ⟨h.1, hRη.trans h.2.1, h.2.2⟩
+  obtain ⟨i0, hi0, hi0ρ⟩ := Set.not_subset.1 hnot
+  let iC : components V (pullback X π₀) R := ⟨i0, hsubη hi0⟩
+  let v : components V (pullback X π₀) R → ℚ := fun j => extendWeightsByZero w j / c
+  let o : components W (pullback X π₀) R' := ⟨ξ', by rw [hcomps]; exact Set.mem_insert _ _⟩
+  have hρmem : ∀ ξ : components W (pullback X π₀) R', ξ ≠ o → ξ.1 ∈ components V (pullback X π₀) ρ := by
+    intro ξ hξ
+    have h : ξ.1 ∈ insert ξ' (components V (pullback X π₀) ρ) := by rw [← hcomps]; exact ξ.2
+    rcases h with h | h
+    · exact absurd (Subtype.ext h) hξ
+    · exact h
+  have hmemR : ∀ ξ : components W (pullback X π₀) R', ξ ≠ o → ξ.1 ∈ components V (pullback X π₀) R := by
+    intro ξ hξ
+    have h := hρmem ξ hξ
+    exact ⟨h.1, hRρ.trans h.2.1, h.2.2⟩
+  let g : components W (pullback X π₀) R' → components V (pullback X π₀) R :=
+    fun ξ => if h : ξ.1 ∈ components V (pullback X π₀) R then ⟨ξ.1, h⟩ else iC
+  have hgval : ∀ ξ, ξ ≠ o → (g ξ).1 = ξ.1 := by
+    intro ξ hξ; simp [g, hmemR ξ hξ]
+  let Φ : components W (pullback X π₀) R' → components V (pullback X π₀) R → ℚ :=
+    fun ξ => if ξ = o then v else Pi.single (g ξ) 1
+  have hcq : (c : ℚ) ≠ 0 := by exact_mod_cast hc.ne'
+  have hphi : ∀ m ∈ monomials (pullback X π₀) R, ∀ ξ,
+      (ord (pullback X π₀) ξ.1 m : ℚ) = ∑ j, Φ ξ j * (ord (pullback X π₀) j.1 m : ℚ) := by
+    intro m hm ξ
+    by_cases hξ : ξ = o
+    · subst hξ
+      simp only [Φ, if_true, v]
+      have h1 := hord m hm
+      rw [weightedOrder_eq_sum_extendWeightsByZero (W := V) (R := R) hsubη] at h1
+      have e : ∑ x : components V (pullback X π₀) R, extendWeightsByZero w x / (c : ℚ) * (ord (pullback X π₀) x.1 m : ℚ) =
+          (∑ x : components V (pullback X π₀) R, extendWeightsByZero w x * (ord (pullback X π₀) x.1 m : ℚ)) / c := by
+        rw [Finset.sum_div]; apply Finset.sum_congr rfl; intro x _; ring
+      rw [e, ← h1, mul_div_cancel_left₀ _ hcq]
+    · simp only [Φ, hξ, if_false, Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
+        Finset.mem_univ, if_true]
+      rw [hgval ξ hξ]
+  have hLR' : IsLocalSubalgebra R' := VarietyProperties.isLocalSubalgebra_of_mem hB hGW.2.2.1 hR'
+  have hdecomp : ∀ m' ∈ monomials (pullback X π₀) R', ∃ m₁ ∈ monomials (pullback X π₀) R, ∃ m₂ ∈ monomials (pullback X π₀) R,
+      ∀ ξ : components W (pullback X π₀) R',
+        ord (pullback X π₀) ξ.1 m' = ord (pullback X π₀) ξ.1 m₁ - ord (pullback X π₀) ξ.1 m₂ := by
+    intro m' hm'
+    obtain ⟨m₁, h₁, m₂, h₂, hu⟩ := hmono m' hm'
+    refine ⟨m₁, h₁, m₂, h₂, fun ξ => ?_⟩
+    have hP := isPoint_of_mem hGW.2.2.1 ξ.2.1
+    have hC := ξ.2.2.2
+    have h₁' := mem_monomials_of_le hI hGW hR' ξ.2.1 ξ.2.2.1 (mem_monomials_of_dominates hB hI hG hR hLR' hd h₁)
+    have h₂' := mem_monomials_of_le hI hGW hR' ξ.2.1 ξ.2.2.1 (mem_monomials_of_dominates hB hI hG hR hLR' hd h₂)
+    have e : m' * m₂ / m₁ * (m₁ / m₂) = m' := by
+      rw [div_mul_div_comm, div_eq_iff (mul_ne_zero h₁.2.1 h₂.2.1)]; ring
+    have e2 : ord (pullback X π₀) ξ.1 m' = ord (pullback X π₀) ξ.1 (m' * m₂ / m₁ * (m₁ / m₂)) := by rw [e]
+    rw [e2, ord_mul_left_of_isUnitIn hL hP hC (isUnitIn_of_le ξ.2.2.1 hu), ord_div hL hP hC h₁' h₂']
+  have hback : ∀ l ∈ monomialLattice V (pullback X π₀) R, ∃ μ' ∈ monomialLattice W (pullback X π₀) R',
+      ∀ ξ, (μ' ξ : ℚ) = ∑ j, Φ ξ j * (l j : ℚ) := by
+    intro l hl
+    induction hl using AddSubgroup.closure_induction with
+    | mem x hx =>
+      obtain ⟨m, hm, rfl⟩ := hx
+      exact ⟨tropicalization W (pullback X π₀) R' m,
+        AddSubgroup.subset_closure ⟨m, mem_monomials_of_dominates hB hI hG hR hLR' hd hm, rfl⟩,
+        fun ξ => hphi m hm ξ⟩
+    | zero => exact ⟨0, zero_mem _, fun ξ => by simp⟩
+    | add x y _ _ hx hy =>
+      obtain ⟨l₁, hl₁, e₁⟩ := hx
+      obtain ⟨l₂, hl₂, e₂⟩ := hy
+      exact ⟨l₁ + l₂, add_mem hl₁ hl₂, fun ξ => by rw [sum_mul_intCast_add, ← e₁ ξ, ← e₂ ξ]; simp⟩
+    | neg x _ hx =>
+      obtain ⟨l, hl, e⟩ := hx
+      exact ⟨-l, neg_mem hl, fun ξ => by rw [sum_mul_intCast_neg, ← e ξ]; simp⟩
+  have key := finiteIndex_and_index_lt_of_starSubdivision hS (monomialLattice V (pullback X π₀) R) (monomialLattice W (pullback X π₀) R') Φ o g v iC hSR ?_
+    (by simp [Φ]) ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · exact key
+  · intro μ
+    constructor
+    · intro hμ
+      induction hμ using AddSubgroup.closure_induction with
+      | mem x hx =>
+        obtain ⟨m', hm', rfl⟩ := hx
+        obtain ⟨m₁, h₁, m₂, h₂, he⟩ := hdecomp m' hm'
+        refine ⟨tropicalization V (pullback X π₀) R m₁ - tropicalization V (pullback X π₀) R m₂,
+          AddSubgroup.sub_mem _ (AddSubgroup.subset_closure ⟨m₁, h₁, rfl⟩)
+            (AddSubgroup.subset_closure ⟨m₂, h₂, rfl⟩),
+          fun ξ => ?_⟩
+        rw [sum_mul_intCast_sub]
+        have a1 := hphi m₁ h₁ ξ
+        have a2 := hphi m₂ h₂ ξ
+        simp only [tropicalization] at a1 a2 ⊢
+        rw [← a1, ← a2, he ξ]; push_cast; ring
+      | zero => exact ⟨0, zero_mem _, fun ξ => by simp⟩
+      | add x y _ _ hx hy =>
+        obtain ⟨l₁, hl₁, e₁⟩ := hx
+        obtain ⟨l₂, hl₂, e₂⟩ := hy
+        exact ⟨l₁ + l₂, add_mem hl₁ hl₂, fun ξ => by rw [sum_mul_intCast_add, ← e₁ ξ, ← e₂ ξ]; simp⟩
+      | neg x _ hx =>
+        obtain ⟨l, hl, e⟩ := hx
+        exact ⟨-l, neg_mem hl, fun ξ => by rw [sum_mul_intCast_neg, ← e ξ]; simp⟩
+    · rintro ⟨l, hl, hμ⟩
+      obtain ⟨μ', hμ', e⟩ := hback l hl
+      have : μ = μ' := funext fun ξ => by
+        have := (hμ ξ).trans (e ξ).symm
+        exact_mod_cast this
+      rw [this]; exact hμ'
+  · intro ξ hξ; simp [Φ, hξ]
+  · intro ξ ξ₂ hξ hξ₂ he
+    apply Subtype.ext
+    rw [← hgval ξ hξ, ← hgval ξ₂ hξ₂, he]
+  · intro j
+    apply div_nonneg _ (Nat.cast_nonneg c)
+    unfold extendWeightsByZero; split_ifs
+    · exact (hw0 _).le
+    · exact le_rfl
+  · refine exists_int_weightedSum_of_mem_closure v _ (fun s hs => ?_)
+    obtain ⟨m, hm, rfl⟩ := hs
+    refine ⟨ord (pullback X π₀) ξ' m, ?_⟩
+    have := hphi m hm o
+    simp only [Φ, if_true] at this
+    exact this.symm
+  · intro j
+    have h0 : 0 ≤ extendWeightsByZero w j := by
+      unfold extendWeightsByZero; split_ifs
+      · exact (hw0 _).le
+      · exact le_rfl
+    have h1 : extendWeightsByZero w j < 1 := by
+      unfold extendWeightsByZero; split_ifs
+      · exact hw1 _
+      · exact one_pos
+    exact lt_of_le_of_lt (div_le_self h0 (Nat.one_le_cast.2 hc)) h1
+  · have : extendWeightsByZero w iC = w ⟨i0, hi0⟩ := by simp [extendWeightsByZero, iC, hi0]
+    show 0 < extendWeightsByZero w iC / c
+    rw [this]; exact div_pos (hw0 _) (by exact_mod_cast hc)
+  · intro ξ hξ h
+    apply hi0ρ
+    have := congrArg Subtype.val h
+    rw [hgval ξ hξ] at this
+    rw [← show ξ.1 = i0 from this]; exact hρmem ξ hξ
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.OrderLattices
+
+end MonomialLatticeIndexDecrease
+
+section MaxMultiplicityStratum
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.OrderLattices
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
+universe u
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] {X : BirationalSpace k K} {π₀ : IdealSheaf k K}
+
+theorem exists_stratum_index_eq_maxMultiplicity_ne_top (hI : IdealSheafProperties k) (hL : LocalToricProperties k) {V : BirationalSpace k K} (hG : IsGoodOver X π₀ V)
+    (hSimp : ∀ R ∈ V, IsSimplicial V (pullback X π₀) R) (hns : ∃ R ∈ V, ¬ IsSimpleNormalCrossingsAt (pullback X π₀) R) :
+    ∃ R₀ ∈ strata V (pullback X π₀), (monomialLattice V (pullback X π₀) R₀).index = maxMultiplicity V (pullback X π₀) ∧
+      monomialLattice V (pullback X π₀) R₀ ≠ ⊤ := by
+  obtain ⟨R, hR, hns⟩ := hns
+  obtain ⟨ηR, hηR, -, -, hdvd⟩ := exists_stratum_le_components_eq_index_dvd hL hI hG hR
+  obtain ⟨R₀, hR₀, he⟩ := exists_index_monomialLattice_eq_maxMultiplicity hL hG ⟨ηR, hηR⟩
+  refine ⟨R₀, hR₀, he, fun htop => hns ?_⟩
+  rw [← AddSubgroup.index_eq_one] at htop
+  have h1 : (monomialLattice V (pullback X π₀) ηR).index ≤ 1 := by rw [← htop, he]; exact index_monomialLattice_le_maxMultiplicity hL hG hηR
+  have h0 : (monomialLattice V (pullback X π₀) ηR).index ≠ 0 := AddSubgroup.finiteIndex_iff.1 (hSimp ηR hηR.1)
+  have h2 : (monomialLattice V (pullback X π₀) ηR).index = 1 := by omega
+  rw [h2, Nat.dvd_one, AddSubgroup.index_eq_one] at hdvd
+  exact (hL.snc K X π₀ V hG R hR).2 hdvd
+
+theorem exists_monomials_of_mem_monomialLattice (hI : IdealSheafProperties k) (hL : LocalToricProperties k) {V : BirationalSpace k K} (hG : IsGoodOver X π₀ V) {R : Subalgebra k K} (hR : R ∈ V) :
+    ∀ l ∈ monomialLattice V (pullback X π₀) R, ∃ m₁ ∈ monomials (pullback X π₀) R, ∃ m₂ ∈ monomials (pullback X π₀) R,
+      ∀ ξ : components V (pullback X π₀) R, l ξ = ord (pullback X π₀) ξ.1 m₁ - ord (pullback X π₀) ξ.1 m₂ := by
+  have h1 := one_mem_monomials hI hG hR
+  have hord1 : ∀ ξ : components V (pullback X π₀) R, ord (pullback X π₀) ξ.1 1 = 0 := fun ξ =>
+    ord_one hL (isPoint_of_mem hG.2.2.1 ξ.2.1) ξ.2.2.2 (mem_monomials_of_le hI hG hR ξ.2.1 ξ.2.2.1 h1)
+  have hmul : ∀ a ∈ monomials (pullback X π₀) R, ∀ b ∈ monomials (pullback X π₀) R, ∀ ξ : components V (pullback X π₀) R,
+      ord (pullback X π₀) ξ.1 (a * b) = ord (pullback X π₀) ξ.1 a + ord (pullback X π₀) ξ.1 b := fun a ha b hb ξ =>
+    ord_mul hL (isPoint_of_mem hG.2.2.1 ξ.2.1) ξ.2.2.2 (mem_monomials_of_le hI hG hR ξ.2.1 ξ.2.2.1 ha)
+      (mem_monomials_of_le hI hG hR ξ.2.1 ξ.2.2.1 hb)
+  intro l hl
+  induction hl using AddSubgroup.closure_induction with
+  | mem x hx =>
+    obtain ⟨m, hm, rfl⟩ := hx
+    exact ⟨m, hm, 1, h1, fun ξ => by simp [tropicalization, hord1 ξ]⟩
+  | zero => exact ⟨1, h1, 1, h1, fun ξ => by simp⟩
+  | add x y _ _ hx hy =>
+    obtain ⟨a₁, ha₁, a₂, ha₂, ea⟩ := hx
+    obtain ⟨b₁, hb₁, b₂, hb₂, eb⟩ := hy
+    refine ⟨a₁ * b₁, mul_mem_monomials ha₁ hb₁, a₂ * b₂, mul_mem_monomials ha₂ hb₂, fun ξ => ?_⟩
+    rw [Pi.add_apply, ea ξ, eb ξ, hmul _ ha₁ _ hb₁, hmul _ ha₂ _ hb₂]; ring
+  | neg x _ hx =>
+    obtain ⟨a₁, ha₁, a₂, ha₂, ea⟩ := hx
+    exact ⟨a₂, ha₂, a₁, ha₁, fun ξ => by rw [Pi.neg_apply, ea ξ]; ring⟩
+
+theorem exists_stratum_weights_of_monomialLattice_ne_top (hI : IdealSheafProperties k) (hL : LocalToricProperties k) (hE : ExistsNonzeroDualPointInUnitBox) {V : BirationalSpace k K} (hG : IsGoodOver X π₀ V)
+    {R₀ : Subalgebra k K} (hR₀ : R₀ ∈ V) (hS₀ : IsSimplicial V (pullback X π₀) R₀) (hne : monomialLattice V (pullback X π₀) R₀ ≠ ⊤) :
+    ∃ η ∈ V, R₀ ≤ η ∧ IsStratum (pullback X π₀) η ∧ ∃ w : components V (pullback X π₀) η → ℚ, (∀ ξ, 0 < w ξ) ∧
+      (∀ ξ, w ξ < 1) ∧ (∀ m ∈ monomials (pullback X π₀) η, ∃ z : ℤ, weightedOrder V (pullback X π₀) η w m = z) ∧
+      2 ≤ (components V (pullback X π₀) η).ncard := by
+  classical
+  letI : Fintype (components V (pullback X π₀) R₀) := (hL.fin K X π₀ V hG R₀ hR₀).fintype
+  obtain ⟨w, hwd, hw0, hwb⟩ := exists_integral_weight_mem_unitBox hE (monomialLattice V (pullback X π₀) R₀) hS₀ hne
+  obtain ⟨l, hl, hl0, hlT⟩ := exists_mem_nonneg_eq_zero_iff_mem (monomialLattice V (pullback X π₀) R₀) hS₀ {j | w j ≠ 0}
+  obtain ⟨m₁, h₁, m₂, h₂, hl12⟩ := exists_monomials_of_mem_monomialLattice hI hL hG hR₀ l hl
+  have hdiv : m₁ / m₂ ∈ R₀ := by
+    rw [hL.div K X π₀ V hG R₀ hR₀ m₂ h₂ m₁ h₁]
+    intro ξ hξ
+    have := hl0 ⟨ξ, hξ⟩; rw [hl12] at this; simp only at this; omega
+  have hm := div_mem_monomials h₁ h₂ hdiv
+  have hordm : ∀ ξ : components V (pullback X π₀) R₀, ord (pullback X π₀) ξ.1 (m₁ / m₂) = l ξ := fun ξ => by
+    rw [hl12, ord_div hL (isPoint_of_mem hG.2.2.1 ξ.2.1) ξ.2.2.2 (mem_monomials_of_le hI hG hR₀ ξ.2.1 ξ.2.2.1 h₁)
+      (mem_monomials_of_le hI hG hR₀ ξ.2.1 ξ.2.2.1 h₂)]
+  obtain ⟨η, hη, hR₀η, hst, -, hc⟩ := hL.face K X π₀ V hG R₀ hR₀ _ hm
+  have hsub : components V (pullback X π₀) η ⊆ components V (pullback X π₀) R₀ := fun ξ h => ⟨h.1, hR₀η.trans h.2.1, h.2.2⟩
+  have hmemη : ∀ j : components V (pullback X π₀) R₀, j.1 ∈ components V (pullback X π₀) η ↔ w j ≠ 0 := by
+    intro j
+    constructor
+    · intro h
+      have := (hc j.1 j.2).1 h.2.1
+      rw [hordm j] at this
+      exact (hlT j).1 this
+    · intro h
+      refine ⟨j.2.1, (hc j.1 j.2).2 ?_, j.2.2.2⟩
+      rw [hordm j]; exact (hlT j).2 h
+  let w' : components V (pullback X π₀) η → ℚ := fun ξ => w ⟨ξ.1, hsub ξ.2⟩
+  have hext : ∀ j, extendWeightsByZero (W := V) (R := R₀) w' j = w j := by
+    intro j
+    unfold extendWeightsByZero
+    split_ifs with h
+    · rfl
+    · by_contra hne'; exact h ((hmemη j).2 (Ne.symm hne'))
+  refine ⟨η, hη, hR₀η, hst, w', fun ξ => ?_, fun ξ => (hwb _).2, ?_, ?_⟩
+  · have h1 := (hwb ⟨ξ.1, hsub ξ.2⟩).1
+    have h2 : w ⟨ξ.1, hsub ξ.2⟩ ≠ 0 := (hmemη ⟨ξ.1, hsub ξ.2⟩).1 ξ.2
+    exact lt_of_le_of_ne h1 (Ne.symm h2)
+  · intro m' hm'
+    obtain ⟨m₀, hm₀, hu⟩ := (hL.gen K X π₀ V hG R₀ hR₀ η hη hR₀η).2 m' hm'
+    have e1 : weightedOrder V (pullback X π₀) η w' m' = weightedOrder V (pullback X π₀) η w' m₀ := by
+      unfold weightedOrder
+      apply finsum_congr; intro ξ
+      rw [ord_eq_of_isUnitIn_div hL (isPoint_of_mem hG.2.2.1 ξ.2.1) ξ.2.2.2 hm₀.2.1 (isUnitIn_of_le ξ.2.2.1 hu)]
+    rw [e1, weightedOrder_eq_sum_extendWeightsByZero (W := V) (R := R₀) hsub]
+    obtain ⟨z, hz⟩ := hwd _ (AddSubgroup.subset_closure ⟨m₀, hm₀, rfl⟩)
+    refine ⟨z, ?_⟩
+    rw [← hz]
+    apply Finset.sum_congr rfl; intro j _; rw [hext j]; rfl
+  · have hfin : (components V (pullback X π₀) η).Finite := hL.fin K X π₀ V hG η hη
+    rw [Nat.succ_le_iff, Set.one_lt_ncard_iff hfin]
+    obtain ⟨j₀, hj₀⟩ : ∃ j, w j ≠ 0 := by
+      by_contra h; push Not at h; exact hw0 (funext h)
+    by_cases hall : ∀ j, w j ≠ 0 → j = j₀
+    · exfalso
+      obtain ⟨l', hl', hl'1⟩ := hL.prim K X π₀ V hG R₀ hR₀ j₀
+      obtain ⟨z, hz⟩ := hwd l' hl'
+      rw [Finset.sum_eq_single j₀ (fun j _ hj => by
+        have : w j = 0 := by by_contra h; exact hj (hall j h)
+        rw [this, zero_mul]) (by simp), hl'1] at hz
+      simp only [Int.cast_one, mul_one] at hz
+      have a1 : (0 : ℚ) < z := hz ▸ lt_of_le_of_ne (hwb j₀).1 (Ne.symm hj₀)
+      have a2 : (z : ℚ) < 1 := hz ▸ (hwb j₀).2
+      have b1 : 0 < z := by exact_mod_cast a1
+      have b2 : z < 1 := by exact_mod_cast a2
+      omega
+    · push Not at hall
+      obtain ⟨j₁, hj₁, hne₁⟩ := hall
+      exact ⟨j₀.1, j₁.1, (hmemη j₀).2 hj₀, (hmemη j₁).2 hj₁, fun h => hne₁ (Subtype.ext h.symm)⟩
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.OrderLattices
+
+end MaxMultiplicityStratum
+
+section StarSubdivisionMultiplicity
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.OrderLattices
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
@@ -162,3 +565,5 @@ theorem starSubdivisionLowersMultiplicity_of_existsNonzeroDualPoint (k : Type u)
       exact Submodule.subset_span rfl
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels
+
+end StarSubdivisionMultiplicity

@@ -1,4 +1,286 @@
-import Desingularization.LogResolution.AdditivePolynomials.BasisApproximation
+import Desingularization.LogResolution.AdditivePolynomials.RingEquivNearIdentity
+
+section LiftedTaylorSubstitution
+
+open MvPowerSeries
+
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.LiftedTaylorSubstitution
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.DeckTransformations
+
+section
+variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
+  [Algebra k P] {p : ℕ} [hp : Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n n' j m : ℕ}
+
+theorem hasSubst_liftSeries (T : SettingWithHull p η n n' j m) : HasSubst T.lift :=
+  hasSubst_of_constantCoeff_zero fun a => (T.lift_int a).2
+
+noncomputable def substLiftTaylor (T : SettingWithHull p η n n' j m) : T.KK →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P :=
+  ((MvPowerSeries.substAlgHom (R := P) (hasSubst_liftSeries T)).toRingHom).comp T.taylor
+
+theorem substLiftTaylor_apply (T : SettingWithHull p η n n' j m) (x : T.KK) : substLiftTaylor T x = subst T.lift (T.taylor x) := by
+  simp [substLiftTaylor]
+
+theorem constantCoeff_substLiftTaylor (T : SettingWithHull p η n n' j m) (x : T.KK) : constantCoeff (substLiftTaylor T x) = x := by
+  have e : T.taylor x = (T.taylor x - C (x : P)) + C (x : P) := by ring
+  rw [substLiftTaylor_apply, e, subst_add (hasSubst_liftSeries T), subst_C, map_add,
+    constantCoeff_subst_eq_zero (hasSubst_liftSeries T) (fun a => (T.lift_int a).2), constantCoeff_C, zero_add]
+  rw [map_sub, T.constantCoeff_taylor, constantCoeff_C, sub_self]
+
+theorem substLiftTaylor_of_mem_coeffField (T : SettingWithHull p η n n' j m) (c : P) (hc : c ∈ T.K') : substLiftTaylor T ⟨c, T.le₂ hc⟩ = C c := by
+  let Λ' : T.K' →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P := (substLiftTaylor T).comp (Subfield.inclusion T.le₂)
+  have := eq_C_of_pBasis (p := p) T.u T.opb.1 T.K'.subtype Λ' ?_ ?_ ⟨c, hc⟩
+  · exact this
+  · intro i
+    change substLiftTaylor T ⟨T.u i, T.le₂ (T.u i).2⟩ = C ((T.u i : T.K') : P)
+    have ht : T.taylor ⟨T.u i, T.le₂ (T.u i).2⟩ = T.st i + C ((T.u i : T.K') : P) := by
+      rw [T.st_eq i]; ring
+    rw [substLiftTaylor_apply, ht, subst_add (hasSubst_liftSeries T), T.lift_st, subst_C, zero_add]
+  · intro x; exact constantCoeff_substLiftTaylor T _
+
+theorem norm_coeff_substLiftTaylor_le (T : SettingWithHull p η n n' j m) (x : T.KK) (I : Fin m →₀ ℕ) :
+    ‖coeff I (substLiftTaylor T x)‖ ≤ ‖(x : P)‖ := by
+  rw [substLiftTaylor_apply]
+  exact norm_coeff_subst_le (fun a => (T.lift_int a).2) (fun a => (T.lift_int a).1) (norm_nonneg _)
+    (T.norm_coeff_taylor_le x) I
+
+theorem sum_mul_mem_ambientField (T : SettingWithHull p η n n' j m) {r : ℕ} (A : Fin r → P) (hA : ∀ l, A l ∈ T.K') (h : Fin r → K) :
+    ∑ l, A l * η (h l) ∈ T.KK :=
+  Subfield.sum_mem _ fun l _ => Subfield.mul_mem _ (T.le₂ (hA l)) (T.L_le _)
+
+theorem sum_smul_expansion_eq_substLiftTaylor (T : SettingWithHull p η n n' j m) {r : ℕ} (A : Fin r → P) (hA : ∀ l, A l ∈ T.K') (h : Fin r → K) :
+    ∑ l, A l • T.H.ex ⟨h l, trivial⟩ = substLiftTaylor T ⟨_, sum_mul_mem_ambientField T A hA h⟩ := by
+  have e : (⟨_, sum_mul_mem_ambientField T A hA h⟩ : T.KK) = ∑ l, (⟨A l, T.le₂ (hA l)⟩ : T.KK) * ⟨η (h l), T.L_le _⟩ := by
+    apply Subtype.ext; simp
+  rw [e, map_sum]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  rw [map_mul, substLiftTaylor_of_mem_coeffField T _ (hA l), substLiftTaylor_apply, T.lift_L, smul_eq_C_mul]
+
+end
+
+end Desingularization.LogResolution.AnalyticFrames.LiftedTaylorSubstitution
+
+end LiftedTaylorSubstitution
+
+section GradedTrivialAutomorphism
+
+open MvPowerSeries
+
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.LiftedTaylorSubstitution
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.DeckTransformations
+
+section
+variable {k Q : Type u} [Field k] [NormedField Q] [IsUltrametricDist Q] [Algebra k Q]
+
+theorem norm_apply_of_trivialOnGraded (g : Q ≃ₐ[k] Q) (hg : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g) (x : Q) : ‖g x‖ = ‖x‖ := by
+  by_cases hx : x = 0
+  · simp [hx]
+  · exact norm_eq_of_norm_sub_lt (hg x hx)
+
+theorem norm_symm_apply_of_norm_apply (g : Q ≃ₐ[k] Q) (hg : ∀ x, ‖g x‖ = ‖x‖) (x : Q) : ‖g.symm x‖ = ‖x‖ := by
+  have h := hg (g.symm x)
+  rw [AlgEquiv.apply_symm_apply] at h
+  exact h.symm
+
+end
+
+section
+variable {σ : Type} [LinearOrder σ] [Finite σ] {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
+
+theorem hasBoundedCoeffs_sum_smul {r : ℕ} (c : Fin r → Q) (f : Fin r → MvPowerSeries σ Q) (hf : ∀ l, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f l)) :
+    Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ l, c l • f l) :=
+  Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun l _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hf l)
+
+variable [CompleteSpace Q]
+
+theorem evalTsum_sum_smul {a : σ → Q} (ha : ∀ m, ‖a m‖ < 1) {ι : Type*} (s : Finset ι) (c : ι → Q)
+    (f : ι → MvPowerSeries σ Q) (hf : ∀ l, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f l)) :
+    Desingularization.NonarchimedeanAnalysis.evalTsum a (∑ l ∈ s, c l • f l) = ∑ l ∈ s, c l * Desingularization.NonarchimedeanAnalysis.evalTsum a (f l) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_zero]
+  | insert b s hb ih =>
+    rw [Finset.sum_insert hb, Finset.sum_insert hb,
+      Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add ha (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hf b)) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun l _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hf l)), ih,
+      smul_eq_C_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_mul ha (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (hf b), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C]
+
+end
+
+section
+variable {P : Type u} [Field P]
+
+theorem ringHom_eval_comm_of_fixes_coeffs (AA : Subring P) (K' : Subfield P) (hK : ∀ c ∈ K', c ∈ AA) (ψ : AA →+* P)
+    (hψ : ∀ c (hc : c ∈ K'), ψ ⟨c, hK c hc⟩ = c) {M : ℕ} (xs : Fin M → AA)
+    (G : MvPolynomial (Fin M) P) (hG : ∀ I, G.coeff I ∈ K') :
+    ∃ hm : MvPolynomial.eval (fun l => (xs l : P)) G ∈ AA,
+      ψ ⟨_, hm⟩ = MvPolynomial.eval (fun l => ψ (xs l)) G := by
+  classical
+  let w : AA := ∑ d ∈ G.support, ⟨G.coeff d, hK _ (hG d)⟩ * ∏ i, xs i ^ d i
+  have hw : (w : P) = MvPolynomial.eval (fun l => (xs l : P)) G := by
+    rw [MvPolynomial.eval_eq']
+    simp [w]
+  refine ⟨hw ▸ w.2, ?_⟩
+  have e : (⟨_, hw ▸ w.2⟩ : AA) = w := Subtype.ext hw.symm
+  rw [e, MvPolynomial.eval_eq']
+  simp only [w, map_sum, map_mul, map_prod, map_pow]
+  exact Finset.sum_congr rfl fun d _ => by rw [hψ _ (hG d)]
+
+end
+
+end Desingularization.LogResolution.AnalyticFrames.LiftedTaylorSubstitution
+
+end GradedTrivialAutomorphism
+
+section ExpansionSupNorm
+
+open MvPowerSeries
+
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.LiftedTaylorSubstitution
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.DeckTransformations
+
+section
+variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
+  [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n n' j m : ℕ}
+
+theorem supNorm_sum_symm_smul_expansion_eq (T : SettingWithHull p η n n' j m) (E : BigIsometricExtension k P) (Qf : K →ₐ[k] E.Q) (g₁ σ : E.Q ≃ₐ[k] E.Q)
+    (hg₁ : Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g₁) (hσ : IsIsometryFixing (E.i '' (T.K' : Set P)) σ) (z z' : Fin m → E.Q)
+    (hz : ∀ l, ‖z l‖ ≤ 1) (hz' : ∀ l, ‖z' l‖ ≤ 1)
+    (h1 : ∀ h, Qf h = g₁ (Desingularization.NonarchimedeanAnalysis.evalTsum z (map (E.i : P →+* E.Q) (T.H.ex ⟨h, trivial⟩))))
+    (h2 : ∀ h, Qf h = σ (Desingularization.NonarchimedeanAnalysis.evalTsum z' (map (E.i : P →+* E.Q) (T.H.ex ⟨h, trivial⟩))))
+    {r : ℕ} (c : Fin r → E.Q) (hc : ∀ l, c l ∈ E.i '' (T.K' : Set P)) (hh : Fin r → K) :
+    Desingularization.NonarchimedeanAnalysis.supNorm (∑ l, g₁.symm (c l) • map (E.i : P →+* E.Q) (T.H.ex ⟨hh l, trivial⟩)) =
+      Desingularization.NonarchimedeanAnalysis.supNorm (∑ l, c l • map (E.i : P →+* E.Q) (T.H.ex ⟨hh l, trivial⟩)) := by
+  obtain ⟨g'', hg''G, hg''η, hg''N⟩ := T.H.trans E z hz
+  obtain ⟨g', hg'G, hg'η, hg'N⟩ := T.H.trans E z' hz'
+  let hl : Fin r → (⊤ : IntermediateField k K) := fun l => ⟨hh l, trivial⟩
+  let φ : E.Q ≃ₐ[k] E.Q := ((g'.trans σ).trans g₁.symm).trans g''.symm
+  have hφ : IsIsometryFixing (Set.range fun h : (⊤ : IntermediateField k K) => E.i (η h)) φ := by
+    refine ⟨fun x => ?_, ?_⟩
+    · simp only [φ, AlgEquiv.trans_apply]
+      rw [norm_symm_apply_of_norm_apply _ (norm_apply_of_trivialOnGraded _ hg''G), norm_symm_apply_of_norm_apply _ (norm_apply_of_trivialOnGraded _ hg₁), hσ.1, norm_apply_of_trivialOnGraded _ hg'G]
+    · rintro _ ⟨h, rfl⟩
+      simp only [φ, AlgEquiv.trans_apply]
+      rw [hg'η h, ← h2 h, h1 h, AlgEquiv.symm_apply_apply, ← hg''η h, AlgEquiv.symm_apply_apply]
+  have s1 := hg''N r (fun l => g''.symm (g₁.symm (c l))) hl
+  simp only [AlgEquiv.apply_symm_apply] at s1
+  have s2 := T.H.inv E φ hφ r (fun l => g'.symm (c l)) hl
+  have e2 : ∀ l, φ (g'.symm (c l)) = g''.symm (g₁.symm (c l)) := by
+    intro l
+    simp only [φ, AlgEquiv.trans_apply, AlgEquiv.apply_symm_apply]
+    rw [hσ.2 _ (hc l)]
+  simp only [e2] at s2
+  have s3 := hg'N r (fun l => g'.symm (c l)) hl
+  simp only [AlgEquiv.apply_symm_apply] at s3
+  exact s1.trans (s2.trans s3.symm)
+
+end
+
+end Desingularization.LogResolution.AnalyticFrames.LiftedTaylorSubstitution
+
+end ExpansionSupNorm
+
+section BasisApproximation
+
+open MvPowerSeries
+
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.LiftedTaylorSubstitution
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.DeckTransformations
+
+section
+variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
+  [Algebra k P] {p : ℕ} [hp : Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n n' j m : ℕ}
+
+theorem exists_mem_norm_basis_sub_sum_lt_one (T : SettingWithHull p η n n' j m) (F : OrthonormalFlagFrame T.toUltrametricSetting) (hBall : ContractivePointsAreHullConjugates T) (E : BigIsometricExtension k P)
+    (S : Set (K →ₐ[k] E.Q))
+    (hS : ∀ Q : K →ₐ[k] E.Q, Desingularization.NonarchimedeanAnalysis.DistLtOne (fun h => E.i (η h)) Q → (∀ h ∈ T.B₀, Q h = E.i (η h)) →
+      ∃ Q' ∈ S, ∃ g : E.Q ≃ₐ[k] E.Q, Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g ∧ (∀ h, g (E.i (η h)) = Q' h) ∧ ∃ z : Fin m → E.Q,
+        Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc z ∧ ∀ h : K, Q h = g (Desingularization.NonarchimedeanAnalysis.evalTsum z (map (E.i : P →+* E.Q) (T.H.ex ⟨h, trivial⟩))))
+    (AA : Subring P) (hK : ∀ c ∈ T.K', c ∈ AA) (hη : ∀ h, η h ∈ AA) (ψ : AA →+* P)
+    (hψK : ∀ c (hc : c ∈ T.K'), ψ ⟨c, hK c hc⟩ = c)
+    (hψη : ∃ c : ℝ, c < 1 ∧ ∀ h, ‖ψ ⟨η h, hη h⟩ - η h‖ ≤ c * ‖η h‖)
+    (hx : ∀ a, F.x a ∈ AA) (hψx : ∀ a, ‖ψ ⟨F.x a, hx a⟩‖ ≤ 1)
+    (hAA : (AA : Set P) = T.toUltrametricSetting.adjoinRangeClosure) (hψc : ∀ y, ‖ψ y‖ ≤ ‖(y : P)‖) :
+    ∃ Q' ∈ S, ∀ a, ‖E.i (ψ ⟨F.x a, hx a⟩) - ∑ l, E.i (F.A a l) * Q' (F.h l)‖ < 1 := by
+  classical
+  have : CompleteSpace E.Q := GaussPointExtension.completeSpace_of_sphericallyComplete E.big.sph
+  let ψη0 : K →+* P := ψ.comp ((η : K →+* P).codRestrict AA hη)
+  have hcomm : ∀ c : k, ψη0 (algebraMap k K c) = algebraMap k P c := by
+    intro c
+    have hm : algebraMap k P c ∈ T.K' := T.le₁ (T.P₀_k c)
+    change ψ ⟨η (algebraMap k K c), _⟩ = _
+    have e : (⟨η (algebraMap k K c), hη _⟩ : AA) = ⟨algebraMap k P c, hK _ hm⟩ :=
+      Subtype.ext (η.commutes c)
+    rw [e, hψK _ hm]
+  let ψη : K →ₐ[k] P := { ψη0 with commutes' := hcomm }
+  let Qf : K →ₐ[k] E.Q := E.i.comp ψη
+  have hQf : ∀ h, Qf h = E.i (ψ ⟨η h, hη h⟩) := fun h => rfl
+  have hxval : ∀ a, ψ ⟨F.x a, hx a⟩ = ∑ l, F.A a l * ψ ⟨η (F.h l), hη _⟩ := by
+    intro a
+    have e : (⟨F.x a, hx a⟩ : AA) =
+        ∑ l, (⟨F.A a l, hK _ (F.A_mem a l)⟩ : AA) * ⟨η (F.h l), hη _⟩ :=
+      Subtype.ext (by simp [F.x_eq a])
+    rw [e, map_sum]
+    exact Finset.sum_congr rfl fun l _ => by rw [map_mul, hψK _ (F.A_mem a l)]
+  obtain ⟨cn, hcn1, hcn⟩ := hψη
+  have hnear : Desingularization.NonarchimedeanAnalysis.DistLtOne (fun h => E.i (η h)) Qf := ⟨cn, hcn1, fun h => by
+    show ‖Qf h - E.i (η h)‖ ≤ cn * ‖E.i (η h)‖
+    rw [hQf, ← map_sub, E.iso, E.iso]; exact hcn h⟩
+  have hB₀ : ∀ h ∈ T.B₀, Qf h = E.i (η h) := fun h hh => by
+    rw [hQf, hψK _ (T.B₀_le h hh)]
+  obtain ⟨Q', hQ'S, g₁, hg₁, hg₁Q', z, hz, hQz⟩ := hS Qf hnear hB₀
+  obtain ⟨σ, hσ, z', hz', hQz'⟩ := hBall E Qf AA hAA ((E.i : P →+* E.Q).comp ψ)
+    (fun y => by rw [RingHom.comp_apply, AlgHom.coe_toRingHom, E.iso]; exact hψc y)
+    (fun y hy => by
+      have e : y = ⟨(y : P), hK _ hy⟩ := rfl
+      rw [RingHom.comp_apply, e, hψK _ hy]; rfl)
+    (fun y h hy => by
+      have e : y = ⟨η h, hη h⟩ := Subtype.ext hy
+      rw [RingHom.comp_apply, e, hQf]; rfl)
+  refine ⟨Q', hQ'S, fun a => ?_⟩
+  let cc : Fin F.M → E.Q := fun l => E.i (F.A a l)
+  have hcc : ∀ l, cc l ∈ E.i '' (T.K' : Set P) := fun l => ⟨_, F.A_mem a l, rfl⟩
+  have hchain := supNorm_sum_symm_smul_expansion_eq T E Qf g₁ σ hg₁ hσ z z' (fun l => (hz l).le) hz' hQz hQz' cc hcc F.h
+  set f := ∑ l, g₁.symm (cc l) • map (E.i : P →+* E.Q) (T.H.ex ⟨F.h l, trivial⟩) with hf
+  have hexb : ∀ l, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map (E.i : P →+* E.Q) (T.H.ex ⟨F.h l, trivial⟩)) := fun l =>
+    hasBoundedCoeffs_map_of_isometry (E.i : P →+* E.Q) (fun x => E.iso x) (hasBoundedCoeffs_of_isRestricted (T.H.restr _))
+  have hfb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := hasBoundedCoeffs_sum_smul _ _ hexb
+  have hR : ∑ l, cc l • map (E.i : P →+* E.Q) (T.H.ex ⟨F.h l, trivial⟩) =
+      map (E.i : P →+* E.Q) (substLiftTaylor T ⟨_, sum_mul_mem_ambientField T (F.A a) (F.A_mem a) F.h⟩) := by
+    rw [← sum_smul_expansion_eq_substLiftTaylor T (F.A a) (F.A_mem a) F.h, map_sum]
+    refine Finset.sum_congr rfl fun l _ => ?_
+    rw [smul_eq_C_mul, smul_eq_C_mul, map_mul, map_C]; rfl
+  have hxa : ‖∑ l, F.A a l * η (F.h l)‖ ≤ 1 := (F.x_eq a) ▸ F.x_le a
+  have hsup : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1 := by
+    rw [hf, hchain, hR, supNorm_map_of_isometry (E.i : P →+* E.Q) (fun x => E.iso x)]
+    exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one fun I => (norm_coeff_substLiftTaylor_le T _ I).trans hxa
+  have hcoef : ∀ I, ‖coeff I f‖ ≤ 1 := fun I => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hfb I).trans hsup
+  obtain ⟨ρ, hρ0, hρ1, hρ⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le hz
+  have hev := norm_evalTsum_sub_constantCoeff_le hρ0 hρ1 hρ zero_le_one hcoef
+  have hv1 : E.i (ψ ⟨F.x a, hx a⟩) = g₁ (Desingularization.NonarchimedeanAnalysis.evalTsum z f) := by
+    rw [hxval, map_sum, hf, evalTsum_sum_smul hz _ _ _ hexb, map_sum]
+    refine Finset.sum_congr rfl fun l _ => ?_
+    rw [map_mul, map_mul, AlgEquiv.apply_symm_apply, ← hQz (F.h l)]; rfl
+  have hv2 : g₁ (constantCoeff f) = ∑ l, E.i (F.A a l) * Q' (F.h l) := by
+    rw [hf, map_sum, map_sum]
+    refine Finset.sum_congr rfl fun l _ => ?_
+    have e : constantCoeff (map (E.i : P →+* E.Q) (T.H.ex ⟨F.h l, trivial⟩)) = E.i (η (F.h l)) := by
+      rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply,
+        T.H.const]; rfl
+    rw [smul_eq_C_mul, map_mul, constantCoeff_C, map_mul, AlgEquiv.apply_symm_apply, e, hg₁Q']
+  rw [hv1, ← hv2, ← map_sub, norm_apply_of_trivialOnGraded _ hg₁]
+  exact hev.trans_lt (by linarith)
+
+end
+
+end Desingularization.LogResolution.AnalyticFrames.LiftedTaylorSubstitution
+
+end BasisApproximation
+
+section CountableResiduePoints
+
 open MvPowerSeries
 
 universe u
@@ -91,3 +373,5 @@ theorem countableResiduePointsOfHull_of_ringHomUniqueAndDisplaced {k : Type u} [
   · exact ((hρs _).2 ht).trans_le hyb
 
 end Desingularization.LogResolution.AnalyticFrames
+
+end CountableResiduePoints

@@ -1,4 +1,214 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.SpanInSubalgebra
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.ChartSpectrum
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.SeparatedValuativeCriterion
+
+section IntegrallyClosedStalksVariety
+
+open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
+universe u
+namespace VarietyCharts
+
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
+
+theorem isFractionRing_stalkSubalgebra {x : S} {U : S.Opens} (hU : IsAffineOpen U) (hx : x ∈ U) :
+    IsFractionRing (M.stalkSubalgebra x) K := by
+  have hF := isFractionSubalgebra_chart M hU (genericPoint_mem hx)
+  have hle := chart_le_stalkSubalgebra M U x hx
+  have : FaithfulSMul (M.stalkSubalgebra x) K :=
+    (faithfulSMul_iff_algebraMap_injective _ _).2 Subtype.val_injective
+  refine IsFractionRing.of_field (M.stalkSubalgebra x) K ?_
+  intro z
+  obtain ⟨a, ha, b, hb, -, rfl⟩ := hF z
+  exact ⟨⟨a, hle ha⟩, ⟨b, hle hb⟩, rfl⟩
+
+theorem mem_chart_of_isIntegral (hB : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (hN : ∀ x, IsIntegrallyClosed (M.stalkSubalgebra x)) {U : S.Opens}
+    (hU : IsAffineOpen U) (h : genericPoint S ∈ U) (z : K) (hz : IsIntegral (chart M U h) z) : z ∈ chart M U h := by
+  rw [hB.mem_local]
+  intro R hR
+  obtain ⟨x, hx, rfl⟩ := exists_eq_stalkSubalgebra_of_mem_spec_chart M hB hU h R hR
+  have hle : chart M U h ≤ M.stalkSubalgebra x := chart_le_stalkSubalgebra M U x hx
+  have hz' : IsIntegral (M.stalkSubalgebra x) z :=
+    hB.normal_val.2 (fun O hO hO' => hB.normal_val.1 hz O hO (hle.trans hO'))
+  have := isFractionRing_stalkSubalgebra M hU hx
+  obtain ⟨w, hw⟩ := (IsIntegrallyClosed.isIntegral_iff (R := M.stalkSubalgebra x) (K := K)).1 hz'
+  rw [← hw]
+  exact w.2
+
+noncomputable def algebraMapSections (U : S.Opens) : k →+* Γ(S, U) :=
+  (M.s.appLE ⊤ U (by simp)).hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
+
+theorem sectionsToField_algebraMapSections (U : S.Opens) (h : genericPoint S ∈ U) (c : k) : sectionsToField M U h (algebraMapSections M U c) = algebraMap k K c := by
+  rw [← M.kcomp c]
+  simp only [algebraMapSections, sectionsToField, RingHom.comp_apply, Scheme.Hom.appLE]
+  rw [CommRingCat.comp_apply, TopCat.Presheaf.germ_res_apply]
+  rfl
+
+theorem chart_fg {U : S.Opens} (hU : IsAffineOpen U) (h : genericPoint S ∈ U) : (chart M U h).FG := by
+  have H := HasRingHomProperty.appLE (P := @LocallyOfFiniteType) M.s M.ft ⟨⊤, isAffineOpen_top _⟩ ⟨U, hU⟩ (by simp)
+  have hft : (algebraMapSections M U).FiniteType :=
+    RingHom.FiniteType.comp H (RingHom.FiniteType.of_surjective _
+      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of k)).inv).2)
+  let _ : Algebra k Γ(S, U) := (algebraMapSections M U).toAlgebra
+  have : Algebra.FiniteType k Γ(S, U) := hft
+  let ψk : Γ(S, U) →ₐ[k] K := { sectionsToField M U h with commutes' := sectionsToField_algebraMapSections M U h }
+  have hA : chart M U h = ψk.range := by
+    ext z; exact Iff.rfl
+  rw [hA, ← Algebra.map_top]
+  exact Algebra.FiniteType.out.map ψk
+
+theorem isAffineChart_chart (hB : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (hN : ∀ x, IsIntegrallyClosed (M.stalkSubalgebra x)) {U : S.Opens}
+    (hU : IsAffineOpen U) (h : genericPoint S ∈ U) : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsAffineChart (chart M U h) :=
+  ⟨chart_fg M hU h, isFractionSubalgebra_chart M hU h, mem_chart_of_isIntegral M hB hN hU h⟩
+
+theorem exists_isAffineOpen_mem (x : S) : ∃ U : S.Opens, IsAffineOpen U ∧ x ∈ U := by
+  obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
+    S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
+  exact ⟨U, hU, hxU⟩
+
+noncomputable def affineOpenAround (x : S) : S.Opens := (exists_isAffineOpen_mem x).choose
+theorem isAffineOpen_affineOpenAround (x : S) : IsAffineOpen (affineOpenAround x) := (exists_isAffineOpen_mem x).choose_spec.1
+theorem mem_affineOpenAround (x : S) : x ∈ affineOpenAround x := (exists_isAffineOpen_mem x).choose_spec.2
+end VarietyCharts
+
+theorem isVarietyOfIntegrallyClosedStalks (k : Type u) [Field k] (hB : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) : IsVarietyOfIntegrallyClosedStalks k := by
+  intro K _ _ S _ M hN
+  have := M.qc
+  have : CompactSpace S := QuasiCompact.compactSpace_of_compactSpace M.s
+  obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun x : S => ((VarietyCharts.affineOpenAround x : S.Opens) : Set S))
+    (fun x => (VarietyCharts.affineOpenAround x).isOpen) (fun y _ => Set.mem_iUnion.2 ⟨y, VarietyCharts.mem_affineOpenAround y⟩)
+  refine ⟨⟨(fun x => VarietyCharts.chart M (VarietyCharts.affineOpenAround x) (VarietyCharts.genericPoint_mem (VarietyCharts.mem_affineOpenAround x))) '' (t : Set S),
+    t.finite_toSet.image _, ?_, ?_, ?_⟩, ?_⟩
+  · obtain ⟨x⟩ := (inferInstance : Nonempty S)
+    obtain ⟨i, hi, -⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ x))
+    exact ⟨_, i, hi, rfl⟩
+  · rintro _ ⟨x, -, rfl⟩
+    exact VarietyCharts.isAffineChart_chart M hB hN (VarietyCharts.isAffineOpen_affineOpenAround x) _
+  · ext R
+    constructor
+    · rintro ⟨y, rfl⟩
+      obtain ⟨i, hi, hyi⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ y))
+      exact Set.mem_iUnion₂.2 ⟨_, ⟨i, hi, rfl⟩, VarietyCharts.stalkSubalgebra_mem_spec_chart M hB (VarietyCharts.isAffineOpen_affineOpenAround i) y hyi⟩
+    · intro hR
+      obtain ⟨_, ⟨i, hi, rfl⟩, hR⟩ := Set.mem_iUnion₂.1 hR
+      obtain ⟨y, -, rfl⟩ := VarietyCharts.exists_eq_stalkSubalgebra_of_mem_spec_chart M hB (VarietyCharts.isAffineOpen_affineOpenAround i) _ R hR
+      exact ⟨y, rfl⟩
+  · rintro R ⟨x, rfl⟩ R' ⟨y, rfl⟩ O hO h1 h2
+    rw [eq_of_valuationRing_dominates k K S M x y O hO h1 h2]
+end Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
+
+end IntegrallyClosedStalksVariety
+
+section SpanInSubalgebra
+
+open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
+universe u
+namespace VarietyCharts
+
+section
+variable {k K : Type u} [Field k] [Field K] [Algebra k K]
+
+theorem mem_spanIn_of_mem {R : Subalgebra k K} {X : Set K} {z : K} (hz : z ∈ X) : z ∈ spanIn R X :=
+  Submodule.subset_span hz
+
+theorem mul_mem_spanIn {R : Subalgebra k K} {X : Set K} {r z : K} (hr : r ∈ R) (hz : z ∈ spanIn R X) :
+    r * z ∈ spanIn R X :=
+  Submodule.smul_mem (Submodule.span R X) (⟨r, hr⟩ : R) hz
+
+theorem add_mem_spanIn {R : Subalgebra k K} {X : Set K} {y z : K} (hy : y ∈ spanIn R X)
+    (hz : z ∈ spanIn R X) : y + z ∈ spanIn R X :=
+  Submodule.add_mem (Submodule.span R X) hy hz
+
+theorem zero_mem_spanIn {R : Subalgebra k K} {X : Set K} : (0 : K) ∈ spanIn R X :=
+  Submodule.zero_mem (Submodule.span R X)
+
+theorem spanIn_subset_of_subset {R : Subalgebra k K} {X Y : Set K} (h : X ⊆ spanIn R Y) : spanIn R X ⊆ spanIn R Y :=
+  Submodule.span_le.2 h
+
+theorem spanIn_mono_subalgebra {B R : Subalgebra k K} {X : Set K} (h : B ≤ R) : spanIn B X ⊆ spanIn R X := by
+  intro z hz
+  induction hz using Submodule.span_induction with
+  | mem x hx => exact mem_spanIn_of_mem hx
+  | zero => exact zero_mem_spanIn
+  | add x y _ _ hx hy => exact add_mem_spanIn hx hy
+  | smul r x _ hx => exact mul_mem_spanIn (h r.2) hx
+end
+
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
+
+theorem exists_affineOpens_mem_le {U : S.Opens} {x : S} (hx : x ∈ U) : ∃ W : S.affineOpens, x ∈ (W : S.Opens) ∧ (W : S.Opens) ≤ U := by
+  obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWU⟩ :=
+    S.isBasis_affineOpens.exists_subset_of_mem_open hx U.isOpen
+  exact ⟨⟨W, hW⟩, hxW, hWU⟩
+
+theorem ideal_ne_bot (I : S.IdealSheafData) (hI : I ≠ ⊥) (V : S.affineOpens) (hV : genericPoint S ∈ (V : S.Opens)) :
+    I.ideal V ≠ ⊥ := by
+  intro h0
+  apply hI
+  refine Scheme.IdealSheafData.ext (funext fun U => ?_)
+  change I.ideal U = ⊥
+  by_cases hU : genericPoint S ∈ (U : S.Opens)
+  · obtain ⟨W, hW, hWle⟩ := exists_affineOpens_mem_le (U := (U : S.Opens) ⊓ (V : S.Opens)) ⟨hU, hV⟩
+    have hWU : W ≤ U := fun z hz => (hWle hz).1
+    have hWV : W ≤ V := fun z hz => (hWle hz).2
+    have hW0 : I.ideal W = ⊥ := by rw [← I.map_ideal hWV, h0, Ideal.map_bot]
+    rw [eq_bot_iff]
+    intro a ha
+    have hWU' : (W : S.Opens) ≤ (U : S.Opens) := hWU
+    have h1 : (S.presheaf.map (homOfLE hWU').op).hom a = 0 := by
+      have := I.ideal_le_comap_ideal hWU ha
+      rw [Ideal.mem_comap, hW0, Ideal.mem_bot] at this
+      exact this
+    have h2 : (S.presheaf.germ (U : S.Opens) (genericPoint S) hU).hom a = 0 := by
+      have := congrArg (S.presheaf.germ (W : S.Opens) (genericPoint S) hW).hom h1
+      rw [map_zero] at this
+      erw [TopCat.Presheaf.germ_res_apply] at this
+      exact this
+    rw [Ideal.mem_bot]
+    exact germ_injective_of_isIntegral S _ hU (h2.trans (map_zero _).symm)
+  · have hUV : U ≤ V := by
+      intro z hz
+      exact absurd (genericPoint_mem (U := (U : S.Opens)) hz) hU
+    rw [← I.map_ideal hUV, h0, Ideal.map_bot]
+
+theorem stalkToField_germ_mem_spanIn (I : S.IdealSheafData) (U V : S.affineOpens) (y : S) (hyU : y ∈ (U : S.Opens))
+    (hyV : y ∈ (V : S.Opens)) (a : Γ(S, U)) (ha : a ∈ I.ideal U) :
+    stalkToField M y ((S.presheaf.germ (U : S.Opens) y hyU).hom a) ∈
+      spanIn (M.stalkSubalgebra y) (sectionsToField M V (genericPoint_mem hyV) '' (I.ideal V : Set Γ(S, (V : S.Opens)))) := by
+  obtain ⟨W, hW, hWle⟩ := exists_affineOpens_mem_le (U := (U : S.Opens) ⊓ (V : S.Opens)) ⟨hyU, hyV⟩
+  have hWU : W ≤ U := fun z hz => (hWle hz).1
+  have hWV : W ≤ V := fun z hz => (hWle hz).2
+  have hWU' : (W : S.Opens) ≤ (U : S.Opens) := hWU
+  have h1 : (S.presheaf.map (homOfLE hWU').op).hom a ∈ I.ideal W := I.ideal_le_comap_ideal hWU ha
+  rw [← I.map_ideal hWV] at h1
+  have e : (S.presheaf.germ (U : S.Opens) y hyU).hom a =
+      (S.presheaf.germ (W : S.Opens) y hW).hom ((S.presheaf.map (homOfLE hWU').op).hom a) := by
+    erw [TopCat.Presheaf.germ_res_apply]
+  rw [e]
+  generalize (S.presheaf.map (homOfLE hWU').op).hom a = b at h1
+  rw [Ideal.map, Ideal.span] at h1
+  induction h1 using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨c, hc, rfl⟩ := hx
+    have e2 : (S.presheaf.germ (W : S.Opens) y hW).hom ((S.presheaf.map (homOfLE hWV).op).hom c) =
+        (S.presheaf.germ (V : S.Opens) y hyV).hom c := by
+      erw [TopCat.Presheaf.germ_res_apply]
+    rw [e2, stalkToField_germ]
+    exact mem_spanIn_of_mem ⟨c, hc, rfl⟩
+  | zero => rw [map_zero, map_zero]; exact zero_mem_spanIn
+  | add x z _ _ hx hz => rw [map_add, map_add]; exact add_mem_spanIn hx hz
+  | smul r x _ hx =>
+    rw [smul_eq_mul, map_mul, map_mul]
+    exact mul_mem_spanIn ((mem_stalkSubalgebra M).2 ⟨_, rfl⟩) hx
+end VarietyCharts
+end Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
+
+end SpanInSubalgebra
+
+section LocalGeneratorsIdealSheaf
+
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
@@ -83,3 +293,5 @@ theorem exists_finite_local_generators_idealOfSheaf (hB : Desingularization.LogR
       exact mul_mem_spanIn (pow_mem hfR'.1 _) (mem_spanIn_of_mem (hG0 ht))
 end VarietyCharts
 end Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
+
+end LocalGeneratorsIdealSheaf

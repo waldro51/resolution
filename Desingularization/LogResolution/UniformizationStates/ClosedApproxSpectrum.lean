@@ -1,4 +1,133 @@
-import Desingularization.LogResolution.UniformizationStates.AdjoinFinsetTensorInclusion
+import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnectedTower
+import Mathlib.Topology.Instances.ENNReal.Lemmas
+import Mathlib.Topology.Order.IntermediateValue
+
+section DirectedIntersectionConnected
+
+namespace Desingularization.LogResolution.AlgClosedValuedFields.TowerConnectedness
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
+
+section
+variable {X ι : Type*} [TopologicalSpace X] [T2Space X] [Nonempty ι]
+
+theorem isConnected_iInter_of_directed {K : ι → Set X} (hd : Directed (· ⊇ ·) K)
+    (hc : ∀ i, IsCompact (K i)) (hconn : ∀ i, IsConnected (K i)) : IsConnected (⋂ i, K i) := by
+  have hcl : IsClosed (⋂ i, K i) := isClosed_iInter fun i => (hc i).isClosed
+  refine ⟨IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed K hd
+    (fun i => (hconn i).nonempty) hc (fun i => (hc i).isClosed), ?_⟩
+  rw [isPreconnected_closed_iff]
+  intro A B hA hB hcov ⟨a, haI, haA⟩ ⟨b, hbI, hbB⟩
+  by_contra hne
+  obtain ⟨i₀⟩ := ‹Nonempty ι›
+  have hIc : IsCompact (⋂ i, K i) := (hc i₀).of_isClosed_subset hcl (Set.iInter_subset _ i₀)
+  have hP := hIc.inter_right hA
+  have hQ := hIc.inter_right hB
+  have hPQ : Disjoint ((⋂ i, K i) ∩ A) ((⋂ i, K i) ∩ B) := by
+    rw [Set.disjoint_left]
+    intro p hp hq
+    exact hne ⟨p, hp.1, hp.2, hq.2⟩
+  obtain ⟨U, V, hU, hV, hPU, hQV, hUV⟩ := SeparatedNhds.of_isCompact_isCompact hP hQ hPQ
+  have hex : ∃ i, K i ⊆ U ∪ V := by
+    by_contra hno
+    push Not at hno
+    have hL : (⋂ i, K i ∩ (U ∪ V)ᶜ).Nonempty := by
+      refine IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed _ ?_ ?_
+        (fun i => (hc i).inter_right (hU.union hV).isClosed_compl)
+        (fun i => (hc i).isClosed.inter (hU.union hV).isClosed_compl)
+      · intro i j
+        obtain ⟨k, hki, hkj⟩ := hd i j
+        exact ⟨k, Set.inter_subset_inter_left _ hki, Set.inter_subset_inter_left _ hkj⟩
+      · intro i
+        obtain ⟨q, hq, hq'⟩ := Set.not_subset.1 (hno i)
+        exact ⟨q, hq, hq'⟩
+    obtain ⟨q, hq⟩ := hL
+    rw [Set.mem_iInter] at hq
+    have hqI : q ∈ ⋂ i, K i := Set.mem_iInter.2 fun i => (hq i).1
+    rcases hcov hqI with h | h
+    · exact (hq i₀).2 (Or.inl (hPU ⟨hqI, h⟩))
+    · exact (hq i₀).2 (Or.inr (hQV ⟨hqI, h⟩))
+  obtain ⟨i, hi⟩ := hex
+  obtain ⟨q, -, hqU, hqV⟩ := (hconn i).isPreconnected U V hU hV hi
+    ⟨a, Set.mem_iInter.1 haI i, hPU ⟨haI, haA⟩⟩ ⟨b, Set.mem_iInter.1 hbI i, hQV ⟨hbI, hbB⟩⟩
+  exact Set.disjoint_left.1 hUV hqU hqV
+
+end
+end Desingularization.LogResolution.AlgClosedValuedFields.TowerConnectedness
+
+end DirectedIntersectionConnected
+
+section AdjoinFinsetTensorInclusion
+
+open scoped NNReal TensorProduct
+
+universe u
+namespace Desingularization.LogResolution.AlgClosedValuedFields.TowerConnectedness
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
+
+open scoped ENNReal
+
+section
+variable {C N N' : Type u} [NormedField C] [NormedField N] [NormedField N'] [IsUltrametricDist N]
+  [IsUltrametricDist N'] [NormedAlgebra C N] [NormedAlgebra C N']
+
+abbrev adjoinFinset (C : Type u) [NormedField C] [NormedAlgebra C N] (s : Finset N) : IntermediateField C N :=
+  IntermediateField.adjoin C (s : Set N)
+
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
+theorem injective_tensorProductMap_of_injective {N₂ : Type u} [NormedField N₂] [NormedAlgebra C N₂] (f : N₂ →ₐ[C] N) (hf : Function.Injective f) :
+    Function.Injective (Algebra.TensorProduct.map f (AlgHom.id C N')) := by
+  have := Module.Flat.rTensor_preserves_injective_linearMap (M := N') f.toLinearMap hf
+  exact this
+
+variable (C N') in
+noncomputable def adjoinFinsetTensorInclusion (s : Finset N) : adjoinFinset C s ⊗[C] N' →ₐ[C] N ⊗[C] N' :=
+  Algebra.TensorProduct.map (adjoinFinset C s).val (AlgHom.id C N')
+
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
+theorem adjoinFinsetTensorInclusion_injective (s : Finset N) : Function.Injective (adjoinFinsetTensorInclusion C N' s) :=
+  injective_tensorProductMap_of_injective _ (adjoinFinset C s).val.injective
+
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
+theorem exists_adjoinFinsetTensorInclusion_eq_of_subset {s s' : Finset N} (h : s ⊆ s') (u : adjoinFinset C s ⊗[C] N') :
+    ∃ u' : adjoinFinset C s' ⊗[C] N', adjoinFinsetTensorInclusion C N' s' u' = adjoinFinsetTensorInclusion C N' s u := by
+  have hle : adjoinFinset C s ≤ adjoinFinset C s' := IntermediateField.adjoin.mono _ _ _ (by exact_mod_cast h)
+  refine ⟨Algebra.TensorProduct.map (IntermediateField.inclusion hle) (AlgHom.id C N') u, ?_⟩
+  have := tensorProduct_funext_of_map_add (C := C) (f := fun u => adjoinFinsetTensorInclusion C N' s' (Algebra.TensorProduct.map
+      (IntermediateField.inclusion hle) (AlgHom.id C N') u)) (g := fun u => adjoinFinsetTensorInclusion C N' s u)
+    (fun a b => by simp) (fun a b => by simp) (fun a b => by simp [adjoinFinsetTensorInclusion])
+  exact congrFun this u
+
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
+theorem exists_adjoinFinsetTensorInclusion_eq (t : N ⊗[C] N') : ∃ (s : Finset N) (u : adjoinFinset C s ⊗[C] N'), adjoinFinsetTensorInclusion C N' s u = t := by
+  classical
+  induction t using TensorProduct.induction_on with
+  | zero => exact ⟨∅, 0, map_zero _⟩
+  | tmul a b =>
+    exact ⟨{a}, ⟨a, IntermediateField.subset_adjoin _ _ (by simp)⟩ ⊗ₜ b, by simp [adjoinFinsetTensorInclusion]⟩
+  | add t t' ht ht' =>
+    obtain ⟨s, u, rfl⟩ := ht
+    obtain ⟨s', u', rfl⟩ := ht'
+    obtain ⟨v, hv⟩ := exists_adjoinFinsetTensorInclusion_eq_of_subset (C := C) (N' := N') Finset.subset_union_left u
+    obtain ⟨v', hv'⟩ := exists_adjoinFinsetTensorInclusion_eq_of_subset (C := C) (N' := N') (Finset.subset_union_right (s₁ := s)) u'
+    exact ⟨s ∪ s', v + v', by rw [map_add, hv, hv']⟩
+
+omit [IsUltrametricDist N] [IsUltrametricDist N'] in
+theorem exists_adjoinFinsetTensorInclusion_eq_pair (t t' : N ⊗[C] N') :
+    ∃ (s : Finset N) (u u' : adjoinFinset C s ⊗[C] N'), adjoinFinsetTensorInclusion C N' s u = t ∧ adjoinFinsetTensorInclusion C N' s u' = t' := by
+  classical
+  obtain ⟨s, u, rfl⟩ := exists_adjoinFinsetTensorInclusion_eq (C := C) t
+  obtain ⟨s', u', rfl⟩ := exists_adjoinFinsetTensorInclusion_eq (C := C) t'
+  obtain ⟨v, hv⟩ := exists_adjoinFinsetTensorInclusion_eq_of_subset (C := C) (N' := N') Finset.subset_union_left u
+  obtain ⟨v', hv'⟩ := exists_adjoinFinsetTensorInclusion_eq_of_subset (C := C) (N' := N') (Finset.subset_union_right (s₁ := s)) u'
+  exact ⟨s ∪ s', v, v', hv, hv'⟩
+
+end
+end Desingularization.LogResolution.AlgClosedValuedFields.TowerConnectedness
+
+end AdjoinFinsetTensorInclusion
+
+section ClosedApproxSpectrum
+
 open scoped NNReal TensorProduct
 
 universe u
@@ -133,3 +262,5 @@ theorem isConnected_tensorSpectrum_of_adjoinFinset (h : ∀ s : Finset N, Tensor
 
 end
 end Desingularization.LogResolution.AlgClosedValuedFields.TowerConnectedness
+
+end ClosedApproxSpectrum

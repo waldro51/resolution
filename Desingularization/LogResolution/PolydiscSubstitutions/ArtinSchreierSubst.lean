@@ -1,4 +1,365 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.UnivariateSubst
+import Desingularization.LogResolution.PolydiscSubstitutions.ArtinSchreierCoeffBounds
+import Desingularization.CompleteValuedFields.TranslateSubst
+
+section PowerSeriesMvFinOneEquiv
+
+open scoped Topology
+
+universe u
+namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierUniversal
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
+
+section
+variable {P : Type u} [NormedField P]
+
+def unitEquivFinOne : Unit ≃ Fin 1 := finOneEquiv.symm
+
+noncomputable def powerSeriesAlgEquivMvFinOne : PowerSeries P ≃ₐ[P] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries 1 P := MvPowerSeries.renameEquiv P unitEquivFinOne
+
+theorem finsupp_fin_one_eq_single (J : Fin 1 →₀ ℕ) : J = Finsupp.single 0 (J 0) :=
+  Finsupp.ext fun i => by fin_cases i; simp
+
+theorem finsupp_unit_eq_single (J : Unit →₀ ℕ) : J = Finsupp.single () (J ()) := by
+  ext; simp
+
+theorem coeff_powerSeriesAlgEquivMvFinOne (f : PowerSeries P) (J : Fin 1 →₀ ℕ) :
+    MvPowerSeries.coeff J (powerSeriesAlgEquivMvFinOne f) = PowerSeries.coeff (J 0) f := by
+  obtain ⟨n, rfl⟩ : ∃ n, J = Finsupp.single 0 n := ⟨J 0, finsupp_fin_one_eq_single J⟩
+  have h1 : (Finsupp.single 0 n : Fin 1 →₀ ℕ) =
+      Finsupp.embDomain unitEquivFinOne.toEmbedding (Finsupp.single () n) := by
+    rw [Finsupp.embDomain_single]; rfl
+  rw [Finsupp.single_eq_same, h1]
+  exact MvPowerSeries.coeff_embDomain_rename unitEquivFinOne.toEmbedding f _
+
+theorem powerSeriesAlgEquivMvFinOne_C (a : P) : powerSeriesAlgEquivMvFinOne (PowerSeries.C a) = MvPowerSeries.C a := by
+  ext J; rw [coeff_powerSeriesAlgEquivMvFinOne, PowerSeries.coeff_C, MvPowerSeries.coeff_C]
+  rw [finsupp_fin_one_eq_single J]; simp
+
+theorem powerSeriesAlgEquivMvFinOne_X : powerSeriesAlgEquivMvFinOne (PowerSeries.X : PowerSeries P) = MvPowerSeries.X 0 := by
+  ext J; rw [coeff_powerSeriesAlgEquivMvFinOne, PowerSeries.coeff_X, MvPowerSeries.coeff_X]
+  rw [finsupp_fin_one_eq_single J]; simp
+
+theorem hasBoundedCoeffs_powerSeriesAlgEquivMvFinOne_iff (f : PowerSeries P) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (powerSeriesAlgEquivMvFinOne f) ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := by
+  constructor
+  · rintro ⟨C, hC⟩; refine ⟨C, fun I => ?_⟩
+    have := hC (Finsupp.single 0 (I ()))
+    rw [coeff_powerSeriesAlgEquivMvFinOne, Finsupp.single_eq_same] at this
+    rwa [finsupp_unit_eq_single I]
+  · rintro ⟨C, hC⟩; refine ⟨C, fun I => ?_⟩
+    rw [coeff_powerSeriesAlgEquivMvFinOne]; exact hC _
+
+theorem hasIntegralCoeffs_powerSeriesAlgEquivMvFinOne_iff (f : PowerSeries P) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (powerSeriesAlgEquivMvFinOne f) ↔ CoeffNormLeOne f := by
+  constructor
+  · intro h I
+    have := h (Finsupp.single 0 (I ()))
+    rw [coeff_powerSeriesAlgEquivMvFinOne, Finsupp.single_eq_same] at this
+    rwa [finsupp_unit_eq_single I]
+  · intro h I; rw [coeff_powerSeriesAlgEquivMvFinOne]; exact h _
+
+noncomputable def natEquivFinsuppFinOne : ℕ ≃ (Fin 1 →₀ ℕ) where
+  toFun n := Finsupp.single 0 n
+  invFun d := d 0
+  left_inv n := by simp
+  right_inv d := (finsupp_fin_one_eq_single d).symm
+
+theorem powerSeriesAlgEquivMvFinOne_subst {a : PowerSeries P} (ha : PowerSeries.constantCoeff a = 0) (f : PowerSeries P) :
+    powerSeriesAlgEquivMvFinOne (PowerSeries.subst a f) = MvPowerSeries.subst (fun _ : Fin 1 => powerSeriesAlgEquivMvFinOne a) (powerSeriesAlgEquivMvFinOne f) := by
+  have hs : PowerSeries.HasSubst a := PowerSeries.HasSubst.of_constantCoeff_zero' ha
+  have ha' : MvPowerSeries.constantCoeff (powerSeriesAlgEquivMvFinOne a) = 0 := by
+    rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_powerSeriesAlgEquivMvFinOne]; simpa using ha
+  have hs' : MvPowerSeries.HasSubst (fun _ : Fin 1 => powerSeriesAlgEquivMvFinOne a) :=
+    MvPowerSeries.hasSubst_of_constantCoeff_zero fun _ => ha'
+  ext J
+  rw [coeff_powerSeriesAlgEquivMvFinOne, PowerSeries.coeff_subst' hs, MvPowerSeries.coeff_subst hs',
+    ← finsum_comp_equiv natEquivFinsuppFinOne]
+  refine finsum_congr fun n => ?_
+  simp only [natEquivFinsuppFinOne, Equiv.coe_fn_mk, smul_eq_mul]
+  rw [coeff_powerSeriesAlgEquivMvFinOne, Finsupp.single_eq_same, Finsupp.prod_single_index (by simp), ← map_pow, coeff_powerSeriesAlgEquivMvFinOne]
+
+end
+
+section
+variable {P : Type u} [NormedField P]
+
+theorem coeff_X_add_C_pow (c : P) (n m : ℕ) :
+    PowerSeries.coeff m ((PowerSeries.X + PowerSeries.C c) ^ n) = c ^ (n - m) * (n.choose m : P) := by
+  have : ((PowerSeries.X + PowerSeries.C c) ^ n : PowerSeries P) =
+      (((Polynomial.X + Polynomial.C c) ^ n : Polynomial P) : PowerSeries P) := by
+    rw [Polynomial.coe_pow, Polynomial.coe_add, Polynomial.coe_X, Polynomial.coe_C]
+  rw [this, Polynomial.coeff_coe, Polynomial.coeff_X_add_C_pow]
+
+theorem powerSeriesAlgEquivMvFinOne_taylorShift (c : P) (f : PowerSeries P) :
+    powerSeriesAlgEquivMvFinOne (taylorShift c f) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst fun _ => c) (powerSeriesAlgEquivMvFinOne f) := by
+  ext J
+  rw [coeff_powerSeriesAlgEquivMvFinOne, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp, taylorShift, PowerSeries.coeff_mk, ← natEquivFinsuppFinOne.tsum_eq]
+  set m := J 0
+  have hJ : J = Finsupp.single 0 m := finsupp_fin_one_eq_single J
+  have hterm : ∀ n, MvPowerSeries.coeff (natEquivFinsuppFinOne n) (powerSeriesAlgEquivMvFinOne f) *
+      MvPowerSeries.coeff J (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst fun _ => c) (natEquivFinsuppFinOne n))
+      = PowerSeries.coeff n f * (c ^ (n - m) * (n.choose m : P)) := by
+    intro n
+    simp only [natEquivFinsuppFinOne, Equiv.coe_fn_mk, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst]
+    rw [coeff_powerSeriesAlgEquivMvFinOne, Finsupp.single_eq_same, Finsupp.prod_single_index (by simp)]
+    have h2 : (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst (fun _ : Fin 1 => c) 0) ^ n = powerSeriesAlgEquivMvFinOne ((PowerSeries.X + PowerSeries.C c) ^ n) := by
+      rw [map_pow, map_add, powerSeriesAlgEquivMvFinOne_X, powerSeriesAlgEquivMvFinOne_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst, add_comm]
+    rw [h2, coeff_powerSeriesAlgEquivMvFinOne, coeff_X_add_C_pow]
+  simp_rw [hterm]
+  have hinj : Function.Injective fun l : ℕ => l + m := fun a b h => by simpa using h
+  rw [← hinj.tsum_eq (f := fun n => PowerSeries.coeff n f * (c ^ (n - m) * (n.choose m : P)))]
+  · refine tsum_congr fun l => ?_
+    rw [Nat.add_sub_cancel]
+    ring
+  · intro n hn
+    by_contra hr
+    apply hn
+    have hlt : n < m := by
+      by_contra hge; exact hr ⟨n - m, by simp only; omega⟩
+    simp [Nat.choose_eq_zero_of_lt hlt]
+
+end
+
+end Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierUniversal
+
+end PowerSeriesMvFinOneEquiv
+
+section TaylorShift
+
+open scoped Topology
+
+universe u
+namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierUniversal
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
+
+theorem constantCoeff_powerSeriesAlgEquivMvFinOne (f : PowerSeries P) :
+    MvPowerSeries.constantCoeff (powerSeriesAlgEquivMvFinOne f) = PowerSeries.constantCoeff f := by
+  rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_powerSeriesAlgEquivMvFinOne]; simp
+
+theorem isAdmissibleSubst_translateSubst {c : P} (hc : ‖c‖ < 1) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ‖c‖ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst fun _ : Fin 1 => c) :=
+  Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_translateSubst hc.le fun _ => le_rfl
+
+theorem taylorShift_add {c : P} (hc : ‖c‖ < 1) {f g : PowerSeries P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
+    taylorShift c (f + g) = taylorShift c f + taylorShift c g := by
+  apply powerSeriesAlgEquivMvFinOne.injective
+  rw [map_add, powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_taylorShift, map_add,
+    Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add (isAdmissibleSubst_translateSubst hc) (norm_nonneg c) hc ((hasBoundedCoeffs_powerSeriesAlgEquivMvFinOne_iff f).2 hf) ((hasBoundedCoeffs_powerSeriesAlgEquivMvFinOne_iff g).2 hg)]
+
+theorem taylorShift_mul {c : P} (hc : ‖c‖ < 1) {f g : PowerSeries P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
+    taylorShift c (f * g) = taylorShift c f * taylorShift c g := by
+  apply powerSeriesAlgEquivMvFinOne.injective
+  rw [map_mul, powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_taylorShift, map_mul,
+    Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_mul (isAdmissibleSubst_translateSubst hc) (norm_nonneg c) hc ((hasBoundedCoeffs_powerSeriesAlgEquivMvFinOne_iff f).2 hf) ((hasBoundedCoeffs_powerSeriesAlgEquivMvFinOne_iff g).2 hg)]
+
+theorem taylorShift_C (c a : P) : taylorShift c (PowerSeries.C a) = PowerSeries.C a := by
+  apply powerSeriesAlgEquivMvFinOne.injective
+  rw [powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C]
+
+theorem taylorShift_X (c : P) : taylorShift c (PowerSeries.X : PowerSeries P) = PowerSeries.C c + PowerSeries.X := by
+  apply powerSeriesAlgEquivMvFinOne.injective
+  rw [powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, map_add, powerSeriesAlgEquivMvFinOne_C, powerSeriesAlgEquivMvFinOne_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
+
+theorem taylorShift_sub {c : P} (hc : ‖c‖ < 1) {f g : PowerSeries P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
+    taylorShift c (f - g) = taylorShift c f - taylorShift c g := by
+  rw [eq_sub_iff_add_eq, ← taylorShift_add hc (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg) hg, sub_add_cancel]
+
+theorem taylorShift_pow {c : P} (hc : ‖c‖ < 1) {f : PowerSeries P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (n : ℕ) :
+    taylorShift c (f ^ n) = taylorShift c f ^ n := by
+  induction n with
+  | zero => rw [pow_zero, pow_zero]; exact taylorShift_C c 1
+  | succ n ih => rw [pow_succ, taylorShift_mul hc (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow hf n) hf, ih, pow_succ]
+
+theorem taylorShift_C_mul {c : P} (hc : ‖c‖ < 1) (a : P) {f : PowerSeries P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
+    taylorShift c (PowerSeries.C a * f) = PowerSeries.C a * taylorShift c f := by
+  rw [taylorShift_mul hc (f := PowerSeries.C a) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C a) hf, taylorShift_C]
+
+theorem norm_coeff_taylorShift_le {c : P} (hc : ‖c‖ < 1) {f : PowerSeries P} {B : ℝ} (hB : 0 ≤ B)
+    (hf : ∀ n, ‖PowerSeries.coeff n f‖ ≤ B) : ∀ n, ‖PowerSeries.coeff n (taylorShift c f)‖ ≤ B := by
+  intro n
+  have hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (powerSeriesAlgEquivMvFinOne f) := (hasBoundedCoeffs_powerSeriesAlgEquivMvFinOne_iff f).2 ⟨B, fun I => by rw [finsupp_unit_eq_single I]; exact hf _⟩
+  have h1 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp (isAdmissibleSubst_translateSubst hc) (norm_nonneg c) hc.le hF) (Finsupp.single 0 n)
+  have e1 : PowerSeries.coeff n (taylorShift c f) =
+      MvPowerSeries.coeff (Finsupp.single 0 n) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst fun _ => c) (powerSeriesAlgEquivMvFinOne f)) := by
+    rw [← powerSeriesAlgEquivMvFinOne_taylorShift, coeff_powerSeriesAlgEquivMvFinOne, Finsupp.single_eq_same]
+  rw [e1]
+  refine h1.trans ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le (isAdmissibleSubst_translateSubst hc) (norm_nonneg c) hc.le hF).trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le hB fun I => ?_))
+  rw [coeff_powerSeriesAlgEquivMvFinOne]; exact hf _
+
+theorem coeffNormLeOne_taylorShift {c : P} (hc : ‖c‖ < 1) {f : PowerSeries P} (hf : CoeffNormLeOne f) : CoeffNormLeOne (taylorShift c f) :=
+  (coeffNormLeOne_powerSeries_iff _).2 (norm_coeff_taylorShift_le hc zero_le_one ((coeffNormLeOne_powerSeries_iff f).1 hf))
+
+theorem hasBoundedCoeffs_of_coeffNormLeOne {σ : Type} {f : MvPowerSeries σ P} (hf : CoeffNormLeOne f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f := ⟨1, hf⟩
+
+theorem norm_constantCoeff_taylorShift_le {e : PowerSeries P} (he : CoeffNormLeOne e) (he0 : PowerSeries.constantCoeff e = 0)
+    (S₀ : P) (hS : ‖S₀‖ ≤ 1) : ‖PowerSeries.constantCoeff (taylorShift S₀ e)‖ ≤ ‖S₀‖ := by
+  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, taylorShift, PowerSeries.coeff_mk]
+  refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le (norm_nonneg _) fun l => ?_
+  rcases Nat.eq_zero_or_pos l with rfl | hl
+  · simp [PowerSeries.coeff_zero_eq_constantCoeff_apply, he0]
+  · rw [norm_mul, norm_mul, norm_pow, add_zero, Nat.choose_zero_right, Nat.cast_one, norm_one, one_mul]
+    calc ‖PowerSeries.coeff l e‖ * ‖S₀‖ ^ l ≤ 1 * ‖S₀‖ ^ 1 :=
+          mul_le_mul ((coeffNormLeOne_powerSeries_iff e).1 he l) (pow_le_pow_of_le_one (norm_nonneg _) hS hl)
+            (by positivity) zero_le_one
+      _ = ‖S₀‖ := by ring
+
+end
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
+
+theorem coeffNormLeOne_taylorShift_sub_constantCoeff {e : PowerSeries P} (he : CoeffNormLeOne e) {S₀ : P} (hS : ‖S₀‖ < 1) :
+    CoeffNormLeOne (taylorShift S₀ e - PowerSeries.C (PowerSeries.constantCoeff (taylorShift S₀ e))) := by
+  have h1 := coeffNormLeOne_taylorShift hS he
+  refine norm_coeff_sub_le h1 (norm_coeff_C_le _ ?_ zero_le_one)
+  have := h1 0
+  rwa [MvPowerSeries.coeff_zero_eq_constantCoeff_apply] at this
+
+theorem constantCoeff_taylorShift_sub_C_constantCoeff (S₀ : P) (e : PowerSeries P) :
+    PowerSeries.constantCoeff (taylorShift S₀ e - PowerSeries.C (PowerSeries.constantCoeff (taylorShift S₀ e))) = 0 := by
+  simp
+
+theorem taylorShift_subst {e f : PowerSeries P} (he : CoeffNormLeOne e) (he0 : PowerSeries.constantCoeff e = 0)
+    (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) {S₀ : P} (hS : ‖S₀‖ < 1) :
+    taylorShift S₀ (PowerSeries.subst e f) =
+      PowerSeries.subst (taylorShift S₀ e - PowerSeries.C (PowerSeries.constantCoeff (taylorShift S₀ e)))
+        (taylorShift (PowerSeries.constantCoeff (taylorShift S₀ e)) f) := by
+  set a := PowerSeries.constantCoeff (taylorShift S₀ e) with ha_def
+  have ha : ‖a‖ ≤ ‖S₀‖ := norm_constantCoeff_taylorShift_le he he0 S₀ hS.le
+  have ha1 : ‖a‖ < 1 := ha.trans_lt hS
+  set e' := taylorShift S₀ e - PowerSeries.C a with he'_def
+  have he'0 : PowerSeries.constantCoeff e' = 0 := constantCoeff_taylorShift_sub_C_constantCoeff S₀ e
+  have he'i : CoeffNormLeOne e' := coeffNormLeOne_taylorShift_sub_constantCoeff he hS
+  have hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (powerSeriesAlgEquivMvFinOne f) := (hasBoundedCoeffs_powerSeriesAlgEquivMvFinOne_iff f).2 hf
+  set ρ := ‖S₀‖
+  have hρ0 : 0 ≤ ρ := norm_nonneg _
+  have hAdmissibleSubst : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (fun _ : Fin 1 => powerSeriesAlgEquivMvFinOne e) := fun _ => ⟨(hasIntegralCoeffs_powerSeriesAlgEquivMvFinOne_iff e).2 he, by rw [constantCoeff_powerSeriesAlgEquivMvFinOne, he0, norm_zero]; exact hρ0⟩
+  have hAE' : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (fun _ : Fin 1 => powerSeriesAlgEquivMvFinOne e') := fun _ => ⟨(hasIntegralCoeffs_powerSeriesAlgEquivMvFinOne_iff e').2 he'i, by rw [constantCoeff_powerSeriesAlgEquivMvFinOne, he'0, norm_zero]; exact hρ0⟩
+  have hAR : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst fun _ : Fin 1 => S₀) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_translateSubst hS.le fun _ => le_rfl
+  have hAa : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst fun _ : Fin 1 => a) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_translateSubst hS.le fun _ => ha
+  apply powerSeriesAlgEquivMvFinOne.injective
+  rw [powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_subst he0, powerSeriesAlgEquivMvFinOne_subst he'0, powerSeriesAlgEquivMvFinOne_taylorShift,
+    ← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (fun _ => by rw [constantCoeff_powerSeriesAlgEquivMvFinOne, he0]), ← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (fun _ => by rw [constantCoeff_powerSeriesAlgEquivMvFinOne, he'0]),
+    Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_comp hAR hAdmissibleSubst hρ0 hS hF, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_comp hAE' hAa hρ0 hS hF]
+  congr 1; funext m
+  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hAE' hρ0 hS (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, ← powerSeriesAlgEquivMvFinOne_taylorShift, he'_def, map_sub,
+    powerSeriesAlgEquivMvFinOne_C]
+  ring
+
+end
+
+end Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierUniversal
+
+end TaylorShift
+
+section UnivariateSubst
+
+open scoped Topology
+
+universe u
+namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierUniversal
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
+
+section
+variable {σ : Type} {R : Type u} [CommRing R]
+
+theorem constantCoeff_subst {a : MvPowerSeries σ R} (ha : MvPowerSeries.constantCoeff a = 0) (f : PowerSeries R) :
+    MvPowerSeries.constantCoeff (PowerSeries.subst a f) = PowerSeries.constantCoeff f := by
+  have hs : PowerSeries.HasSubst a := PowerSeries.HasSubst.of_constantCoeff_zero ha
+  have hf : f = PowerSeries.C (PowerSeries.constantCoeff f) + (f - PowerSeries.C (PowerSeries.constantCoeff f)) := by ring
+  conv_lhs => rw [hf]
+  rw [PowerSeries.subst_add hs, PowerSeries.subst_C, map_add, MvPowerSeries.constantCoeff_C,
+    PowerSeries.constantCoeff_subst_eq_zero ha _ (by simp), add_zero]
+
+theorem subst_C {a : MvPowerSeries σ R} (r : R) :
+    PowerSeries.subst a (PowerSeries.C r) = MvPowerSeries.C r := PowerSeries.subst_C r
+
+theorem subst_C_mul {a : MvPowerSeries σ R} (ha : MvPowerSeries.constantCoeff a = 0) (r : R)
+    (f : PowerSeries R) :
+    PowerSeries.subst a (PowerSeries.C r * f) = MvPowerSeries.C r * PowerSeries.subst a f := by
+  rw [PowerSeries.subst_mul (PowerSeries.HasSubst.of_constantCoeff_zero ha), subst_C]
+
+theorem map_subst {S : Type u} [CommRing S] {a : PowerSeries R} (ha : PowerSeries.HasSubst a) (h : R →+* S)
+    (f : PowerSeries R) :
+    PowerSeries.map h (PowerSeries.subst a f) = PowerSeries.subst (PowerSeries.map h a) (PowerSeries.map h f) :=
+  PowerSeries.map_subst ha f
+
+end
+
+section
+variable {P Q : Type u} [NormedField P] [NormedField Q] [IsUltrametricDist P] [IsUltrametricDist Q]
+
+theorem norm_coeff_map_le_of_isIsometric {i : P →+* Q} (hi : Desingularization.LogResolution.FiberSystems.IsIsometric i) {f : PowerSeries P} {B : ℝ}
+    (hf : ∀ n, ‖PowerSeries.coeff n f‖ ≤ B) : ∀ n, ‖PowerSeries.coeff n (PowerSeries.map i f)‖ ≤ B := by
+  intro n
+  rw [PowerSeries.coeff_map, hi]
+  exact hf n
+
+end
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P]
+
+theorem coeffNormLeOne_sum_C_mul_X_pow (a : ℕ → P) (ha : ∀ i, ‖a i‖ ≤ 1) (N : ℕ) :
+    CoeffNormLeOne (∑ i : Fin N, PowerSeries.C (a i.1) * PowerSeries.X ^ i.1 : PowerSeries P) := by
+  classical
+  rw [coeffNormLeOne_powerSeries_iff]
+  intro k
+  rw [map_sum]
+  refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_
+  rw [PowerSeries.coeff_C_mul_X_pow]
+  split_ifs
+  · exact ha _
+  · simp
+
+theorem coeffNormLeOne_substInvOfIsUnit {q : PowerSeries P} (hq : CoeffNormLeOne q)
+    (hu : IsUnit (PowerSeries.coeff 1 q)) (hq1 : ‖PowerSeries.coeff 1 q‖ = 1) :
+    CoeffNormLeOne (PowerSeries.substInvOfIsUnit q hu) := by
+  let _ := hu.invertible
+  rw [PowerSeries.substInvOfIsUnit_eq_substInv, coeffNormLeOne_powerSeries_iff]
+  have hinv : ‖⅟(PowerSeries.coeff 1 q)‖ = 1 := by rw [invOf_eq_inv, norm_inv, hq1, inv_one]
+  have key : ∀ n, ‖PowerSeries.substInvFun q n‖ ≤ 1 := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | _ n ih =>
+    match n, ih with
+    | 0, _ => simp [PowerSeries.substInvFun]
+    | 1, _ => simp [PowerSeries.substInvFun, hq1]
+    | n + 2, ih =>
+      rw [PowerSeries.substInvFun]
+      swap
+      · omega
+      rw [norm_mul, norm_neg, hinv, one_mul]
+      have hB := coeffNormLeOne_sum_C_mul_X_pow (fun i => if i < n + 2 then PowerSeries.substInvFun q i else 0)
+        (fun i => by split_ifs with h; exacts [ih i h, by simp]) (n + 1 + 1)
+      have heq : (∑ i : Fin (n + 1 + 1), PowerSeries.C (PowerSeries.substInvFun q i.1) * PowerSeries.X ^ i.1 : PowerSeries P) =
+          ∑ i : Fin (n + 1 + 1), PowerSeries.C ((fun i => if i < n + 2 then PowerSeries.substInvFun q i else 0) i.1) *
+            PowerSeries.X ^ i.1 := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        simp only [if_pos i.2]
+      have hB0 : MvPowerSeries.constantCoeff
+          (∑ i : Fin (n + 1 + 1), PowerSeries.C (PowerSeries.substInvFun q i.1) * PowerSeries.X ^ i.1 : PowerSeries P) = 0 := by
+        rw [map_sum]
+        refine Finset.sum_eq_zero fun i _ => ?_
+        rcases Nat.eq_zero_or_pos i.1 with h | h
+        · rw [h]; simp [PowerSeries.substInvFun]
+        · rw [map_mul, map_pow, show MvPowerSeries.constantCoeff (PowerSeries.X : PowerSeries P) = 0 from
+            PowerSeries.constantCoeff_X, zero_pow h.ne', mul_zero]
+      rw [← heq] at hB
+      have := norm_coeff_subst_le hB hB0 zero_le_one ((coeffNormLeOne_powerSeries_iff q).1 hq) (Finsupp.single () (n + 1 + 1))
+      exact this
+  intro n
+  rw [PowerSeries.substInv, PowerSeries.coeff_mk]
+  exact key n
+
+end
+
+end Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierUniversal
+
+end UnivariateSubst
+
+section ArtinSchreierSubst
+
 open scoped Topology
 
 universe u
@@ -185,3 +546,5 @@ theorem exists_subst_eq_of_artinSchreier_eq {π c β ρ γ κ : P} {H g q e y : 
 end
 
 end Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierUniversal
+
+end ArtinSchreierSubst

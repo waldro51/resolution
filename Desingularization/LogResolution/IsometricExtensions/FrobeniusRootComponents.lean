@@ -1,4 +1,250 @@
-import Desingularization.LogResolution.IsometricExtensions.CoefficientMinorsIsometry
+import Desingularization.LogResolution.IsometricExtensions.SpanRangeBoundedCoeffs
+
+section CoefficientMinors
+
+open scoped NNReal
+open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
+
+universe u
+namespace Desingularization.LogResolution.FiberSystems.IntegralCoefficientBounds
+
+section
+variable {F : Type u} [NormedField F] [IsUltrametricDist F]
+
+lemma norm_det_le_one {n : Type} [Fintype n] [DecidableEq n] (A : Matrix n n F)
+    (hA : ∀ i j, ‖A i j‖ ≤ 1) : ‖A.det‖ ≤ 1 := by
+  rw [Matrix.det_apply]
+  refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun σ _ => ?_
+  rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h]
+  · rw [one_smul, norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hA _ _
+  · rw [Units.neg_smul, one_smul, norm_neg, norm_prod]
+    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hA _ _
+
+lemma norm_adjugate_le_one {n : Type} [Fintype n] [DecidableEq n] (A : Matrix n n F)
+    (hA : ∀ i j, ‖A i j‖ ≤ 1) (i j : n) : ‖A.adjugate i j‖ ≤ 1 := by
+  rw [Matrix.adjugate_apply]
+  refine norm_det_le_one _ fun a b => ?_
+  by_cases h : a = j
+  · subst h; rw [Matrix.updateRow_self]
+    by_cases hb : b = i
+    · subst hb; simp
+    · simp [Pi.single_apply, hb]
+  · rw [Matrix.updateRow_ne h]; exact hA a b
+
+variable {σ : Type}
+
+noncomputable def coeffMinor {d : ℕ} (w : Fin d → MvPowerSeries σ F) (I : Fin d → (σ →₀ ℕ)) :
+    Matrix (Fin d) (Fin d) F :=
+  Matrix.of fun a b => coeff (I a) (w b)
+
+lemma coeff_sum_smul {d : ℕ} (w : Fin d → MvPowerSeries σ F) (c : Fin d → F) (J : σ →₀ ℕ) :
+    coeff J (∑ b, c b • w b) = ∑ b, c b * coeff J (w b) := by
+  rw [map_sum]; simp [coeff_smul]
+
+theorem exists_norm_le_coeff_sum_of_norm_det_eq_one {d : ℕ} (w : Fin d → MvPowerSeries σ F) (I : Fin d → (σ →₀ ℕ))
+    (hw : ∀ a b, ‖coeff (I a) (w b)‖ ≤ 1) (hdet : ‖(coeffMinor w I).det‖ = 1) (c : Fin d → F)
+    (b : Fin d) : ∃ a, ‖c b‖ ≤ ‖coeff (I a) (∑ b', c b' • w b')‖ := by
+  classical
+  set A := coeffMinor w I
+  have hdet0 : A.det ≠ 0 := by intro h; rw [h, norm_zero] at hdet; exact zero_ne_one hdet
+  have hv : ∀ a, coeff (I a) (∑ b', c b' • w b') = (A.mulVec c) a := by
+    intro a; rw [coeff_sum_smul]; simp [A, coeffMinor, Matrix.mulVec, dotProduct, mul_comm]
+  have hc : c = A⁻¹.mulVec (A.mulVec c) := by
+    rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul A (isUnit_iff_ne_zero.2 hdet0),
+      Matrix.one_mulVec]
+  have hinv : ∀ i j, ‖A⁻¹ i j‖ ≤ 1 := by
+    intro i j
+    rw [Matrix.inv_def, Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul, norm_mul, norm_inv,
+      hdet, inv_one, one_mul]
+    exact norm_adjugate_le_one A (fun a b' => hw a b') i j
+  have hb : ‖c b‖ = ‖∑ a, A⁻¹ b a * (A.mulVec c) a‖ := by
+    conv_lhs => rw [hc]
+    rfl
+  obtain ⟨a, -, ha⟩ := IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty
+    (t := (Finset.univ : Finset (Fin d))) ⟨b, Finset.mem_univ _⟩
+    (fun a => A⁻¹ b a * (A.mulVec c) a)
+  refine ⟨a, ?_⟩
+  rw [hb, hv]
+  refine ha.trans ?_
+  rw [norm_mul]
+  exact mul_le_of_le_one_left (norm_nonneg _) (hinv b a)
+
+end
+
+section
+variable {F : Type u} [NormedField F] [IsUltrametricDist F] {σ : Type}
+
+theorem exists_norm_det_coeffMinor_eq_one : ∀ (d : ℕ) (w : Fin d → MvPowerSeries σ F), (∀ b J, ‖coeff J (w b)‖ ≤ 1) →
+    (∀ (c : Fin d → F) (b : Fin d), ∃ J, ‖c b‖ ≤ ‖coeff J (∑ b', c b' • w b')‖) →
+    ∃ I : Fin d → (σ →₀ ℕ), ‖(coeffMinor w I).det‖ = 1
+  | 0, w, _, _ => ⟨Fin.elim0, by simp [coeffMinor, Matrix.det_fin_zero]⟩
+  | d + 1, w, hw1, hw => by
+    classical
+    obtain ⟨I₀, hI₀⟩ := hw (Pi.single 0 1) 0
+    have hsum : ∑ b', (Pi.single 0 1 : Fin (d + 1) → F) b' • w b' = w 0 := by
+      rw [Finset.sum_eq_single 0]
+      · simp
+      · intro b _ hb; simp [hb]
+      · simp
+    rw [hsum, Pi.single_eq_same, norm_one] at hI₀
+    set pv := coeff I₀ (w 0) with hpv
+    have hπ : ‖pv‖ = 1 := le_antisymm (hw1 0 I₀) hI₀
+    have hπ0 : pv ≠ 0 := by intro h; rw [h, norm_zero] at hπ; exact zero_ne_one hπ
+    set r : Fin d → F := fun b => coeff I₀ (w b.succ) / pv with hrdef
+    set w' : Fin d → MvPowerSeries σ F := fun b => w b.succ - r b • w 0 with hw'def
+    have hr : ∀ b, ‖r b‖ ≤ 1 := fun b => by
+      simp only [r]; rw [norm_div, hπ, div_one]; exact hw1 _ _
+    have hw'1 : ∀ b J, ‖coeff J (w' b)‖ ≤ 1 := by
+      intro b J
+      simp only [w', map_sub, coeff_smul]
+      rw [sub_eq_add_neg]
+      refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hw1 _ _) ?_)
+      rw [norm_neg, norm_mul]; exact mul_le_one₀ (hr b) (norm_nonneg _) (hw1 _ _)
+    have hw' : ∀ (c : Fin d → F) (b : Fin d), ∃ J, ‖c b‖ ≤ ‖coeff J (∑ b', c b' • w' b')‖ := by
+      intro c b
+      set c'' : Fin (d + 1) → F := Fin.cons (-∑ b', c b' * r b') c with hc''
+      have heq : ∑ b', c b' • w' b' = ∑ b', c'' b' • w b' := by
+        rw [Fin.sum_univ_succ]
+        simp only [c'', Fin.cons_zero, Fin.cons_succ, w', smul_sub, Finset.sum_sub_distrib,
+          smul_smul, neg_smul, ← Finset.sum_smul]
+        abel
+      obtain ⟨J, hJ⟩ := hw c'' b.succ
+      exact ⟨J, by rw [heq]; simpa [c''] using hJ⟩
+    obtain ⟨I', hI'⟩ := exists_norm_det_coeffMinor_eq_one d w' hw'1 hw'
+    refine ⟨Fin.cons I₀ I', ?_⟩
+    have hN : (coeffMinor w (Fin.cons I₀ I')).det = (coeffMinor w (Fin.cons I₀ I')).transpose.det :=
+      (Matrix.det_transpose _).symm
+    set N := (coeffMinor w (Fin.cons I₀ I')).transpose with hNdef
+    set cv : Fin (d + 1) → F := Fin.cons 0 (fun b => -r b) with hcv
+    set A : Matrix (Fin (d + 1)) (Fin (d + 1)) F := Matrix.of fun b a => N b a + cv b * N 0 a
+      with hAdef
+    have hA : A.det = N.det :=
+      Matrix.det_eq_of_forall_row_eq_smul_add_const cv 0 (by simp [cv]) (fun i j => rfl)
+    have hcol : ∀ i : Fin d, A i.succ 0 = 0 := by
+      intro i
+      simp only [A, N, cv, coeffMinor, r, Matrix.of_apply, Matrix.transpose_apply, Fin.cons_zero,
+        Fin.cons_succ]
+      rw [← hpv]; field_simp; ring
+    have hsub : A.submatrix Fin.succ Fin.succ = (coeffMinor w' I').transpose := by
+      ext b a
+      simp only [A, N, cv, coeffMinor, w', Matrix.submatrix_apply, Matrix.of_apply, Matrix.transpose_apply,
+        Fin.cons_succ, Fin.cons_zero, map_sub, coeff_smul]
+      ring
+    have h00 : A 0 0 = pv := by
+      simp [A, N, cv, coeffMinor, pv]
+    rw [hN, ← hA, Matrix.det_succ_column_zero, Fin.sum_univ_succ]
+    simp only [hcol, mul_zero, zero_mul, Finset.sum_const_zero, add_zero, Fin.succAbove_zero, hsub,
+      Matrix.det_transpose, h00]
+    rw [norm_mul, norm_mul, hπ, hI']
+    simp
+
+end
+
+end Desingularization.LogResolution.FiberSystems.IntegralCoefficientBounds
+
+end CoefficientMinors
+
+section CoefficientMinorsIsometry
+
+open scoped NNReal
+open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
+
+universe u
+namespace Desingularization.LogResolution.FiberSystems.IntegralCoefficientBounds
+
+section
+variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
+  {σ : Type}
+
+lemma coeffMinor_map {d : ℕ} (i : P →+* Q) (w : Fin d → MvPowerSeries σ P) (I : Fin d → (σ →₀ ℕ)) :
+    coeffMinor (fun b => map i (w b)) I = (coeffMinor w I).map i := by
+  ext a b; simp [coeffMinor, coeff_map]
+
+theorem exists_norm_le_coeff_sum_map_of_isometry {d : ℕ} (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) (y : Fin d → MvPowerSeries σ P)
+    (hy1 : ∀ b J, ‖coeff J (y b)‖ ≤ 1)
+    (hy : ∀ (c : Fin d → P) (b : Fin d), ∃ J, ‖c b‖ ≤ ‖coeff J (∑ b', c b' • y b')‖)
+    (c : Fin d → Q) (b : Fin d) : ∃ J, ‖c b‖ ≤ ‖coeff J (∑ b', c b' • map i (y b'))‖ := by
+  obtain ⟨I, hI⟩ := exists_norm_det_coeffMinor_eq_one d y hy1 hy
+  have hdet : ‖(coeffMinor (fun b => map i (y b)) I).det‖ = 1 := by
+    rw [coeffMinor_map]
+    have h2 := RingHom.map_det i (coeffMinor y I)
+    rw [show (coeffMinor y I).map i = i.mapMatrix (coeffMinor y I) from rfl, ← h2, hi, hI]
+  obtain ⟨a, ha⟩ := exists_norm_le_coeff_sum_of_norm_det_eq_one (fun b => map i (y b)) I
+    (fun a b => by rw [coeff_map, hi]; exact hy1 _ _) hdet c b
+  exact ⟨I a, ha⟩
+
+end
+
+section
+variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
+  {m : ℕ}
+
+theorem reductionsAlgIndependent_map (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) {x : Fin m → MvPowerSeries (Fin m) P}
+    (hx : ReductionsAlgIndependent x) : ReductionsAlgIndependent (fun a => map i (x a)) := by
+  classical
+  refine ⟨fun a I => by rw [coeff_map, hi]; exact hx.1 a I, fun G' I => ?_⟩
+  by_cases hI : I ∈ G'.support
+  swap
+  · refine ⟨0, ?_⟩
+    have : G'.coeff I = 0 := by simpa [MvPolynomial.mem_support_iff] using hI
+    rw [this, norm_zero]; exact norm_nonneg _
+  set s := G'.support
+  set e := s.equivFin
+  set K : Fin s.card → (Fin m →₀ ℕ) := fun b => (e.symm b : Fin m →₀ ℕ) with hK
+  have hKinj : Function.Injective K := fun b b' h => e.symm.injective (Subtype.ext h)
+  set w : Fin s.card → MvPowerSeries (Fin m) P := fun b => (K b).prod fun a k => x a ^ k with hw
+  have hw1 : ∀ b J, ‖coeff J (w b)‖ ≤ 1 := by
+    intro b J
+    refine coeffNormLe_prod _ _ (fun a _ => ?_) J
+    exact CoeffNormLe.pow (hx.1 a) _
+  have haev : ∀ (R : Type u) [NormedField R] (x' : Fin m → MvPowerSeries (Fin m) R)
+      (c : Fin s.card → R), MvPolynomial.aeval x' (∑ b, MvPolynomial.monomial (K b) (c b)) =
+        ∑ b, c b • (K b).prod fun a k => x' a ^ k := by
+    intro R _ x' c
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    rw [MvPolynomial.aeval_monomial, Algebra.smul_def]
+  have hcoef : ∀ (R : Type u) [NormedField R] (c : Fin s.card → R) (b : Fin s.card),
+      (∑ b', MvPolynomial.monomial (K b') (c b')).coeff (K b) = c b := by
+    intro R _ c b
+    rw [MvPolynomial.coeff_sum, Finset.sum_eq_single b]
+    · simp
+    · intro b' _ hb'; rw [MvPolynomial.coeff_monomial, if_neg (fun h => hb' (hKinj h))]
+    · simp
+  have hy : ∀ (c : Fin s.card → P) (b : Fin s.card), ∃ J, ‖c b‖ ≤ ‖coeff J (∑ b', c b' • w b')‖ := by
+    intro c b
+    obtain ⟨J, hJ⟩ := hx.2 (∑ b', MvPolynomial.monomial (K b') (c b')) (K b)
+    rw [hcoef, haev] at hJ
+    exact ⟨J, hJ⟩
+  set b0 := e ⟨I, hI⟩
+  have hKb0 : K b0 = I := by simp [K, b0]
+  obtain ⟨J, hJ⟩ := exists_norm_le_coeff_sum_map_of_isometry i hi w hw1 hy (fun b => G'.coeff (K b)) b0
+  refine ⟨J, ?_⟩
+  have hG' : G' = ∑ b, MvPolynomial.monomial (K b) (G'.coeff (K b)) := by
+    conv_lhs => rw [MvPolynomial.as_sum G']
+    rw [← Finset.sum_coe_sort s]
+    exact (Equiv.sum_comp e.symm (fun t : s => MvPolynomial.monomial (t : Fin m →₀ ℕ)
+      (G'.coeff t))).symm
+  rw [hKb0] at hJ
+  have hae : MvPolynomial.aeval (fun a => map i (x a)) G' =
+      ∑ b, G'.coeff (K b) • map i (w b) := by
+    conv_lhs => rw [hG']
+    rw [haev]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    congr 1
+    simp only [w]
+    rw [map_finsuppProd]
+    simp [map_pow]
+  rw [hae]; exact hJ
+
+end
+
+end Desingularization.LogResolution.FiberSystems.IntegralCoefficientBounds
+
+end CoefficientMinorsIsometry
+
+section FrobeniusRootComponents
+
 open scoped NNReal
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
@@ -286,3 +532,5 @@ theorem coeffNormLe_taylorCoeff (N : ℕ) (f : O) (hf : CoeffNormLe 1 (f : MvPow
 end
 
 end Desingularization.LogResolution.FiberSystems.IntegralCoefficientBounds
+
+end FrobeniusRootComponents
