@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.IsometricExtensions.WeightedCoeffBound
-import Mathlib.RingTheory.MvPowerSeries.Expand
 
 section SupportLeWithCoeffOne
 

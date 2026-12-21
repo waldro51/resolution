@@ -1,3 +1,5 @@
+import Desingularization.Imports.ValuedFields
+import Desingularization.Imports.LocalRings
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
 open IsLocalRing
 

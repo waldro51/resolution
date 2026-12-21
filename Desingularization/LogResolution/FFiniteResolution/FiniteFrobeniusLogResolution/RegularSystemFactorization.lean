@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.RegularLocalRingQuotient
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.EmbeddedResolution

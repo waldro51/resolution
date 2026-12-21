@@ -1,7 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CubeFamily
-import Mathlib.RingTheory.MvPowerSeries.Rename
-import Mathlib.RingTheory.MvPowerSeries.Substitution
-import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
 section EmbDomainRename
 

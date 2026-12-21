@@ -1,4 +1,4 @@
-import Mathlib
+import Desingularization.Imports.LocalRings
 open MvPolynomial
 
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableApproximation

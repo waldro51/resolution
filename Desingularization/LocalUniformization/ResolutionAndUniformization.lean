@@ -1,6 +1,7 @@
+import Desingularization.Imports.ValuedFields
 import Desingularization.LocalUniformization.PerfectBaseField
 
-open AlgebraicGeometry CategoryTheory IntermediateField
+open IntermediateField
 open scoped NNReal
 
 universe u

@@ -1,4 +1,4 @@
-import Mathlib
+import Desingularization.Imports.Schemes
 import Desingularization.HironakaResolution.Blowup.ReesGrading
 
 open CategoryTheory AlgebraicGeometry

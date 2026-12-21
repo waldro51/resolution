@@ -1,0 +1,11 @@
+import Desingularization.Imports.Algebra
+import Mathlib.RingTheory.AdicCompletion.LocalRing
+import Mathlib.RingTheory.AdicCompletion.Noetherian
+import Mathlib.RingTheory.AdicCompletion.RingHom
+import Mathlib.RingTheory.AdicCompletion.Topology
+import Mathlib.RingTheory.KrullDimension.Regular
+import Mathlib.RingTheory.RegularLocalRing.Polynomial
+import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
+import Mathlib.RingTheory.Smooth.Field
+import Mathlib.RingTheory.Smooth.IntegralClosure
+import Mathlib.RingTheory.WittVector.Complete

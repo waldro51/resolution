@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.IdealOrder
 import Desingularization.HironakaResolution.Schemes.AffineOpens
 namespace Desingularization.LogResolution.CharZeroEmbeddedResolution

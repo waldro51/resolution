@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.EtaleCoordinates.StrictNormalCrossings
 import Desingularization.HironakaResolution.Schemes.AffineOpens
 universe u

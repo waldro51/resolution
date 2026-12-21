@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.ResolutionByOneBlowup.ResolutionByOneBlowup
 open AlgebraicGeometry CategoryTheory TensorProduct
 

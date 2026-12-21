@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.HironakaResolution.Blowup.AffineBlowup
 import Desingularization.HironakaResolution.Blowup.AffineBlowupCartier
 import Desingularization.HironakaResolution.Blowup.AffineBlowupUniversalLift

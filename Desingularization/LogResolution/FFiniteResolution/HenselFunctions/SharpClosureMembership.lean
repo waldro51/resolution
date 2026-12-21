@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
 universe u

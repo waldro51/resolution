@@ -1,4 +1,4 @@
-import Mathlib
+import Desingularization.Imports.LocalRings
 
 open scoped TensorProduct
 

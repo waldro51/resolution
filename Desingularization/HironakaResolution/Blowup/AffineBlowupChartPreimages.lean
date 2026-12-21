@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.HironakaResolution.Blowup.AffineBlowupCartier
 
 open CategoryTheory AlgebraicGeometry Opposite

@@ -1,4 +1,4 @@
-import Mathlib
+import Desingularization.Imports.Algebra
 
 open Polynomial TensorProduct
 

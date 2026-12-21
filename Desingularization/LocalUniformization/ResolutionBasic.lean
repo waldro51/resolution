@@ -1,5 +1,5 @@
 import Desingularization.LocalUniformization.ResolutionAndUniformization
-open AlgebraicGeometry CategoryTheory IntermediateField
+open IntermediateField
 open scoped NNReal
 universe u
 namespace Desingularization.LocalUniformization

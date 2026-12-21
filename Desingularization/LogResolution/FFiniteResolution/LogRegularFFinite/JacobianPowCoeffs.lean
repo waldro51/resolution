@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.TaylorCoeffJacobian
 
 open MvPowerSeries

@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Normed.Field.Dense
-import Mathlib.FieldTheory.Perfect
 theorem Desingularization.NonarchimedeanAnalysis.LinearDisjointness.perfectRing_of_denseRange {K : Type*} {L : Type*} [Field K] [NormedField L]
     [CompleteSpace L] (p : ℕ) [Fact (Nat.Prime p)] [CharP L p] [Algebra K L]
     (hd : DenseRange (algebraMap K L)) [IsAlgClosed K] : PerfectRing L p := by

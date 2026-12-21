@@ -1,3 +1,4 @@
+import Desingularization.Imports.Schemes
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.ModelGluingConditions
 import Desingularization.LocalUniformization.ResolutionAndUniformization
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace

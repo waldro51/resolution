@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.EtaleCoordinates.EtaleCoordinates
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.DerivativeIdeal
 namespace Desingularization.LogResolution.CharZeroEmbeddedResolution

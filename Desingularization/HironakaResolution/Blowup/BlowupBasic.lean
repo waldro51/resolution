@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.HironakaResolution.Schemes.IdealSheafData
 import Desingularization.HironakaResolution.BlowupUniversalProperty
 

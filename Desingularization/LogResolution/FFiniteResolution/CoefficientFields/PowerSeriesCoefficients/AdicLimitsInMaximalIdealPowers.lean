@@ -3,8 +3,6 @@ import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.Power
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ValuationSummation
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.PBasisOfAdicFiner
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.CenterLocalization
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Polynomial.Taylor
 open scoped NNReal IntermediateField
 open Polynomial
 

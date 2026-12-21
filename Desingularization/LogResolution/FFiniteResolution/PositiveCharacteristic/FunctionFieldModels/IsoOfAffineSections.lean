@@ -1,5 +1,4 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Affine
-import Mathlib.AlgebraicGeometry.Morphisms.IsIso
 
 open CategoryTheory AlgebraicGeometry
 

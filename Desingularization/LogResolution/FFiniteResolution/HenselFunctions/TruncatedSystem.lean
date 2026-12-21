@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
 import Desingularization.LogResolution.ThickLocalUniformization.UniqueSolutions

@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
 import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.ResiduePIndependence

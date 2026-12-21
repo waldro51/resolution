@@ -1,4 +1,4 @@
-import Mathlib
+import Desingularization.Imports.Algebra
 namespace Desingularization
 class PerfectBaseField (k : Type*) [Field k] : Prop where
   perfect : PerfectField k

@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullChartOfCharPrime
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullCover
 open MvPowerSeries

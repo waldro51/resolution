@@ -1,4 +1,4 @@
-import Mathlib
+import Desingularization.Imports.Algebra
 
 namespace Desingularization.NilpotentDerivations.TaylorFlow
 open MvPowerSeries

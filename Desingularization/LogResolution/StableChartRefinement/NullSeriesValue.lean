@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
 open Filter Topology
 open scoped NNReal

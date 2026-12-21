@@ -1,4 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ValuedFieldDefs
+import Mathlib.RingTheory.Kaehler.Basic
 open scoped NNReal IntermediateField
 
 universe u

@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.HironakaResolution.Blowup.AffineBlowup
 
 open CategoryTheory AlgebraicGeometry

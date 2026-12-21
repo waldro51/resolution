@@ -1,4 +1,4 @@
-import Mathlib
+import Desingularization.Imports.Algebra
 open MvPowerSeries
 namespace Desingularization.LogResolution.ThickLocalUniformization.SharpClosureRepresentation
 universe u

@@ -1,4 +1,5 @@
-import Mathlib
+import Desingularization.Imports.ValuedFields
+import Desingularization.Imports.LocalRings
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.FrobeniusPresentationApprox
 

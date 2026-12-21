@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnectedTower
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
 
 section DirectedIntersectionConnected
 

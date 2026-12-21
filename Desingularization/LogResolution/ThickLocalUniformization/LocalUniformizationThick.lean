@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
 open scoped NNReal IntermediateField
-open AlgebraicGeometry CategoryTheory
 
 universe u
 

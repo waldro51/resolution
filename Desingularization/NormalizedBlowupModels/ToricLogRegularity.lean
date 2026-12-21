@@ -1,4 +1,4 @@
-import Mathlib
+import Desingularization.Imports.ValuedFields
 open scoped BigOperators
 namespace Desingularization.LogRegularModels
 universe u

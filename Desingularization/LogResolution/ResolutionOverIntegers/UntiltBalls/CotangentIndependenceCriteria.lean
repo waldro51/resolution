@@ -1,8 +1,4 @@
 import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularLocusOpenOverInt
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Algebra.MvPolynomial.Expand
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 namespace Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart
 
 open IsLocalRing

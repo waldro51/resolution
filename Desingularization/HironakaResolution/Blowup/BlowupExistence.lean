@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.HironakaResolution.Blowup.AffineBlowupUniversal
 import Desingularization.HironakaResolution.Schemes.SchemeMorphismProperties
 universe u

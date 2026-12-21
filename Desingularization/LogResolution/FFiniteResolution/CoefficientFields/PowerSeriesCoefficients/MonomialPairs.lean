@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.RefinedChartData
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExchangeStepMonomials
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ResidueFieldLift
-import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 open scoped NNReal IntermediateField
 open Polynomial
 

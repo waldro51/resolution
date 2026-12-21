@@ -1,4 +1,4 @@
-import Mathlib
+import Desingularization.Imports.LocalRings
 
 universe u v w x
 

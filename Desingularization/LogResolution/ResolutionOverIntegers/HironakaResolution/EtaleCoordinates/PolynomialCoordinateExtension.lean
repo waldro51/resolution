@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.EtaleCoordinates.EtaleCoordinates
 namespace Desingularization.LogResolution.CharZeroEmbeddedResolution
 namespace EtaleCoordinates

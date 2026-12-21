@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorTwist
 open Filter Topology
 

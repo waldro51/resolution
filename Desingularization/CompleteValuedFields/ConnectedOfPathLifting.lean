@@ -1,4 +1,4 @@
-import Mathlib
+import Desingularization.Imports.ValuedFields
 
 namespace Desingularization.NonarchimedeanAnalysis.DiscSeminorms
 

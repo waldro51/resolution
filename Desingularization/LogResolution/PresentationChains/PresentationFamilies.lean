@@ -1,3 +1,4 @@
+import Desingularization.Imports.LocalRings
 import Desingularization.NormalizedBlowupModels.ToricLogRegularity
 open scoped BigOperators
 open MvPowerSeries

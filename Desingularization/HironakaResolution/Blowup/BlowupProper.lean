@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.HironakaResolution.Blowup.AffineBlowupProper
 import Desingularization.HironakaResolution.Blowup.BlowupExistence
 import Desingularization.HironakaResolution.Blowup.BlowupProperties

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.TorusFamilies.GeneratorProducts
-import Mathlib.RingTheory.MvPolynomial.Basic
 import Desingularization.LogResolution.TorusFamilies.LaurentMonomialUnit
 import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing

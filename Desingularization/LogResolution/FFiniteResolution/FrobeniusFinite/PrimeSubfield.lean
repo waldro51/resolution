@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFinite
 
 namespace Desingularization.LogResolution

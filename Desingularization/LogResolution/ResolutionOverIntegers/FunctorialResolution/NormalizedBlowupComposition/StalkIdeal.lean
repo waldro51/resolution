@@ -1,7 +1,4 @@
 import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.FunctorialResolutionOverInt
-import Mathlib.AlgebraicGeometry.Morphisms.Etale
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.AlgebraicGeometry.AffineSpace
 import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.FlatBaseChange
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Topology
 

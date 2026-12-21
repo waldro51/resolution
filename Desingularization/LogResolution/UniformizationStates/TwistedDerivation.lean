@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.UniformizationStates.TaylorStarData
-import Mathlib.Analysis.Real.Cardinality
 
 section ValueGroupCountability
 

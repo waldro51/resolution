@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
 import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalFormCoefficients
-import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 open IsLocalRing MvPowerSeries
 universe u
 

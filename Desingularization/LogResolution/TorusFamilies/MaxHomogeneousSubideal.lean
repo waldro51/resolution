@@ -1,3 +1,4 @@
+import Desingularization.Imports.Schemes
 import Desingularization.LogResolution.TorusFamilies.TorificCharts
 import Desingularization.LogResolution.TorusFamilies.ComapSpec
 import Desingularization.LogResolution.TorusFamilies.GradingByPowers

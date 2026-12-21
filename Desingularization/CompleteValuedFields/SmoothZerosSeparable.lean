@@ -1,3 +1,4 @@
+import Desingularization.Imports.LocalRings
 import Desingularization.CompleteValuedFields.NormIntegralElements
 
 namespace Desingularization.NonarchimedeanAnalysis.SmoothCommonZeros

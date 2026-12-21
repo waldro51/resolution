@@ -1,4 +1,4 @@
-import Mathlib
+import Desingularization.Imports.Schemes
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 

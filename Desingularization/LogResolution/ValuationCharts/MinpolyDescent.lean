@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.ValuationCharts.NewtonIteration
 import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
-import Mathlib.FieldTheory.Relrank
 open IntermediateField Polynomial
 open scoped NNReal
 

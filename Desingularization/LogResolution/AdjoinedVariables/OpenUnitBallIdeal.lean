@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.StableChartRefinement.HenselianIdentityPrinciple
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
-import Mathlib.Algebra.MvPolynomial.Funext
 open MvPolynomial
 open scoped NNReal
 universe u

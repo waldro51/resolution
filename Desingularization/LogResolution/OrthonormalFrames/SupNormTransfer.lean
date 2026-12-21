@@ -1,8 +1,4 @@
 import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointTransfer
-import Mathlib.Analysis.Normed.Module.Completion
-import Mathlib.Analysis.Normed.Field.Instances
-import Mathlib.Analysis.Normed.Group.Ultra
-import Mathlib.Topology.Algebra.Field
 
 section OrthogonalWithConstant
 

@@ -1,3 +1,4 @@
+import Desingularization.Imports.LocalRings
 import Desingularization.HahnEmbedding.ExtensionToClosure
 import Desingularization.LogResolution.HahnFieldEmbeddings.SystemOfFamilies
 

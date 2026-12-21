@@ -1,3 +1,4 @@
+import Desingularization.Imports.Schemes
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
 import Desingularization.LocalUniformization.ResolutionAndUniformization
 

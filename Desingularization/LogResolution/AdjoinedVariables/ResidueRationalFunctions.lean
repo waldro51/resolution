@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.WordExtension
 import Desingularization.HahnEmbedding.ResidueAutomorphism
-import Mathlib.FieldTheory.RatFunc.Basic
 open Set Polynomial
 
 namespace Desingularization.LogResolution.AdditiveWords.ResidueRationalFunction

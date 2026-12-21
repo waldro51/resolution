@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.AbhyankarInequality.IndependentValuesResidues
 namespace Desingularization.LogResolution.AlgClosedValuedFields.SumMonomialValuation
 

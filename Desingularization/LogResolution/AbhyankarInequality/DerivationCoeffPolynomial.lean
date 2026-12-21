@@ -1,3 +1,4 @@
+import Desingularization.Imports.LocalRings
 import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
 open IntermediateField Polynomial
 open scoped NNReal

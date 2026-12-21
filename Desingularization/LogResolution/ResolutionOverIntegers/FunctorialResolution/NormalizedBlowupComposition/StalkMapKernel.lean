@@ -1,13 +1,5 @@
 import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.FunctorialResolutionOverInt
-import Mathlib.AlgebraicGeometry.Morphisms.Etale
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.AlgebraicGeometry.AffineSpace
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.RingTheory.Polynomial.Basic
 import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.StalkIdeal
-import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
-import Mathlib.AlgebraicGeometry.Morphisms.Affine
-import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u

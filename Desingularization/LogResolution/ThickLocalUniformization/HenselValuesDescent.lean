@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesExtendToSubrings
-import Mathlib.LinearAlgebra.Lagrange
 open Polynomial Filter Topology
 open scoped NNReal
 

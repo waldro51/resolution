@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorUniqueness
 universe u

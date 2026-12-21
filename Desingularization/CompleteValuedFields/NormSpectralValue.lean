@@ -1,5 +1,4 @@
 import Desingularization.CompleteValuedFields.MonomialEvalNorm
-import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 open scoped NNReal IntermediateField
 
 universe u

@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullPresentation
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.AdditiveLawExpansion
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness

@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.UniformizationStates.PolynomialActions
 import Desingularization.CompleteValuedFields.FormalPartialDeriv
 universe u

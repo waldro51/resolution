@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.BoundedPowerSeries.ChooseModPrime
 
 namespace Desingularization.NonarchimedeanAnalysis.AdditiveCurves

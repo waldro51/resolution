@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.AlgebraicIndependence.RegularLocalRingQuotient
 
 namespace Desingularization.LogResolution.RegularSystemMonomials

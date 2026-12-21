@@ -1,4 +1,4 @@
-import Mathlib
+import Desingularization.Imports.Algebra
 
 namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.StrictNormalCrossingsCartier
 

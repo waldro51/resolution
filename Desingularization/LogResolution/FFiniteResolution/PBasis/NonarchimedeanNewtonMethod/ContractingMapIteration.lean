@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
 
 section SupValuationClosure

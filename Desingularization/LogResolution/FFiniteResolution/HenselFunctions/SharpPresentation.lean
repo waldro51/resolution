@@ -1,4 +1,5 @@
-import Mathlib
+import Desingularization.Imports.ValuedFields
+import Desingularization.Imports.LocalRings
 open MvPolynomial
 
 universe u

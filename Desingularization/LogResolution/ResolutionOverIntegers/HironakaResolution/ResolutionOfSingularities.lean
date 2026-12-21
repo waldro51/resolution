@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.HironakaResolution.BlowupUniversalProperty
 section
 

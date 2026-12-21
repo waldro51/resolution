@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CompletionExtension
 universe u

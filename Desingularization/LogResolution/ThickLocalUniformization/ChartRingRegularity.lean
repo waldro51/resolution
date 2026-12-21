@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.ThickLocalUniformization.ChartRingCoordinates
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
 import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalFormCoefficients
-import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 import Desingularization.LogResolution.FunctionFieldModels.RegularIsNormal
 open IntermediateField
 open scoped NNReal

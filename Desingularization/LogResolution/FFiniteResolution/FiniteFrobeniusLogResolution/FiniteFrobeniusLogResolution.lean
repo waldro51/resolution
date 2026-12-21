@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.SimpleNormalCrossings.StrictLogResolution
 open AlgebraicGeometry CategoryTheory
 

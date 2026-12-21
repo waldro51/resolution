@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
 import Desingularization.LogResolution.AdditivePolynomials.ResidueOfNormLeOne
 import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.CoefficientBounds

@@ -1,4 +1,4 @@
-import Mathlib
+import Desingularization.Imports.LocalRings
 namespace Desingularization.LogResolution.CharZeroEmbeddedResolution
 namespace EtaleCoordinates
 

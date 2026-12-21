@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LocalUniformization.PerfectBaseField
 
 namespace Desingularization.LogResolution.FFiniteRings.FFiniteFrobeniusFinite

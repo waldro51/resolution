@@ -1,3 +1,4 @@
+import Desingularization.Imports.LocalRings
 import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 import Desingularization.LogResolution.ContractionFlows.PBasisExpansion
 open Polynomial IntermediateField

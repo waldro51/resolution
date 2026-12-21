@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.HironakaResolution.Blowup.BlowupOpenCover
 import Desingularization.HironakaResolution.Schemes.SchemeCoproduct
 

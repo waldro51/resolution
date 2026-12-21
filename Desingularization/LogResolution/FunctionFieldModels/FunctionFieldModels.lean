@@ -1,3 +1,4 @@
+import Desingularization.Imports.Schemes
 import Desingularization.LogResolution.LocalPrincipalization.SncPrincipalization
 import Desingularization.LocalUniformization.ResolutionAndUniformization
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace

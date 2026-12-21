@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.EmbeddedSetup
-import Mathlib.AlgebraicGeometry.Fiber
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing TensorProduct
 
 universe u

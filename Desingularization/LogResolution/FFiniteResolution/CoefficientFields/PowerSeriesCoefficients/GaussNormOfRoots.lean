@@ -5,7 +5,6 @@ import Desingularization.LogResolution.ValuationCharts.HenselizationInvariance
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ValuationClosure
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
 import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
-import Mathlib.RingTheory.Polynomial.GaussNorm
 open scoped NNReal
 open Polynomial
 

@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.RingTheory.LocalProperties.ProjectiveDimension
+import Mathlib.RingTheory.Regular.ProjectiveDimension
+import Desingularization.Imports.LocalRings
 import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
 namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.FactorialityOfRegularLocalRings.AuslanderBuchsbaumFactoriality.ProjectiveDimensionOfResidueField
 

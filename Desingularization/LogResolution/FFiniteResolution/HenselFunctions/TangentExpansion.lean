@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CoeffCompletion
 open MvPolynomial Filter Topology
 

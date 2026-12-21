@@ -1,4 +1,3 @@
-import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.Overconvergence
 open MvPolynomial

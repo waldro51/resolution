@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecProperties
 import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
-import Mathlib.FieldTheory.FinTrdeg
 namespace Desingularization.LogResolution.FFiniteRings.PDegree
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
 universe u

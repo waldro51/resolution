@@ -1,8 +1,4 @@
 import Desingularization.LogResolution.ResolutionOverIntegers.ProjectiveModels.NormalizationProjectivityConditions
-import Mathlib.RingTheory.RegularLocalRing.Defs
-import Mathlib.RingTheory.WittVector.Basic
-import Mathlib.Algebra.MonoidAlgebra.Defs
-import Mathlib.RingTheory.Localization.AtPrime.Basic
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
