@@ -1,4 +1,212 @@
-import Desingularization.LogResolution.AdditivePolynomials.ApproxLocalizationDatum
+import Desingularization.LogResolution.AdditivePolynomials.PerfectSubfieldLift
+
+section ApproxTaylorHom
+
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.LocalizationExtension
+open Desingularization.LogResolution.AnalyticFrames
+
+variable {P : Type u} [NormedField P] [IsUltrametricDist P]
+
+structure IsApproxTaylorHom (N K' : Subfield P) (C : Subring P) (φ₁ : P → PowerSeries P) (ε : ℝ) : Prop where
+  lt : ε < 1
+  nn : 0 ≤ ε
+  one : ∀ y ∈ C, ‖y‖ ≤ 1 → IsRestrictedSeriesLE N 1 (φ₁ y) ∧ PowerSeries.coeff 0 (φ₁ y) = y
+  add : ∀ y ∈ C, ∀ y' ∈ C, ‖y‖ ≤ 1 → ‖y'‖ ≤ 1 → IsRestrictedSeriesLE N ε (φ₁ (y + y') - φ₁ y - φ₁ y')
+  mul : ∀ y ∈ C, ∀ y' ∈ C, ‖y‖ ≤ 1 → ‖y'‖ ≤ 1 → IsRestrictedSeriesLE N ε (φ₁ (y * y') - φ₁ y * φ₁ y')
+  cst : ∀ c ∈ K', ‖c‖ ≤ 1 → IsRestrictedSeriesLE N ε (φ₁ c - PowerSeries.C c)
+  KC : K'.toSubring ≤ C
+  CN : C ≤ N.toSubring
+  nrm : ∀ ρ : ℝ, 0 ≤ ρ → ∃ x ∈ K', ‖x‖ = ρ
+
+variable {N K' : Subfield P} {C : Subring P} {φ₁ : P → PowerSeries P} {ε : ℝ}
+
+lemma isRestrictedSeriesLE_apply_max_norm (h : IsApproxTaylorHom N K' C φ₁ ε) {w : P} (hw : w ∈ C) (hw1 : ‖w‖ ≤ 1) :
+    IsRestrictedSeriesLE N (max ε ‖w‖) (φ₁ w) := by
+  by_cases h0 : w = 0
+  · subst h0
+    have := h.cst 0 K'.zero_mem (by simp)
+    simp only [map_zero, sub_zero] at this
+    exact isRestrictedSeriesLE_of_le this (le_max_left _ _)
+  obtain ⟨c, hcK, hcn⟩ := h.nrm ‖w‖ (norm_nonneg _)
+  have hcC : c ∈ C := h.KC hcK
+  have hcN : c ∈ N := h.CN hcC
+  set w' := w * c⁻¹ with hw'
+  have hw'C : w' ∈ C := C.mul_mem hw (h.KC (K'.inv_mem hcK))
+  have hw'1 : ‖w'‖ = 1 := by
+    rw [hw', norm_mul, norm_inv, hcn, mul_inv_cancel₀ (norm_ne_zero_iff.2 h0)]
+  have hc0 : c ≠ 0 := by
+    intro hc; rw [hc, norm_zero] at hcn; exact h0 (norm_eq_zero.1 hcn.symm)
+  have hww : w = c * w' := by rw [hw']; field_simp
+  have hc1 : ‖c‖ ≤ 1 := hcn ▸ hw1
+  have e1 := h.mul c hcC w' hw'C hc1 hw'1.le
+  have e2 := isRestrictedSeriesLE_mul (h.cst c hcK hc1) (h.one w' hw'C hw'1.le).1 h.nn zero_le_one
+  have e3 := isRestrictedSeriesLE_mul (isRestrictedSeriesLE_C (N := N) hcN le_rfl (norm_nonneg c)) (h.one w' hw'C hw'1.le).1
+    (norm_nonneg _) zero_le_one
+  have hsum : φ₁ w = (φ₁ (c * w') - φ₁ c * φ₁ w') + (φ₁ c - PowerSeries.C c) * φ₁ w'
+      + PowerSeries.C c * φ₁ w' := by rw [← hww]; ring
+  rw [hsum]
+  refine isRestrictedSeriesLE_add (isRestrictedSeriesLE_add (isRestrictedSeriesLE_of_le e1 (le_max_left _ _)) (isRestrictedSeriesLE_of_le e2 (by simp))) (isRestrictedSeriesLE_of_le e3 ?_)
+  rw [mul_one, hcn]; exact le_max_right _ _
+
+lemma isRestrictedSeriesLE_map_mul_pow_sub (h : IsApproxTaylorHom N K' C φ₁ ε) {x f : P} (hx : x ∈ C) (hx1 : ‖x‖ ≤ 1) (hf : f ∈ C)
+    (hf1 : ‖f‖ ≤ 1) (n : ℕ) : IsRestrictedSeriesLE N ε (φ₁ (x * f ^ n) - φ₁ x * φ₁ f ^ n) := by
+  induction n with
+  | zero => simpa using isRestrictedSeriesLE_zero (N := N) h.nn
+  | succ n ih =>
+    have hxf : x * f ^ n ∈ C := C.mul_mem hx (C.pow_mem hf n)
+    have hxf1 : ‖x * f ^ n‖ ≤ 1 := by
+      rw [norm_mul, norm_pow]
+      exact mul_le_one₀ hx1 (by positivity) (pow_le_one₀ (norm_nonneg _) hf1)
+    have e1 := h.mul _ hxf f hf hxf1 hf1
+    have e2 := isRestrictedSeriesLE_mul ih (h.one f hf hf1).1 h.nn zero_le_one
+    rw [mul_one] at e2
+    have hsplit : φ₁ (x * f ^ (n + 1)) - φ₁ x * φ₁ f ^ (n + 1) =
+        (φ₁ (x * f ^ n * f) - φ₁ (x * f ^ n) * φ₁ f)
+          + (φ₁ (x * f ^ n) - φ₁ x * φ₁ f ^ n) * φ₁ f := by
+      rw [pow_succ, ← mul_assoc]; ring
+    rw [hsplit]
+    exact isRestrictedSeriesLE_add e1 e2
+
+end Desingularization.LogResolution.AnalyticFrames.LocalizationExtension
+
+end ApproxTaylorHom
+
+section FractionApproximation
+
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.LocalizationExtension
+open Desingularization.LogResolution.AnalyticFrames
+
+variable {P : Type u} [NormedField P] [IsUltrametricDist P]
+variable {N K' : Subfield P} {C : Subring P} {φ₁ : P → PowerSeries P} {ε : ℝ}
+
+def IsFracApprox (C : Subring P) (f : P) (E : ℝ) (y x : P) (e : ℕ) : Prop := x ∈ C ∧ ‖y - x / f ^ e‖ ≤ E
+
+noncomputable def extendToLocalization (C : Subring P) (φ₁ : P → PowerSeries P) (f : P) (E : ℝ) (y : P) :
+    PowerSeries P := by
+  classical
+  exact if h : ∃ x e, IsFracApprox C f E y x e then φ₁ h.choose * (φ₁ f)⁻¹ ^ h.choose_spec.choose else 0
+
+lemma norm_sub_le_max (a b : P) : ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
+  rw [sub_eq_add_neg, ← norm_neg b]; exact IsUltrametricDist.norm_add_le_max _ _
+
+lemma norm_div_pow_eq_norm_of_norm_eq_one {f : P} (hf1 : ‖f‖ = 1) (x : P) (e : ℕ) : ‖x / f ^ e‖ = ‖x‖ := by
+  rw [norm_div, norm_pow, hf1, one_pow, div_one]
+
+lemma norm_le_one_of_isFracApprox {f : P} (hf1 : ‖f‖ = 1) {E : ℝ} (hE : E ≤ 1) {y x : P} {e : ℕ}
+    (ha : IsFracApprox C f E y x e) (hy : ‖y‖ ≤ 1) : ‖x‖ ≤ 1 := by
+  rw [← norm_div_pow_eq_norm_of_norm_eq_one hf1 x e]
+  have : x / f ^ e = y - (y - x / f ^ e) := by ring
+  rw [this]
+  exact (norm_sub_le_max _ _).trans (max_le hy (ha.2.trans hE))
+
+lemma apply_mul_inv_eq_one (h : IsApproxTaylorHom N K' C φ₁ ε) {f : P} (hfC : f ∈ C) (hf1 : ‖f‖ = 1) :
+    φ₁ f * (φ₁ f)⁻¹ = 1 := by
+  apply PowerSeries.mul_inv_cancel
+  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, (h.one f hfC hf1.le).2]
+  intro h0; rw [h0, norm_zero] at hf1; exact zero_ne_one hf1
+
+lemma apply_pow_mul_inv_pow_eq_one (h : IsApproxTaylorHom N K' C φ₁ ε) {f : P} (hfC : f ∈ C) (hf1 : ‖f‖ = 1) (n : ℕ) :
+    φ₁ f ^ n * (φ₁ f)⁻¹ ^ n = 1 := by
+  rw [← mul_pow, apply_mul_inv_eq_one h hfC hf1, one_pow]
+
+lemma isRestrictedSeriesLE_sub_of_isFracApprox (h : IsApproxTaylorHom N K' C φ₁ ε) {f : P} (hfC : f ∈ C) (hf1 : ‖f‖ = 1)
+    (hG : IsRestrictedSeriesLE N 1 (φ₁ f)⁻¹) {E : ℝ} (hE : ε ≤ E) (hE1 : E ≤ 1) {y x x' : P} {e e' : ℕ}
+    (ha : IsFracApprox C f E y x e) (ha' : IsFracApprox C f E y x' e') (hy : ‖y‖ ≤ 1) :
+    IsRestrictedSeriesLE N E (φ₁ x * (φ₁ f)⁻¹ ^ e - φ₁ x' * (φ₁ f)⁻¹ ^ e') := by
+  have hx1 := norm_le_one_of_isFracApprox hf1 hE1 ha hy
+  have hx1' := norm_le_one_of_isFracApprox hf1 hE1 ha' hy
+  have hf0 : f ≠ 0 := by intro h0; rw [h0, norm_zero] at hf1; exact zero_ne_one hf1
+  set w₁ := x * f ^ e' with hw₁
+  set w₂ := x' * f ^ e with hw₂
+  have hw₁C : w₁ ∈ C := C.mul_mem ha.1 (C.pow_mem hfC _)
+  have hw₂C : w₂ ∈ C := C.mul_mem ha'.1 (C.pow_mem hfC _)
+  have hw₂1 : ‖w₂‖ ≤ 1 := by rw [hw₂, norm_mul, norm_pow, hf1, one_pow, mul_one]; exact hx1'
+  have hdiff : w₁ - w₂ = ((y - x' / f ^ e') - (y - x / f ^ e)) * (f ^ e * f ^ e') := by
+    rw [hw₁, hw₂]; field_simp; ring
+  have hdn : ‖w₁ - w₂‖ ≤ E := by
+    rw [hdiff, norm_mul, norm_mul, norm_pow, norm_pow, hf1, one_pow, one_pow, mul_one, mul_one]
+    exact (norm_sub_le_max _ _).trans (max_le ha'.2 ha.2)
+  have hdC : w₁ - w₂ ∈ C := C.sub_mem hw₁C hw₂C
+  have e1 := isRestrictedSeriesLE_map_mul_pow_sub h ha.1 hx1 hfC hf1.le e'
+  have e2 := isRestrictedSeriesLE_map_mul_pow_sub h ha'.1 hx1' hfC hf1.le e
+  have e3 := h.add w₂ hw₂C (w₁ - w₂) hdC hw₂1 (hdn.trans hE1)
+  have e4 := isRestrictedSeriesLE_apply_max_norm h hdC (hdn.trans hE1)
+  rw [add_sub_cancel] at e3
+  have hsum : IsRestrictedSeriesLE N E ((-(φ₁ w₁ - φ₁ x * φ₁ f ^ e') + (φ₁ w₂ - φ₁ x' * φ₁ f ^ e)
+      + ((φ₁ w₁ - φ₁ w₂ - φ₁ (w₁ - w₂)) + φ₁ (w₁ - w₂)))) :=
+    isRestrictedSeriesLE_add (isRestrictedSeriesLE_add (isRestrictedSeriesLE_neg (isRestrictedSeriesLE_of_le e1 hE)) (isRestrictedSeriesLE_of_le e2 hE))
+      (isRestrictedSeriesLE_add (isRestrictedSeriesLE_of_le e3 hE) (isRestrictedSeriesLE_of_le e4 (max_le hE hdn)))
+  have key := isRestrictedSeriesLE_mul hsum (isRestrictedSeriesLE_pow hG (e + e')) (le_trans h.nn hE) zero_le_one
+  rw [mul_one] at key
+  have h1 := apply_pow_mul_inv_pow_eq_one h hfC hf1 e'
+  have h2 := apply_pow_mul_inv_pow_eq_one h hfC hf1 e
+  convert key using 1
+  linear_combination (-(φ₁ x * (φ₁ f)⁻¹ ^ e)) * h1 + (φ₁ x' * (φ₁ f)⁻¹ ^ e') * h2
+
+end Desingularization.LogResolution.AnalyticFrames.LocalizationExtension
+
+end FractionApproximation
+
+section ApproxLocalizationDatum
+
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.LocalizationExtension
+open Desingularization.LogResolution.AnalyticFrames
+
+variable {P : Type u} [NormedField P] [IsUltrametricDist P]
+variable {N K' : Subfield P} {C : Subring P} {φ₁ : P → PowerSeries P} {ε : ℝ} {f : P} {E : ℝ}
+
+structure IsApproxLocalizationDatum (N K' : Subfield P) (C : Subring P) (φ₁ : P → PowerSeries P) (ε : ℝ) (f : P) (E : ℝ) :
+    Prop where
+  ph : IsApproxTaylorHom N K' C φ₁ ε
+  fC : f ∈ C
+  f1 : ‖f‖ = 1
+  G : IsRestrictedSeriesLE N 1 (φ₁ f)⁻¹
+  hE : ε ≤ E
+  hE1 : E < 1
+  hE0 : 0 < E
+
+lemma isRestrictedSeriesLE_extendToLocalization_sub_of_isFracApprox (h : IsApproxLocalizationDatum N K' C φ₁ ε f E) {y x : P} {e : ℕ} (ha : IsFracApprox C f E y x e) (hy : ‖y‖ ≤ 1) :
+    IsRestrictedSeriesLE N E (extendToLocalization C φ₁ f E y - φ₁ x * (φ₁ f)⁻¹ ^ e) := by
+  have hex : ∃ x e, IsFracApprox C f E y x e := ⟨x, e, ha⟩
+  rw [extendToLocalization, dif_pos hex]
+  exact isRestrictedSeriesLE_sub_of_isFracApprox h.ph h.fC h.f1 h.G h.hE h.hE1.le hex.choose_spec.choose_spec ha hy
+
+lemma exists_isFracApprox (h : IsApproxLocalizationDatum N K' C φ₁ ε f E) {y : P}
+    (hA : y ∈ closure {y | ∃ (x : C) (e : ℕ), y = x / f ^ e}) : ∃ x e, IsFracApprox C f E y x e := by
+  obtain ⟨b, ⟨x, e, rfl⟩, hd⟩ := Metric.mem_closure_iff.1 hA E h.hE0
+  exact ⟨x, e, x.2, by rw [dist_eq_norm] at hd; exact hd.le⟩
+
+lemma isRestrictedSeriesLE_one_and_coeff_zero_extendToLocalization (h : IsApproxLocalizationDatum N K' C φ₁ ε f E) {y : P}
+    (hA : y ∈ closure {y | ∃ (x : C) (e : ℕ), y = x / f ^ e}) (hy : ‖y‖ ≤ 1) :
+    IsRestrictedSeriesLE N 1 (extendToLocalization C φ₁ f E y) ∧ ‖PowerSeries.coeff 0 (extendToLocalization C φ₁ f E y) - y‖ ≤ E := by
+  obtain ⟨x, e, ha⟩ := exists_isFracApprox h hA
+  have k := isRestrictedSeriesLE_extendToLocalization_sub_of_isFracApprox h ha hy
+  have hx1 := norm_le_one_of_isFracApprox h.f1 h.hE1.le ha hy
+  have ht := isRestrictedSeriesLE_mul (h.ph.one x ha.1 hx1).1 (isRestrictedSeriesLE_pow h.G e) zero_le_one zero_le_one
+  rw [mul_one] at ht
+  have hs : extendToLocalization C φ₁ f E y = (extendToLocalization C φ₁ f E y - φ₁ x * (φ₁ f)⁻¹ ^ e) + φ₁ x * (φ₁ f)⁻¹ ^ e := by ring
+  refine ⟨hs ▸ isRestrictedSeriesLE_add (isRestrictedSeriesLE_of_le k h.hE1.le) ht, ?_⟩
+  have hc0 : PowerSeries.coeff 0 (φ₁ x * (φ₁ f)⁻¹ ^ e) = x / f ^ e := by
+    rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, map_mul, map_pow, PowerSeries.constantCoeff_inv,
+      ← PowerSeries.coeff_zero_eq_constantCoeff_apply, ← PowerSeries.coeff_zero_eq_constantCoeff_apply,
+      (h.ph.one x ha.1 hx1).2, (h.ph.one f h.fC h.f1.le).2, inv_pow, div_eq_mul_inv]
+  have : PowerSeries.coeff 0 (extendToLocalization C φ₁ f E y) - y =
+      PowerSeries.coeff 0 (extendToLocalization C φ₁ f E y - φ₁ x * (φ₁ f)⁻¹ ^ e) - (y - x / f ^ e) := by
+    rw [map_sub, hc0]; ring
+  rw [this]
+  exact (norm_sub_le_max _ _).trans (max_le ((k.1 0).2) ha.2)
+
+lemma isRestrictedSeriesLE_extendToLocalization_sub_of_mem (h : IsApproxLocalizationDatum N K' C φ₁ ε f E) {y : P} (hy : y ∈ C) (hy1 : ‖y‖ ≤ 1) :
+    IsRestrictedSeriesLE N E (extendToLocalization C φ₁ f E y - φ₁ y) := by
+  have ha : IsFracApprox C f E y y 0 := ⟨hy, by simpa using h.hE0.le⟩
+  simpa using isRestrictedSeriesLE_extendToLocalization_sub_of_isFracApprox h ha hy1
+
+end Desingularization.LogResolution.AnalyticFrames.LocalizationExtension
+
+end ApproxLocalizationDatum
 
 section ExtendToLocalization
 

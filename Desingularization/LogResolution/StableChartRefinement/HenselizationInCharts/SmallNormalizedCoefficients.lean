@@ -1,4 +1,173 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.NormalizedWitness
+import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.MonomialNormalizedCoefficients
+
+section GaussNormProduct
+
+open Polynomial
+universe u
+namespace Desingularization.LogResolution.FormalFlows
+namespace RingAlphaBetaBallCriterion
+variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
+
+theorem normAbsoluteValue_apply (x : Ω) : NormedField.toAbsoluteValue Ω x = ‖x‖ := rfl
+
+theorem isNonarchimedean_normAbsoluteValue : IsNonarchimedean (NormedField.toAbsoluteValue Ω) :=
+  IsUltrametricDist.isNonarchimedean_norm
+
+theorem gaussNorm_X_sub_C (ρ : Ω) :
+    (X - C ρ).gaussNorm (NormedField.toAbsoluteValue Ω) 1 = max 1 ‖ρ‖ := by
+  apply le_antisymm
+  · obtain ⟨i, hi⟩ := (X - C ρ).exists_eq_gaussNorm (NormedField.toAbsoluteValue Ω) 1
+    rw [hi, one_pow, mul_one, normAbsoluteValue_apply]
+    rcases i with _ | _ | i
+    · simp
+    · simp
+    · rw [coeff_sub, coeff_X, coeff_C]; simp
+  · apply max_le
+    · have := (X - C ρ).le_gaussNorm (NormedField.toAbsoluteValue Ω) zero_le_one 1
+      simpa [coeff_X, coeff_C, normAbsoluteValue_apply] using this
+    · have := (X - C ρ).le_gaussNorm (NormedField.toAbsoluteValue Ω) zero_le_one 0
+      simpa [coeff_X, coeff_C, normAbsoluteValue_apply] using this
+
+theorem gaussNorm_prod_X_sub_C (m : Multiset Ω) :
+    (m.map (fun ρ => X - C ρ)).prod.gaussNorm (NormedField.toAbsoluteValue Ω) 1
+      = (m.map (fun ρ => max 1 ‖ρ‖)).prod := by
+  induction m using Multiset.induction_on with
+  | empty =>
+    rw [Multiset.map_zero, Multiset.prod_zero, Multiset.map_zero, Multiset.prod_zero, ← C_1,
+      Polynomial.gaussNorm_C, normAbsoluteValue_apply, norm_one]
+  | cons a m ih =>
+    rw [Multiset.map_cons, Multiset.prod_cons, Polynomial.gaussNorm_mul isNonarchimedean_normAbsoluteValue zero_lt_one, ih,
+      gaussNorm_X_sub_C, Multiset.map_cons, Multiset.prod_cons]
+
+theorem norm_eval_prod_X_sub_C (m : Multiset Ω) (c : Ω) :
+    ‖((m.map (fun ρ => X - C ρ)).prod).eval c‖ = (m.map (fun ρ => ‖c - ρ‖)).prod := by
+  induction m using Multiset.induction_on with
+  | empty => simp
+  | cons a m ih => simp [Multiset.prod_cons, eval_mul, norm_mul, ih]
+
+theorem norm_eval_eq_one_of_roots [IsAlgClosed Ω] (G : Polynomial Ω) (hG : ∀ i, ‖G.coeff i‖ ≤ 1) (j : ℕ)
+    (hj : ‖G.coeff j‖ = 1) (c : Ω) (hc : ‖c‖ = 1)
+    (hroot : ∀ ρ ∈ G.roots, ‖ρ‖ ≤ 1 → ‖c - ρ‖ = 1) : ‖G.eval c‖ = 1 := by
+  have hgN : G.gaussNorm (NormedField.toAbsoluteValue Ω) 1 = 1 := by
+    apply le_antisymm
+    · obtain ⟨i, hi⟩ := G.exists_eq_gaussNorm (NormedField.toAbsoluteValue Ω) 1
+      rw [hi, one_pow, mul_one, normAbsoluteValue_apply]; exact hG i
+    · have := G.le_gaussNorm (NormedField.toAbsoluteValue Ω) zero_le_one j
+      rwa [normAbsoluteValue_apply, hj, one_pow, mul_one] at this
+  have hsplit := C_leadingCoeff_mul_prod_multiset_X_sub_C
+    (IsAlgClosed.card_roots_eq_natDegree (p := G))
+  have heq : (G.roots.map (fun ρ => ‖c - ρ‖)).prod
+      = (G.roots.map (fun ρ => max 1 ‖ρ‖)).prod := by
+    congr 1
+    refine Multiset.map_congr rfl (fun ρ hρ => ?_)
+    by_cases h : ‖ρ‖ ≤ 1
+    · rw [hroot ρ hρ h, max_eq_left h]
+    · rw [not_le] at h
+      rw [max_eq_right h.le, ← norm_neg, neg_sub, sub_eq_add_neg,
+        IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm
+          (by rw [norm_neg, hc]; exact ne_of_gt h), norm_neg, hc, max_eq_left h.le]
+  rw [← hsplit, eval_mul, eval_C, norm_mul, norm_eval_prod_X_sub_C, heq]
+  rw [← hsplit, Polynomial.gaussNorm_mul isNonarchimedean_normAbsoluteValue zero_lt_one, gaussNorm_prod_X_sub_C, Polynomial.gaussNorm_C,
+    normAbsoluteValue_apply] at hgN
+  exact hgN
+
+end RingAlphaBetaBallCriterion
+end Desingularization.LogResolution.FormalFlows
+
+end GaussNormProduct
+
+section NormalizedWitness
+
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.FormalFlows
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
+namespace RingAlphaBetaBallCriterion
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {L : IntermediateField k Ω} (A : PowerSeriesFlow L) (C : ValuationChart (normValuation Ω) L) (z : C.R)
+
+structure NormalizedBetaWitness where
+  hSg : (A.Sg : Set Ω) ⊆ C.R
+  hα : ScaledCoeffsMemCenterRing A C (z : Ω)
+  g : L
+  gR : C.R
+  hg : (gR : Ω) = g
+  μ : C.R
+  hμ : C.IsMonomial (μ : Ω)
+  hu : ∀ e, (z : Ω) ^ e * A.coeff e g / μ ∈ C.R
+  b : L
+  hbSg : (b : Ω) ∈ A.Sg
+  hbM : C.IsMonomial (b : Ω)
+  hnSg : ((g * b : L) : Ω) ∈ A.Sg
+
+noncomputable section
+namespace NormalizedBetaWitness
+variable {A C z} (D : NormalizedBetaWitness A C z)
+
+theorem denominator_ne_zero : (D.b : Ω) ≠ 0 := D.hbM.ne_zero
+theorem normalizer_ne_zero : (D.μ : Ω) ≠ 0 := D.hμ.ne_zero
+
+def witnessCoeffDivNormalizer (e : ℕ) : C.R := ⟨_, D.hu e⟩
+def normalizedDenominatorCoeff (e : ℕ) : C.R := ⟨normalizedCoeff A (z : Ω) D.b e, (hasNormalizedCoeffsInChart_of_isMonomial A C (z : Ω) D.hα D.b D.hbM).2 e⟩
+def denominatorInChart : C.R := ⟨D.b, D.hSg D.hbSg⟩
+def numeratorInChart : C.R := ⟨((D.g * D.b : L) : Ω), D.hSg D.hnSg⟩
+def numeratorCoeff (e : ℕ) : C.R := ⟨A.coeff e (D.g * D.b), D.hSg (A.Sg_co _ e D.hnSg)⟩
+def denominatorCoeff (e : ℕ) : C.R := ⟨A.coeff e D.b, D.hSg (A.Sg_co _ e D.hbSg)⟩
+
+noncomputable def normalizedNumeratorCoeff (e : ℕ) : Ω := (z : Ω) ^ e * A.coeff e (D.g * D.b) / (D.b * D.μ)
+
+theorem normalizedNumeratorCoeff_eq_convolution (e : ℕ) : D.normalizedNumeratorCoeff e = convolution (fun e => (D.witnessCoeffDivNormalizer e : Ω)) (fun e => (D.normalizedDenominatorCoeff e : Ω)) e := by
+  unfold normalizedNumeratorCoeff convolution witnessCoeffDivNormalizer normalizedDenominatorCoeff normalizedCoeff
+  simp only
+  rw [coeff_mul, Finset.mul_sum, Finset.sum_div]
+  refine Finset.sum_congr rfl (fun p hp => ?_)
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
+  have hb := D.denominator_ne_zero
+  have hμ := D.normalizer_ne_zero
+  rw [← hp, pow_add]
+  field_simp
+
+def normalizedNumeratorCoeffInChart (e : ℕ) : C.R := ⟨D.normalizedNumeratorCoeff e, by
+  rw [normalizedNumeratorCoeff_eq_convolution]; exact convolution_mem C.R (fun e => (D.witnessCoeffDivNormalizer e).2) (fun e => (D.normalizedDenominatorCoeff e).2) e⟩
+
+def witnessPolyCoeff (e : ℕ) : C.R := D.normalizedNumeratorCoeffInChart e - D.witnessCoeffDivNormalizer 0 * D.normalizedDenominatorCoeff e
+
+theorem numeratorCoeff_mul_pow (e : ℕ) : D.numeratorCoeff e * z ^ e = D.denominatorInChart * D.μ * D.normalizedNumeratorCoeffInChart e := by
+  apply Subtype.ext
+  simp only [Subalgebra.coe_mul, Subalgebra.coe_pow, numeratorCoeff, denominatorInChart, normalizedNumeratorCoeffInChart, normalizedNumeratorCoeff]
+  have hb := D.denominator_ne_zero
+  have hμ := D.normalizer_ne_zero
+  field_simp
+
+theorem denominatorCoeff_mul_pow (e : ℕ) : D.denominatorCoeff e * z ^ e = D.denominatorInChart * D.normalizedDenominatorCoeff e := by
+  apply Subtype.ext
+  simp only [Subalgebra.coe_mul, Subalgebra.coe_pow, denominatorCoeff, denominatorInChart, normalizedDenominatorCoeff, normalizedCoeff]
+  have hb := D.denominator_ne_zero
+  field_simp
+
+theorem witnessInChart_eq : D.gR = D.μ * D.witnessCoeffDivNormalizer 0 := by
+  apply Subtype.ext
+  simp only [Subalgebra.coe_mul, witnessCoeffDivNormalizer, pow_zero, one_mul, coeff_zero_eq_self, D.hg]
+  have hμ := D.normalizer_ne_zero
+  field_simp
+
+theorem numeratorInChart_eq : D.numeratorInChart = D.gR * D.denominatorInChart := by
+  apply Subtype.ext
+  simp only [Subalgebra.coe_mul, numeratorInChart, denominatorInChart, D.hg, IntermediateField.coe_mul]
+
+theorem normalizedDenominatorCoeff_zero : D.normalizedDenominatorCoeff 0 = 1 := by
+  apply Subtype.ext
+  simp only [normalizedDenominatorCoeff]
+  rw [normalizedCoeff_apply_zero A _ _ D.denominator_ne_zero]
+  rfl
+
+end NormalizedBetaWitness
+end
+end RingAlphaBetaBallCriterion
+end Desingularization.LogResolution.FormalFlows
+
+end NormalizedWitness
 
 section NormalizedWitnessBounds
 

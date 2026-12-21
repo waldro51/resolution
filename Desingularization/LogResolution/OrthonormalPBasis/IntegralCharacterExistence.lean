@@ -1,4 +1,275 @@
-import Desingularization.LogResolution.OrthonormalPBasis.ReducedEchelon
+import Desingularization.LogResolution.OrthonormalPBasis.UnipotentCoordinateTower
+
+section SupportedBelowDegree
+
+open MvPolynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
+
+universe u
+namespace Desingularization.LogResolution.AdditivePolynomials.TriangularSubstitution
+
+variable {m : ℕ} (mo : MonomialOrder (Fin m)) (R : Type u) [CommRing R]
+
+noncomputable def supportedLE (δ : mo.syn) : Submodule R (MvPolynomial (Fin m) R) := restrictSupport R {α | mo.toSyn α ≤ δ}
+
+noncomputable def supportedLT (δ : mo.syn) : Submodule R (MvPolynomial (Fin m) R) := restrictSupport R {α | mo.toSyn α < δ}
+
+variable {mo R}
+
+theorem mem_supportedLE_iff {δ : mo.syn} {x : MvPolynomial (Fin m) R} :
+    x ∈ supportedLE mo R δ ↔ ∀ α ∈ x.support, mo.toSyn α ≤ δ := by
+  unfold supportedLE; rw [mem_restrictSupport_iff]; exact ⟨fun h α hα => h hα, fun h α hα => h α hα⟩
+
+theorem mem_supportedLT_iff {δ : mo.syn} {x : MvPolynomial (Fin m) R} :
+    x ∈ supportedLT mo R δ ↔ ∀ α ∈ x.support, mo.toSyn α < δ := by
+  unfold supportedLT; rw [mem_restrictSupport_iff]; exact ⟨fun h α hα => h hα, fun h α hα => h α hα⟩
+
+theorem mem_supportedLE_of_mem_supportedLT {δ : mo.syn} {x : MvPolynomial (Fin m) R} (h : x ∈ supportedLT mo R δ) : x ∈ supportedLE mo R δ :=
+  mem_supportedLE_iff.2 fun α hα => (mem_supportedLT_iff.1 h α hα).le
+
+theorem supportedLE_mono {δ δ' : mo.syn} (hd : δ ≤ δ') {x : MvPolynomial (Fin m) R} (h : x ∈ supportedLE mo R δ) :
+    x ∈ supportedLE mo R δ' := mem_supportedLE_iff.2 fun α hα => (mem_supportedLE_iff.1 h α hα).trans hd
+
+theorem supportedLT_mono {δ δ' : mo.syn} (hd : δ ≤ δ') {x : MvPolynomial (Fin m) R} (h : x ∈ supportedLT mo R δ) :
+    x ∈ supportedLT mo R δ' := mem_supportedLT_iff.2 fun α hα => (mem_supportedLT_iff.1 h α hα).trans_le hd
+
+theorem mem_supportedLT_of_mem_supportedLE_of_lt {δ δ' : mo.syn} (hd : δ < δ') {x : MvPolynomial (Fin m) R} (h : x ∈ supportedLE mo R δ) :
+    x ∈ supportedLT mo R δ' := mem_supportedLT_iff.2 fun α hα => (mem_supportedLE_iff.1 h α hα).trans_lt hd
+
+theorem coeff_eq_zero_of_mem_supportedLT {δ : mo.syn} {x : MvPolynomial (Fin m) R} (h : x ∈ supportedLT mo R δ) {β : Fin m →₀ ℕ}
+    (hβ : δ ≤ mo.toSyn β) : x.coeff β = 0 := by
+  by_contra hc
+  exact absurd (mem_supportedLT_iff.1 h β (mem_support_iff.2 hc)) (not_lt.2 hβ)
+
+theorem mul_mem_supportedLE {δ δ' : mo.syn} {x y : MvPolynomial (Fin m) R} (hx : x ∈ supportedLE mo R δ)
+    (hy : y ∈ supportedLE mo R δ') : x * y ∈ supportedLE mo R (δ + δ') := by
+  classical
+  refine mem_supportedLE_iff.2 fun α hα => ?_
+  obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.1 (support_mul x y hα)
+  rw [map_add]; exact add_le_add (mem_supportedLE_iff.1 hx a ha) (mem_supportedLE_iff.1 hy b hb)
+
+theorem mul_mem_supportedLT {δ δ' : mo.syn} {x y : MvPolynomial (Fin m) R} (hx : x ∈ supportedLT mo R δ)
+    (hy : y ∈ supportedLE mo R δ') : x * y ∈ supportedLT mo R (δ + δ') := by
+  classical
+  refine mem_supportedLT_iff.2 fun α hα => ?_
+  obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.1 (support_mul x y hα)
+  rw [map_add]; exact add_lt_add_of_lt_of_le (mem_supportedLT_iff.1 hx a ha) (mem_supportedLE_iff.1 hy b hb)
+
+theorem map_mem_supportedLE {R' : Type u} [CommRing R'] (f : R →+* R') {δ : mo.syn} {x : MvPolynomial (Fin m) R}
+    (h : x ∈ supportedLE mo R δ) : map f x ∈ supportedLE mo R' δ :=
+  mem_supportedLE_iff.2 fun α hα => mem_supportedLE_iff.1 h α (support_map_subset f x hα)
+
+theorem monomial_mem_supportedLE (α : Fin m →₀ ℕ) (c : R) : monomial α c ∈ supportedLE mo R (mo.toSyn α) := by
+  classical
+  refine mem_supportedLE_iff.2 fun β hβ => ?_
+  rw [Finset.mem_singleton.1 (support_monomial_subset hβ)]
+
+theorem sub_mem_supportedLT {δ : mo.syn} {x y : MvPolynomial (Fin m) R} (hx : x ∈ supportedLE mo R δ)
+    (hy : y ∈ supportedLE mo R δ) (hc : ∀ β, mo.toSyn β = δ → x.coeff β = y.coeff β) : x - y ∈ supportedLT mo R δ := by
+  refine mem_supportedLT_iff.2 fun α hα => lt_of_le_of_ne ?_ fun he => ?_
+  · classical
+    rcases Finset.mem_of_subset (support_sub (Fin m) x y) hα |> Finset.mem_union.1 with h | h
+    · exact mem_supportedLE_iff.1 hx α h
+    · exact mem_supportedLE_iff.1 hy α h
+  · rw [mem_support_iff, coeff_sub, hc α he, sub_self] at hα; exact hα rfl
+
+def IsTriangularAt (mo : MonomialOrder (Fin m)) (g : Matrix (Fin m) (Fin m) R) (δ : mo.syn) (x : MvPolynomial (Fin m) R) : Prop :=
+  x ∈ supportedLE mo R δ ∧ linearSubst g x - x ∈ supportedLT mo R δ
+
+theorem isTriangularAt_mul {g : Matrix (Fin m) (Fin m) R} {δ δ' : mo.syn} {x y : MvPolynomial (Fin m) R}
+    (hx : IsTriangularAt mo g δ x) (hy : IsTriangularAt mo g δ' y) : IsTriangularAt mo g (δ + δ') (x * y) := by
+  refine ⟨mul_mem_supportedLE hx.1 hy.1, ?_⟩
+  have e : linearSubst g (x * y) - x * y = (linearSubst g x - x) * (linearSubst g y - y) + (linearSubst g x - x) * y +
+      (linearSubst g y - y) * x := by rw [map_mul]; ring
+  rw [e]
+  refine add_mem (add_mem (mul_mem_supportedLT hx.2 (mem_supportedLE_of_mem_supportedLT hy.2)) (mul_mem_supportedLT hx.2 hy.1)) ?_
+  rw [add_comm δ]; exact mul_mem_supportedLT hy.2 hx.1
+
+theorem isTriangularAt_one (g : Matrix (Fin m) (Fin m) R) : IsTriangularAt mo g 0 (1 : MvPolynomial (Fin m) R) := by
+  refine ⟨?_, ?_⟩
+  · rw [← C_1, ← monomial_zero']; simpa using monomial_mem_supportedLE (mo := mo) (0 : Fin m →₀ ℕ) (1 : R)
+  · rw [map_one, sub_self]; exact zero_mem _
+
+theorem isTriangularAt_X {g : Matrix (Fin m) (Fin m) R} (hg : IsLowerUnitriangular g) (hmo : IsVariableOrderMonotone mo) (a : Fin m) :
+    IsTriangularAt mo g (mo.toSyn (Finsupp.single a 1)) (X a) := by
+  classical
+  refine ⟨by rw [X]; exact monomial_mem_supportedLE _ _, ?_⟩
+  have e : linearSubst g (X a) = ∑ l, C (g a l) * X l := by simp [linearSubst]
+  rw [e, ← Finset.add_sum_erase _ _ (Finset.mem_univ a), hg.1 a, C_1, one_mul, add_sub_cancel_left]
+  refine Submodule.sum_mem _ fun l hl => ?_
+  rcases lt_or_gt_of_ne (Finset.ne_of_mem_erase hl) with h | h
+  · rw [X, C_mul_monomial, mul_one]
+    exact mem_supportedLT_of_mem_supportedLE_of_lt (hmo l a h) (monomial_mem_supportedLE _ _)
+  · rw [hg.2 a l h, C_0, zero_mul]; exact zero_mem _
+
+theorem isTriangularAt_monomial {g : Matrix (Fin m) (Fin m) R} (hg : IsLowerUnitriangular g) (hmo : IsVariableOrderMonotone mo)
+    (α : Fin m →₀ ℕ) : IsTriangularAt mo g (mo.toSyn α) (monomial α 1) := by
+  induction α using Finsupp.induction with
+  | zero => rw [map_zero, monomial_zero', C_1]; exact isTriangularAt_one g
+  | single_add a b f _ _ ih =>
+    have hp : ∀ k : ℕ, IsTriangularAt mo g (mo.toSyn (Finsupp.single a k)) (X a ^ k) := by
+      intro k
+      induction k with
+      | zero => simpa using isTriangularAt_one (mo := mo) g
+      | succ k ihk =>
+        rw [pow_succ, Finsupp.single_add, map_add]; exact isTriangularAt_mul ihk (isTriangularAt_X hg hmo a)
+    rw [← mul_one (1 : R), ← monomial_mul, X_pow_eq_monomial.symm, map_add]
+    exact isTriangularAt_mul (hp b) ih
+
+theorem linearSubst_sub_self_mem_supportedLT {g : Matrix (Fin m) (Fin m) R} (hg : IsLowerUnitriangular g) (hmo : IsVariableOrderMonotone mo) {δ : mo.syn}
+    {x : MvPolynomial (Fin m) R} (hx : x ∈ supportedLE mo R δ) : linearSubst g x - x ∈ supportedLT mo R δ := by
+  classical
+  rw [x.as_sum, map_sum, ← Finset.sum_sub_distrib]
+  refine Submodule.sum_mem _ fun α hα => ?_
+  have e : monomial α (x.coeff α) = x.coeff α • monomial α (1 : R) := by
+    rw [smul_monomial, smul_eq_mul, mul_one]
+  rw [e, map_smul, ← smul_sub]
+  exact Submodule.smul_mem _ _ (supportedLT_mono (mem_supportedLE_iff.1 hx α hα) (isTriangularAt_monomial hg hmo α).2)
+
+theorem linearSubst_mem_supportedLE {g : Matrix (Fin m) (Fin m) R} (hg : IsLowerUnitriangular g) (hmo : IsVariableOrderMonotone mo) {δ : mo.syn}
+    {x : MvPolynomial (Fin m) R} (hx : x ∈ supportedLE mo R δ) : linearSubst g x ∈ supportedLE mo R δ := by
+  have := add_mem (mem_supportedLE_of_mem_supportedLT (linearSubst_sub_self_mem_supportedLT hg hmo hx)) hx
+  rwa [sub_add_cancel] at this
+
+theorem coeff_linearSubst_of_mem_supportedLE {g : Matrix (Fin m) (Fin m) R} (hg : IsLowerUnitriangular g) (hmo : IsVariableOrderMonotone mo)
+    {β : Fin m →₀ ℕ} {x : MvPolynomial (Fin m) R} (hx : x ∈ supportedLE mo R (mo.toSyn β)) :
+    (linearSubst g x).coeff β = x.coeff β := by
+  have := coeff_eq_zero_of_mem_supportedLT (linearSubst_sub_self_mem_supportedLT hg hmo hx) (le_refl (mo.toSyn β))
+  rwa [coeff_sub, sub_eq_zero] at this
+
+theorem linearSubst_mul (g g' : Matrix (Fin m) (Fin m) R) :
+    linearSubst (g * g') = (linearSubst g').comp (linearSubst g) := by
+  apply MvPolynomial.algHom_ext; intro a
+  simp only [linearSubst, aeval_X, AlgHom.comp_apply, map_sum, map_mul, algHom_C, Matrix.mul_apply,
+    Finset.mul_sum, Finset.sum_mul, algebraMap_eq]
+  rw [Finset.sum_comm]; simp only [mul_assoc]
+
+theorem map_linearSubst {R' : Type u} [CommRing R'] (f : R →+* R') (g : Matrix (Fin m) (Fin m) R)
+    (x : MvPolynomial (Fin m) R) : map f (linearSubst g x) = linearSubst (g.map f) (map f x) := by
+  have : (map f).comp (linearSubst g).toRingHom = (linearSubst (g.map f)).toRingHom.comp (map f) := by
+    apply MvPolynomial.ringHom_ext
+    · intro r; simp [linearSubst]
+    · intro a; simp [linearSubst]
+  exact congrArg (fun F : MvPolynomial (Fin m) R →+* MvPolynomial (Fin m) R' => F x) this
+
+end Desingularization.LogResolution.AdditivePolynomials.TriangularSubstitution
+
+end SupportedBelowDegree
+
+section ReducedEchelon
+
+open MvPolynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
+
+universe u
+namespace Desingularization.LogResolution.AdditivePolynomials.TriangularSubstitution
+
+variable {m : ℕ} (mo : MonomialOrder (Fin m)) {κ : Type u} [Field κ]
+
+structure IsReducedEchelon {r : ℕ} (G : Fin r → MvPolynomial (Fin m) κ) (π : Fin r → Fin m →₀ ℕ) : Prop where
+  piv : ∀ s t, (G s).coeff (π t) = if s = t then 1 else 0
+  le : ∀ s, G s ∈ supportedLE mo κ (mo.toSyn (π s))
+
+variable {mo}
+
+noncomputable def echelonReduce {r : ℕ} (G : Fin r → MvPolynomial (Fin m) κ) (π : Fin r → Fin m →₀ ℕ)
+    (f : MvPolynomial (Fin m) κ) : MvPolynomial (Fin m) κ :=
+  f - ∑ s, f.coeff (π s) • G s
+
+theorem coeff_echelonReduce_eq_zero {r : ℕ} {G : Fin r → MvPolynomial (Fin m) κ} {π : Fin r → Fin m →₀ ℕ}
+    (h : IsReducedEchelon mo G π) (f : MvPolynomial (Fin m) κ) (t : Fin r) : (echelonReduce G π f).coeff (π t) = 0 := by
+  simp [echelonReduce, coeff_sum, h.piv]
+
+theorem sum_smul_mem_span {r : ℕ} (G : Fin r → MvPolynomial (Fin m) κ) (S : Set (MvPolynomial (Fin m) κ))
+    (hG : ∀ s, G s ∈ Submodule.span κ S) (c : Fin r → κ) : ∑ s, c s • G s ∈ Submodule.span κ S :=
+  Submodule.sum_mem _ fun s _ => Submodule.smul_mem _ _ (hG s)
+
+theorem exists_isReducedEchelon_span_insert {r : ℕ} {G : Fin r → MvPolynomial (Fin m) κ} {π : Fin r → Fin m →₀ ℕ}
+    (h : IsReducedEchelon mo G π) (f : MvPolynomial (Fin m) κ) :
+    ∃ (r' : ℕ) (G' : Fin r' → MvPolynomial (Fin m) κ) (π' : Fin r' → Fin m →₀ ℕ), IsReducedEchelon mo G' π' ∧
+      Submodule.span κ (Set.range G') = Submodule.span κ (insert f (Set.range G)) := by
+  classical
+  have hf : f = echelonReduce G π f + ∑ s, f.coeff (π s) • G s := by rw [echelonReduce, sub_add_cancel]
+  by_cases hz : echelonReduce G π f = 0
+  · refine ⟨r, G, π, h, (Submodule.span_insert_eq_span ?_).symm⟩
+    rw [hf, hz, zero_add]
+    exact sum_smul_mem_span G _ (fun s => Submodule.subset_span (Set.mem_range_self s)) _
+  set δ := mo.degree (echelonReduce G π f) with hδ
+  set lc := (echelonReduce G π f).coeff δ with hlc
+  have hlc0 : lc ≠ 0 := mo.coeff_degree_ne_zero_iff.2 hz
+  set Gn := lc⁻¹ • echelonReduce G π f with hGn
+  have hGnδ : Gn.coeff δ = 1 := by rw [hGn, coeff_smul, smul_eq_mul, ← hlc, inv_mul_cancel₀ hlc0]
+  have hGnπ : ∀ t, Gn.coeff (π t) = 0 := fun t => by
+    rw [hGn, coeff_smul, coeff_echelonReduce_eq_zero h, smul_zero]
+  have hGnle : Gn ∈ supportedLE mo κ (mo.toSyn δ) :=
+    Submodule.smul_mem _ _ (mem_supportedLE_iff.2 fun α hα => mo.le_degree hα)
+  have hδπ : ∀ t, δ ≠ π t := fun t he => by rw [he, hGnπ t] at hGnδ; exact zero_ne_one hGnδ
+  refine ⟨r + 1, Fin.cons Gn (fun s => G s - (G s).coeff δ • Gn), Fin.cons δ π, ⟨?_, ?_⟩, ?_⟩
+  · intro s t
+    refine Fin.cases ?_ (fun s => ?_) s <;> refine Fin.cases ?_ (fun t => ?_) t
+    · simp [hGnδ]
+    · simp [hGnπ t, (Fin.succ_ne_zero t).symm]
+    · simp [hGnδ, Fin.succ_ne_zero s]
+    · simp [hGnπ t, h.piv s t, Fin.succ_inj]
+  · intro s
+    refine Fin.cases ?_ (fun s => ?_) s
+    · simpa using hGnle
+    · simp only [Fin.cons_succ]
+      by_cases hc : (G s).coeff δ = 0
+      · rw [hc, zero_smul, sub_zero]; exact h.le s
+      · refine sub_mem (h.le s) (Submodule.smul_mem _ _ (supportedLE_mono ?_ hGnle))
+        exact mem_supportedLE_iff.1 (h.le s) δ (mem_support_iff.2 hc)
+  · have hGs : ∀ s, G s ∈ Submodule.span κ (insert f (Set.range G)) := fun s =>
+      Submodule.subset_span (Set.mem_insert_of_mem _ ⟨s, rfl⟩)
+    have hGn' : Gn ∈ Submodule.span κ (insert f (Set.range G)) := by
+      refine Submodule.smul_mem _ _ (sub_mem (Submodule.subset_span (Set.mem_insert _ _)) ?_)
+      exact sum_smul_mem_span G _ hGs _
+    apply le_antisymm
+    · rw [Submodule.span_le, Set.range_subset_iff]
+      intro s; refine Fin.cases ?_ (fun s => ?_) s
+      · simpa using hGn'
+      · simp only [Fin.cons_succ]; exact sub_mem (hGs s) (Submodule.smul_mem _ _ hGn')
+    · have h0 : Gn ∈ Submodule.span κ (Set.range (Fin.cons Gn (fun s => G s - (G s).coeff δ • Gn) :
+          Fin (r + 1) → MvPolynomial (Fin m) κ)) := Submodule.subset_span ⟨0, by simp⟩
+      have hs : ∀ s, G s ∈ Submodule.span κ (Set.range (Fin.cons Gn (fun s => G s - (G s).coeff δ • Gn) :
+          Fin (r + 1) → MvPolynomial (Fin m) κ)) := fun s => by
+        have : G s = (G s - (G s).coeff δ • Gn) + (G s).coeff δ • Gn := by rw [sub_add_cancel]
+        rw [this]
+        refine add_mem (Submodule.subset_span ⟨s.succ, by simp⟩) (Submodule.smul_mem _ _ h0)
+      rw [Submodule.span_le, Set.insert_subset_iff]
+      refine ⟨?_, Set.range_subset_iff.2 hs⟩
+      have e : echelonReduce G π f = lc • Gn := by rw [hGn, smul_smul, mul_inv_cancel₀ hlc0, one_smul]
+      show f ∈ _
+      rw [hf, e]
+      exact add_mem (Submodule.smul_mem _ _ h0) (sum_smul_mem_span G _ hs _)
+
+theorem exists_isReducedEchelon_span_eq_finset (S : Finset (MvPolynomial (Fin m) κ)) :
+    ∃ (r : ℕ) (G : Fin r → MvPolynomial (Fin m) κ) (π : Fin r → Fin m →₀ ℕ), IsReducedEchelon mo G π ∧
+      Submodule.span κ (Set.range G) = Submodule.span κ (S : Set (MvPolynomial (Fin m) κ)) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty =>
+    refine ⟨0, Fin.elim0, Fin.elim0, ⟨fun s => s.elim0, fun s => s.elim0⟩, ?_⟩
+    rw [Finset.coe_empty, Set.range_eq_empty]
+  | insert f S _ ih =>
+    obtain ⟨r, G, π, h, hs⟩ := ih
+    obtain ⟨r', G', π', h', hs'⟩ := exists_isReducedEchelon_span_insert h f
+    refine ⟨r', G', π', h', ?_⟩
+    rw [hs', Finset.coe_insert, Submodule.span_insert, Submodule.span_insert, hs]
+
+theorem exists_isReducedEchelon_span_eq (J : Set (MvPolynomial (Fin m) κ)) (hJ : TotalDegreeBounded J) :
+    ∃ (r : ℕ) (G : Fin r → MvPolynomial (Fin m) κ) (π : Fin r → Fin m →₀ ℕ), IsReducedEchelon mo G π ∧
+      Submodule.span κ (Set.range G) = Submodule.span κ J := by
+  classical
+  obtain ⟨N, hN⟩ := hJ
+  have hle : Submodule.span κ J ≤ restrictTotalDegree (Fin m) κ N :=
+    Submodule.span_le.2 fun G hG => (mem_restrictTotalDegree _ _ _).2 (hN G hG)
+  have : FiniteDimensional κ (Submodule.span κ J) := Submodule.finiteDimensional_of_le hle
+  obtain ⟨S, hS, hSJ⟩ := Submodule.fg_def.1 ((Submodule.fg_iff_finiteDimensional _).2 this)
+  obtain ⟨r, G, π, h, hs⟩ := exists_isReducedEchelon_span_eq_finset (mo := mo) hS.toFinset
+  exact ⟨r, G, π, h, by rw [hs, hS.coe_toFinset, hSJ]⟩
+
+end Desingularization.LogResolution.AdditivePolynomials.TriangularSubstitution
+
+end ReducedEchelon
 
 section EchelonReductionMap
 

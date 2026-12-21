@@ -1,4 +1,263 @@
-import Desingularization.LogResolution.StableChartRefinement.GroupLawData
+import Desingularization.LogResolution.StableChartRefinement.EventuallyOnCharts
+
+section NearAutomorphisms
+
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall
+open Desingularization.LogResolution.LocalMonomialization
+namespace DominatingCharts
+variable {k Ω : Type u} [Field k] [NormedField Ω] {κg : Subfield Ω} [IsUltrametricDist Ω] [Algebra k Ω]
+  {p : ℕ} {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {n : ℕ} {FF : Fin n → AutomorphismFamily κg K a}
+  {nA : ℕ} {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {e : ℕ} {Θ Θi : ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω e}
+  {C₁ : ValuationChart (normValuation Ω) K}
+
+theorem isNear_symm {P Q : K →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) (hQ : PreservesValuation (normValuation Ω) Q) (h : IsNear P Q) :
+    IsNear Q P := by
+  obtain ⟨θ, hθ, hf⟩ := h
+  refine ⟨θ, hθ, fun f => ?_⟩
+  have h1 : ‖P f‖ = ‖Q f‖ := by
+    have := congrArg (fun x : ℝ≥0 => (x : ℝ)) ((hP f).trans (hQ f).symm)
+    simpa using this
+  rw [norm_sub_rev, ← h1]
+  exact hf f
+
+theorem preservesValuation_act (hT : ShiftLetterData k Ω p K a FF Θ Θi) {P : K →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) {s : Fin e → Ω}
+    (hs : ∀ i, ‖s i‖ ≤ 1) : PreservesValuation (normValuation Ω) (Θ.act P s) := by
+  intro f
+  by_cases hf : f = 0
+  · subst hf
+    simp
+  · have h := hT.gr.1 P s (fun g => hP g) hs f hf
+    have hn : ‖Θ.act P s f‖ = ‖P f‖ := by
+      have h2 := IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm
+        (x := Θ.act P s f - P f) (y := P f) (ne_of_lt h)
+      rw [sub_add_cancel] at h2
+      rw [h2, max_eq_right h.le]
+    rw [← hP f]
+    exact Subtype.ext hn
+
+theorem isNear_act_zero (hT : ShiftLetterData k Ω p K a FF Θ Θi) : ∀ P, PreservesValuation (normValuation Ω) P → IsNear P (Θ.act P 0) := by
+  intro P hP
+  have h0 : ∀ i, ‖(0 : Fin e → Ω) i‖ ≤ 1 := fun i => by simp
+  have hQ := preservesValuation_act hT hP h0
+  have hQ2 := preservesValuation_act hT hQ h0
+  have hadd := hT.add P 0 0 hP h0 h0
+  rw [add_zero] at hadd
+  have hc := (hT.cont _ _ 0 0 hQ2 hadd h0 (fun i => by simp)).2
+  rw [(hT.inv _ 0 hQ h0).1, (hT.inv _ 0 hP h0).1] at hc
+  exact isNear_symm hQ hP hc
+
+end DominatingCharts
+end Desingularization.LogResolution.PushedBall
+
+end NearAutomorphisms
+
+section ChartTowerOfPointTower
+
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall
+open Desingularization.LogResolution.LocalMonomialization
+namespace DominatingCharts
+variable {k Ω : Type u} [Field k] [NormedField Ω] {κg : Subfield Ω} [IsUltrametricDist Ω] [Algebra k Ω]
+  {p : ℕ} {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {n : ℕ} {FF : Fin n → AutomorphismFamily κg K a}
+  {nA : ℕ} {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {e : ℕ} {Θ Θi : ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω e}
+  {C₁ : ValuationChart (normValuation Ω) K}
+
+noncomputable def towerOfChartPointTower (X₀ : ChartPointTower k Ω p K a FF ℓA Θ Θi C₁) (hT : ShiftLetterData k Ω p K a FF Θ Θi)
+    (hθ : X₀.θ < C₁.infLogJacobianNorm ^ 4) (hV : IsValuedFunctionFieldOverGround κg K) (hF : IsFull (normValuation Ω) K) (hG₁ : C₁.IsCenterOfFiniteType κg)
+    (hgA : ∀ l, (ℓA l).gr = groundComapSubfield κg K)
+    (C₂ C₃ C₄ : ValuationChart (normValuation Ω) K) (hC₂ : X₀.Ctop.IsDominatedBy C₂) (ρ ρA : ℝ≥0) (hρ : 1 < ρ) (hρX : ρ ≤ X₀.ρ)
+    (hρA : ρA ≤ X₀.ρ) (νA ν₂ : centerSubring C₂) (ν₃ : centerSubring C₃) (ν₄ : centerSubring C₄) (hνA : ρA * ‖((νA : K) : Ω)‖₊ ≤ 1)
+    (hν : ρ * ‖((ν₂ : K) : Ω)‖₊ ≤ 1 ∧ ρ * ‖((ν₃ : K) : Ω)‖₊ ≤ 1 ∧ ρ * ‖((ν₄ : K) : Ω)‖₊ ≤ 1)
+    (T₂ : Bool → (MvPolynomial (Fin e) (centerSubring C₂) →+* Ω) → (centerSubring C₁ →+* Ω))
+    (T₃ : Bool → (MvPolynomial (Fin e) (centerSubring C₃) →+* Ω) → (centerSubring C₂ →+* Ω))
+    (T₄ : (MvPolynomial (Fin e) (centerSubring C₄) →+* Ω) → (centerSubring C₃ →+* Ω))
+    (TA : Fin nA → (MvPolynomial (Fin 1) (centerSubring C₂) →+* Ω) → (centerSubring C₁ →+* Ω))
+    (h₂ : ∀ b, IsHenselianLetterExtension (if b then Θ else Θi) C₁ C₂ ν₂ (T₂ b))
+    (h₃ : ∀ b, IsHenselianLetterExtension (if b then Θ else Θi) C₂ C₃ ν₃ (T₃ b))
+    (h₄ : IsHenselianLetterExtension Θ C₃ C₄ ν₄ T₄) (hA : ∀ l, IsHenselianLetterExtension (ℓA l) C₁ C₂ νA (TA l))
+    (ratio : ((ν₂ : K) : Ω) / ((ν₃ : K) : Ω) ∈ C₃.R ∧ ((ν₃ : K) : Ω) / ((ν₄ : K) : Ω) ∈ C₄.R)
+    (hmeq : ∀ (h : centerSubalgebraSupAdjoin C₁ a ≤ centerSubalgebraSupAdjoin C₂ a) (h₁ : C₁.R ≤ centerSubalgebraSupAdjoin C₁ a) (h₂ : C₂.R ≤ centerSubalgebraSupAdjoin C₂ a) π, IsCentredPoint (centerSubalgebraSupAdjoin C₂ a) C₂.x π →
+      (∀ b s, (∀ i, ‖s i‖₊ ≤ ρ) → restrictToCenterSubring C₁ h₁ (X₀.mΘ b s (π.comp (Subalgebra.inclusion h))) =
+        T₂ b (Desingularization.HenselianFunctions.evalPoint (restrictToCenterSubring C₂ h₂ π) fun i => restrictToCenterSubring C₂ h₂ π ν₂ * s i)) ∧
+      ∀ l c, ‖c‖₊ ≤ ρA → restrictToCenterSubring C₁ h₁ (X₀.mA l c (π.comp (Subalgebra.inclusion h))) =
+        TA l (Desingularization.HenselianFunctions.evalPoint (restrictToCenterSubring C₂ h₂ π) fun _ => restrictToCenterSubring C₂ h₂ π νA * c)) :
+    ChartTower p K a FF ℓA where
+  e := e
+  Θ := Θ
+  Θi := Θi
+  C₁ := C₁
+  C₂ := C₂
+  C₃ := C₃
+  C₄ := C₄
+  ρ := ρ
+  ρ_gt := hρ
+  ρA := ρA
+  νA := νA
+  νA_le := hνA
+  ν₂ := ν₂
+  ν₃ := ν₃
+  ν₄ := ν₄
+  ν_le := hν
+  T₂ := T₂
+  T₃ := T₃
+  T₄ := T₄
+  TA := TA
+  h₂ := h₂
+  h₃ := h₃
+  h₄ := h₄
+  hA := hA
+  ratio := ratio
+  notNull := hT.notNull K.val (fun _ => rfl)
+  zero := isNear_act_zero hT
+  g_mem := fun t f hf => ⟨localHenselization_centerSubalgebraAdjoin_mono hC₂ a (X₀.g_mem t f hf).1, localHenselization_centerSubalgebraAdjoin_mono hC₂ a (X₀.g_mem t f hf).2⟩
+  θ := X₀.θ
+  θ_lt := hθ
+  Lev := X₀.Lev
+  lev_anti := X₀.lev_anti
+  lev_pt := X₀.lev_pt
+  lev_top := fun h π hπ => X₀.lev_top C₂ hC₂ h π hπ
+  mΘ := X₀.mΘ
+  mφ := X₀.mφ
+  mA := X₀.mA
+  m_lev := fun l hl Q hQ => ⟨fun b s hs => (X₀.m_lev l hl Q hQ).1 b s (fun i => (hs i).trans hρX),
+    (X₀.m_lev l hl Q hQ).2.1, fun l' c hc => (X₀.m_lev l hl Q hQ).2.2 l' c (hc.trans hρA)⟩
+  moves_apply_eq_of_mem_pointLevel_one := fun Q hQ i f hf => ⟨fun b s hs => (X₀.moves_apply_generator_eq Q hQ i f hf).1 b s (fun i => (hs i).trans hρX),
+    (X₀.moves_apply_generator_eq Q hQ i f hf).2.1, fun l' c hc => (X₀.moves_apply_generator_eq Q hQ i f hf).2.2 l' c (hc.trans hρA)⟩
+  m_inv := fun Q hQ b => ⟨fun s hs => (X₀.m_inv Q hQ b).1 s (fun i => (hs i).trans hρX), (X₀.m_inv Q hQ b).2⟩
+  mΘ_eq := hmeq
+  mφ_eq := X₀.mφ_eq C₂ hC₂
+  D := X₀.D
+  ψ := X₀.ψ
+  ψ_mem := fun t l j i => ⟨centerSubalgebraAdjoin_mono hC₂ a (X₀.ψ_mem t l j i).1, localHenselization_centerSubalgebraAdjoin_mono hC₂ a (X₀.ψ_mem t l j i).2⟩
+  ψ_deg := X₀.ψ_deg
+  ψ_lead := X₀.ψ_lead
+  Psi := X₀.Psi
+  psi_def := X₀.psi_def C₂ hC₂
+  Close := X₀.Close
+  close_def := X₀.close_def
+  close_add := fun Q hQ s c hs hc =>
+    X₀.close_add Q hQ s c (fun i => (hs i).trans hρX) (fun i => (hc i).trans hρX)
+  close_φ := fun Q hQ t s s' hs hs' hP =>
+    X₀.close_φ Q hQ t s s' (fun i => (hs i).trans hρX) (fun i => (hs' i).trans hρX) hP
+  close_k := fun Q hQ t s s' hs hs' hP =>
+    X₀.close_k Q hQ t s s' (fun i => (hs i).trans hρX) (fun i => (hs' i).trans hρX) hP
+  close_A := fun Q hQ l s c hs hc =>
+    X₀.close_A Q hQ l s c (fun i => (hs i).trans hρX) (hc.trans hρA)
+  vff := hV
+  full := hF
+  G₁ := hG₁
+  grΘ := ⟨hT.grΘ.1, hT.grΘ.2, hgA⟩
+
+end DominatingCharts
+end Desingularization.LogResolution.PushedBall
+
+end ChartTowerOfPointTower
+
+section GroupLawData
+
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall
+open Desingularization.LogResolution.LocalMonomialization
+namespace DominatingCharts
+variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+  {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
+variable {κg : Subfield Ω}
+
+structure GroupLawData (Φ : AutomorphismFamily κg K a) where
+  c : Fin N → K
+  a' : Fin N → Ω
+  a'' : Fin N → Ω
+  Q₁ : K →ₐ[k] Ω
+  Q₂ : K →ₐ[k] Ω
+  Q₃ : K →ₐ[k] Ω
+  j' : Ω ≃ₐ[k] Ω
+  j'' : Ω ≃ₐ[k] Ω
+  jm : Ω ≃ₐ[k] Ω
+  θ : ℝ
+  hc : ∀ i, ‖(c i : Ω)‖ ≤ 1
+  gauss : IsGaussTuple (normValuation Ω) K.val (Fin.append a' a'') 1
+  iso : ∀ z, ‖j' z‖ = ‖z‖ ∧ ‖j'' z‖ = ‖z‖ ∧ ‖jm z‖ = ‖z‖
+  apply_eq_self_of_mem : ∀ f ∈ K, j' f = f ∧ jm f = f
+  j''K : ∀ f : K, j'' f = Q₁ f
+  onA : ∀ i, j' (a i) = a' i ∧ j'' (a i) = a'' i ∧ jm (a i) = a' i + a'' i + c i * a' i * a'' i
+  Qdef : ∀ f : K, Q₁ f = j' (Φ.g f) ∧ Q₂ f = j'' (Φ.g f) ∧ Q₃ f = jm (Φ.g f)
+  θ_lt : θ < 1
+  near : ∀ f : K, ‖Q₃ f - Q₂ f‖ ≤ θ * ‖Q₂ f‖
+  hensQ : ∀ f : K, Q₂ f ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K (Fin.append a' a'')) ∧ Q₃ f ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K (Fin.append a' a''))
+
+theorem nonempty_groupLawData_of_hasGroupLaw [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] (hB : IsLargeHahnField k Ω) (hK : IsSmallFiniteTypeOverGround κg K)
+    (ha : IsGaussTuple (normValuation Ω) K.val a 1) (Φ : AutomorphismFamily κg K a) (hΦ : Φ.HasGroupLaw) : Nonempty (GroupLawData Φ) := by
+  obtain ⟨c, a', a'', Q₁, Q₂, Q₃, j', j'', jm, θ, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩ :=
+    exists_groupLaw_data hB hK ha Φ hΦ
+  exact ⟨⟨c, a', a'', Q₁, Q₂, Q₃, j', j'', jm, θ, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩⟩
+
+variable {Φ : AutomorphismFamily κg K a}
+
+theorem GroupLawData.norm_secondEmbedding (G : GroupLawData Φ) (f : K) : ‖G.Q₂ f‖ = ‖(f : Ω)‖ := by
+  rw [(G.Qdef f).2.1, (G.iso _).2.1, Φ.iso]
+
+theorem logNormalizer_mem_and_ne_zero_and_norm_coords_le (C : ValuationChart (normValuation Ω) K) (i : C.CoordinateIndex) : C.logNormalizer i ∈ K ∧ C.logNormalizer i ≠ 0 ∧ ‖C.coords i‖ ≤ ‖C.logNormalizer i‖ := by
+  rcases i with j | j
+  · exact ⟨C.mem_of_mem_centerRing (C.x_mem j).1, C.monomialCoords_ne_zero j, le_rfl⟩
+  · refine ⟨K.one_mem, one_ne_zero, ?_⟩
+    change ‖C.coords (Sum.inr j)‖ ≤ ‖(1 : Ω)‖
+    rw [norm_one]
+    have := C.valuation_le_one (C.coords_mem (Sum.inr j))
+    exact_mod_cast this
+
+theorem GroupLawData.exists_lt_one_norm_sub_le_of_mem_centerRing (G : GroupLawData Φ) (C : ValuationChart (normValuation Ω) K) :
+    ∃ θu : ℝ, θu < 1 ∧ ∀ f : K, (f : Ω) ∈ C.R → ‖G.Q₂ f - G.Q₃ f‖ ≤ θu := by
+  refine ⟨max G.θ 0, max_lt G.θ_lt one_pos, fun f hf => ?_⟩
+  have h1 : ‖(f : Ω)‖ ≤ 1 := by have := C.valuation_le_one hf; exact_mod_cast this
+  rw [norm_sub_rev]
+  refine (G.near f).trans ?_
+  rw [G.norm_secondEmbedding]
+  exact (mul_le_mul_of_nonneg_right (le_max_left _ 0) (norm_nonneg _)).trans
+    (mul_le_of_le_one_right (le_max_right _ _) h1)
+
+theorem GroupLawData.embedding_sub_div_mem_henselizationOver [CompleteSpace Ω] (G : GroupLawData Φ) (C : ValuationChart (normValuation Ω) K) (i : C.CoordinateIndex) (τ : K)
+    (hτ : (τ : Ω) = C.coords i) (ϖ : K) (hϖ : max G.θ 0 ≤ ‖(ϖ : Ω)‖) (hϖ0 : (ϖ : Ω) ≠ 0) :
+    (G.Q₂ τ - G.Q₃ τ) / ((ϖ : Ω) * C.logNormalizer i) ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K (Fin.append G.a' G.a'')) ∧
+      ‖(G.Q₂ τ - G.Q₃ τ) / ((ϖ : Ω) * C.logNormalizer i)‖ ≤ 1 := by
+  obtain ⟨hnK, hn0, htn⟩ := logNormalizer_mem_and_ne_zero_and_norm_coords_le C i
+  obtain ⟨E, hE⟩ : ∃ E : IntermediateField k Ω,
+      (E : Set Ω) = Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K (Fin.append G.a' G.a'')) := ⟨RelativeHenselization.sharpClosureIntermediateField κg _, rfl⟩
+  have hKE : ∀ x ∈ K, x ∈ E := fun x hx => by
+    rw [← SetLike.mem_coe, hE]; exact mem_henselizationOver_of_mem ((le_sup_left : K ≤ adjoinTuple K _) hx)
+  have h2 : G.Q₂ τ ∈ E := by rw [← SetLike.mem_coe, hE]; exact (G.hensQ τ).1
+  have h3 : G.Q₃ τ ∈ E := by rw [← SetLike.mem_coe, hE]; exact (G.hensQ τ).2
+  refine ⟨?_, ?_⟩
+  · rw [← hE]; exact E.div_mem (E.sub_mem h2 h3) (E.mul_mem (hKE _ ϖ.2) (hKE _ hnK))
+  · have hpos : 0 < ‖(ϖ : Ω)‖ * ‖C.logNormalizer i‖ := mul_pos (norm_pos_iff.2 hϖ0) (norm_pos_iff.2 hn0)
+    rw [norm_div, norm_mul, div_le_one hpos, norm_sub_rev]
+    calc ‖G.Q₃ τ - G.Q₂ τ‖ ≤ G.θ * ‖G.Q₂ τ‖ := G.near τ
+      _ ≤ max G.θ 0 * ‖C.logNormalizer i‖ := by
+        rw [G.norm_secondEmbedding, hτ]; exact mul_le_mul (le_max_left _ _) htn (norm_nonneg _) (le_max_right _ _)
+      _ ≤ ‖(ϖ : Ω)‖ * ‖C.logNormalizer i‖ := mul_le_mul_of_nonneg_right hϖ (norm_nonneg _)
+
+theorem toAlgEquiv_monomialCoords_div_mem_henselizationOver [CompleteSpace Ω] (Φ : AutomorphismFamily κg K a) (C : ValuationChart (normValuation Ω) K) (i : Fin C.r) :
+    Φ.g (C.x i) / C.x i ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K a) ∧ ‖Φ.g (C.x i) / C.x i‖ ≤ 1 := by
+  obtain ⟨E, hE⟩ : ∃ E : IntermediateField k Ω, (E : Set Ω) = Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K a) :=
+    ⟨RelativeHenselization.sharpClosureIntermediateField κg _, rfl⟩
+  have hx : C.x i ∈ K := C.mem_of_mem_centerRing (C.x_mem i).1
+  have h1 : C.x i ∈ E := by
+    rw [← SetLike.mem_coe, hE]; exact mem_henselizationOver_of_mem ((le_sup_left : K ≤ adjoinTuple K a) hx)
+  have h2 : Φ.g (C.x i) ∈ E := by
+    rw [← SetLike.mem_coe, hE, ← Φ.hens_eq]; exact ⟨_, mem_henselizationOver_of_mem ((le_sup_left : K ≤ adjoinTuple K a) hx), rfl⟩
+  refine ⟨by rw [← hE]; exact E.div_mem h2 h1, ?_⟩
+  rw [norm_div, Φ.iso, div_self (norm_ne_zero_iff.2 (C.monomialCoords_ne_zero i))]
+
+end DominatingCharts
+end Desingularization.LogResolution.PushedBall
+
+end GroupLawData
 
 section HenselianLetterExtension
 

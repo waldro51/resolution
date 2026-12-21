@@ -1,4 +1,265 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ConeTruncation
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.PolyhedralConeDuality
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ConeFacesAndNormalFan
+
+section RationalLinearExtension
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.ConeTruncation
+
+lemma zsmul_mem_of_nonneg {M : Type*} [AddCommGroup M] {S : AddSubmonoid M} {k : ℤ} {x : M} (hk : 0 ≤ k)
+    (hx : x ∈ S) : k • x ∈ S := by
+  obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hk
+  rw [natCast_zsmul]
+  exact S.nsmul_mem hx n
+
+def ratLinearExtension {r : ℕ} (u : (Fin r → ℤ) →+ ℚ) : (Fin r → ℚ) →ₗ[ℚ] ℚ :=
+  ∑ l, u (Pi.single l 1) • LinearMap.proj l
+
+lemma ratLinearExtension_apply {r : ℕ} (u : (Fin r → ℤ) →+ ℚ) (y : Fin r → ℚ) :
+    ratLinearExtension u y = ∑ l, u (Pi.single l 1) * y l := by
+  simp [ratLinearExtension]
+
+lemma ratLinearExtension_intCast {r : ℕ} (u : (Fin r → ℤ) →+ ℚ) (x : Fin r → ℤ) :
+    ratLinearExtension u (fun l => (x l : ℚ)) = u x := by
+  rw [ratLinearExtension_apply]
+  conv_rhs => rw [← Finset.univ_sum_single x]
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  have hs : Pi.single l (x l) = (x l) • (Pi.single l (1:ℤ) : Fin r → ℤ) := by
+    ext m
+    by_cases h : m = l
+    · subst h; simp
+    · simp [h]
+  rw [hs, map_zsmul, zsmul_eq_mul, mul_comm]
+
+lemma exists_pos_nat_mul_eq_intCast {r : ℕ} (y : Fin r → ℚ) : ∃ d : ℕ, 0 < d ∧ ∃ z : Fin r → ℤ, ∀ l, (z l : ℚ) = d * y l := by
+  classical
+  refine ⟨∏ l, (y l).den, Finset.prod_pos fun l _ => (y l).den_pos,
+    fun l => (∏ k ∈ Finset.univ.erase l, ((y k).den : ℤ)) * (y l).num, fun l => ?_⟩
+  rw [← Finset.mul_prod_erase Finset.univ (fun k => (y k).den) (Finset.mem_univ l)]
+  push_cast
+  rw [← Rat.mul_den_eq_num (y l)]
+  ring
+
+lemma exists_nonneg_sum_eq_of_farkasLemma (hF : FarkasLemma) {r : ℕ} {ι : Type} [Fintype ι] (φ : ι → ((Fin r → ℤ) →+ ℤ))
+    (u : (Fin r → ℤ) →+ ℚ) (hu : ∀ x, (∀ i, 0 ≤ φ i x) → 0 ≤ u x) :
+    ∃ c : ι → ℚ, (∀ i, 0 ≤ c i) ∧ ∀ x, u x = ∑ i, c i * (φ i x : ℚ) := by
+  classical
+  let e := Fintype.equivFin ι
+  let φq : ι → (Fin r → ℤ) →+ ℚ := fun i => (Int.castAddHom ℚ).comp (φ i)
+  have key : ∀ (v : (Fin r → ℤ) →+ ℚ) (y : Fin r → ℚ) (d : ℕ) (z : Fin r → ℤ), 0 < d →
+      (∀ l, (z l : ℚ) = d * y l) → ratLinearExtension v y = v z / d := by
+    intro v y d z hd hz
+    have hyz : (fun l => (z l : ℚ)) = (d : ℚ) • y := by ext l; simp [hz]
+    have h := ratLinearExtension_intCast v z
+    rw [hyz, map_smul, smul_eq_mul] at h
+    rw [eq_div_iff (by positivity), ← h]
+    ring
+  obtain ⟨c, hc0, hc⟩ := hF r (Fintype.card ι) (fun k => ratLinearExtension (φq (e.symm k))) (ratLinearExtension u) (by
+    intro y hy
+    obtain ⟨d, hd, z, hz⟩ := exists_pos_nat_mul_eq_intCast y
+    have hdq : (0:ℚ) < d := by exact_mod_cast hd
+    have hz' : ∀ i, 0 ≤ φ i z := by
+      intro i
+      have h1 := hy (e i)
+      rw [key _ y d z hd hz] at h1
+      simp only [Equiv.symm_apply_apply, φq, AddMonoidHom.coe_comp, Function.comp_apply,
+        Int.coe_castAddHom] at h1
+      rcases div_nonneg_iff.mp h1 with ⟨h2, _⟩ | ⟨_, h3⟩
+      · exact_mod_cast h2
+      · exact absurd h3 (not_le.mpr hdq)
+    rw [key u y d z hd hz]
+    exact div_nonneg (hu z hz') hdq.le)
+  refine ⟨fun i => c (e i), fun i => hc0 _, fun x => ?_⟩
+  have h := congrArg (fun L => L (fun l => (x l : ℚ))) hc
+  simp only [LinearMap.sum_apply, LinearMap.smul_apply, ratLinearExtension_intCast, smul_eq_mul] at h
+  rw [h, ← e.sum_comp (fun k => c k * φq (e.symm k) x)]
+  simp [φq]
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.ConeTruncation
+
+end RationalLinearExtension
+
+section SaturationAdjoinTranslates
+
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.ConeTruncation
+
+variable {r : ℕ}
+
+abbrev closureAddTranslates (Q : AddSubmonoid (Fin r → ℤ)) (Γ : Set (Fin r → ℤ)) (j : Fin r → ℤ) :
+    AddSubmonoid (Fin r → ℤ) :=
+  AddSubmonoid.closure ((Q : Set (Fin r → ℤ)) ∪ (fun g => g - j) '' Γ)
+
+lemma mem_closureAddTranslates_of_mem {Q : AddSubmonoid (Fin r → ℤ)} {Γ : Set (Fin r → ℤ)} {j a : Fin r → ℤ} (ha : a ∈ Q) :
+    a ∈ closureAddTranslates Q Γ j := AddSubmonoid.subset_closure (Or.inl ha)
+
+lemma sub_mem_closureAddTranslates {Q : AddSubmonoid (Fin r → ℤ)} {Γ : Set (Fin r → ℤ)} {j g : Fin r → ℤ} (hg : g ∈ Γ) :
+    g - j ∈ closureAddTranslates Q Γ j := AddSubmonoid.subset_closure (Or.inr ⟨g, hg, rfl⟩)
+
+lemma mem_saturationAdjoin_of_mem_closureAddTranslates {Q : AddSubmonoid (Fin r → ℤ)} {Γ : Set (Fin r → ℤ)} {j a : Fin r → ℤ}
+    (ha : a ∈ closureAddTranslates Q Γ j) : a ∈ saturationAdjoin Q Γ j := ⟨1, one_pos, by simpa using ha⟩
+
+lemma nonneg_of_mem_saturationAdjoin {Q : AddSubmonoid (Fin r → ℤ)} {Γ : Set (Fin r → ℤ)} {j : Fin r → ℤ}
+    (u : (Fin r → ℤ) →+ ℚ) (hQ : ∀ a ∈ Q, 0 ≤ u a) (hΓ : ∀ g ∈ Γ, 0 ≤ u (g - j)) {x : Fin r → ℤ}
+    (hx : x ∈ saturationAdjoin Q Γ j) : 0 ≤ u x := by
+  obtain ⟨n, hn, hx⟩ := hx
+  have key : ∀ y ∈ closureAddTranslates Q Γ j, 0 ≤ u y := by
+    intro y hy
+    induction hy using AddSubmonoid.closure_induction with
+    | mem y hy =>
+      rcases hy with hy | ⟨g, hg, rfl⟩
+      · exact hQ y hy
+      · exact hΓ g hg
+    | zero => simp
+    | add y z _ _ h1 h2 => rw [map_add]; exact add_nonneg h1 h2
+  have h := key _ hx
+  rw [map_nsmul, nsmul_eq_mul] at h
+  have hn' : (0:ℚ) < n := by exact_mod_cast hn
+  exact (mul_nonneg_iff_of_pos_left hn').mp h
+
+lemma nonneg_int_of_mem_saturationAdjoin {Q : AddSubmonoid (Fin r → ℤ)} {Γ : Set (Fin r → ℤ)} {j : Fin r → ℤ}
+    (u : (Fin r → ℤ) →+ ℤ) (hQ : ∀ a ∈ Q, 0 ≤ u a) (hΓ : ∀ g ∈ Γ, 0 ≤ u (g - j)) {x : Fin r → ℤ}
+    (hx : x ∈ saturationAdjoin Q Γ j) : 0 ≤ u x := by
+  have := nonneg_of_mem_saturationAdjoin ((Int.castAddHom ℚ).comp u) (fun a ha => by simpa using hQ a ha)
+    (fun g hg => by simpa using hΓ g hg) hx
+  simpa using this
+
+lemma exists_add_nsmul_mem_of_mem_closureAddTranslates {Q : AddSubmonoid (Fin r → ℤ)} {Γ : Set (Fin r → ℤ)} {j : Fin r → ℤ} (hΓQ : Γ ⊆ Q)
+    {x : Fin r → ℤ} (hx : x ∈ closureAddTranslates Q Γ j) : ∃ m : ℕ, x + m • j ∈ Q := by
+  induction hx using AddSubmonoid.closure_induction with
+  | mem y hy =>
+    rcases hy with hy | ⟨g, hg, rfl⟩
+    · exact ⟨0, by simpa using hy⟩
+    · exact ⟨1, by simpa using hΓQ hg⟩
+  | zero => exact ⟨0, by simp⟩
+  | add y z _ _ h1 h2 =>
+    obtain ⟨m1, hm1⟩ := h1
+    obtain ⟨m2, hm2⟩ := h2
+    refine ⟨m1 + m2, ?_⟩
+    have e : y + z + (m1 + m2) • j = (y + m1 • j) + (z + m2 • j) := by rw [add_smul]; abel
+    rw [e]
+    exact add_mem hm1 hm2
+
+lemma exists_nsmul_add_nsmul_mem_of_mem_saturationAdjoin {Q : AddSubmonoid (Fin r → ℤ)} {Γ : Set (Fin r → ℤ)} {j : Fin r → ℤ} (hΓQ : Γ ⊆ Q)
+    {x : Fin r → ℤ} (hx : x ∈ saturationAdjoin Q Γ j) : ∃ n : ℕ, 0 < n ∧ ∃ m : ℕ, n • x + m • j ∈ Q := by
+  obtain ⟨n, hn, hx⟩ := hx
+  exact ⟨n, hn, exists_add_nsmul_mem_of_mem_closureAddTranslates hΓQ hx⟩
+
+lemma nsmul_mem_of_isFace {M F : Set (Fin r → ℤ)} (hF : IsFace M F) {a : Fin r → ℤ} (ha : a ∈ F) (n : ℕ) :
+    n • a ∈ F := by
+  induction n with
+  | zero => simpa using hF.2.1
+  | succ n ih => rw [succ_nsmul]; exact hF.2.2.1 _ ih _ ha
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.ConeTruncation
+
+end SaturationAdjoinTranslates
+
+section ConeTruncation
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.ConeTruncation
+
+variable {r : ℕ} {ι : Type} [Fintype ι]
+
+structure ConeTruncationData (Q : AddSubmonoid (Fin r → ℤ)) (G : Finset (Fin r → ℤ)) (φ : ι → ((Fin r → ℤ) →+ ℤ))
+    (W : (Fin r → ℤ) →+ ℤ) (N : ℕ) (Γ : Set (Fin r → ℤ)) (j : Fin r → ℤ) : Prop where
+  hG : AddSubmonoid.closure (G : Set (Fin r → ℤ)) = Q
+  hQ : ∀ a, a ∈ Q ↔ ∀ i, 0 ≤ φ i a
+  hW : ∀ a ∈ Q, 0 ≤ W a
+  hN : 0 < N
+  hΓQ : Γ ⊆ Q
+  hΓN : ∀ g ∈ Γ, (N : ℤ) ≤ W g
+  hV : ∀ l ∈ G, 0 < W l → ∃ g ∈ Γ, W l • g = (N : ℤ) • l
+  hj : j ∈ Γ
+
+variable {Q : AddSubmonoid (Fin r → ℤ)} {G : Finset (Fin r → ℤ)} {φ : ι → ((Fin r → ℤ) →+ ℤ)}
+  {W : (Fin r → ℤ) →+ ℤ} {N : ℕ} {Γ : Set (Fin r → ℤ)} {j : Fin r → ℤ}
+
+lemma ConeTruncationData.smul_sub_weight_smul_mem_closureAddTranslates (h : ConeTruncationData Q G φ W N Γ j) {a : Fin r → ℤ} (ha : a ∈ Q) :
+    (N : ℤ) • a - W a • j ∈ closureAddTranslates Q Γ j := by
+  rw [← h.hG] at ha
+  induction ha using AddSubmonoid.closure_induction with
+  | mem l hl =>
+    have hlQ : l ∈ Q := h.hG ▸ AddSubmonoid.subset_closure hl
+    rcases (h.hW l hlQ).lt_or_eq with hpos | h0
+    · obtain ⟨g, hg, hgl⟩ := h.hV l (Finset.mem_coe.mp hl) hpos
+      have : (N : ℤ) • l - W l • j = W l • (g - j) := by rw [smul_sub, hgl]
+      rw [this]; exact zsmul_mem_of_nonneg hpos.le (sub_mem_closureAddTranslates hg)
+    · rw [← h0, zero_smul, sub_zero]; exact mem_closureAddTranslates_of_mem (zsmul_mem_of_nonneg (by positivity) hlQ)
+  | zero => simp
+  | add x y _ _ h1 h2 =>
+    have : (N : ℤ) • (x + y) - W (x + y) • j
+        = ((N : ℤ) • x - W x • j) + ((N : ℤ) • y - W y • j) := by
+      rw [map_add, add_smul, smul_add]; abel
+    rw [this]; exact add_mem h1 h2
+
+lemma ConeTruncationData.weight_eq_of_isFace (h : ConeTruncationData Q G φ W N Γ j) {F : Set (Fin r → ℤ)} (hF : IsFace (saturationAdjoin Q Γ j) F)
+    (hFQ : ∀ a ∈ Q, a ∈ F → a = 0) : W j = N := by
+  have hjQ := h.hΓQ h.hj
+  have hle := h.hΓN j h.hj
+  have hN0 : (0 : ℤ) < N := by exact_mod_cast h.hN
+  by_contra hne
+  have hlt : (N : ℤ) < W j := lt_of_le_of_ne hle (Ne.symm hne)
+  have haQ : (W j - N) • j ∈ Q := zsmul_mem_of_nonneg (by linarith) hjQ
+  have hna : -((W j - N) • j) ∈ saturationAdjoin Q Γ j := by
+    have : -((W j - N) • j) = (N : ℤ) • j - W j • j := by rw [sub_smul]; abel
+    rw [this]; exact mem_saturationAdjoin_of_mem_closureAddTranslates (h.smul_sub_weight_smul_mem_closureAddTranslates hjQ)
+  have haF : (W j - N) • j ∈ F :=
+    hF.2.2.2 _ (mem_saturationAdjoin_of_mem_closureAddTranslates (mem_closureAddTranslates_of_mem haQ)) _ hna (by simpa using hF.2.1)
+  have h0 := hFQ _ haQ haF
+  have hWa : W ((W j - N) • j) = (W j - N) * W j := by rw [map_zsmul, smul_eq_mul]
+  rw [h0, map_zero] at hWa
+  have : 0 < (W j - N) * W j := mul_pos (by linarith) (by linarith)
+  linarith
+
+lemma ConeTruncationData.weight_nonneg_of_mem_saturationAdjoin (h : ConeTruncationData Q G φ W N Γ j) (hWj : W j = N) {x : Fin r → ℤ}
+    (hx : x ∈ saturationAdjoin Q Γ j) : 0 ≤ W x :=
+  nonneg_int_of_mem_saturationAdjoin W h.hW (fun g hg => by rw [map_sub, hWj]; linarith [h.hΓN g hg]) hx
+
+lemma ConeTruncationData.functional_nonneg_of_mem_saturationAdjoin (h : ConeTruncationData Q G φ W N Γ j) {i : ι} (hi : φ i j = 0) {x : Fin r → ℤ}
+    (hx : x ∈ saturationAdjoin Q Γ j) : 0 ≤ φ i x :=
+  nonneg_int_of_mem_saturationAdjoin (φ i) (fun a ha => (h.hQ a).1 ha i)
+    (fun g hg => by rw [map_sub, hi, sub_zero]; exact (h.hQ g).1 (h.hΓQ hg) i) hx
+
+lemma neg_le_sum_natAbs (f : ι → ℤ) (i : ι) : -(f i) ≤ ((∑ k, (f k).natAbs : ℕ) : ℤ) := by
+  have h1 : (f i).natAbs ≤ ∑ k, (f k).natAbs :=
+    Finset.single_le_sum (f := fun k => (f k).natAbs) (fun _ _ => Nat.zero_le _)
+      (Finset.mem_univ i)
+  have h2 : -(f i) ≤ ((f i).natAbs : ℤ) := by rw [Int.natCast_natAbs]; exact neg_le_abs _
+  have h3 : (((f i).natAbs : ℕ) : ℤ) ≤ ((∑ k, (f k).natAbs : ℕ) : ℤ) := by exact_mod_cast h1
+  linarith
+
+lemma ConeTruncationData.mem_saturationAdjoin_of_nonneg (h : ConeTruncationData Q G φ W N Γ j) (hWj : W j = N) {z : Fin r → ℤ} (hz0 : 0 ≤ W z)
+    (hzφ : ∀ i, φ i j = 0 → 0 ≤ φ i z) : z ∈ saturationAdjoin Q Γ j := by
+  have hjQ := h.hΓQ h.hj
+  have hN0 : (0 : ℤ) < N := by exact_mod_cast h.hN
+  obtain ⟨m, hm⟩ : ∃ m : ℤ, m = ((∑ k, (φ k z).natAbs : ℕ) : ℤ) + 1 := ⟨_, rfl⟩
+  have hm1 : 1 ≤ m := by rw [hm]; omega
+  have hmge : ∀ i, -(φ i z) + 1 ≤ m := fun i => by
+    have := neg_le_sum_natAbs (fun k => φ k z) i; omega
+  have hz'Q : z + m • j ∈ Q := by
+    rw [h.hQ]; intro i
+    rw [map_add, map_zsmul, smul_eq_mul]
+    by_cases hij : φ i j = 0
+    · rw [hij, mul_zero, add_zero]; exact hzφ i hij
+    · have hpos : 1 ≤ φ i j := by have := (h.hQ j).1 hjQ i; omega
+      have := hmge i
+      nlinarith
+  have hX := h.smul_sub_weight_smul_mem_closureAddTranslates hz'Q
+  have hWz' : W (z + m • j) = W z + m * N := by rw [map_add, map_zsmul, hWj, smul_eq_mul]
+  have hid : (W z + m * N) • z
+      = m • ((N : ℤ) • (z + m • j) - (W z + m * N) • j) + (W z) • (z + m • j) := by
+    module
+  have hpos : 0 < W z + m * N := by nlinarith
+  refine ⟨(W z + m * N).toNat, by omega, ?_⟩
+  rw [← natCast_zsmul, Int.toNat_of_nonneg hpos.le, hid]
+  rw [hWz'] at hX
+  exact add_mem (zsmul_mem_of_nonneg (by omega) hX) (zsmul_mem_of_nonneg hz0 (mem_closureAddTranslates_of_mem hz'Q))
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.ConeTruncation
+
+end ConeTruncation
 
 section ConeTruncationFaces
 
