@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.InvariantHenselizationExistence
 import Desingularization.LogResolution.StableChartRefinement.FamilyMapsUnitBalls
 open IntermediateField

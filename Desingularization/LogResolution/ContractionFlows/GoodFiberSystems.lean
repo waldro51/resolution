@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTowerOrbits
 import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
 open scoped NNReal

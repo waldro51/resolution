@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ContractionFlows.TangentModelInduction
 import Desingularization.LogResolution.ContractionFlows.VirtualCoordinates
 import Desingularization.LogResolution.ContractionFlows.FrobeniusPowerExpansion

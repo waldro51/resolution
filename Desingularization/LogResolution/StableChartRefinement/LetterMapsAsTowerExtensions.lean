@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.CenterSubringRestriction
 import Desingularization.LogResolution.StableChartRefinement.TowerDatumPropositions
 open MvPolynomial IntermediateField

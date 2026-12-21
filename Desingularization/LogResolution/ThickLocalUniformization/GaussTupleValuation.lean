@@ -2,7 +2,6 @@ import Desingularization.LogResolution.ThickLocalUniformization.GaussTupleDefs
 import Desingularization.LogResolution.ThickLocalUniformization.ThickComap
 import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalizationPSpan
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisComponents
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ThickComponents
 open scoped NNReal
 open MvPolynomial
 

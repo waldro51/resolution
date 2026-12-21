@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.OrthonormalFrames.PolydiscAutomorphismSupNorm
-import Desingularization.CompleteValuedFields.SupNormMul
 open scoped NNReal
 open MvPowerSeries
 

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.RationalModuloRestriction
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.RescaledSeries
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations

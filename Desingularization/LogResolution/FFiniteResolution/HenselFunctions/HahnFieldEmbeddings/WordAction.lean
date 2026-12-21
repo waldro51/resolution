@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.PointClassDefinitionField
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ResidueAction
 import Desingularization.LogResolution.AdjoinedVariables.ValueWordFold
 import Desingularization.LogResolution.HahnFieldEmbeddings.WordActionFold
 open Set

@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTowerOrbits
 open MvPowerSeries
 universe u

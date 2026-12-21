@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.StableTranslationCharts.CoordinateTranslations
 import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
-import Desingularization.LogResolution.StableChartRefinement.ChartHenselizationDescent
 import Desingularization.LogResolution.HahnFieldEmbeddings.AdditivePointMap
 namespace Desingularization.LogResolution.StableCharts
 universe u

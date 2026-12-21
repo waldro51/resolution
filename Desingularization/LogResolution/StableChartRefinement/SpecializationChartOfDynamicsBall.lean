@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.StableChartRefinement.DynamicsBallAndTransport
 import Desingularization.LogResolution.StableChartRefinement.MonomialZPow
 open IntermediateField
 open scoped NNReal

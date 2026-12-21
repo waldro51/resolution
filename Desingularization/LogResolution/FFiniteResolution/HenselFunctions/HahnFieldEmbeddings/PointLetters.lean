@@ -4,7 +4,6 @@ import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFie
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.WordAction
 import Desingularization.LogResolution.AdjoinedVariables.CommutingAdditiveActions
 import Desingularization.LogResolution.AdjoinedVariables.LetterPairsAndTowers
-import Desingularization.LogResolution.HahnFieldEmbeddings.GenericTupleTranslation
 import Desingularization.LogResolution.HahnFieldEmbeddings.CoefficientLift
 open Set
 open scoped NNReal

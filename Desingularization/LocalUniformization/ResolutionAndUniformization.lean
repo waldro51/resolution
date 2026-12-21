@@ -1,5 +1,4 @@
 import Desingularization.LocalUniformization.PerfectBaseField
-import Mathlib
 
 open AlgebraicGeometry CategoryTheory IntermediateField
 open scoped NNReal

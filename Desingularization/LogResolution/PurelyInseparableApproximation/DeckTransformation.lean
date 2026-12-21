@@ -1,6 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PurelyInseparableApproximation.GroundFieldApproximation
-import Desingularization.LogResolution.UniformizationStates.ValuedPBasisFrames
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange
 open scoped NNReal
 open MvPowerSeries

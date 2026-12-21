@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.SeriesExtensionHom
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.GroupLawOfTranslates
 open scoped BigOperators

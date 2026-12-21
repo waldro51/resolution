@@ -1,7 +1,5 @@
 import Desingularization.HenselianFunctions.OverconvergentEvaluation
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
-import Desingularization.LogResolution.StableChartRefinement.ChartAtlas
-import Desingularization.HahnEmbedding.GradedTrivialAutomorphisms
 open MvPolynomial
 open scoped NNReal
 

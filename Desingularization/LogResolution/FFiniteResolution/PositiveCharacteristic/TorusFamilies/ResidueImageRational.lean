@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.WordExpansionCoeff
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.MonomialOverCube
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PGeneratingSets
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.RestrictionPreservesUnit

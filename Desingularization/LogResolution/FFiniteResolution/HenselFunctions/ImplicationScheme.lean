@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.StableTranslationCharts.StableChartDescentAllGrounds
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ThickGround
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties

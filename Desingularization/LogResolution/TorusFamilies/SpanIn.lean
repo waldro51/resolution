@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.TorusFamilies.PowerSeriesDeformations
-import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
 import Desingularization.LogResolution.LogChartAlgebra.LogCharts
 open MvPowerSeries
 namespace Desingularization.LogResolution.Torification.SpanInIdeals

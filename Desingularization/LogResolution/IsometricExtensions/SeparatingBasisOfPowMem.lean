@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.IsometricExtensions.HomogeneousPolydiscTangent
 import Desingularization.LogResolution.UniformizationStates.AlgClosedValuedFieldReduction
 import Desingularization.LogResolution.IsometricExtensions.PBasisReindex

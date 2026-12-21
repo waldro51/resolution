@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
-import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
 open scoped NNReal IntermediateField
 
 universe u

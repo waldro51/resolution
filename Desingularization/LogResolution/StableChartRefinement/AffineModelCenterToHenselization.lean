@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.ChartVariables
 import Desingularization.LogResolution.StableChartRefinement.RefinedSecondChart
 open IntermediateField MvPolynomial

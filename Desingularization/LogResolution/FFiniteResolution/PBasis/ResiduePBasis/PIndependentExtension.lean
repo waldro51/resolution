@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
 import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePIndependence
 import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange

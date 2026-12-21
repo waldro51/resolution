@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.AdditivePolynomials.UnitriangularIdempotent
 import Desingularization.LogResolution.AdditivePolynomials.FormalOneParameterGroupUnwinding
 open MvPolynomial
 

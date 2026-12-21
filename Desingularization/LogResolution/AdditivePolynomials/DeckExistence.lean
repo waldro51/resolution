@@ -1,7 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdditivePolynomials.DeckOfIsometricTaylor
-import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames

@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.LiftedPointSameBall
 import Desingularization.LogResolution.HahnFieldEmbeddings.CenteredPointTranslate
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinNorms
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.CenterLocalization
 open IntermediateField MvPolynomial
 open scoped NNReal

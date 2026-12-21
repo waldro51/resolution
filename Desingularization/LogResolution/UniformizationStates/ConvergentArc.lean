@@ -1,5 +1,3 @@
-import Desingularization.LogResolution.UniformizationStates.WeightedCoeffDecay
-import Desingularization.LogResolution.UniformizationStates.ConvergentArcs
 import Desingularization.LogResolution.UniformizationStates.PBasisWeightedCoeffDecay
 open scoped NNReal
 open MvPowerSeries Filter

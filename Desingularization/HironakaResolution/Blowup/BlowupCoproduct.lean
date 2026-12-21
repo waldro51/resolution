@@ -1,9 +1,6 @@
 import Mathlib
-import Desingularization.HironakaResolution.Blowup.BlowupBasic
 import Desingularization.HironakaResolution.Blowup.BlowupOpenCover
 import Desingularization.HironakaResolution.Schemes.SchemeCoproduct
-import Desingularization.HironakaResolution.Schemes.IdealSheafData
-import Desingularization.HironakaResolution.BlowupUniversalProperty
 
 universe u
 

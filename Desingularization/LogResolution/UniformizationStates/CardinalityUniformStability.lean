@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.UniformizationStates.LargeResidueFieldIsometry
 import Desingularization.LogResolution.UniformizationStates.RadicalApproximation
 import Desingularization.LogResolution.UniformizationStates.PBasisNonvanishing

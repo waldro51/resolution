@@ -1,5 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.PurelyInseparableApproximation.ResidueAlgebraicIndependence
 import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorSpanResidueVanishing
 open scoped NNReal
 open MvPowerSeries

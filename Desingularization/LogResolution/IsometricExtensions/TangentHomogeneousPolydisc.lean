@@ -1,8 +1,6 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.IsometricExtensions.ConjugateTaylorPair
 import Desingularization.LogResolution.IsometricExtensions.PolydiscSeriesTranslation
 import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityBound
-import Desingularization.LogResolution.IsometricExtensions.PBasisOfSubfield
 open MvPowerSeries
 universe u
 

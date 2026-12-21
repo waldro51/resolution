@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.ThickLocalUniformization.WordWeight
-import Desingularization.LogResolution.HahnFieldEmbeddings.ShapeEvaluation
-import Desingularization.HahnEmbedding.LeadingTermGraph
 open MvPolynomial
 open scoped NNReal
 

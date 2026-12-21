@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.StableChartRefinement.SpecializationCharts
 import Desingularization.LogResolution.StableChartRefinement.ProductChartExistence
 import Desingularization.LogResolution.StableChartRefinement.ProductChartHenselization
 open IntermediateField

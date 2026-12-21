@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ContractionFlows.OverconvergenceOfApproximableSolution
 import Desingularization.LogResolution.ContractionFlows.GaussPointRationalApproximation
 import Desingularization.LogResolution.ContractionFlows.RationalApproxInPowRoot

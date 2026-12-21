@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorSeries
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.TotalDegreeTruncation
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameChangeMatrix
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameRelationSeries
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.ResidualIndependence.AmbientFrame

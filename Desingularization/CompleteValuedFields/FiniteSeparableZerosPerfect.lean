@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.CompleteValuedFields.OrthoPBasisSeparableAdjoin
 import Desingularization.CompleteValuedFields.FiniteSeparableCommonZeros
 universe u

@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.CommonRadius
 open IntermediateField
 open scoped NNReal

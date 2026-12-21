@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.WeightGradingWalls
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ToricWallGoodness
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.MulIdeals
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations

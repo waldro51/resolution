@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.TorusInvariantField
 import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
 open IntermediateField Polynomial

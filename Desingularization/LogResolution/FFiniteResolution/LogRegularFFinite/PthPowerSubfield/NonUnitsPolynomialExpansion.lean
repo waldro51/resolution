@@ -1,8 +1,5 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.TorusFamilies.GeneratorProducts
-import Desingularization.LogResolution.TorusFamilies.CharacterMonomial
 import Mathlib.RingTheory.MvPolynomial.Basic
-import Desingularization.LogResolution.TorusFamilies.TorificCharts
 import Desingularization.LogResolution.TorusFamilies.LaurentMonomialUnit
 import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing

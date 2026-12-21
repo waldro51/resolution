@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 import Desingularization.LogResolution.UniformizationStates.ArcSetting
 open scoped NNReal
 open MvPowerSeries

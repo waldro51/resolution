@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.ThirdChartCenterRing
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
 open IntermediateField

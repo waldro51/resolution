@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.UniformizationStates.NormComparisonWindow
 import Desingularization.LogResolution.UniformizationStates.DistanceToSubfield
 open scoped NNReal
 

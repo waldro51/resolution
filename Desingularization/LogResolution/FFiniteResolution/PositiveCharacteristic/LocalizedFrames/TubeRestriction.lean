@@ -1,5 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.DominatedLocus
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Submodule
 open Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables (Variable)

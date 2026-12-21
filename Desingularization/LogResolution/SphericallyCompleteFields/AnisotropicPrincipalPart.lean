@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.SphericallyCompleteFields.UnitriangularMatrices
-import Desingularization.LogResolution.OrthonormalPBasis.AlmostOrthonormalPBasis
 open MvPolynomial
 
 universe u

@@ -1,7 +1,5 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.FlowFamilyConstruction
 import Desingularization.LogResolution.StableChartRefinement.CorankZeroToricRefinement
-import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
 open IntermediateField
 open scoped NNReal
 universe u

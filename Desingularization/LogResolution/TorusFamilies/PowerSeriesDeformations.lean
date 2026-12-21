@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
 import Desingularization.LogResolution.PresentationChains.BallPresentationsTorification
 open scoped BigOperators

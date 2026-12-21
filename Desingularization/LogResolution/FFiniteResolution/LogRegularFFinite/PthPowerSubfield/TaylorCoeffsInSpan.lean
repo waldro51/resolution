@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.LogMonomialNonunit
 import Desingularization.LogResolution.LogChartAlgebra.UnitsWithCoeffsIn
 open scoped BigOperators

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.ContractionFlows.CoordinateLineSubstitution
-import Desingularization.LogResolution.UniformizationStates.TangentModels
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ScaledSystem
 open MvPowerSeries

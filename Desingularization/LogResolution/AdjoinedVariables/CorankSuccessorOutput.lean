@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.FormalFlowExtension
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.TorusActionMonomialization
 import Desingularization.LogResolution.FormalFlows.ScaledCoeffsChartOfEq

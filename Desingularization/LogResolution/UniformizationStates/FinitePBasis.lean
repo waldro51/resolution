@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.UniformizationStates.PolynomialActions
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange
 open scoped NNReal
 

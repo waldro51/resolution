@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.GaussTupleUpdate
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

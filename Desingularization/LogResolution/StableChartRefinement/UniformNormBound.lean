@@ -1,7 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
-import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
-import Desingularization.LogResolution.StableChartRefinement.GaussExtension
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall.LocalHenselizationNorms

@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PushedValuations.TorusFamily
 open IntermediateField
 open scoped NNReal

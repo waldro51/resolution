@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdjoinedVariables.AdjoinGaussVariable
 import Desingularization.LogResolution.AdjoinedVariables.AdjoinedVariablesOutput
 open IntermediateField

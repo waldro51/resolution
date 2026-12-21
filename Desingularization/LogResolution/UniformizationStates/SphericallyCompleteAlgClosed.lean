@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.UniformizationStates.AlgebraicClosureApproximation
 import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugates
-import Desingularization.LogResolution.LocalMonomialization.ChartHenselizationProperties
 open scoped NNReal
 open Polynomial
 

@@ -1,5 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.GradedSpanDivision
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.CubeSelfOfEmpty
 open scoped BigOperators

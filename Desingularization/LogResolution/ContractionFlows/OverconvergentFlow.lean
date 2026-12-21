@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ContractionFlows.SubstitutionRadius
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows

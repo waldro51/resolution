@@ -1,9 +1,7 @@
 import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
 import Desingularization.HahnEmbedding.LeadingTermGraph
 import Desingularization.LogResolution.PurelyInseparableApproximation.TotalDegreeTruncation
 import Desingularization.LogResolution.AdditivePolynomials.BaseFiberDecomposition
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
 open scoped NNReal
 open MvPowerSeries
 

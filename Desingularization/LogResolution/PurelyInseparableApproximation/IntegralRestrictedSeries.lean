@@ -1,7 +1,6 @@
 import Desingularization.CompleteValuedFields.RingOfIntegersResidue
 import Desingularization.LogResolution.UniformizationStates.TangentModels
 import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesUniformBound
-import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluationMultiplicative
 open scoped NNReal
 open MvPowerSeries
 

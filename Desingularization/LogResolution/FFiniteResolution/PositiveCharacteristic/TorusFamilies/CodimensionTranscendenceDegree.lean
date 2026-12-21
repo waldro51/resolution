@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.DimensionInduction
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.IdealSheafAndIntegralClosureProperties
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegree
 open scoped BigOperators
 open MvPowerSeries

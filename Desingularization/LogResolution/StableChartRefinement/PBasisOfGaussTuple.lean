@@ -2,7 +2,6 @@ import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetu
 import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
 import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleCenterRing
 import Desingularization.LogResolution.StableChartRefinement.AppendExponents
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleCriteria
 open IntermediateField
 open scoped NNReal
 universe u

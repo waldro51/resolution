@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.PushedValuations.BaseFieldImage
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.GroundEmbedding
 open IntermediateField
 open scoped NNReal

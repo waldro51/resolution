@@ -1,8 +1,4 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PolydiscHull
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.FiberSubConstant
-import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
-import Desingularization.LogResolution.UniformizationStates.TangentModels
 open scoped NNReal
 open MvPowerSeries
 

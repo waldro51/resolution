@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.OrthonormalFrames.FrameVector
-import Mathlib
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

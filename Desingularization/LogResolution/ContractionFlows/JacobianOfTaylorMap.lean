@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.ContractionFlows.TaylorMapInCoords
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 open MvPowerSeries
 
 universe u

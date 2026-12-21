@@ -1,8 +1,6 @@
 import Mathlib
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.EtaleCoordinates.StrictNormalCrossings
 import Desingularization.HironakaResolution.Schemes.AffineOpens
-import Desingularization.HironakaResolution.BlowupUniversalProperty
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.ResolutionOfSingularities
 universe u
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry TopologicalSpace

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.OrthonormalFrames.SeparableTail
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
 open scoped NNReal
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc
 

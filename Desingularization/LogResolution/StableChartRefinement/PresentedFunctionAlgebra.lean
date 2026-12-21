@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunctions
 import Desingularization.HenselianFunctions.HenselianFunctionAxioms
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
 import Desingularization.LogResolution.ThickLocalUniformization.PresentedFunctionComposition
 open MvPolynomial Filter Topology
 open scoped NNReal

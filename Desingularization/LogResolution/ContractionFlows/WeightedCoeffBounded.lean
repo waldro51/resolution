@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.ContractionFlows.CoeffWeightedTendstoZero
-import Desingularization.LogResolution.UniformizationStates.TangentModels
 import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 open Filter
 open scoped Topology

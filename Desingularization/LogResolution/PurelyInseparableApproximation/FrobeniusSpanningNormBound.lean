@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PurelyInseparableApproximation.BoxCoefficientIndependence
 universe u
 namespace Desingularization.LogResolution.DeckTransformations.FrobeniusSpan

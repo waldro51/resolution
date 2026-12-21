@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundDataGroundField
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameDatum
-import Desingularization.LogResolution.UniformizationStates.FrameMatrices
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundFrameCorrespondence

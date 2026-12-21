@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.TorusActionHenselizedChart
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
 import Desingularization.LogResolution.StableChartRefinement.GaussTuplePermutation
 open IntermediateField
 open scoped NNReal

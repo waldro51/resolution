@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ThickGround
-import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
 open scoped NNReal
 
 universe u

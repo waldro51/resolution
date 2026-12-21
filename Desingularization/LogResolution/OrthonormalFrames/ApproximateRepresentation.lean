@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.IsometricExtensions.RestrictedSeriesTranslation
-import Desingularization.CompleteValuedFields.SupNormMul
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.FiberSystems.TranslationComposition
 
 universe u

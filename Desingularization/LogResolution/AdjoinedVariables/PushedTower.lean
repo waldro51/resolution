@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.PushedValuations.PushedValuationTower
 import Desingularization.LogResolution.AdjoinedVariables.LetterPairsAndTowers
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.TorusActionMonomialization
 open IntermediateField
 open scoped NNReal
 universe u

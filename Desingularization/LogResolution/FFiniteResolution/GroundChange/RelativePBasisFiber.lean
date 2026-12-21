@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorFlowBounds
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.LeafAnchor
 import Desingularization.LogResolution.ContractionFlows.FiberSystemOfTangentModel
 import Desingularization.LogResolution.IsometricExtensions.VirtualCoordinatesFiberSystem
@@ -8,8 +7,6 @@ import Desingularization.LogResolution.OrthonormalFrames.RestrictToFiber
 import Desingularization.LogResolution.OrthonormalFrames.RadicialSubstitution
 import Desingularization.LogResolution.AdditivePolynomials.MonomialSubstitutionOrder
 import Desingularization.BoundedPowerSeries.IntegralSubstInverse
-import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCoeffBounds
-import Desingularization.CompleteValuedFields.SubstAlgHom
 open MvPowerSeries
 
 universe u

@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
 import Desingularization.LogResolution.ContractionFlows.BaseSeriesCoordinateChange
 open scoped NNReal
 

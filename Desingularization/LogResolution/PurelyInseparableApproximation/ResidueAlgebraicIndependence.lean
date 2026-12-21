@@ -1,5 +1,3 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.PBasisResidueExpansion
-import Desingularization.LogResolution.PurelyInseparableApproximation.UnitBallResidueRing
 import Desingularization.LogResolution.PurelyInseparableApproximation.PBasisDescentData
 open scoped NNReal Topology
 open MvPowerSeries Filter

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.OrthonormalFrames.ExpansionOnField
-import Desingularization.CompleteValuedFields.SeparableZerosDefs
 import Desingularization.LogResolution.IsometricExtensions.JacobianEvaluationBounds
 open MvPowerSeries
 

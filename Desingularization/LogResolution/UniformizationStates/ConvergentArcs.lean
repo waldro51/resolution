@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.UniformizationStates.PolynomialActions
 import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
 open scoped NNReal

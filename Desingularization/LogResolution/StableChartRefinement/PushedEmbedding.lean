@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
-import Desingularization.HenselianFunctions.UnitBallHenselSolution
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
 import Desingularization.LogResolution.StableChartRefinement.MovedGround.AdmissibleClosedSet
 open IntermediateField MvPolynomial Filter Topology

@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartPointTower
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
 import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
 import Desingularization.LogResolution.StableChartRefinement.TwistIsometry

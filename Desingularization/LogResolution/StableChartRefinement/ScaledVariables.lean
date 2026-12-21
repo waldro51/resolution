@@ -3,8 +3,6 @@ import Desingularization.LogResolution.StableChartRefinement.TestPoints
 import Desingularization.LogResolution.StableChartRefinement.IsometricGaussPoints
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionCompositionSubtraction
 import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.ValuationCharts.GaussTuples
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationDerivations
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

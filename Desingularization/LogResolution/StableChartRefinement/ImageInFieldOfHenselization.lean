@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.CenteredPointsInLocalHenselization
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinTuple
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

@@ -2,7 +2,6 @@ import Desingularization.LogResolution.FFiniteResolution.GroundChange.PivotBasis
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.RestrictedWeighted
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.CoeffNormBounded
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.DiagonalTwist
-import Desingularization.LogResolution.OrthonormalPBasis.RescaledUltralimitExistence
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis

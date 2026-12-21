@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.OrthonormalFrames.EvalTsumFiberCount
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
-import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityIsometry
 open scoped NNReal
 open MvPowerSeries
 

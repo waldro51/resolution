@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.OrthonormalFrames.ReductionSubalgebraIndependence
 import Desingularization.LogResolution.IsometricExtensions.TateAlgebra
-import Desingularization.CompleteValuedFields.TranslateSubst
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

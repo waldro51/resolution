@@ -1,8 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PolydiscSubstitutions.LiftToFiber
-import Desingularization.LogResolution.AdditivePolynomials.ValuedFieldEmbedding
-import Desingularization.LogResolution.UniformizationStates.ArcsOfLargeResidueField
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
 open scoped NNReal
 open MvPowerSeries
 

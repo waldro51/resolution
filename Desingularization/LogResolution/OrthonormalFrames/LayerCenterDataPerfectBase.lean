@@ -1,6 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.MonomialEvalNormBound
-import Desingularization.LogResolution.OrthonormalFrames.NoBaseVariables
 open MvPowerSeries
 
 universe u

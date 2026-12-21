@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdditivePolynomials.FiberSumEvaluation
 open scoped NNReal
 open MvPowerSeries

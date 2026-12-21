@@ -1,8 +1,6 @@
 import Desingularization.LogResolution.StableChartRefinement.PointCompAutomorphism
 import Desingularization.LogResolution.StableChartRefinement.SecondChartRingHom
-import Desingularization.LogResolution.StableChartRefinement.PointMapIsometryInvariance
 import Desingularization.LogResolution.StableChartRefinement.GaussTupleUpdate
-import Desingularization.LogResolution.StableChartRefinement.IsometricExtensionOfAdjoinTuple
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

@@ -1,8 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.CenterRingHenselization
-import Desingularization.LogResolution.StableChartRefinement.MultiplicativelyIndependentValues
-import Desingularization.LogResolution.StableChartRefinement.ChartTower
-import Desingularization.LogResolution.ValuationCharts.NewtonPolynomial
-import Desingularization.LogResolution.AbhyankarInequality.HenselizationField
 open IntermediateField MvPolynomial Filter Topology
 open scoped NNReal
 universe u

@@ -1,7 +1,5 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.BlockNormSmallResidueField
 import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
 universe u
 namespace Desingularization.LogResolution.DeckTransformations
 

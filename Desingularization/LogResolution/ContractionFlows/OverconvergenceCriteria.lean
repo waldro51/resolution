@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ContractionFlows.VisibleFlows
 import Desingularization.CompleteValuedFields.SeparableZerosDefs
 open MvPowerSeries

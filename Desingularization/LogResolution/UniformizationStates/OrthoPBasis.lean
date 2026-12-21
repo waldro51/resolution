@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.UniformizationStates.DistanceViaDerivation
 import Desingularization.LogResolution.UniformizationStates.TaylorStarData
 import Desingularization.LogResolution.UniformizationStates.TerminalPresentation

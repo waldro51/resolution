@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ImageChartsOverPrimeField
 import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationCenterSubring
-import Desingularization.LogResolution.ThickLocalUniformization.CompletionImageClosure
 open scoped NNReal
 
 universe u

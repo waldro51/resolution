@@ -1,5 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LocalUniformization.ResolutionAndUniformization
 import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
 open scoped NNReal IntermediateField
 open AlgebraicGeometry CategoryTheory

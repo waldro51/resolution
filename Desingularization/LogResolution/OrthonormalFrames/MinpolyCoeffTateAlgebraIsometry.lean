@@ -1,5 +1,3 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateAlgebraPolynomialValues
 import Desingularization.LogResolution.OrthonormalFrames.TateAlgebraMapIsometry
 open scoped NNReal Topology
 open MvPowerSeries Filter

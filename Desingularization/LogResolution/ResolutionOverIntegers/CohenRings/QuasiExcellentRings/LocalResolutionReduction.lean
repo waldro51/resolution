@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.QuasiExcellentRings.QuasiExcellentResolution
-import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.BlowupGenericFiber
 open AlgebraicGeometry CategoryTheory IsLocalRing
 
 universe u

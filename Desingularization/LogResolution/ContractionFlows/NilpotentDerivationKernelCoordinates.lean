@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ContractionFlows.IntegralCoordinatesExistence
 import Desingularization.LogResolution.ContractionFlows.KernelCoordinates
 import Desingularization.LogResolution.ContractionFlows.MinCoordOrder

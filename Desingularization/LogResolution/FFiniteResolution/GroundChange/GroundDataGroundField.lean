@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.PurelyInseparableApproximation.PolynomialPBasisAction
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.AmbientBlock
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisRingEquiv
 open scoped NNReal
 universe u

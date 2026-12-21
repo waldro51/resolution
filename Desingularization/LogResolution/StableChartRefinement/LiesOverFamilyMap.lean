@@ -1,7 +1,5 @@
 import Desingularization.LogResolution.StableChartRefinement.StableIsometricExtension
-import Desingularization.LogResolution.StableChartRefinement.FamilyOfDynamics
 import Desingularization.LogResolution.StableChartRefinement.MapPointByAutomorphism
-import Desingularization.LogResolution.StableChartRefinement.EqualizerSubalgebra
 open IntermediateField
 open scoped NNReal
 universe u

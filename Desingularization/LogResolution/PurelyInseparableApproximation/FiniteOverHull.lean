@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PurelyInseparableApproximation.FrameReductionAlgebraic
 import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluation
 open MvPowerSeries

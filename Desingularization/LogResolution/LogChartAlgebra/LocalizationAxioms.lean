@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.LocalPrincipalization.StandingHypotheses
 open scoped BigOperators
 namespace Desingularization.LogResolution.BirationalAlgebra

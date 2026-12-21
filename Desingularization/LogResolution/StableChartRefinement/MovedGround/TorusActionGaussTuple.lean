@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.TorusActionMonomialization
-import Desingularization.LogResolution.StableChartRefinement.PartialMonomialSum
 open IntermediateField Polynomial
 open scoped NNReal
 universe u

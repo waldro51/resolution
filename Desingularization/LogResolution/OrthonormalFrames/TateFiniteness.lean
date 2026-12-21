@@ -1,6 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
-import Desingularization.LogResolution.IsometricExtensions.HomogeneousPolydiscTangent
 open scoped NNReal
 open MvPowerSeries
 

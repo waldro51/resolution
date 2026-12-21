@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CenterLocalization
-import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
 open scoped NNReal IntermediateField
 open IsLocalRing
 

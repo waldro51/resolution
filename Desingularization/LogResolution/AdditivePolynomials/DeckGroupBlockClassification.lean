@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdditivePolynomials.ReductionTriviality
 import Desingularization.LogResolution.AdditivePolynomials.NearIdentityCombination
 import Desingularization.LogResolution.AdditivePolynomials.DeckActionSetup

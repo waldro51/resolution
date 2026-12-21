@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdditivePolynomials.CountableResidueEvaluation
 open scoped NNReal Cardinal
 open Filter Topology

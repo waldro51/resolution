@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.FourthChartPointMap
-import Desingularization.LogResolution.StableChartRefinement.FinerChartLift
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
 open IntermediateField MvPolynomial Set
 open scoped NNReal
 universe u

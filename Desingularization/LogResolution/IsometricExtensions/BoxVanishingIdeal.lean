@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 import Desingularization.LogResolution.IsometricExtensions.FormalInverseCoeffBounds
 open MvPowerSeries
 

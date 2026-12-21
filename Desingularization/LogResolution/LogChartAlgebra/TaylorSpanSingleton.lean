@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.LogChartAlgebra.LogCharts
 open scoped BigOperators
 open MvPowerSeries

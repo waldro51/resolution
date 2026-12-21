@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.PointClassDefinitionField
-import Desingularization.LogResolution.HahnFieldEmbeddings.IsometricAutomorphismMoves
-import Desingularization.LogResolution.HahnFieldEmbeddings.MovesOnPointsOver
 open Set IntermediateField
 open scoped NNReal
 

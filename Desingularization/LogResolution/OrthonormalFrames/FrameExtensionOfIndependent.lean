@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrameExtension
 import Desingularization.LogResolution.OrthonormalFrames.FrameExtendsIndependent
 universe u

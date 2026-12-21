@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
 open MvPolynomial
 open scoped NNReal
 universe u

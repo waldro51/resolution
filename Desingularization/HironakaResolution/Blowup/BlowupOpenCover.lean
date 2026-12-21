@@ -1,7 +1,5 @@
 import Mathlib
 import Desingularization.HironakaResolution.Blowup.BlowupBasic
-import Desingularization.HironakaResolution.Schemes.IdealSheafData
-import Desingularization.HironakaResolution.BlowupUniversalProperty
 
 universe u v
 

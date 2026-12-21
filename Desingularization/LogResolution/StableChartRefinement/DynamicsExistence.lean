@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.GenericParameterBounds
-import Desingularization.LogResolution.StableChartRefinement.LevelSetOfChartBall
-import Desingularization.LogResolution.StableChartRefinement.ExtendedSecondChartPoint
 import Desingularization.LogResolution.StableChartRefinement.GenericConjugateOfGaussTuple
 open IntermediateField MvPolynomial
 open scoped NNReal

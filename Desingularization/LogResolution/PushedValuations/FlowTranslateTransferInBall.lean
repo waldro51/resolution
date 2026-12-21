@@ -2,7 +2,6 @@ import Desingularization.LogResolution.PushedValuations.FlowTranslateTransfer
 import Desingularization.LogResolution.StableChartRefinement.MonomialUnitBall
 import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
 import Desingularization.LogResolution.StableChartRefinement.CorankZeroToricRefinement
-import Desingularization.LogResolution.ValuationCharts.Monomials
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.LetterMoveRestriction
 import Desingularization.LogResolution.StableChartRefinement.NearnessInHenselization
 import Desingularization.LogResolution.StableChartRefinement.DenseValueGroup

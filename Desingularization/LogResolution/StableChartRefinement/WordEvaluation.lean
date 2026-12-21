@@ -1,8 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.IsometricLetterActions
-import Desingularization.LogResolution.StableChartRefinement.LetterWords
-import Desingularization.LogResolution.HahnFieldEmbeddings.IntegerMapPresentedFunction
-import Desingularization.LogResolution.StableChartRefinement.ChartTower
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTuple
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

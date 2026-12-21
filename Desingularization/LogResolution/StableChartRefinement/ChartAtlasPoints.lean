@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.StableChartRefinement.ChartAtlas
 import Desingularization.HenselianFunctions.OverconvergentEvaluation
-import Desingularization.HenselianFunctions.HenselianFunctionAxioms
 import Desingularization.LogResolution.StableChartRefinement.PBasisGenerators
 open MvPolynomial
 open scoped NNReal

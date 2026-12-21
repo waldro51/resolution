@@ -1,6 +1,5 @@
 import Mathlib
 import Desingularization.HironakaResolution.Blowup.AffineBlowup
-import Desingularization.HironakaResolution.Blowup.ReesGrading
 
 open CategoryTheory AlgebraicGeometry
 

@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
 import Desingularization.LogResolution.IsometricExtensions.UniversalIsometricExtension
 import Desingularization.LogResolution.IsometricExtensions.BigIsometricExtension
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
 open scoped NNReal Cardinal

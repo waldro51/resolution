@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependentAppend
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.GaussVariableCorank
 open IntermediateField

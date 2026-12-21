@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.StableChartRefinement.FiniteRootsOfPowAdd
 import Desingularization.LogResolution.StableChartRefinement.AppendExponents
 import Desingularization.LogResolution.StableChartRefinement.GaussTupleSubtuple
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.TaylorLift
 import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
 import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame

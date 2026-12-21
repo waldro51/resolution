@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.ThickLocalUniformization.HenselFunctionValues
 import Desingularization.LogResolution.ThickLocalUniformization.SetupWithHenselValuesDefs
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
 open Set MvPolynomial
 open scoped NNReal
 

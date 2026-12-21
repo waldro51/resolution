@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.GoodIdealOnSquareConditions
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.IntegralClosureSpanMul
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.PullbackRadicals

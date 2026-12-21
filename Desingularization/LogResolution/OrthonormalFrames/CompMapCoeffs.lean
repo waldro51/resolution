@@ -1,7 +1,5 @@
 import Desingularization.LogResolution.OrthonormalFrames.AppendPoint
 import Desingularization.LogResolution.ContractionFlows.BaseMapJacobian
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
-import Desingularization.LogResolution.PurelyInseparableApproximation.GroundFieldApproximation
 open MvPowerSeries
 
 universe u

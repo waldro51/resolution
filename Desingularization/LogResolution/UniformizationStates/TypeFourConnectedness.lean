@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.UniformizationStates.TypeFourPoints
 open Polynomial IntermediateField Desingularization.LogResolution.Henselization
 open scoped NNReal

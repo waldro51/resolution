@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ContractionFlows.BoundedTwist
 import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
 open scoped NNReal

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.PureTranscendentalConstantCoeff
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.BotSubalgebraHom
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ScaledDirectionTransfers

@@ -1,6 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.HahnFieldEmbeddings.MonomialChartExtension
-import Desingularization.LogResolution.ValuationCharts.PrimeSubfield
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 

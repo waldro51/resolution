@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.ResidueTranscendenceDegree
-import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
 open scoped NNReal
 open IsLocalRing
 

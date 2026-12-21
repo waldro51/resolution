@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.BaseSeriesIsometry
 open scoped NNReal
 open MvPowerSeries

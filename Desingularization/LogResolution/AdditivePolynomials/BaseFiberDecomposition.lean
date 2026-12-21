@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.CompleteValuedFields.PolydiscAutomorphism
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.PointwiseOrthonormalFrame

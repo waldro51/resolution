@@ -1,8 +1,5 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisMonomial
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.FiniteSpanNormEquiv
 import Desingularization.LogResolution.FFiniteResolution.PBasis.NormalizedGroundChange
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.SliceTheorem
 universe u
 

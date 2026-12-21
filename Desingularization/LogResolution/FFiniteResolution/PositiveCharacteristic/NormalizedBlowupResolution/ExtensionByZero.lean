@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.ReducedResolutionConditions
-import Desingularization.HironakaResolution.Schemes.IdealSheafData
-import Desingularization.HironakaResolution.Schemes.SchemeMorphismProperties
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution.SubschemeIdeals

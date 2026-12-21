@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
 open IntermediateField
 open scoped NNReal
 universe u

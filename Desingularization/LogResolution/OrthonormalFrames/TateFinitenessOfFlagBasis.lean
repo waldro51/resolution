@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.MappedBasisRepresentation
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
 import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointsDetermined

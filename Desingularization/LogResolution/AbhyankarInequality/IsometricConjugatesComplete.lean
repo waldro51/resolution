@@ -1,9 +1,4 @@
 import Desingularization.LogResolution.AbhyankarInequality.ClosureInCompletion
-import Mathlib.Analysis.Normed.Field.WithAbs
-import Mathlib.Analysis.Normed.Module.Completion
-import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
-import Mathlib.FieldTheory.AlgebraicClosure
-import Mathlib.FieldTheory.SeparableClosure
 open IntermediateField Polynomial
 open scoped NNReal
 

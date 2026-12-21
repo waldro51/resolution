@@ -2,7 +2,6 @@ import Desingularization.LogResolution.ContractionFlows.ImageArc
 import Desingularization.LogResolution.ContractionFlows.EvalTsumDifferenceBound
 import Desingularization.LogResolution.ContractionFlows.OneVariableEvalCoeffBound
 import Desingularization.LogResolution.ContractionFlows.StrictCoeffNormSubst
-import Desingularization.CompleteValuedFields.PolydiscAutomorphism
 open MvPowerSeries
 
 universe u

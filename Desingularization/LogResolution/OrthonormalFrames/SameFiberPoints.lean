@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.DeckTransformation
 import Desingularization.LogResolution.OrthonormalFrames.ArtinSchreierTowerFibers
 open scoped NNReal

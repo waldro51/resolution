@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.AevalMapCoeffNorm
 open scoped NNReal
 open MvPowerSeries

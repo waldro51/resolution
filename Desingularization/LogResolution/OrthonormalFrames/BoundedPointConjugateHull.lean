@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.RestrictTaylorHom
 import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointsDetermined
 import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap

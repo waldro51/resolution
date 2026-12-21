@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.GaussExtension
 import Desingularization.HenselianFunctions.TranslationDynamics
 import Desingularization.LogResolution.StableChartRefinement.StabilityProperties

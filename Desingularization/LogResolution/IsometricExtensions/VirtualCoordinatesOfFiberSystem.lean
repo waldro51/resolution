@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.IsometricExtensions.ApproximationBySpan
-import Desingularization.LogResolution.IsometricExtensions.PBasisTwistedDerivation
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 
 universe u

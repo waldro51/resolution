@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairsTrivialNorm
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.IsometricAutomorphismMoving
-import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
 open Polynomial
 
 universe u

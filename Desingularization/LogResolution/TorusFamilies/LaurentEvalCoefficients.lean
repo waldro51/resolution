@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.TorusFamilies.LaurentEval
-import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
 namespace Desingularization.LogResolution.Torification.LaurentEvaluation
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels LaurentPolynomial
 universe u

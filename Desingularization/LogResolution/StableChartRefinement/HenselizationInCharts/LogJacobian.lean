@@ -4,7 +4,6 @@ import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialPro
 import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LocalUniformizationCriterion
 import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
 import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LogJacobianPerfectField
-import Desingularization.LogResolution.ThickLocalUniformization.SpectralValuationCompletion
 open IntermediateField Matrix
 open scoped NNReal
 universe u

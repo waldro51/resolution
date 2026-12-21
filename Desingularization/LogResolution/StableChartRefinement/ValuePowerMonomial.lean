@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.PushDownRatRankBounds
-import Desingularization.HenselianFunctions.OverconvergentEvaluation
 open IntermediateField
 open scoped NNReal
 universe u

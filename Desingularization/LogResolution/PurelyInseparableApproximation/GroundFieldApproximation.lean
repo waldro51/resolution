@@ -1,10 +1,8 @@
 import Desingularization.LogResolution.UniformizationStates.TangentModels
 import Desingularization.CompleteValuedFields.GaussField
-import Desingularization.LogResolution.UniformizationStates.TriangularFrames
 import Desingularization.LogResolution.UniformizationStates.FrameMatrices
 import Desingularization.LogResolution.UniformizationStates.ConvergentArcs
 import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
 open scoped NNReal
 open MvPowerSeries
 

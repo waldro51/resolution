@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.InvariantHenselization
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunction
 open IntermediateField MvPolynomial

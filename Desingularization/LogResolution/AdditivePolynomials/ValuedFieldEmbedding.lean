@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.UniformizationStates.ArcSetting
 import Desingularization.LogResolution.UniformizationStates.ArcsOfLargeResidueField
 open scoped NNReal

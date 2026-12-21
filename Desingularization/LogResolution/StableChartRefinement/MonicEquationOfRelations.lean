@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.MonicPolynomialRoots
-import Desingularization.HenselianFunctions.HenselianFunctionFiniteFree
 open MvPolynomial
 open scoped NNReal
 universe u

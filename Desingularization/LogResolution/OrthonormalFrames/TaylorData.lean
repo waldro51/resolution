@@ -1,8 +1,5 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.OrthonormalFrames.IsometricPointEmbedding
 import Desingularization.LogResolution.OrthonormalFrames.BaseMapSubstitution
 import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
-import Desingularization.LogResolution.OrthonormalFrames.CardLtResidueField
 open MvPowerSeries
 
 universe u

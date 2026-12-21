@@ -1,7 +1,5 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.AdmissibleValueSubringInverse
-import Desingularization.HahnEmbedding.EvaluationAtFamily
 import Desingularization.LogResolution.HahnFieldEmbeddings.FinitenessOfHenselianPresentation
-import Desingularization.HahnEmbedding.NewtonSequence
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.HenselPresentationOver
 open MvPolynomial
 open scoped NNReal

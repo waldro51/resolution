@@ -1,9 +1,7 @@
 import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
 import Desingularization.HenselianFunctions.HenselianFunctionAxioms
 import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
-import Desingularization.LogResolution.ValuationCharts.Monomials
 import Desingularization.LogResolution.ValuationCharts.NewtonIteration
-import Desingularization.LogResolution.ValuationCharts.LocalUniformizationDescent
 import Desingularization.LogResolution.ValuationCharts.GaussTuples
 open Polynomial
 open scoped NNReal

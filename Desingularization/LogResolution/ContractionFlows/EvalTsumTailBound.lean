@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.ContractionFlows.OverconvergenceCriteria
-import Desingularization.LogResolution.UniformizationStates.TriangularFrames
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 import Desingularization.CompleteValuedFields.EvalTsum
 open MvPowerSeries Filter
 open scoped Topology

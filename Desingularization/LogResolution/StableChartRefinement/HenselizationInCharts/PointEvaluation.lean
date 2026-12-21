@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.StableChartRefinement.AdjoinImageGenerators
 import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
-import Desingularization.LogResolution.StableChartRefinement.ChartGenerators
 open IntermediateField
 open scoped NNReal
 universe u

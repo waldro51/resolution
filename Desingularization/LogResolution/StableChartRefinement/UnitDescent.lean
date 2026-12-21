@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.TestPoints
-import Desingularization.HenselianFunctions.HenselianFunctionOverconvergence
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionOverconvergence
 open MvPolynomial
 open scoped NNReal

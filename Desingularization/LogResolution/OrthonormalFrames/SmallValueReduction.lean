@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
 import Desingularization.LogResolution.PurelyInseparableApproximation.PolynomialCoefficientApproximation
-import Desingularization.LogResolution.UniformizationStates.TateSubmoduleGenerators
 open MvPowerSeries
 
 universe u

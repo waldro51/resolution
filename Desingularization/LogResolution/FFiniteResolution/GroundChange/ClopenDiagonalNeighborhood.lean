@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.IsometricExtensions.BigIsometricExtension
 import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
 import Desingularization.LogResolution.UniformizationStates.UniquePointOverMaximal

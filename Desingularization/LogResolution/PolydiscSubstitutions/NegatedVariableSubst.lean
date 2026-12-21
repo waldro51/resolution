@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.PolydiscSubstitutions.CoeffSlice
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
 open MvPowerSeries
 
 universe u

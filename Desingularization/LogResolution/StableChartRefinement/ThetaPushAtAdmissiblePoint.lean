@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfScaledParameters
 import Desingularization.LogResolution.StableChartRefinement.ThetaPushHenselization
 open IntermediateField MvPolynomial Set

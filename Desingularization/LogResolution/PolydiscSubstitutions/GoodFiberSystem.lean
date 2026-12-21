@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PolydiscSubstitutions.SeparatingBasis
 import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
 import Desingularization.LogResolution.ContractionFlows.TowerFiniteOrbits

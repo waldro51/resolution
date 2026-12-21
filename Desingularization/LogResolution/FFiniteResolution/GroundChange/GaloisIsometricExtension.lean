@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairsOfRestrictedPairs
 import Desingularization.LogResolution.IsometricExtensions.NormAlgHom
-import Desingularization.LogResolution.IsometricExtensions.NormOfRoots
 import Desingularization.LogResolution.FFiniteResolution.PBasis.FormallySmoothOfPBasis
 open scoped NNReal Cardinal
 open Polynomial

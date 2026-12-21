@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
-import Desingularization.LogResolution.FFiniteResolution.PBasis.SmallValuationOfResidueLift
 open scoped NNReal
 open IsLocalRing
 

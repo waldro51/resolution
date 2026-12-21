@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugatesIntegral
 import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugatesComplete
 open IntermediateField Polynomial

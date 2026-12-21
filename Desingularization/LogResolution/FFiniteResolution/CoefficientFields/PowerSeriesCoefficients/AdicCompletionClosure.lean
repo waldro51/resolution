@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.FrobeniusApproximation
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ClosedBallIdeal
 open scoped NNReal
 

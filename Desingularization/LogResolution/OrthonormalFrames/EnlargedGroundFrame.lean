@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.OrthonormalFrames.GroundFrameFlagMatrix
 import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrame
 import Desingularization.LogResolution.OrthonormalFrames.UnitBallPBasis
 open scoped NNReal

@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.LiftedTaylorSpan
 open scoped NNReal
 open MvPowerSeries

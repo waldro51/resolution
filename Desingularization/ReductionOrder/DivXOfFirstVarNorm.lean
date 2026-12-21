@@ -1,7 +1,6 @@
 import Desingularization.ReductionOrder.ReductionOrder
 import Desingularization.ReductionOrder.DivXOfFirstVar
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.CompleteValuedFields.GaussField
 open MvPowerSeries
 
 universe u

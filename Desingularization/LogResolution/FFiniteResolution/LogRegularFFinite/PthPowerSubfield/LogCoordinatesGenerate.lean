@@ -2,7 +2,6 @@ import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogCh
 import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxiomsOfCharts
 import Desingularization.LogResolution.LogChartAlgebra.GradedCharts
 import Desingularization.LogResolution.LogChartAlgebra.EtaleLogCharts
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFinite
 open scoped BigOperators
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.HomogeneousGeneratingSet

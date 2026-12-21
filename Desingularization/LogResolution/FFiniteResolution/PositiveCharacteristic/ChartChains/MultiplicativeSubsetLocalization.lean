@@ -1,5 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.CubeCoordinateDataConditions
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CubeChartConditions
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.PrincipalCenterOnModel
 open scoped BigOperators
 open MvPowerSeries

@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.BaseSeriesAtStart
 import Desingularization.LogResolution.PolydiscSubstitutions.PerfectSubfieldPowers
 open MvPowerSeries
 

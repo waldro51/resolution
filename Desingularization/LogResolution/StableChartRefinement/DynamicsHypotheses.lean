@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.DynamicsBallAndTransport
 import Desingularization.HenselianFunctions.TranslationDisc
 import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround

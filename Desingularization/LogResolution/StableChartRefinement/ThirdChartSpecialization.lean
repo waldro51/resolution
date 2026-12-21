@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.UnitTimesMonomial
 import Desingularization.LogResolution.StableChartRefinement.SpecializationProperties
 import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios

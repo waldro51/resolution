@@ -1,8 +1,6 @@
 import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoin
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunction
 import Desingularization.LogResolution.StableChartRefinement.ExtendedPointFieldRange
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
-import Desingularization.LogResolution.StableChartRefinement.ChartHenselizationDescent
 open IntermediateField
 open scoped NNReal
 universe u

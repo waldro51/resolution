@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.LocalPrincipalization.SncPrincipalization
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LocalUniformization.ResolutionAndUniformization
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 open scoped BigOperators

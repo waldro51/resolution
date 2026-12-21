@@ -1,7 +1,5 @@
 import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.UniformizationStates.NormComparisonWindow
-import Desingularization.CompleteValuedFields.VanishesBelowDegree
 open MvPowerSeries
 
 universe u

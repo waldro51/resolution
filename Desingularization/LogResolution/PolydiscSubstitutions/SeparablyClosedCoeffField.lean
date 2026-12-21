@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PolydiscSubstitutions.SimpleRootsNearRange
 import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
 open Polynomial

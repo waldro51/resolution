@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
 import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
 import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame

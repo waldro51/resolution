@@ -1,9 +1,7 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ContractionFlows.ImageArcCoeffBounds
 import Desingularization.LogResolution.ContractionFlows.NormalFormSeriesEvaluation
 import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
 import Desingularization.LogResolution.ContractionFlows.BaseSeriesCoordinateChange
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
 open MvPowerSeries
 
 universe u

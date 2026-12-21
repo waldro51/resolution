@@ -1,5 +1,4 @@
 import Desingularization.HahnEmbedding.FixingPairSubgroup
-import Desingularization.HahnEmbedding.CoefficientsOutsideClosure
 import Desingularization.HahnEmbedding.TypeStabilizer
 open Set
 

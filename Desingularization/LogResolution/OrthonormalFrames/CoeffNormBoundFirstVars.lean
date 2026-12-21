@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
 import Desingularization.LogResolution.OrthonormalFrames.NormOfPowerApproximation
 open scoped NNReal
 open MvPowerSeries

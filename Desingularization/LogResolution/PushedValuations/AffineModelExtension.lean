@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.PushedValuations.GaussGroundField
-import Desingularization.LogResolution.StableChartRefinement.MovedGround
 import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
 open IntermediateField
 open scoped NNReal

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.AdditivePolynomials.DeckTransformationExistence
-import Desingularization.CompleteValuedFields.SeparableZerosDefs
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.PointwiseOrthonormalFrame

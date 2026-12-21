@@ -1,5 +1,4 @@
 import Mathlib
-import Desingularization.HironakaResolution.BlowupUniversalProperty
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.ResolutionOfSingularities
 universe u
 

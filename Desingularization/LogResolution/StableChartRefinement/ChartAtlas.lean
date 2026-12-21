@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunctions
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
 open MvPolynomial
 open scoped NNReal
 universe u

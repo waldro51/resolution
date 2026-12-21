@@ -1,6 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.UniformizationStates.PerfectClosureApproximation
-import Desingularization.LogResolution.UniformizationStates.RadicalApproximation
 open scoped NNReal
 
 universe u

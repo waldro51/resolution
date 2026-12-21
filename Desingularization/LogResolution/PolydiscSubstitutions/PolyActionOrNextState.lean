@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.PolydiscSubstitutions.TangentModelOfVisible
 import Desingularization.LogResolution.PolydiscSubstitutions.PolyActionOfNotVisible
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ThickFinitePBasis
 open scoped NNReal
 open MvPowerSeries
 

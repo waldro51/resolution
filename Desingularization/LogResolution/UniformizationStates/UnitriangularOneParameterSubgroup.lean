@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.AdditivePolynomials.LevelSubgroup
 import Desingularization.LogResolution.AdditivePolynomials.CommutingUnitriangularMatrices
 import Desingularization.LogResolution.UniformizationStates.AdditiveCurveInZariskiClosure
 open MvPolynomial

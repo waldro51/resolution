@@ -1,6 +1,5 @@
 import Desingularization.HahnEmbedding.GaussFamily
 import Desingularization.HahnEmbedding.FixingPairSubgroup
-import Desingularization.HahnEmbedding.HahnSeriesSphericallyComplete
 
 open Set
 

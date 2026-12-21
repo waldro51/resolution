@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.IdempotentPIndepValues
-import Desingularization.LogResolution.PurelyInseparableApproximation.SeriesEvaluation
-import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluationMultiplicative
 open MvPowerSeries
 open scoped Topology
 

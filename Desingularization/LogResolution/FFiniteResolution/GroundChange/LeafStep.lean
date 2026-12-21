@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.LeafAnchor
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.FlowParameterNorm
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis

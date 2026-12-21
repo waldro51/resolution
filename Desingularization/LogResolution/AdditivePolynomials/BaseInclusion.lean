@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.AdditivePolynomials.DeckTransformationExtension
 import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
 open MvPowerSeries
 universe u

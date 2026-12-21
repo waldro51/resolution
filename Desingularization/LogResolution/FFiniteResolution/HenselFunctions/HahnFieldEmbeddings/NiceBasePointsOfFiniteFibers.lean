@@ -1,7 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.AttachedSystemOfNiceBasePoints
-import Desingularization.HahnEmbedding.LeadingTermGraph
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
-import Desingularization.HahnEmbedding.HahnSeriesSphericallyComplete
 open Set
 
 universe u u' v w

@@ -1,7 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.StableChartRefinement.BaseFieldImage
-import Desingularization.LogResolution.StableChartRefinement.PushforwardHypotheses
-import Desingularization.LogResolution.StableChartRefinement.HenselianRestrictedPowerSeries
 import Desingularization.LogResolution.StableChartRefinement.MovedGround.MovedGround
 open IntermediateField Set
 open scoped NNReal

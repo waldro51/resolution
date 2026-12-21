@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.HahnFieldEmbeddings.LocalizationAtNormOne
 import Desingularization.LogResolution.StableChartRefinement.GaussStableMaps
 import Desingularization.LogResolution.StableChartRefinement.BallPointLevels

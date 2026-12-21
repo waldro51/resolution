@@ -1,5 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.GaussPointModelRadii
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.ThetaCubeFromCells
 open scoped BigOperators

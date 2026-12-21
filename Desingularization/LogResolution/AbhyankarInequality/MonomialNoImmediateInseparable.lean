@@ -1,7 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AbhyankarInequality.ValueWeight
-import Desingularization.LogResolution.AbhyankarInequality.TermOfValue
-import Desingularization.LogResolution.AbhyankarInequality.HenselizationField
 open IntermediateField Polynomial
 open scoped NNReal
 

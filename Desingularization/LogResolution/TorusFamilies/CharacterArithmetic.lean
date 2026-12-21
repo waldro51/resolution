@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.TorusFamilies.SpanInRadical
-import Mathlib
 open scoped BigOperators Pointwise
 namespace Desingularization.LogResolution.Torification.TorificationPreservesGood
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.BirationalAlgebra Desingularization.LogResolution.FrameTowers

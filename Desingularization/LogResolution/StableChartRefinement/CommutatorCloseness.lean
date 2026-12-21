@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.WordEvaluationIndices
 open MvPolynomial IntermediateField
 open scoped NNReal

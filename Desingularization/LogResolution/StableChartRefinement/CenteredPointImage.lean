@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.CenterLocalizationAlgHom
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
 open Set MvPolynomial IntermediateField
 open scoped NNReal

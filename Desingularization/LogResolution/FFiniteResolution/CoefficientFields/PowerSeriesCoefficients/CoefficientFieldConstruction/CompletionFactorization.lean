@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.UniformizationStates.CompletionEmbedding
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
 open scoped NNReal
 open Filter Topology
 

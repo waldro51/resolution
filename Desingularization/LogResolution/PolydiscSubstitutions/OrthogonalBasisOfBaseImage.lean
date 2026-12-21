@@ -1,5 +1,4 @@
 import Desingularization.SeparableResidueExtensions.NormedFieldResidue
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
 import Desingularization.LogResolution.PolydiscSubstitutions.CoeffFieldBasisNorm
 open scoped NNReal
 open Polynomial

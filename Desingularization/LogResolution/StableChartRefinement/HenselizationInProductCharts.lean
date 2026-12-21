@@ -3,7 +3,6 @@ import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalg
 import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ChartDescentOfNormSurjectivity
 import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
-import Desingularization.LogResolution.ThickLocalUniformization.TwistTaylorSeries
 open IntermediateField
 open scoped NNReal
 universe u

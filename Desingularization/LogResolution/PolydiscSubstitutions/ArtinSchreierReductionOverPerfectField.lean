@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PolydiscSubstitutions.ArtinSchreierReduction
 import Desingularization.LogResolution.ContractionFlows.DominantExponent
 open scoped Topology

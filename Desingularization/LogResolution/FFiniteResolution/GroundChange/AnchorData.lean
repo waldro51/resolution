@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange
 open scoped NNReal
 open MvPowerSeries
 

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.ModelGluingConditions
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LocalUniformization.ResolutionAndUniformization
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 open scoped BigOperators

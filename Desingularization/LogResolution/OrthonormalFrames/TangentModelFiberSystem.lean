@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.OrthonormalFrames.TaylorMapVirtualCoordinates
 import Desingularization.LogResolution.OrthonormalFrames.FlagTaylorSeriesMap
 import Desingularization.LogResolution.ContractionFlows.RelativePBasisSeparability
-import Desingularization.LogResolution.OrthonormalFrames.CardLtResidueField
 open scoped NNReal
 open MvPowerSeries
 

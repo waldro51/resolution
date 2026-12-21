@@ -1,7 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameRelationSeries
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
-import Desingularization.LogResolution.IsometricExtensions.JacobianEvaluationBounds
 open MvPowerSeries
 
 universe u

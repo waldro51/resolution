@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussSectionOfResidueIndependence
 universe u
 

@@ -1,7 +1,4 @@
 import Desingularization.LogResolution.OrthonormalFrames.ExpansionPointInPolydisc
-import Desingularization.LogResolution.ContractionFlows.BaseMapJacobian
-import Desingularization.LogResolution.UniformizationStates.NormComparisonWindow
-import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
 open MvPowerSeries
 
 universe u

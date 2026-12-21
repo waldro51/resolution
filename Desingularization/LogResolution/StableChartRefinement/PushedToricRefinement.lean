@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.StabilizingChartCorankInduction
 import Desingularization.LogResolution.StableChartRefinement.ToricRefinementTower
 open IntermediateField

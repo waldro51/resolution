@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.BlockNormConstantOnFibers
 universe u
 namespace Desingularization.LogResolution.DeckTransformations

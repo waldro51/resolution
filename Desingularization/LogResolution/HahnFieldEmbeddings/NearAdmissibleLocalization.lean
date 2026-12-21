@@ -1,6 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.HahnFieldEmbeddings.LetterMoveSecondPointMap
-import Desingularization.LogResolution.StableChartRefinement.EvalPointHom
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

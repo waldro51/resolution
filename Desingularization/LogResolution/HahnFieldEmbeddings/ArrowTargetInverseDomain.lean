@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraAdjoin
-import Desingularization.LogResolution.StableChartRefinement.UniformNearIdentity
 import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinNorms
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.CenterLocalization
 open IntermediateField MvPolynomial

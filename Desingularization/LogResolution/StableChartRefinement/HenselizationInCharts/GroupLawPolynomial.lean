@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.SpecializationGaussPoint
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.Specialization
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

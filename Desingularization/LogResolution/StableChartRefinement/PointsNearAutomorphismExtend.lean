@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.StableChartRefinement.NearAlgHomExtension
 import Desingularization.LogResolution.StableChartRefinement.GenericSolutionHypotheses
-import Desingularization.LogResolution.StableChartRefinement.NormValuationBounds
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,7 +1,5 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
 import Desingularization.LogResolution.AbhyankarInequality.SemilinearMaps
-import Desingularization.LogResolution.LocalMonomialization.LocalMonomialization
 open IntermediateField
 
 universe u

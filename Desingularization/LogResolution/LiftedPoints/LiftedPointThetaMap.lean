@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.LiftedPoints.ShiftedParameterValues
 import Desingularization.LogResolution.HahnFieldEmbeddings.SecondChartAgreement
 open IntermediateField MvPolynomial

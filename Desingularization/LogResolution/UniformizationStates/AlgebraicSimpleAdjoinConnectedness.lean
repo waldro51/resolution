@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.UniformizationStates.ImmediateConnectedness
-import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
 universe u
 namespace Desingularization.LogResolution.AlgClosedValuedFields.SimpleAdjoinConnectedness
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis

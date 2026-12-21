@@ -1,6 +1,5 @@
 import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
-import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerDifferentialRank
 import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.PrimeCoordinateIdeal
 open IsLocalRing Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
 universe u

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.RankSuccResolutionOfTorusCoordinate
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.CodimensionBounds.AppendCodimension
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ToricResolution.LogChartProperties
 universe u
 

@@ -1,6 +1,5 @@
 import Desingularization.HahnEmbedding.TransformedEmbedding
 import Desingularization.HahnEmbedding.FiberGroupAction
-import Desingularization.HahnEmbedding.CoefficientsOutsideClosure
 open Set
 
 open Pointwise

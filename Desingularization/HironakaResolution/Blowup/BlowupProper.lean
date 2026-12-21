@@ -1,11 +1,7 @@
 import Mathlib
-import Desingularization.HironakaResolution.Blowup.AffineBlowup
 import Desingularization.HironakaResolution.Blowup.AffineBlowupProper
-import Desingularization.HironakaResolution.Blowup.AffineBlowupUniversal
-import Desingularization.HironakaResolution.Blowup.AffineBlowupCartier
 import Desingularization.HironakaResolution.Blowup.BlowupExistence
 import Desingularization.HironakaResolution.Blowup.BlowupProperties
-import Desingularization.HironakaResolution.BlowupUniversalProperty
 universe u
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits

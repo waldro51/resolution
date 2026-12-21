@@ -1,6 +1,5 @@
 import Mathlib
 import Desingularization.HironakaResolution.Blowup.BlowupIsoOffCenter
-import Desingularization.HironakaResolution.Blowup.BlowupProperties
 
 universe u
 

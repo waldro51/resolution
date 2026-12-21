@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdditivePolynomials.ConstantResidueOnNullArcs
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames

@@ -1,7 +1,5 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianValues
-import Desingularization.HenselianFunctions.UnitBallHenselSolution
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
 open MvPolynomial
 
 namespace Desingularization.LogResolution.AdditiveWords.ClosureEvaluation

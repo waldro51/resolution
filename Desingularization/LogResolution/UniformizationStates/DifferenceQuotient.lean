@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.UniformizationStates.DifferenceError
-import Desingularization.CompleteValuedFields.IntegralSeries
 open MvPowerSeries Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.NonarchimedeanAnalysis.DividedDifferenceStructure
 
 universe u

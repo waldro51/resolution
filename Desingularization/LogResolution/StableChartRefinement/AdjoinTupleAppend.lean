@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.TorusActionStability
-import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
 import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependentAppend
 open IntermediateField
 open scoped NNReal

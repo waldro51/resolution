@@ -1,5 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.CompleteValuedFields.PolydiscSeriesIntersection
 import Desingularization.LogResolution.UniformizationStates.PolydiscGaussField
 universe u
 namespace Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness

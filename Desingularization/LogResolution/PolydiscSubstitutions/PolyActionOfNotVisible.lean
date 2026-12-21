@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.PolydiscSubstitutions.LinearIndependentConst
 import Desingularization.LogResolution.PolydiscSubstitutions.FlowStartHull
-import Desingularization.LogResolution.ContractionFlows.PBasisExpChar
 open scoped NNReal
 open MvPowerSeries
 

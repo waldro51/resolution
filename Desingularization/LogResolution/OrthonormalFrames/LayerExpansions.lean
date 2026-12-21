@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.PBasisCoefficient
 import Desingularization.LogResolution.OrthonormalFrames.NormEvalLowerBound
 import Desingularization.LogResolution.OrthonormalFrames.ResidueClassPowers

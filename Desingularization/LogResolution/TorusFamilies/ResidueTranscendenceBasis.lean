@@ -1,5 +1,4 @@
 import Desingularization.NormalizedBlowupModels.ToricLogRegularity
-import Mathlib
 open scoped BigOperators
 namespace Desingularization.LogResolution.Torification.HomogeneousCoordinates
 open Desingularization.LogRegularModels IsLocalRing MvPolynomial

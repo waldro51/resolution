@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
 import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
 open IntermediateField
 open scoped NNReal

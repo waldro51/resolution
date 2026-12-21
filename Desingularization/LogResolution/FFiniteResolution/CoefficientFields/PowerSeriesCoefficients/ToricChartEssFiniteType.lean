@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ToricChartWithBoundary
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.InitialPowerInvariant
-import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
 open scoped NNReal
 
 universe u

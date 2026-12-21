@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.UniformizationStates.UniformizationStates
 import Desingularization.CompleteValuedFields.AffineLineFibrationDefs
 open scoped NNReal

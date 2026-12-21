@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.GoodPoints
-import Desingularization.HahnEmbedding.FiberGroupAction
 open Set MvPolynomial
 
 namespace Desingularization.LogResolution.AdditiveWords.LetterSetup

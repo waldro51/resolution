@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StableConvergentModels
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AbhyankarInequality.RankTrdegRestrict
 import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
 open IntermediateField

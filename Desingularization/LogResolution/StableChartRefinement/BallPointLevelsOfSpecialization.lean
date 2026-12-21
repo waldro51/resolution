@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.RestrictSecondChart
 import Desingularization.LogResolution.StableChartRefinement.BallPointLevels
 import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios

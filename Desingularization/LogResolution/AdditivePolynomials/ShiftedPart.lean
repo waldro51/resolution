@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
-import Desingularization.CompleteValuedFields.TranslateSubst
 import Desingularization.CompleteValuedFields.FormalPartialDeriv
 open MvPowerSeries
 

@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundTies
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
-import Desingularization.LogResolution.ContractionFlows.VisibleFlows
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundFrameCorrespondence

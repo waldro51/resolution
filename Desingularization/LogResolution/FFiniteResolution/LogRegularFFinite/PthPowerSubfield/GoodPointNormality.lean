@@ -4,7 +4,6 @@ import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPo
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.TaylorStableIdealMonomial
 import Desingularization.LogResolution.LogChartAlgebra.NormalizedBlowupCharts
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
 open scoped BigOperators
 open MvPowerSeries
 

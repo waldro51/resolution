@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.HahnFieldEmbeddings.PresentedFunctionHenselization
 open IntermediateField
 open scoped NNReal

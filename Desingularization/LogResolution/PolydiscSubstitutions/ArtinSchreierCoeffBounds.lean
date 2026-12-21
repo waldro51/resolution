@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTowerOrbits
-import Desingularization.LogResolution.UniformizationStates.TangentModels
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierUniversal
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis

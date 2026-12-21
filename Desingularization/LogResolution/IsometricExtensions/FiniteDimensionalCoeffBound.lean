@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.IsometricExtensions.NewtonIteration
-import Desingularization.CompleteValuedFields.SupNormMul
 open MvPowerSeries
 
 universe u

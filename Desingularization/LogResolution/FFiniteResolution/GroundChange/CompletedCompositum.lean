@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorData
 import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
 import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
 open scoped NNReal Cardinal
 open MvPowerSeries

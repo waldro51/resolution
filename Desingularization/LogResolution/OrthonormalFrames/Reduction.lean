@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.IsometricExtensions.NormResidue
 import Desingularization.LogResolution.OrthonormalFrames.ResidueOfEvaluation
 open scoped NNReal
 open MvPowerSeries

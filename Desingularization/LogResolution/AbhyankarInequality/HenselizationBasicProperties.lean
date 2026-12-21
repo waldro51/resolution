@@ -1,7 +1,5 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AbhyankarInequality.HenselizationField
 import Desingularization.LogResolution.AbhyankarInequality.NewtonPolygonDominantIndex
-import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
 open scoped NNReal
 
 universe u

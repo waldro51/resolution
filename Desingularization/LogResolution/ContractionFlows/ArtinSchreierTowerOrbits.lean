@@ -1,6 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ContractionFlows.VisibleFlows
-import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
 open scoped NNReal
 open MvPowerSeries
 

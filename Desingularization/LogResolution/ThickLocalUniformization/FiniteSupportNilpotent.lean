@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.ThickLocalUniformization.FlatSupportBound
 import Desingularization.LogResolution.HahnFieldEmbeddings.FixingPairSubgroup
-import Desingularization.HahnEmbedding.ConnectedSubgroupCommutator
 import Desingularization.HahnEmbedding.SolvablePrimePowerExponent
 open Set
 

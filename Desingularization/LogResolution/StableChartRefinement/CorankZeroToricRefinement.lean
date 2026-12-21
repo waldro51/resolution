@@ -1,11 +1,5 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.StabilizingChartTheorem
-import Desingularization.LogResolution.ValuationCharts.Monomials
-import Desingularization.LogResolution.ValuationCharts.LocalUniformizationDescent
 import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
-import Desingularization.LogResolution.StableChartRefinement.FormalFlow
-import Desingularization.LogResolution.HahnFieldEmbeddings.AdditivePointMap
-import Desingularization.LogResolution.ValuationCharts.ChartProperties
 open IntermediateField
 open scoped NNReal
 universe u

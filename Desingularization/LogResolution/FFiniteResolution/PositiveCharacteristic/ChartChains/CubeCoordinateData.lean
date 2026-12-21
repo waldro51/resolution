@@ -1,6 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.LocalizationPreservesMonomials
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.UnitMultipleBot
 open scoped BigOperators
 open MvPowerSeries

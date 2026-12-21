@@ -1,7 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.PushforwardHypotheses
-import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
-import Desingularization.LogResolution.StableChartRefinement.ChartTower
-import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
 open IntermediateField
 open scoped NNReal
 universe u

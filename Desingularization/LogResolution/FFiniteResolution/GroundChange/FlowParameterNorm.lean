@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.LeafAnchor
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorFlowCoefficient
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PosCoeffNormBound
 open scoped NNReal
 open PowerSeries
 

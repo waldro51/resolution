@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.OrthonormalFrames.EvalSeriesVia
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
 import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralityConductor
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
 open scoped NNReal

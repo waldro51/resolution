@@ -1,7 +1,4 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.HenselSolutions
-import Desingularization.LogResolution.ThickLocalUniformization.GaussBound
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
-import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesBasic
 import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
 open MvPolynomial
 open scoped NNReal

@@ -1,9 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.ValuationChartOfAffineModel
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraExtension
-import Desingularization.LogResolution.ValuationCharts.ProductCharts
-import Desingularization.LogResolution.StableChartRefinement.ImageOnEmptyAdjoin
-import Desingularization.LogResolution.ValuationCharts.ChartProperties
-import Desingularization.LogResolution.ValuationCharts.Monomials
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

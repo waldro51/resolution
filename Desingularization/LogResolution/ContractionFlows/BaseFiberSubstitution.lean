@@ -1,6 +1,3 @@
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.ContractionFlows.RemainderMonomialDecomposition
 import Desingularization.LogResolution.ContractionFlows.IteratedFrobeniusInverse
 open MvPowerSeries
 

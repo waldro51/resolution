@@ -1,7 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.InvariantHenselization
-import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
-import Desingularization.OrthogonalPBasis.SeparableOrthonormalPBasis
 import Desingularization.OrthogonalPBasis.CoeffNormBound
 import Desingularization.LogResolution.OrthonormalPBasis.OrthonormalPBasisResidue
 import Desingularization.OrthogonalPBasis.IsometricPBasisMap

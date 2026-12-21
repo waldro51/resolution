@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.OrthonormalFrames.EnlargedGroundFrame
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameValuesZMod
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalFrameExtension
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.EnlargedNormalFrame
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances
 

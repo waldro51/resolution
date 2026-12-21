@@ -1,8 +1,5 @@
 import Desingularization.LogResolution.ThickLocalUniformization.ChartParamPullback
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ClosedSubringPBasis
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.DoubleCoeffBounds
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
 open MvPolynomial
 open scoped NNReal
 

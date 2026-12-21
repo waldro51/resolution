@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.NormOnCenterRing
 import Desingularization.LogResolution.StableChartRefinement.FourthChartAdmissibility
 import Desingularization.LogResolution.StableChartRefinement.FourthChartPoint

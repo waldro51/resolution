@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.DerivationExtensionClosure
-import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleCenterRing
 open IntermediateField
 open scoped NNReal
 universe u

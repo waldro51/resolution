@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.AdditivePolynomials.RootComponentDecomposition
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
 open scoped Topology
 open MvPowerSeries Filter
 

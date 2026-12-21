@@ -1,8 +1,4 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.PolynomialNormEstimates
-import Desingularization.HahnEmbedding.GradedTrivialAutomorphisms
-import Desingularization.LogResolution.StableChartRefinement.ChartAtlas
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
-import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesBasic
 open MvPolynomial
 open scoped NNReal
 

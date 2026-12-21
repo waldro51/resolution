@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.OrthonormalFrames.LiftedTaylorHom
 import Desingularization.CompleteValuedFields.PolydiscAutomorphism
-import Desingularization.CompleteValuedFields.FormalPartialDeriv
 open scoped NNReal
 open MvPowerSeries
 

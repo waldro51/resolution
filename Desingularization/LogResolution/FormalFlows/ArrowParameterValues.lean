@@ -1,7 +1,5 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.HahnFieldEmbeddings.TopologicalClosureAdjoin
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.RationalRankChart
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleCriteria
 open IntermediateField MvPolynomial Topology
 open scoped NNReal
 universe u

@@ -1,5 +1,4 @@
 import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
-import Mathlib
 
 universe u v
 namespace Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm

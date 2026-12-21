@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.PushedValuations.RefinementOfChart
-import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
 open IntermediateField
 open scoped NNReal
 universe u

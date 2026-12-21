@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.UniformizationStates.DistanceViaDerivation
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
 universe u

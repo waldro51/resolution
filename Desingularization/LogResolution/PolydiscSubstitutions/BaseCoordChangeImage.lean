@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
 import Desingularization.LogResolution.ContractionFlows.BaseVariableInclusion
 import Desingularization.LogResolution.ContractionFlows.ConstantNormEvaluation
 import Desingularization.ReductionOrder.AdmissibleSubst

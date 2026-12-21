@@ -1,8 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.CountableConjugateExpansions
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
-import Desingularization.LogResolution.OrthonormalFrames.PointEmbeddingRangeCard
-import Desingularization.HahnEmbedding.LeadingTermGraph
 import Desingularization.CompleteValuedFields.FiniteSeparableZerosPerfect
 open MvPowerSeries
 

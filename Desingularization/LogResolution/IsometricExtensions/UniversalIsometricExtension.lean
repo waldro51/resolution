@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.IsometricExtensions.IsometryExtension
 import Desingularization.LogResolution.IsometricExtensions.SmallExtensionEmbedding
 namespace Desingularization.LogResolution.FiberSystems
 

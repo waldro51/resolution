@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.FormalFlows.FormalFlowCastChart
 open IntermediateField
 open scoped NNReal

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.FiniteSubalgebraPSpan
-import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
 open IsLocalRing
 
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion

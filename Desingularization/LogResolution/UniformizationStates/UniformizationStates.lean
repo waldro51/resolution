@@ -1,6 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.UniformizationStates.PolynomialActions
-import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
 import Desingularization.LogResolution.UniformizationStates.ValuedPBasisFrames
 open scoped NNReal
 open MvPowerSeries

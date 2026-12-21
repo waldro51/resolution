@@ -1,6 +1,3 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
-import Desingularization.LogResolution.UniformizationStates.FrameMatrices
 import Desingularization.LogResolution.OrthonormalFrames.GroundFrameFlagMatrix
 open scoped NNReal
 open MvPowerSeries

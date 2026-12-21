@@ -1,8 +1,5 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.DerivationTransport
 import Desingularization.LogResolution.StableChartRefinement.PBasisOfGaussTuple
-import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleCenterRing
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationDerivations
 open IntermediateField
 open scoped NNReal
 universe u

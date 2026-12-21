@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdditivePolynomials.ConjugateDeckPair
 import Desingularization.LogResolution.AdditivePolynomials.TangentModelMap
 import Desingularization.LogResolution.AdditivePolynomials.ResidueFieldCardinality

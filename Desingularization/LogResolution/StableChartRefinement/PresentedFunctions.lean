@@ -1,5 +1,4 @@
 import Desingularization.HenselianFunctions.HenselianFunction
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.RestrictedPowerSeriesExpansion
 import Desingularization.LogResolution.ThickLocalUniformization.ThickPBasisRing
 open MvPolynomial Filter Topology

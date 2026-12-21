@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.PolydiscSubstitutions.BaseCoordDerivative
-import Desingularization.CompleteValuedFields.BoundedCoeffs
 open MvPowerSeries
 
 universe u

@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
 import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
 open scoped NNReal

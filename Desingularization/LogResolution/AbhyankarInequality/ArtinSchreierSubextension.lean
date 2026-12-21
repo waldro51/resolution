@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AbhyankarInequality.CyclicQuotientGenerator
 open IntermediateField Polynomial
 open scoped NNReal

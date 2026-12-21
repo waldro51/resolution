@@ -1,7 +1,4 @@
 import Desingularization.LogResolution.OrthonormalFrames.AlgEquivOfDistLtOne
-import Desingularization.LogResolution.ContractionFlows.JacobianChainRule
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
-import Desingularization.LogResolution.OrthonormalFrames.PointEmbeddingRangeCard
 open MvPowerSeries
 open scoped NNReal
 

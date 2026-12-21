@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ResidueIntegrality
 open IntermediateField
 open scoped NNReal
 universe u

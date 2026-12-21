@@ -1,6 +1,5 @@
 import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
 open MvPolynomial
 open scoped NNReal
 

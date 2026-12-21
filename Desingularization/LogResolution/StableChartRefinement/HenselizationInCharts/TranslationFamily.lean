@@ -2,7 +2,6 @@ import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldCharts
 import Desingularization.LogResolution.ThickLocalUniformization.HenselFactorOfActionDefs
 import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
 import Desingularization.HahnEmbedding.GradedTrivialAutomorphisms
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.Henselization.HenselizationOverGround
 open IntermediateField Cardinal
 open scoped NNReal
 universe u

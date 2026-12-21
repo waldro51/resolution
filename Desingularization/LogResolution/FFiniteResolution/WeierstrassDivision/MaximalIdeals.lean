@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesProperties
 import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.WeierstrassDivision
 universe u
 

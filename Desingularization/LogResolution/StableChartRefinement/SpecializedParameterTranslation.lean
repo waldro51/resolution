@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.StableChartRefinement.DynamicsHypotheses
 import Desingularization.LogResolution.StableChartRefinement.ScaledParameterNorms
 import Desingularization.LogResolution.StableChartRefinement.StableToricRefinementOfProductChart
 import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios

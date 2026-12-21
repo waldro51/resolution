@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.ContractionFlows.WeightedCoeffBounded
-import Desingularization.CompleteValuedFields.SupNormMul
 open Filter MvPowerSeries
 open scoped Topology
 

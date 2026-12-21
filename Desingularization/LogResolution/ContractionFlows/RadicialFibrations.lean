@@ -1,6 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 open scoped NNReal
 open MvPowerSeries
 

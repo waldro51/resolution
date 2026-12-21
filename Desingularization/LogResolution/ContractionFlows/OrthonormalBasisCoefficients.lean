@@ -1,4 +1,3 @@
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
 import Desingularization.LogResolution.IsometricExtensions.CoeffCloseIntegralCoeffs
 import Desingularization.LogResolution.IsometricExtensions.SeriesCoefficientMap
 import Desingularization.LogResolution.ContractionFlows.ConstantNormEvaluation

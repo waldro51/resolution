@@ -1,5 +1,4 @@
 import Desingularization.OrthogonalPBasis.PthRootNorm
-import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
 
 open Desingularization.NonarchimedeanAnalysis
 

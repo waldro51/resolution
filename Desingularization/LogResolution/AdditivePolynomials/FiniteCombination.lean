@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.AdditivePolynomials.PolydiscAutomorphism
 import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesApprox
-import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluationMultiplicative
 import Desingularization.CompleteValuedFields.PolynomialApprox
 open scoped NNReal Topology
 open MvPowerSeries

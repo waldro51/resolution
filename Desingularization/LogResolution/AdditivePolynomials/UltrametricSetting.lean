@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
 import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
 import Desingularization.CompleteValuedFields.SeparableZerosDefs

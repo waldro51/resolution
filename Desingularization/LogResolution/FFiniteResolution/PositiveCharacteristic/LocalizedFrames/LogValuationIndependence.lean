@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.DimensionInduction
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.AdmissiblePullbacks
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.RankLEForAll
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations

@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.PullbackSubalgebraMembership
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PresentedFunction
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

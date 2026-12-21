@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.LinkedStepRecords
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.NonarchimedeanRouche
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeierstrassPreparationDivision
 open scoped NNReal
 open Polynomial
 universe u

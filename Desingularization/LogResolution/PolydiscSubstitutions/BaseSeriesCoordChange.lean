@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PolydiscSubstitutions.TaylorDifferenceSumVar
 open MvPowerSeries
 universe u

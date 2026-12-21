@@ -1,7 +1,4 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.RescaleFamily
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.BallSupIdealNorm
 open scoped BigOperators
 open MvPowerSeries
 

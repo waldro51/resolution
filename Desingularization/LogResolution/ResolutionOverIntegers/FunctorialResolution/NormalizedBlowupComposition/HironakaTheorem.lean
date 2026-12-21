@@ -1,5 +1,3 @@
-import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.EmbeddedSetup
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.ResolutionOfSingularities
 import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.ReducedBlowup
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 

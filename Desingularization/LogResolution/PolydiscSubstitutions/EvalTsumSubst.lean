@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
-import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
 import Desingularization.LogResolution.PolydiscSubstitutions.EvalTsum
 open MvPowerSeries
 

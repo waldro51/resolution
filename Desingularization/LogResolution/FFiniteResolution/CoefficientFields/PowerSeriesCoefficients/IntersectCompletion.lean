@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.RegularLocalCharts
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
 import Desingularization.LogResolution.ValuationCharts.MinpolyDescent
 open scoped NNReal IntermediateField

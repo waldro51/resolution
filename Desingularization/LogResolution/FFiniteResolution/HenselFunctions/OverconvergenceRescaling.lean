@@ -1,7 +1,4 @@
 import Mathlib
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.AdicCompletionRepresentative
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.Overconvergence
 open MvPolynomial

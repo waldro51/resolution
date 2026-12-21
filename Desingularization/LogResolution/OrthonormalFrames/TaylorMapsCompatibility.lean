@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.PerfectSubfieldCoefficients
 import Desingularization.LogResolution.AdditivePolynomials.TaylorProperties
 import Desingularization.LogResolution.AdditivePolynomials.BaseInclusion

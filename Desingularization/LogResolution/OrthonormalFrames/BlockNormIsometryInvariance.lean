@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.AmbientCoordinates
 import Desingularization.LogResolution.OrthonormalFrames.TaylorMapsCompatibility
 import Desingularization.LogResolution.OrthonormalFrames.BlockNormEqFlagHullNorm

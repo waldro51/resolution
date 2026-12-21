@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.SphericallyCompleteFields.NormedResidueField
 import Desingularization.WeightedSupNorm.SpanPowersSeparable
-import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
 open Polynomial Filter Topology
 
 universe u

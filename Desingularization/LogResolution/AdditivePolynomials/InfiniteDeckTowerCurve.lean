@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdditivePolynomials.ValuedFieldEmbedding
 import Desingularization.LogResolution.AdditivePolynomials.WeightEchelonBasisExistence
 import Desingularization.CompleteValuedFields.GaussField

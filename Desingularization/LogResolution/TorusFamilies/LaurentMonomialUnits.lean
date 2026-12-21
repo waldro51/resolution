@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.TorusFamilies.PowerSeriesDeformations
-import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
 import Desingularization.LogResolution.LogChartAlgebra.LogCharts
 import Desingularization.LogResolution.TorusFamilies.ResidueTranscendenceBasis
 open scoped BigOperators

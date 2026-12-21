@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ResiduePBasisLifts
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.EssentiallyFiniteType
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.TransverseCutProperties

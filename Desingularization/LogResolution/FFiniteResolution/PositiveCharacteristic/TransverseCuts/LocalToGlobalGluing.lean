@@ -1,5 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.GluedIdeal
 open scoped BigOperators Pointwise
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts

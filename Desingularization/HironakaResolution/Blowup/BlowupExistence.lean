@@ -1,12 +1,6 @@
 import Mathlib
-import Desingularization.HironakaResolution.Blowup.AffineBlowup
 import Desingularization.HironakaResolution.Blowup.AffineBlowupUniversal
-import Desingularization.HironakaResolution.Blowup.BlowupBasic
-import Desingularization.HironakaResolution.Blowup.AffineBlowupCartier
-import Desingularization.HironakaResolution.Blowup.BlowupOpenCover
-import Desingularization.HironakaResolution.Schemes.IdealSheafData
 import Desingularization.HironakaResolution.Schemes.SchemeMorphismProperties
-import Desingularization.HironakaResolution.BlowupUniversalProperty
 universe u
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits

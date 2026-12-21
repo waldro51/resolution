@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.CompleteValuedFields.PBasisDistance
 import Desingularization.CompleteValuedFields.FiniteSeparableZerosPerfect
 open scoped NNReal

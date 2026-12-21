@@ -1,6 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ValuationCharts.ChartProperties
-import Desingularization.LogResolution.ValuationCharts.Monomials
 import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
 import Desingularization.LogResolution.ValuationCharts.NewtonIteration
 import Desingularization.LogResolution.AbhyankarInequality.DerivationCoeffPolynomial

@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
 import Desingularization.LogResolution.UniformizationStates.PolynomialActions
 open scoped NNReal TensorProduct

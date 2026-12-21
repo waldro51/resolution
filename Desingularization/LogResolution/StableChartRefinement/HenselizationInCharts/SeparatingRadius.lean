@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.CenterRingRestriction
-import Desingularization.LogResolution.ThickLocalUniformization.BoundedMultipliers
 open IntermediateField Cardinal Polynomial Filter Topology
 open scoped NNReal
 universe u

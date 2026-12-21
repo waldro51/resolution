@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
 import Desingularization.LogResolution.AdditivePolynomials.SupportedBelow
-import Desingularization.CompleteValuedFields.PolydiscAutomorphism
 import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
 open MvPowerSeries
 universe u

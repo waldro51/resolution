@@ -2,7 +2,6 @@ import Desingularization.LogResolution.HahnFieldEmbeddings.AlgHomNormBounds
 import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinNorms
 import Desingularization.LogResolution.StableChartRefinement.BallPoints
 import Desingularization.LogResolution.StableChartRefinement.ProductChartExistence
-import Desingularization.LogResolution.ValuationCharts.ChartProperties
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

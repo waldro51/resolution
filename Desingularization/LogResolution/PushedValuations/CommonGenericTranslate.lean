@@ -1,7 +1,5 @@
 import Desingularization.LogResolution.PushedValuations.FieldOfPoint
-import Desingularization.LogResolution.StableChartRefinement.GenericDynamics
 import Desingularization.LogResolution.StableChartRefinement.GaussTuplePermutation
-import Desingularization.LogResolution.StableChartRefinement.AppendExponents
 import Desingularization.LogResolution.StableChartRefinement.NearExtensionPolydisc
 open IntermediateField MvPolynomial
 open scoped NNReal

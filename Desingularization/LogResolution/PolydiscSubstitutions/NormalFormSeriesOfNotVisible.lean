@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PolydiscSubstitutions.FormalFlowOfNotVisible
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows

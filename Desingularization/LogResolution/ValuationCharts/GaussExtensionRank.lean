@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ValuationCharts.AlgebraicClosureAdjoin
 import Desingularization.LogResolution.ValuationCharts.ProductCharts
 open IntermediateField

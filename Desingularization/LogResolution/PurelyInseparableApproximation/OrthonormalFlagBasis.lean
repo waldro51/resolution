@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
 open scoped NNReal
 open MvPowerSeries

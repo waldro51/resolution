@@ -1,4 +1,3 @@
-import Desingularization.HahnEmbedding.HahnSeriesAutomorphismConditions
 import Desingularization.HahnEmbedding.MovingCoefficients
 import Desingularization.HahnEmbedding.LeadingTermGraph
 import Desingularization.HahnEmbedding.AlgebraicMatroidClosureField

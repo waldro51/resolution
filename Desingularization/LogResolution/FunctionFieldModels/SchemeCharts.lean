@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FunctionFieldModels.StalkImages
-import Desingularization.LogResolution.FunctionFieldModels.FunctionFieldModelProperties
 import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 namespace Desingularization.LogResolution.SchemeModels

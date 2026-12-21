@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdditivePolynomials.TaylorHasseDeriv
 import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
 open MvPowerSeries

@@ -1,8 +1,5 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
 import Desingularization.LogResolution.PushedValuations.TorusStableChart
-import Desingularization.LogResolution.StableChartRefinement.PushedParameterNorms
 import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraExtension
 open IntermediateField
 open scoped NNReal
 universe u

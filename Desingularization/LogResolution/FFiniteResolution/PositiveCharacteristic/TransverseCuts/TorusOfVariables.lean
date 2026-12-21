@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.TorusPresentation
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.CubeExpansion
 open scoped BigOperators

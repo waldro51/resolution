@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.RadicialSubstitutionEval
 import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
 open scoped NNReal

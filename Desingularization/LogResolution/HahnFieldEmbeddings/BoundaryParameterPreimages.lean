@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.SpecializedParameterBound
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationCharts
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.AdditivePolynomials.FlowResidue
-import Desingularization.CompleteValuedFields.BoundedCoeffs
 open scoped NNReal
 open MvPolynomial
 

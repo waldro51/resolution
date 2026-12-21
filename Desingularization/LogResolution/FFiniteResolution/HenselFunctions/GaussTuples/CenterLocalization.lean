@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
-import Desingularization.LogResolution.ValuationCharts.ChartDefs
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.GaussTupleMonomialization

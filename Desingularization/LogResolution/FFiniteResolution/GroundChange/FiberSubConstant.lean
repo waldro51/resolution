@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.PolydiscHull
 import Desingularization.LogResolution.OrthonormalFrames.RestrictionToFiber
 import Desingularization.LogResolution.AdditivePolynomials.BoundedCoefficients
-import Desingularization.CompleteValuedFields.SupNormMul
 open scoped NNReal
 open MvPowerSeries
 

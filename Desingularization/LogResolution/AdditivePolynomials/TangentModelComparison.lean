@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdditivePolynomials.TangentModelTriangularAutomorphism
 import Desingularization.LogResolution.AdditivePolynomials.TangentModelTranslation
 open MvPowerSeries

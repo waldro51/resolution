@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.UniformizationStates.TangentModels
 import Desingularization.LogResolution.UniformizationStates.ClopenDiagonalNeighborhood
 import Desingularization.LogResolution.UniformizationStates.ConvergentArcs

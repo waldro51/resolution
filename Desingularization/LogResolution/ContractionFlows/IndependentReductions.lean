@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ContractionFlows.TaylorSubstitution
 import Desingularization.LogResolution.ContractionFlows.AevalMonomialExpansion
 import Desingularization.LogResolution.ContractionFlows.BasisCoordinateSums

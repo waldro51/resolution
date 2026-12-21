@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.GaussExtensionDirections
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
 open scoped BigOperators NNReal
 open MvPowerSeries
 

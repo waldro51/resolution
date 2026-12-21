@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.IsometricExtensions.VirtualCoordinatesJacobian
 import Desingularization.LogResolution.IsometricExtensions.PBasisTwistedDerivation
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 

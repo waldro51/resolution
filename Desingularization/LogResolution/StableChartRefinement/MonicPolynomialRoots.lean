@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.RelationIdealQuotient
-import Desingularization.HenselianFunctions.CharpolyRootValuation
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower

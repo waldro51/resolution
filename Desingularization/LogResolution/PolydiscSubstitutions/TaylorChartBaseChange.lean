@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PolydiscSubstitutions.ExtensionMap
 import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
 universe u

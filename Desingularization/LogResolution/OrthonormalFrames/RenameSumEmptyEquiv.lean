@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorCenterData
 import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictedSeriesSubst
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
 open scoped NNReal
 open MvPowerSeries
 

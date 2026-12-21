@@ -1,8 +1,5 @@
 import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
-import Desingularization.LogResolution.StableChartRefinement.ChartHenselizationDescent
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
-import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationCenterSubring
 open IntermediateField
 open scoped NNReal
 universe u

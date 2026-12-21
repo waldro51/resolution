@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FunctionFieldModels.ChartSpectrum
-import Desingularization.LogResolution.FunctionFieldModels.FunctionFieldModelProperties
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 namespace Desingularization.LogResolution.SchemeModels
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels

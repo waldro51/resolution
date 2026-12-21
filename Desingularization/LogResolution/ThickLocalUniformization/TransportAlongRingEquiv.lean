@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LocalUniformization.ResolutionAndUniformization
 
 open scoped NNReal

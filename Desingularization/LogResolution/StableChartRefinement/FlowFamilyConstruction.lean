@@ -1,8 +1,5 @@
 import Desingularization.LogResolution.StableChartRefinement.FlowFamilyExistence
 import Desingularization.LocalUniformization.ResolutionBasic
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.StableChartRefinement.CastField
-import Desingularization.LocalUniformization.ResolutionAndUniformization
 open IntermediateField
 open scoped NNReal
 universe u

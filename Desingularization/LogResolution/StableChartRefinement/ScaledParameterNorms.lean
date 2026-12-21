@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.DynamicsHypotheses
-import Desingularization.HenselianFunctions.TranslationDisc
 open IntermediateField
 open scoped NNReal
 universe u

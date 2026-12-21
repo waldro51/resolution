@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.RationalSpecialization
 import Desingularization.LogResolution.StableChartRefinement.GaussTupleHeadTail
 open IntermediateField Polynomial

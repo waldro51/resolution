@@ -1,7 +1,5 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.LocalizedFrames.LocalizedFrame
 import Desingularization.CubePatching.PointwiseToGerm
-import Desingularization.LocalUniformization.ResolutionAndUniformization
 namespace Desingularization.LogResolution.FrameTowers
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.Patching.ResolutionConditions
 universe u

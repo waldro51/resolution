@@ -1,7 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.TriviallyValuedPBasisHull
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.SimpleRadicialExtension
-import Desingularization.LogResolution.ContractionFlows.PthRootChart
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PerfectPrimeField
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances
 

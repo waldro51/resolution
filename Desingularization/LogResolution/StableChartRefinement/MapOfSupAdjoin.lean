@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.StableChartRefinement.PointCompAutomorphismExtension
 import Desingularization.LogResolution.StableChartRefinement.CenteredPointBounds
 import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
 open Set MvPolynomial IntermediateField
 open scoped NNReal

@@ -5,7 +5,6 @@ import Desingularization.LogResolution.StableChartRefinement.FamilySolvability
 import Desingularization.LogResolution.StableChartRefinement.GaussTupleGenericity
 import Desingularization.LogResolution.StableChartRefinement.DiscEquivariance
 import Desingularization.LogResolution.StableChartRefinement.VariablesInHenselization
-import Desingularization.LogResolution.StableChartRefinement.FamilyOfDynamicsOfSolvable
 open IntermediateField
 open scoped NNReal
 universe u

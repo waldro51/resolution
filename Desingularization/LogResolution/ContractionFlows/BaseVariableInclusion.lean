@@ -1,7 +1,3 @@
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.UniformizationStates.NormComparisonWindow
-import Desingularization.CompleteValuedFields.VanishesBelowDegree
 import Desingularization.LogResolution.ContractionFlows.BaseFiberSubstitution
 import Desingularization.LogResolution.ContractionFlows.IndependenceOfVariable
 open MvPowerSeries

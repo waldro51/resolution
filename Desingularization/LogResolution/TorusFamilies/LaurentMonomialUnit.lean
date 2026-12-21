@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.TorusFamilies.SpanIn
-import Desingularization.LogResolution.LogChartAlgebra.LogCharts
 open MvPowerSeries
 namespace Desingularization.LogResolution.Torification.SpanInIdeals
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.BirationalAlgebra Desingularization.LogResolution.BirationalAlgebra.LogCharts

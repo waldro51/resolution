@@ -1,6 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.StableChartRefinement.FamilyTransportAlongEq
-import Desingularization.LogResolution.StableChartRefinement.StabilizingChartCorankInduction
 import Desingularization.LogResolution.StableChartRefinement.AffineModelSupAdjoin
 open IntermediateField
 open scoped NNReal

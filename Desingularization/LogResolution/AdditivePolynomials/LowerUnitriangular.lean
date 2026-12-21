@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.AdditivePolynomials.WeightEchelonBasisExistence
 import Desingularization.LogResolution.AdditivePolynomials.LinearSubstitution
 open MvPolynomial
 

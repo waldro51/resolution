@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AbhyankarInequality.StableDiscs
 import Desingularization.LogResolution.AbhyankarInequality.HenselizationDescent
 import Desingularization.LogResolution.UniformizationStates.OrthoPBasis

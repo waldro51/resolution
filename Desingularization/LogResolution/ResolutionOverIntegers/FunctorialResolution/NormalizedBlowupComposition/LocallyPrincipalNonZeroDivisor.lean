@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.NormalizedBlowupComp
-import Desingularization.HironakaResolution.Schemes.IdealSheafData
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u

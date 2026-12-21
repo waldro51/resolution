@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraAdjoin
 import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraExtension
-import Desingularization.LogResolution.StableChartRefinement.UniformNearIdentity
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

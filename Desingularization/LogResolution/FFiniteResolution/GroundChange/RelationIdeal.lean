@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorData
-import Desingularization.LogResolution.UniformizationStates.TriangularFrames
 open scoped NNReal
 open MvPowerSeries
 

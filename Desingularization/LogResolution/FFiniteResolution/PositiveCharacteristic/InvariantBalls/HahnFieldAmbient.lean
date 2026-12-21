@@ -1,7 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.AmbientFieldLargeResidue
-import Desingularization.LogResolution.ThickLocalUniformization.IsometricExtension
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.HahnFieldEmbedding
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PerfectPrimeField
 open Cardinal
 open scoped NNReal

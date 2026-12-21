@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.AdditivePolynomials.FlowResidueExpansion
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 open scoped NNReal
 open MvPolynomial
 

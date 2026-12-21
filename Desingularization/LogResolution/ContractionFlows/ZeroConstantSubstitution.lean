@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.ContractionFlows.ArtinSchreierUniversal
 import Desingularization.LogResolution.ContractionFlows.ClosedUnitBallSeries
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.CompleteValuedFields.PolydiscAutomorphism
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels

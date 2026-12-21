@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.PointOnChartRing
-import Desingularization.LogResolution.StableChartRefinement.ExtendedPointFieldRange
 import Desingularization.LogResolution.StableChartRefinement.NormLtOneIdeal
 open IntermediateField MvPolynomial
 open scoped NNReal

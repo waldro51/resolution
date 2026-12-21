@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.OrthonormalFrames.TangentModelFiberSystem
 import Desingularization.LogResolution.OrthonormalFrames.SeriesRename
-import Desingularization.LogResolution.ContractionFlows.ConstantNormEvaluation
 open scoped NNReal
 open MvPowerSeries
 

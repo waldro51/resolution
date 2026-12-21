@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.AdjoinedVariables.WordActionPointConstants
-import Desingularization.LogResolution.HahnFieldEmbeddings.FiberConjugation
 open Set
 
 namespace Desingularization.LogResolution.AdditiveActions.WordActions

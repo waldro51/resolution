@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.CompatibleValue
 import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.EmbeddedSetup
-import Desingularization.HironakaResolution.Schemes.IdealSheafData
 import Desingularization.HironakaResolution.Blowup.BlowupOpenCover
 universe u
 

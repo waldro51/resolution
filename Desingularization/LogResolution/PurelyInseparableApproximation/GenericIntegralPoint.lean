@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralRestrictedSeries
-import Desingularization.CompleteValuedFields.TranslateSubst
 open scoped NNReal
 open MvPowerSeries
 

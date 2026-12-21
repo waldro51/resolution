@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.CommutatorCloseness
 import Desingularization.LogResolution.StableChartRefinement.PaddedLetters
 import Desingularization.LogResolution.StableChartRefinement.TowerDatumPropositions

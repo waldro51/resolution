@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.AdditivePolynomials.AdditivePolynomialFactorization
 import Desingularization.LogResolution.AdditivePolynomials.AdditivePolynomialOfPowerSeries
 universe u
 

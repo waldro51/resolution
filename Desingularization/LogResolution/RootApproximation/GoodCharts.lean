@@ -1,5 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.LocalMonomialization.LocalMonomialization
 import Desingularization.LogResolution.ValuationCharts.ChartDefs
 import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
 open scoped NNReal

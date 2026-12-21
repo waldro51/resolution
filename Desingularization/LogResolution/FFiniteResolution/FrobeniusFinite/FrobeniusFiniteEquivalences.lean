@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFinite
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
 import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
 namespace Desingularization.LogResolution.FFiniteRings.FFiniteFrobeniusFinite

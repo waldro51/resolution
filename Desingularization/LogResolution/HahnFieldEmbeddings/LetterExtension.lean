@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendAlongGaussEvaluation
 open IntermediateField MvPolynomial
 open scoped NNReal

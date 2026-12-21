@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
 import Desingularization.LogResolution.ContractionFlows.BaseSeriesCoordinateChange
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
 open MvPowerSeries

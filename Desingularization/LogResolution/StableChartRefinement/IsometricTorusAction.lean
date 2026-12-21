@@ -5,7 +5,6 @@ import Desingularization.LogResolution.StableChartRefinement.ExtendedPointFieldR
 import Desingularization.LogResolution.StableChartRefinement.BaseFieldImage
 import Desingularization.LogResolution.StableChartRefinement.FlowFamilyConstruction
 import Desingularization.LogResolution.StableChartRefinement.LocalHenselization
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleCriteria
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialLogJacobian
 import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ValuationNormedField
-import Desingularization.LocalUniformization.PerfectBaseField
 open IntermediateField Matrix
 open scoped NNReal
 universe u

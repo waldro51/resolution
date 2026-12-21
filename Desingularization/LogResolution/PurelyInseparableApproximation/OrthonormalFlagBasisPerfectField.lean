@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PurelyInseparableApproximation.LinearIndependentSpanningExtension
 universe u
 namespace Desingularization.LogResolution.DeckTransformations

@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.JacobianDerivationsOfMonomialization
-import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleAlgHomExtension
-import Desingularization.LogResolution.ThickLocalUniformization.ThickComap
 open IntermediateField
 open scoped NNReal
 universe u

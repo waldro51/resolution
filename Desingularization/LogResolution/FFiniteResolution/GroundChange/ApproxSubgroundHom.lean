@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.PolydiscHull
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundTies
 import Desingularization.LogResolution.OrthonormalFrames.AnchorData
-import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
 import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
 open scoped NNReal
 open MvPowerSeries

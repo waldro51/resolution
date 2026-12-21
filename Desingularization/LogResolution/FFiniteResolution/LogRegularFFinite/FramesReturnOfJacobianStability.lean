@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FramesReturnOfJacobianBound
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.JacobianCriterion
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FittingIdealTorusInvariance
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.GoodDescendsAlongCube
 universe u

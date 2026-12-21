@@ -1,11 +1,8 @@
 import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.ReductionOrder.PrimePowApprox
-import Desingularization.ReductionOrder.ReductionLineOrder
-import Desingularization.LogResolution.ContractionFlows.TaylorMapInCoords
 import Desingularization.LogResolution.ContractionFlows.JacobianOfTaylorMap
 import Desingularization.LogResolution.ContractionFlows.TaylorBasisCoordinates
 import Desingularization.LogResolution.ContractionFlows.ScaledLineExpansion
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
 import Desingularization.HahnEmbedding.ResidueAutomorphism
 open MvPowerSeries
 

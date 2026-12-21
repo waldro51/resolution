@@ -1,6 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
-import Mathlib
 namespace Desingularization.LogResolution.BirationalAlgebra
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels
 universe u

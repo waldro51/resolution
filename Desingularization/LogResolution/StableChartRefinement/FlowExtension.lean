@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.StabilizingChartTheorem
 open IntermediateField
 open scoped NNReal

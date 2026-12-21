@@ -1,6 +1,5 @@
 import Desingularization.ReductionOrder.CoeffsMem
 import Desingularization.ReductionOrder.SumExponentTaylor
-import Desingularization.CompleteValuedFields.VanishesBelowDegree
 open MvPowerSeries
 
 universe u

@@ -1,4 +1,3 @@
-import Desingularization.CompleteValuedFields.VanishesBelowDegree
 import Desingularization.CompleteValuedFields.WeightedCoeffBound
 import Desingularization.LogResolution.UniformizationStates.TangentModels
 universe u

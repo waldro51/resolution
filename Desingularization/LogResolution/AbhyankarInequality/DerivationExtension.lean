@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AbhyankarInequality.DerivationSeparability
 open IntermediateField Polynomial
 open scoped NNReal

@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdditivePolynomials.CommonDegreeIntegralRelation
 open scoped NNReal
 open MvPowerSeries

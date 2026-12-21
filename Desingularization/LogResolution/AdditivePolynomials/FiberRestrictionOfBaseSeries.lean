@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.AdditivePolynomials.TaylorProperties
-import Desingularization.CompleteValuedFields.PolydiscAutomorphism
 open MvPowerSeries
 
 universe u

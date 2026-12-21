@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.SecondChartAgreement
-import Desingularization.LogResolution.StableChartRefinement.CompatibleAutomorphism
 open IntermediateField
 open scoped NNReal
 universe u

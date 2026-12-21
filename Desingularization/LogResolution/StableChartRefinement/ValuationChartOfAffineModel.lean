@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.StableChartRefinement.ImageOnEmptyAdjoin
 import Desingularization.LogResolution.ValuationCharts.NearnessBounds
-import Desingularization.LogResolution.ValuationCharts.Monomials
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

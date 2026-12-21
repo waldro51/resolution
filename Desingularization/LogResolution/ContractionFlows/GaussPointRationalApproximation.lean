@@ -1,6 +1,3 @@
-import Desingularization.LogResolution.ContractionFlows.RootFactorization
-import Desingularization.LogResolution.ContractionFlows.PolynomialTruncation
-import Desingularization.LogResolution.ContractionFlows.PolynomialClosureSeries
 import Desingularization.LogResolution.ContractionFlows.EquationRhsPolynomial
 open Polynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 open scoped Topology

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.IsometricExtensions.PolydiscSeriesTranslation
-import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

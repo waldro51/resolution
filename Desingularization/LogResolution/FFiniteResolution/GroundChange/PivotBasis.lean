@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.WeightedTateMembership
 import Desingularization.LogResolution.OrthonormalPBasis.FrameDistanceBound
 import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeries

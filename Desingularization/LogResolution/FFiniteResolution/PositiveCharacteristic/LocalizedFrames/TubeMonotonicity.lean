@@ -1,5 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.GammaRadiusIdeals
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.ExistsGammaRadius

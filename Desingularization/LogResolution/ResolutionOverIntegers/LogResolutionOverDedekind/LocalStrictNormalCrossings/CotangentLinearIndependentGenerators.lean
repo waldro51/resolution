@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.StrictNormalCrossingsSpreading.StrictNormalCrossingsStalk
 import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.RegularQuotient
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.QuasiExcellentRings.QuasiExcellentResolution
-import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
 open IsLocalRing
 
 universe u

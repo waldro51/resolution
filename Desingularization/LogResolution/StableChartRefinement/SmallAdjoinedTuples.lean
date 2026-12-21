@@ -1,9 +1,7 @@
 import Desingularization.LogResolution.StableChartRefinement.ThetaMapConjugacy
 import Desingularization.LogResolution.StableChartRefinement.GaussTupleIsometryExtension
 import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfConjugate
-import Desingularization.LogResolution.StableChartRefinement.FlowFamilyConstruction
 import Desingularization.LogResolution.StableChartRefinement.IsometricExtension
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

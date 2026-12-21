@@ -1,6 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdditivePolynomials.VarsSubsetTranslation
-import Desingularization.LogResolution.AdditivePolynomials.SeparatingPBasis
 import Desingularization.LogResolution.AdditivePolynomials.ResidueFieldCardinality
 open MvPowerSeries
 universe u

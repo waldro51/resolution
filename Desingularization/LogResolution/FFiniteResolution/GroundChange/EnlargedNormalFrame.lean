@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.IdempotentPIndepValues
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameEnlargementKernel
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizingFamily
 open scoped NNReal

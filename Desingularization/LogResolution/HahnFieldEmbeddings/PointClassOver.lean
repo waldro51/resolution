@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.FamilyOnHenselization
-import Mathlib
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
 import Desingularization.HahnEmbedding.GenericOverArithmetic
 open Set IntermediateField

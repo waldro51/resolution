@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.BoundaryPSpanning
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.InitialChart
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.InitialPowerInvariant
 open scoped NNReal IntermediateField
 

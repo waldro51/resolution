@@ -1,6 +1,5 @@
 import Desingularization.HenselianFunctions.HenselianFunctionAxioms
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
-import Desingularization.LogResolution.StableChartRefinement.ChartTower
 open MvPolynomial
 open scoped NNReal
 universe u

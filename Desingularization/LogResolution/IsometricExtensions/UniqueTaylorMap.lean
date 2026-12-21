@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.IsometricExtensions.TaylorMapCharacterization
 import Desingularization.LogResolution.IsometricExtensions.DisplacedTaylorRingHom
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 

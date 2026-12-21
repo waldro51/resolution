@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 import Desingularization.LogResolution.PolydiscSubstitutions.RelativePBasis
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.FiberAlgHom

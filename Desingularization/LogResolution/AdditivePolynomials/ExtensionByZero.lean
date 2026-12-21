@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
 import Desingularization.LogResolution.UniformizationStates.OrthoPBasis
 import Desingularization.LogResolution.AdditivePolynomials.SupportedBelow

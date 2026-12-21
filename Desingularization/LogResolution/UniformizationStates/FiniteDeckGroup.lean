@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.UniformizationStates.PolydiscAutomorphismInvariance
 open scoped NNReal Topology
 open MvPowerSeries Filter

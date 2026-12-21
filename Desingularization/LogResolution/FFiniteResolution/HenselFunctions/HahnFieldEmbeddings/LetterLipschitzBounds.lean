@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.PolynomialNormEstimates
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
 open MvPolynomial
 open scoped NNReal
 

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.UniformizationStates.ConnectedFibers
-import Desingularization.CompleteValuedFields.AmalgamationDefs
 open scoped TensorProduct
 
 universe u

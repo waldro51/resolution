@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalPBasis.CompleteWoundSetting
 import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
 import Desingularization.LogResolution.SphericallyCompleteFields.BinomialChangeOfCoordinates

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.ContractionFlows.DerivationOn
-import Desingularization.LogResolution.ContractionFlows.PBasisExpChar
 import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisDerivationDeterminant
 import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange

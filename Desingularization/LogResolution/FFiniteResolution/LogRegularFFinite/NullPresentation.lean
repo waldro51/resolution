@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.CodimensionBound
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogRegularFFinite
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.TaylorCoeffJacobian
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.PolydiscInvariance
 open MvPowerSeries
 
 universe u

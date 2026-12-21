@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 import Desingularization.HahnEmbedding.LeadingTermGraph
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
 open MvPowerSeries

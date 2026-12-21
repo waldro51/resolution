@@ -1,7 +1,5 @@
 import Mathlib
-import Desingularization.HironakaResolution.Blowup.BlowupBasic
 import Desingularization.HironakaResolution.Blowup.BlowupCoproduct
-import Desingularization.HironakaResolution.Blowup.BlowupOpenCover
 import Desingularization.HironakaResolution.Blowup.BlowupProperties
 
 universe u

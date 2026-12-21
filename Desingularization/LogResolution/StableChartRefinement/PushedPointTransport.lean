@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.EmbeddingInClosureSubfield
 open IntermediateField MvPolynomial Set Filter Topology
 open scoped NNReal

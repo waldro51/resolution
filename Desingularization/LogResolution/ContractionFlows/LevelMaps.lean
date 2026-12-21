@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.ContractionFlows.ArtinSchreierSplittingRadii
-import Desingularization.LogResolution.ContractionFlows.UniversalLeafDisc
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels

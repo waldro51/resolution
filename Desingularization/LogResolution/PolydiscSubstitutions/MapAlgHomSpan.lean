@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
 import Desingularization.LogResolution.ContractionFlows.BaseSeriesCoordinateChange
 import Desingularization.LogResolution.ContractionFlows.UniversalPolydisc
 import Desingularization.CompleteValuedFields.SupNormEvalTsum

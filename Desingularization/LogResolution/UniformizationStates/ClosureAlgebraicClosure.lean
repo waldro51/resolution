@@ -1,7 +1,5 @@
 import Desingularization.LogResolution.UniformizationStates.SeparableDiagonalLocus
 import Desingularization.CompleteValuedFields.DenseRangeAlgClosed
-import Mathlib
-import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnected
 open scoped TensorProduct
 
 universe u

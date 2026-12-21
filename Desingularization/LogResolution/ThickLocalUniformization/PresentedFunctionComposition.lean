@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorTwist
 import Desingularization.LogResolution.ThickLocalUniformization.CommonPresentation
 import Desingularization.LogResolution.ThickLocalUniformization.PowerSeriesTailBound
 open MvPolynomial Filter Topology

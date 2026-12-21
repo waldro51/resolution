@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.GeneratorLocus
-import Desingularization.HironakaResolution.Blowup.AffineBlowupChartPreimages
-import Desingularization.HironakaResolution.Blowup.BlowupExistence
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Desingularization.LogResolution.CharZeroEmbeddedResolution Desingularization.Blowup
 
 universe u

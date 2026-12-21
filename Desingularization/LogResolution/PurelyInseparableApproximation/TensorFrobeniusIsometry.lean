@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PurelyInseparableApproximation.FrobeniusImageNormBound
 import Desingularization.LogResolution.PurelyInseparableApproximation.FrobeniusSpanOfPBasis
 universe u

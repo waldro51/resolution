@@ -1,7 +1,5 @@
 import Desingularization.LogResolution.StableChartRefinement.UniquePointOfImage
 import Desingularization.LogResolution.StableChartRefinement.InjectiveAlgHomExtension
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinTuple
-import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

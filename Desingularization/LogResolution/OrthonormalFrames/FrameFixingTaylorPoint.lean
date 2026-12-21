@@ -1,8 +1,5 @@
 import Desingularization.LogResolution.OrthonormalFrames.SetYZero
 import Desingularization.LogResolution.OrthonormalFrames.LinearRelations
-import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
 import Desingularization.LogResolution.OrthonormalFrames.BallResidueExpansion
 open scoped NNReal
 open MvPowerSeries

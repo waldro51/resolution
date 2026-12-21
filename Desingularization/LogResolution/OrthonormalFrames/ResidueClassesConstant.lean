@@ -3,7 +3,6 @@ import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedC
 import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictTaylor
 import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
 import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralityConductor
-import Desingularization.LogResolution.IsometricExtensions.RestrictedSeriesTranslation
 open scoped NNReal
 open MvPowerSeries Set
 

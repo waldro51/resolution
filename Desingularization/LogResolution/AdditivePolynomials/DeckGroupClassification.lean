@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.AdditivePolynomials.IsometryFixingGenerators
 import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
 import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame

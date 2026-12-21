@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ContractionFlows.CoeffFieldEmbedding
 import Desingularization.LogResolution.ContractionFlows.SmallResidueFieldRange
 open MvPowerSeries

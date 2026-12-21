@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PolydiscSubstitutions.ArtinSchreierReductionOverPerfectField
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
 universe u

@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.FlowTransportAlongEq
 import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
 open IntermediateField

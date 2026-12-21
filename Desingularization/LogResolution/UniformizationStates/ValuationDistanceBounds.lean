@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.UniformizationStates.MonomialExpansionUniqueness
 import Desingularization.LogResolution.AbhyankarInequality.RootDistanceEstimates
-import Desingularization.LogResolution.LocalMonomialization.ChartHenselizationProperties
 open IntermediateField Polynomial
 open scoped NNReal
 

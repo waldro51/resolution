@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ContractionFlows.FrobeniusRootSubstitution
 import Desingularization.LogResolution.ContractionFlows.FlatQuotientConditions
 open MvPowerSeries

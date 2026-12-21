@@ -1,6 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.TorusFamilies.PowerGradedCharts
-import Desingularization.LogResolution.LogChartAlgebra.LogCharts
 open scoped BigOperators
 namespace Desingularization.LogResolution.Torification
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.BirationalAlgebra Desingularization.LogResolution.Patching.ResolutionConditions Desingularization.LogResolution.FrameTowers

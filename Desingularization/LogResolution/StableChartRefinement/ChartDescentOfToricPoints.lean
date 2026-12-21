@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.StableChartRefinement.AffineModelCenterToHenselization
 import Desingularization.LogResolution.StableChartRefinement.GaussBaseField
 import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
 universe u
 namespace Desingularization.LogResolution.PushedBall
 open Desingularization.LogResolution.AdditiveWords Desingularization.AbsorbingWords Desingularization.LogResolution.LocalMonomialization

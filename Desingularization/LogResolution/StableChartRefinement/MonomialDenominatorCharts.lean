@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.WordSystem
 import Desingularization.LogResolution.StableChartRefinement.EventuallyOnCharts
 import Desingularization.LogResolution.ValuationCharts.AdaptedMonomials

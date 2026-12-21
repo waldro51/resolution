@@ -1,4 +1,3 @@
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
 import Desingularization.BoundedPowerSeries.EvalComposition
 open MvPowerSeries
 universe u

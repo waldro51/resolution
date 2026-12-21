@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.LinearDisjointTensorInclusion
 import Desingularization.LogResolution.PurelyInseparableApproximation.LinearDisjointMap
 open scoped TensorProduct
 

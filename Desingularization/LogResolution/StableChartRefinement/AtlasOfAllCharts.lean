@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
 import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
 import Desingularization.LogResolution.ValuationCharts.AtlasOfChartsTrivialValuation

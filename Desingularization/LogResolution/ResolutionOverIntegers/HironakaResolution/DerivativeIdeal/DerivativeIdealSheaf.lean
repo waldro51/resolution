@@ -1,5 +1,4 @@
 import Mathlib
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.DerivativeIdeal
 import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.DerivativeIdealLocalization
 import Desingularization.HironakaResolution.Schemes.IdealSheafData
 universe u

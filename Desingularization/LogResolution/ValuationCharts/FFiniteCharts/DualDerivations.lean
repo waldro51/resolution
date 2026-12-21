@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ChartRingPBasis
 import Desingularization.LogResolution.ThickLocalUniformization.UnitBallSubring
 import Desingularization.LogResolution.ThickLocalUniformization.FGClosedUnderComponents
-import Desingularization.LocalUniformization.PerfectBaseField
 open IntermediateField
 open scoped NNReal
 universe u

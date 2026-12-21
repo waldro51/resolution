@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.IsometricExtensions.SeparatingInvariants
 import Desingularization.LogResolution.IsometricExtensions.InvariantDisplacement
 import Desingularization.LogResolution.IsometricExtensions.MaximumModulusPrinciple

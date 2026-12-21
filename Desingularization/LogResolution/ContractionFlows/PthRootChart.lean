@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.ContractionFlows.OrthoPBasisRepresentation
 import Desingularization.LogResolution.ContractionFlows.PowVariableCoordinateChange
 open scoped NNReal

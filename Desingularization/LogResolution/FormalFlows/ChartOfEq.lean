@@ -1,8 +1,5 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
 import Desingularization.LogResolution.StableChartRefinement.ChartCast
 import Desingularization.LogResolution.StableChartRefinement.ChartTransportAlongEq
-import Desingularization.LogResolution.StableChartRefinement.TranslationSeries
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleSwap
 open IntermediateField
 open scoped NNReal
 universe u

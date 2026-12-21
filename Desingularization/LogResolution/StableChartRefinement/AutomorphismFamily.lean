@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.StableChartRefinement.StableRefinements
 import Desingularization.LogResolution.StableChartRefinement.ChartAtlas
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.Henselization.HenselizationOverGround
 open IntermediateField
 open scoped NNReal
 universe u

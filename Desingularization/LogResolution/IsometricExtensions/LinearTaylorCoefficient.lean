@@ -1,6 +1,4 @@
-import Desingularization.LogResolution.IsometricExtensions.DerivationAlong
 import Desingularization.LogResolution.IsometricExtensions.PthRootSeriesExpansion
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.FiberSystems.GenericTaylorMap

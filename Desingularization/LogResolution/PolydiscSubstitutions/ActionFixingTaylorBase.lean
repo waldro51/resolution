@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PolydiscSubstitutions.TaylorCoordChange
 import Desingularization.LogResolution.PolydiscSubstitutions.BaseSubfield
 import Desingularization.LogResolution.PolydiscSubstitutions.EvalTsumSubst

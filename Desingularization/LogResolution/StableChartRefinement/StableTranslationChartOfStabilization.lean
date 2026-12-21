@@ -1,7 +1,5 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.StableGaussValuationChart
 import Desingularization.LogResolution.StableChartRefinement.ExtendedSeriesHom
-import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.FormalFlow
 import Desingularization.LogResolution.StableTranslationCharts.CoordinateTranslations
 open IntermediateField

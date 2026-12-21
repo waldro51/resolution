@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.GenericAtIdentity
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleSwap
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

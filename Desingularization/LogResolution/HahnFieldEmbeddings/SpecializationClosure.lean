@@ -1,7 +1,5 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.HahnFieldEmbeddings.LocalHenselizationClosure
 import Desingularization.LogResolution.StableChartRefinement.ProductChartHenselization
-import Desingularization.LogResolution.StableChartRefinement.ProductChartExistence
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,11 +1,6 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.AdditivePointMap
 import Desingularization.LogResolution.ThickLocalUniformization.IsometricExtension
 import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
-import Desingularization.LogResolution.IsometricExtensions.NormResidue
-import Desingularization.CompleteValuedFields.AmalgamationDefs
-import Desingularization.LogResolution.IsometricExtensions.RealHahnSeriesField
-import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
-import Desingularization.HahnEmbedding.TransformedEmbedding
 open Set IntermediateField Cardinal
 open scoped NNReal
 universe u

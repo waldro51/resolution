@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
 open scoped NNReal
 open MvPowerSeries
 

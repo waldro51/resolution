@@ -1,9 +1,7 @@
 import Desingularization.LogResolution.StableChartRefinement.ImageOnBase
 import Desingularization.LogResolution.StableChartRefinement.CompatibleFamilyCriterion
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
 import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
 import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.StableChartRefinement.ChartTower
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

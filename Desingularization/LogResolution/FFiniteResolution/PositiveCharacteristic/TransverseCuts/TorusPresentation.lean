@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.UnitPowerSeries
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.TorusPresentationPBasis
 open scoped BigOperators
 open MvPowerSeries

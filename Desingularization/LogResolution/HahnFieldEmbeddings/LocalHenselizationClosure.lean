@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.BoundaryParameterPreimages
 import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependenceOfGaussTuple
 import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-import Mathlib.FieldTheory.AlgebraicClosure
 open IntermediateField
 open scoped NNReal
 

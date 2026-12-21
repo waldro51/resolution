@@ -1,8 +1,6 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.RadicialAlgHomExtension
 import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
 import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
-import Desingularization.CompleteValuedFields.AmalgamationDefs
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.DeckTransformations

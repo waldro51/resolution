@@ -1,8 +1,6 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinatesByKind
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameValues
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationGap
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.AdmissibleRadii
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalityUnderIsometry
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidueFieldFiniteOverGauss
 open scoped NNReal
 open MvPowerSeries

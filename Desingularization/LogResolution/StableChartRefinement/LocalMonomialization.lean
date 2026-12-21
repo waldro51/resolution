@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.StableChartRefinement.PushforwardHypotheses
 import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
 import Desingularization.LogResolution.StableChartRefinement.TorusInvariantField
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
 open IntermediateField
 open scoped NNReal
 universe u

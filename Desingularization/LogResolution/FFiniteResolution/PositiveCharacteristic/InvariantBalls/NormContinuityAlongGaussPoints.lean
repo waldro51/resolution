@@ -1,5 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.FiniteCenters
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.AlgebraicIndependentEvaluation
 open scoped BigOperators

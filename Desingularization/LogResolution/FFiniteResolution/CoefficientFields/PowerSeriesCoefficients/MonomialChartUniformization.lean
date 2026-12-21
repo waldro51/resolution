@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.RegularLocalCharts
-import Desingularization.AlgebraicIndependence.RegularLocalRingQuotient
 import Desingularization.LogResolution.MonomialFactorization.MonomialFactorization
 import Desingularization.LocalUniformization.ResolutionBasic
 open scoped NNReal IntermediateField

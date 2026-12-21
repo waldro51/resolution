@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinates
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.StableFrameWithinOne
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.WoundCompleteTargetsWindow
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.AmbientFrame
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundFrameCorrespondence

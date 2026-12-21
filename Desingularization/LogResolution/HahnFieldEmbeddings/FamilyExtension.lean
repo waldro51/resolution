@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.HahnFieldEmbeddings.TorusActionAdjoin
 open Set MvPolynomial IntermediateField
 open scoped NNReal

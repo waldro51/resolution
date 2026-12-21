@@ -1,6 +1,5 @@
 import Desingularization.LogResolution.OrthonormalFrames.SumMonomialMulPow
 import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
 open MvPowerSeries
 
 universe u

@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
 import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralAdjoinAlgebraic
 import Desingularization.NoetherNormalization.NoetherNormalizationAdjoin
 import Desingularization.NoetherNormalization.SpanOfMulMem

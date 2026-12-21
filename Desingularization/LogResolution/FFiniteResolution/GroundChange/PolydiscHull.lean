@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
 import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
 open scoped NNReal
 open MvPowerSeries
 

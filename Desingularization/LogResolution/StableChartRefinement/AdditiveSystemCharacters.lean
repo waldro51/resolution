@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.GaussTupleAffineShift
 import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
 open IntermediateField

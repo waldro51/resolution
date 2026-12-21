@@ -1,5 +1,3 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.UnitPolydiscInvariance
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.RationalPBasisMoves
 open scoped BigOperators

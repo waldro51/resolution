@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroupAlgebraFractionMap
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameValues
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.PivotBasis
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FormallySmoothOfPBasis
 import Desingularization.CompleteValuedFields.PolynomialApprox
 open scoped NNReal
 

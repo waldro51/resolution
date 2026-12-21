@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.PushedValuations.AffineModelExtension
-import Desingularization.LogResolution.StableChartRefinement.MovedGround
 import Desingularization.LogResolution.StableChartRefinement.GaussTupleAppend
 import Desingularization.LogResolution.ValuationCharts.HenselizationInvariance
 open IntermediateField

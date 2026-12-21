@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PolydiscSubstitutions.IsometryIntegralCoeffs
 namespace Desingularization.LogResolution.ArtinSchreierFlows.IsometricHull
 

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
-import Desingularization.HenselianFunctions.HenselianFunctionAxioms
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
 import Desingularization.LogResolution.StableChartRefinement.UniformNormBound
 open IntermediateField MvPolynomial

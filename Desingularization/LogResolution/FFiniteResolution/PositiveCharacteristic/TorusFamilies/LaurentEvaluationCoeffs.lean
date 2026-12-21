@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.LaurentEvaluationInjectivity
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecProperties
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.WeightGenerators
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations LaurentPolynomial
 universe u

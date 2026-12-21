@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
 import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
 open scoped NNReal
 

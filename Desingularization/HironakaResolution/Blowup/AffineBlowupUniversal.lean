@@ -1,11 +1,9 @@
 import Mathlib
 import Desingularization.HironakaResolution.Blowup.AffineBlowup
-import Desingularization.HironakaResolution.Blowup.BlowupBasic
 import Desingularization.HironakaResolution.Blowup.AffineBlowupCartier
 import Desingularization.HironakaResolution.Blowup.AffineBlowupUniversalLift
 import Desingularization.HironakaResolution.Blowup.BlowupOpenCover
 import Desingularization.HironakaResolution.Blowup.AffineBlowupChartPreimages
-import Desingularization.HironakaResolution.BlowupUniversalProperty
 
 open CategoryTheory AlgebraicGeometry
 

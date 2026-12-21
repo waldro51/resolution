@@ -1,6 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.FlowExtension
-import Desingularization.LogResolution.StableChartRefinement.GaussExtension
 open IntermediateField
 open scoped NNReal
 universe u

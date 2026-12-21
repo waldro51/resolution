@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.ParameterFixingHahnSeries
 import Desingularization.LogResolution.StableChartRefinement.ImageGenerators
 import Desingularization.LogResolution.StableChartRefinement.MonomialSumAdjoinTuple

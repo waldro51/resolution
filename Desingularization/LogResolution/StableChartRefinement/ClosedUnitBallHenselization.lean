@@ -1,7 +1,6 @@
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
 import Desingularization.LogResolution.StableChartRefinement.NormLtOneIdeal
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
-import Desingularization.LogResolution.ValuationCharts.NewtonIteration
 import Desingularization.LogResolution.StableChartRefinement.MovedGround.SharpClosure
 open MvPolynomial
 open scoped NNReal

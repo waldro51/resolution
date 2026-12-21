@@ -1,6 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.ChartPointTower
-import Desingularization.LogResolution.StableChartRefinement.GaussExtension
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.UniformizationStates.SphericallyCompleteAlgClosed
 import Desingularization.LogResolution.AbhyankarInequality.HenselizationBasicProperties
 open scoped NNReal

@@ -1,4 +1,3 @@
-import Desingularization.LogResolution.ValuationCharts.Monomials
 import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
 open scoped NNReal
 

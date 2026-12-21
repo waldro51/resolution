@@ -1,5 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.AbhyankarInequality.LeadingTerms
 import Desingularization.LogResolution.AbhyankarInequality.TermApproximation
 open scoped NNReal
 

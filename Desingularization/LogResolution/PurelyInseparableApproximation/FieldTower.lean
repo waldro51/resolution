@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
 import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
 import Desingularization.LogResolution.IsometricExtensions.HomogeneousPolydiscTangent

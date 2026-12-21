@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.IsometricExtensions.LinearIndependenceOverPolynomials
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 import Mathlib.RingTheory.Unramified.Field
 universe u
 namespace Desingularization.LogResolution.FiberSystems.ReductionSpanFiltration

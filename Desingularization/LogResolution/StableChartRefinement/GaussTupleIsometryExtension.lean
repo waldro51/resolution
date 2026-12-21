@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleAlgHomExtension
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTuple
-import Desingularization.LogResolution.StableChartRefinement.MovedGround
 import Desingularization.LogResolution.StableChartRefinement.GaussTupleSubtuple
 import Desingularization.LogResolution.StableChartRefinement.FlowFamilyConstruction
 open IntermediateField MvPolynomial

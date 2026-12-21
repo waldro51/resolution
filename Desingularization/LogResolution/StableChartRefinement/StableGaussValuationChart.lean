@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.StableChartRefinement.GaussExtensionOfAdjoinTuple
 import Desingularization.LogResolution.ThickLocalUniformization.TwistTaylorSeries
 open IntermediateField

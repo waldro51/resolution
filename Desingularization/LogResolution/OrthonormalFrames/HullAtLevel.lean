@@ -1,4 +1,3 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.ExpansionNormBound
 import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
 import Desingularization.LogResolution.OrthonormalFrames.PointEmbeddingRangeCard

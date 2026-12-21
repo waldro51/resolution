@@ -1,8 +1,6 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.UniformNearnessOfMonomialization
-import Desingularization.LogResolution.StableChartRefinement.PushforwardHypotheses
 import Desingularization.LogResolution.StableChartRefinement.LocalMonomialization
 import Desingularization.LogResolution.StableChartRefinement.PushedBallLemma
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
 open IntermediateField
 open scoped NNReal
 universe u

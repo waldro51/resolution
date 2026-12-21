@@ -1,9 +1,6 @@
 import Mathlib
 import Desingularization.HironakaResolution.Blowup.AffineBlowup
 import Desingularization.HironakaResolution.Blowup.BlowupBasic
-import Desingularization.HironakaResolution.Blowup.ReesGrading
-import Desingularization.HironakaResolution.Schemes.IdealSheafData
-import Desingularization.HironakaResolution.BlowupUniversalProperty
 
 open CategoryTheory AlgebraicGeometry Opposite
 

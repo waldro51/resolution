@@ -1,7 +1,4 @@
-import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.OrthonormalFrames.HullOverIsometry
-import Desingularization.CompleteValuedFields.AdmissibleSubst
-import Desingularization.CompleteValuedFields.SubstAlgHom
 open MvPowerSeries
 open scoped NNReal
 

@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationRigidity
-import Desingularization.LogResolution.SphericallyCompleteFields.UnramifiedFrameOfWound
 import Desingularization.LogResolution.SphericallyCompleteFields.WoundFrameConditions
 open scoped Topology
 open MvPolynomial Filter

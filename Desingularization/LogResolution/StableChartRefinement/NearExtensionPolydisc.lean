@@ -1,6 +1,4 @@
 import Desingularization.LogResolution.StableChartRefinement.BaseFieldImage
-import Desingularization.HenselianFunctions.UnitBallHenselSolution
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
 open IntermediateField MvPolynomial Filter Topology Set
 open scoped NNReal
 universe u
