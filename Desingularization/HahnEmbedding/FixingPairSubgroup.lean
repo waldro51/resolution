@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.CoefficientsOutsideClosure
+module
+
+public import Desingularization.HahnEmbedding.CoefficientsOutsideClosure
+
+@[expose] public section
 
 open Set
 open scoped commutatorElement

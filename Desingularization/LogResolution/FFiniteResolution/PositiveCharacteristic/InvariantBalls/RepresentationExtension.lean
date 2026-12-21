@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.UniversalAmbientField
-import Desingularization.LogResolution.ThickLocalUniformization.SharpFamilyRepresentation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.UniversalAmbientField
+public import Desingularization.LogResolution.ThickLocalUniformization.SharpFamilyRepresentation
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussExtensionTransfer.Evaluations

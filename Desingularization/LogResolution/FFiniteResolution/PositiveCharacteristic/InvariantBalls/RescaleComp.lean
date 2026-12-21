@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.CompExpansionRename
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.UnitMultiples
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.CompExpansionRename
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.UnitMultiples
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.RegularChartLogCoord

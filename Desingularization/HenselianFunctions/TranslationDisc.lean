@@ -1,4 +1,9 @@
-import Desingularization.HenselianFunctions.TranslationDynamics
+module
+
+public import Desingularization.HenselianFunctions.TranslationDynamics
+
+@[expose] public section
+
 universe u
 namespace Desingularization.HenselianFunctions
 namespace DiscDynamics

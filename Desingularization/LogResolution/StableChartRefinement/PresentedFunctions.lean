@@ -1,6 +1,11 @@
-import Desingularization.HenselianFunctions.HenselianFunction
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.RestrictedPowerSeriesExpansion
-import Desingularization.LogResolution.ThickLocalUniformization.ThickPBasisRing
+module
+
+public import Desingularization.HenselianFunctions.HenselianFunction
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.RestrictedPowerSeriesExpansion
+public import Desingularization.LogResolution.ThickLocalUniformization.ThickPBasisRing
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 open scoped NNReal
 universe u

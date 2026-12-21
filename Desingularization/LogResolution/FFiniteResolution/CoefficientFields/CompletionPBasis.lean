@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.RegularLocalCharts
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.RegularLocalCharts
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

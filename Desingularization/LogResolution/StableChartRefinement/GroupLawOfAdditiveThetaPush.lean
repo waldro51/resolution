@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ThetaPushHenselization
-import Desingularization.LogResolution.StableChartRefinement.TorusForParameter
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ThetaPushHenselization
+public import Desingularization.LogResolution.StableChartRefinement.TorusForParameter
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Set
 open scoped NNReal
 universe u

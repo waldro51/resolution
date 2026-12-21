@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.PointThroughImage
-import Desingularization.LogResolution.StableChartRefinement.UniformlyNearOfCloseStatements
-import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaDefs
-import Desingularization.LogResolution.StableChartRefinement.NormValuationCompleteness
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.PointThroughImage
+public import Desingularization.LogResolution.StableChartRefinement.UniformlyNearOfCloseStatements
+public import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaDefs
+public import Desingularization.LogResolution.StableChartRefinement.NormValuationCompleteness
+
+@[expose] public section
+
 open Set IntermediateField
 open scoped NNReal
 universe u

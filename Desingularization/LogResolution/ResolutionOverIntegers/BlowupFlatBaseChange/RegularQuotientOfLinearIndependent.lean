@@ -1,4 +1,9 @@
-import Desingularization.Imports.Algebra
+module
+
+public import Desingularization.Imports.Algebra
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.ExistenceOfResolution.SmoothIsRegular
 open IsLocalRing
 

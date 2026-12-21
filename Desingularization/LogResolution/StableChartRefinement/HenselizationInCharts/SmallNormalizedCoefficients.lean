@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.MonomialNormalizedCoefficients
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.MonomialNormalizedCoefficients
+
+@[expose] public section
 
 section GaussNormProduct
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ThickStableCharts
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ThickStableCharts
+
+@[expose] public section
+
 open scoped BigOperators NNReal
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussExtensionTransfer

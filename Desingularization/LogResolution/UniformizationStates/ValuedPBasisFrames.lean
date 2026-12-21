@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.UniformizationStates.PolynomialActions
-import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+public import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

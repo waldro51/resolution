@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChainToZeroPotential
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChainToZeroPotential
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open Polynomial
 

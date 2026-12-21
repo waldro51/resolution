@@ -1,6 +1,10 @@
-import Desingularization.PowerSeriesOrder.AlgebraicIndependentPowers
-import Desingularization.LogResolution.IsometricExtensions.CoefficientReduction
-import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeries
+module
+
+public import Desingularization.PowerSeriesOrder.AlgebraicIndependentPowers
+public import Desingularization.LogResolution.IsometricExtensions.CoefficientReduction
+public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeries
+
+@[expose] public section
 
 section SupNormReduction
 

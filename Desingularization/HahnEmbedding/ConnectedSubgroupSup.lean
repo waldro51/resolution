@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.TypeStabilizer
+module
+
+public import Desingularization.HahnEmbedding.TypeStabilizer
+
+@[expose] public section
 
 section ConnectedSubgroup
 

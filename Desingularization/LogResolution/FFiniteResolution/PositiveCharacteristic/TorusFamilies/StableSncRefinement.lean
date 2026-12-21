@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PresentationChains.CodimensionBoundsAndStableIdeals
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PresentationChains.CodimensionBoundsAndStableIdeals
+
+@[expose] public section
 
 section StrictStableIdealExtension
 

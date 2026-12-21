@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.TaylorCoefficientBounds
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.TaylorCoefficientBounds
+
+@[expose] public section
 
 section TaylorRingHomConstruction
 

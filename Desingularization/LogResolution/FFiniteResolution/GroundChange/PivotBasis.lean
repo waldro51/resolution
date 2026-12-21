@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.WeightedTateMembership
-import Desingularization.LogResolution.OrthonormalPBasis.FrameDistanceBound
-import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeries
-import Desingularization.OrthogonalPBasis.CompletionPBasis
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.WeightedTateMembership
+public import Desingularization.LogResolution.OrthonormalPBasis.FrameDistanceBound
+public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeries
+public import Desingularization.OrthogonalPBasis.CompletionPBasis
+
+@[expose] public section
+
 universe u
 
 section

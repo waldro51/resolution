@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.PointwiseTower
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.ClosedIdealClass
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.PointwiseTower
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.ClosedIdealClass
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.PointwiseTower.BoxBoundaryPoints
 open Set
 variable {G : PointwiseTower} {R S T : Finset Variable}

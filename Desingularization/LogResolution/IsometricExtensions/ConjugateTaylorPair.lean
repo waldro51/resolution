@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.GenericTaylorMap
-import Desingularization.LogResolution.IsometricExtensions.PolydiscAutomorphismOfFiberSystem
-import Desingularization.LogResolution.IsometricExtensions.JacobianEvaluationBounds
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.GenericTaylorMap
+public import Desingularization.LogResolution.IsometricExtensions.PolydiscAutomorphismOfFiberSystem
+public import Desingularization.LogResolution.IsometricExtensions.JacobianEvaluationBounds
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.FiberSystems.GenericTaylorMap

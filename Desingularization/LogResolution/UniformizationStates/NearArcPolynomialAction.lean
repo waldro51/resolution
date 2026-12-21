@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.ArcSeriesEvaluation
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ArcSeriesEvaluation
+
+@[expose] public section
 
 section ArcFamilyCoeff
 

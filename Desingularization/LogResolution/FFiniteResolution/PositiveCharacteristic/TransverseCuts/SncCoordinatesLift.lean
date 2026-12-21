@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ResiduePBasisLift
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegreeTrdegFormula
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ResiduePBasisLift
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegreeTrdegFormula
+
+@[expose] public section
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.LiftsSncCoordinatesFromClosure

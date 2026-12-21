@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ThickStableCharts
-import Desingularization.LogResolution.ThickLocalUniformization.RingAndMonomialsPreservation
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.CenterRingClosure
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ThickStableCharts
+public import Desingularization.LogResolution.ThickLocalUniformization.RingAndMonomialsPreservation
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.CenterRingClosure
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussExtensionTransfer

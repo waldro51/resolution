@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.BoundedSeriesFractionField
+module
+
+public import Desingularization.CompleteValuedFields.BoundedSeriesFractionField
+
+@[expose] public section
 
 section CoeffPowExpand
 

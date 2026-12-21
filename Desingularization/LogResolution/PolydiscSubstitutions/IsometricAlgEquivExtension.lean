@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.MapAlgHomSpan
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.MapAlgHomSpan
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

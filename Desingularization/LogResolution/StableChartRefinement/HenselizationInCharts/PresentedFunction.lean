@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PrincipalUnits
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.IdentityPrinciple
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PrincipalUnits
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.IdentityPrinciple
+
+@[expose] public section
+
 open IntermediateField Filter Topology
 open scoped NNReal
 universe u

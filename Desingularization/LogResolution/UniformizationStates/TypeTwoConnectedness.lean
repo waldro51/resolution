@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.PointAtRadiusComparison
-import Desingularization.CompleteValuedFields.ConnectedOfPathLifting
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PointAtRadiusComparison
+public import Desingularization.CompleteValuedFields.ConnectedOfPathLifting
+
+@[expose] public section
+
 open Polynomial
 open scoped TensorProduct
 

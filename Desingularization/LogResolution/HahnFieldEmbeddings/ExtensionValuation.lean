@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.DynamicsBallAndTransport
-import Desingularization.LogResolution.HahnFieldEmbeddings.PresentedFunctionApproximation
-import Desingularization.LogResolution.StableChartRefinement.GroundSubfieldInCharts
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DynamicsBallAndTransport
+public import Desingularization.LogResolution.HahnFieldEmbeddings.PresentedFunctionApproximation
+public import Desingularization.LogResolution.StableChartRefinement.GroundSubfieldInCharts
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

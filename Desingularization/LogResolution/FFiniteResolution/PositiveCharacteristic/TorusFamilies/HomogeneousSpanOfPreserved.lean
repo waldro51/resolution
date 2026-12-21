@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.TorusPresentationPreservation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.TorusPresentationPreservation
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.TorusPresentationProperties

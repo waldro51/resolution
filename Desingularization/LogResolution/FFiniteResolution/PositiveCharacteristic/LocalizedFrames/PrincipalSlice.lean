@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.SliceAtWallPoint
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.CentersInNormalizedBlowup
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.SliceAtWallPoint
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.CentersInNormalizedBlowup
+
+@[expose] public section
 
 section OneVariableCubeOfCube
 

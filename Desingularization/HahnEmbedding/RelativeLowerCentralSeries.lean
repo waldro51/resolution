@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.AdditiveCover
+module
+
+public import Desingularization.HahnEmbedding.AdditiveCover
+
+@[expose] public section
 
 open scoped commutatorElement
 

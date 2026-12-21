@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameDatum
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameDatum
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange

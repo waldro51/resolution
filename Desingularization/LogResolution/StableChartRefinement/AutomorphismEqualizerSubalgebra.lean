@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ConjugationByAutomorphism
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ConjugationByAutomorphism
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+
+@[expose] public section
 
 section BallNormsOfFamilyMap
 

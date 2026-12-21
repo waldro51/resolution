@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.GaussTuples
-import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesClosure
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.GaussTuples
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesClosure
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

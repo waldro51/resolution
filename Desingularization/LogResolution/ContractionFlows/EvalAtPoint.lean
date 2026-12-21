@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ContractionFlows.FrobeniusRoot
-import Desingularization.LogResolution.ContractionFlows.MonomialOfFamily
-import Desingularization.CompleteValuedFields.TranslateSubst
+module
+
+public import Desingularization.LogResolution.ContractionFlows.FrobeniusRoot
+public import Desingularization.LogResolution.ContractionFlows.MonomialOfFamily
+public import Desingularization.CompleteValuedFields.TranslateSubst
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

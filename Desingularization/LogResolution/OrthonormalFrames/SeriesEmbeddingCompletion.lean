@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalFrames.FiberCoefficient
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.FiberCoefficient
+
+@[expose] public section
 
 section SphericallyCompleteFieldRange
 

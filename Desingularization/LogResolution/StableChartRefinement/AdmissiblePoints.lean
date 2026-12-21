@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.UniformlyNearOfCloseStatements
-import Desingularization.LogResolution.StableChartRefinement.ThetaPushNearPushedPoint
-import Desingularization.LogResolution.StableChartRefinement.PolynomialValues
-import Desingularization.LogResolution.StableChartRefinement.ThetaExtensionCompatibility
-import Desingularization.LogResolution.StableChartRefinement.FourthChartAdmissibility
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.UniformlyNearOfCloseStatements
+public import Desingularization.LogResolution.StableChartRefinement.ThetaPushNearPushedPoint
+public import Desingularization.LogResolution.StableChartRefinement.PolynomialValues
+public import Desingularization.LogResolution.StableChartRefinement.ThetaExtensionCompatibility
+public import Desingularization.LogResolution.StableChartRefinement.FourthChartAdmissibility
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Set
 open scoped NNReal
 universe u

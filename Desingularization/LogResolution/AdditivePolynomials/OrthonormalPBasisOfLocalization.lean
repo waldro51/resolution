@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.ResidueRingExpansion
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ResidueRingExpansion
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AnalyticFrames.ResidueActionPolynomial

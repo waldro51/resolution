@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ImageCharts
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ImageCharts
+
+@[expose] public section
 
 section FullSupportNorm
 

@@ -1,4 +1,9 @@
-import Desingularization.OrthogonalPBasis.ResidueClassPthRoot
+module
+
+public import Desingularization.OrthogonalPBasis.ResidueClassPthRoot
+
+@[expose] public section
+
 open MvPowerSeries
 open scoped NNReal
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.TaylorLift
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TaylorLift
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+public import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

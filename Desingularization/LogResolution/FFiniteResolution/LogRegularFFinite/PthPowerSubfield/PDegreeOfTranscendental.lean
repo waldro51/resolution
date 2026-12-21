@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogRegularFFinite
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeAdjoinTranscendental
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogRegularFFinite
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeAdjoinTranscendental
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.TorificChartCharacters
 
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness

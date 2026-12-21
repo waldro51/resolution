@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierPolynomial
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierPolynomial
+
+@[expose] public section
 
 section ArtinSchreierFiberCount
 

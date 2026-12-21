@@ -1,6 +1,11 @@
-import Desingularization.HenselianFunctions.OverconvergentEvaluation
-import Desingularization.LogResolution.StableChartRefinement.ApproximationOnFiber
-import Desingularization.LogResolution.AdjoinedVariables.OpenUnitBallIdeal
+module
+
+public import Desingularization.HenselianFunctions.OverconvergentEvaluation
+public import Desingularization.LogResolution.StableChartRefinement.ApproximationOnFiber
+public import Desingularization.LogResolution.AdjoinedVariables.OpenUnitBallIdeal
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 universe u

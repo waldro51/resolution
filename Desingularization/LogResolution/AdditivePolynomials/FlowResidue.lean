@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.MatrixLinearSubstitution
-import Desingularization.LogResolution.AdditivePolynomials.CongruentLift
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.MatrixLinearSubstitution
+public import Desingularization.LogResolution.AdditivePolynomials.CongruentLift
+
+@[expose] public section
 
 section LiftedAction
 

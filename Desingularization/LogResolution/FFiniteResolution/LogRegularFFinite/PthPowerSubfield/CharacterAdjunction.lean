@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
-import Desingularization.LogResolution.TorusFamilies.LogRegularComap
-import Desingularization.LogResolution.TorusFamilies.WeightZeroRatio
-import Desingularization.LogResolution.TorusFamilies.NormalizationAdjoinComap
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
+public import Desingularization.LogResolution.TorusFamilies.LogRegularComap
+public import Desingularization.LogResolution.TorusFamilies.WeightZeroRatio
+public import Desingularization.LogResolution.TorusFamilies.NormalizationAdjoinComap
+
+@[expose] public section
+
 open scoped BigOperators Pointwise
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.TorificChartCharacters

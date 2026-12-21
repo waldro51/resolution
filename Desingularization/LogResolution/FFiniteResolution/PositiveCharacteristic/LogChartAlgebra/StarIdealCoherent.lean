@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.PositiveWeightMonomial
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.PositiveWeightMonomial
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels.MonomialIdeals
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ToricModels Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts
 universe u

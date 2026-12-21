@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.StrictNormalCrossingsSpreading.QuotSMulTopProjective
+module
+
+public import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.StrictNormalCrossingsSpreading.QuotSMulTopProjective
+
+@[expose] public section
 
 section QuotSMulTopProjectiveDimension
 

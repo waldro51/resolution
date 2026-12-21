@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.UniversalLeaf
+module
+
+public import Desingularization.LogResolution.ContractionFlows.UniversalLeaf
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels

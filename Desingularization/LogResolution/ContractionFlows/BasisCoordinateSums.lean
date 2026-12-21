@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.CompositumSubfield
+module
+
+public import Desingularization.LogResolution.ContractionFlows.CompositumSubfield
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems Desingularization.LogResolution.DeckTransformations MvPowerSeries
 
 universe u

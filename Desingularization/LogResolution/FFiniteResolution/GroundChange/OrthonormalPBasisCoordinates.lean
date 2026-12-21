@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthoPBasisSeparableExtension
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RestrictedTaylor
-import Desingularization.LogResolution.SphericallyCompleteFields.TensorFrobeniusIsometry
-import Desingularization.LogResolution.OrthonormalFrames.BaseSeriesIsometry
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthoPBasisSeparableExtension
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RestrictedTaylor
+public import Desingularization.LogResolution.SphericallyCompleteFields.TensorFrobeniusIsometry
+public import Desingularization.LogResolution.OrthonormalFrames.BaseSeriesIsometry
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

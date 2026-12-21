@@ -1,5 +1,9 @@
-import Desingularization.Imports.LocalRings
-import Desingularization.LogResolution.IsometricExtensions.TaylorMapCharacterization
+module
+
+public import Desingularization.Imports.LocalRings
+public import Desingularization.LogResolution.IsometricExtensions.TaylorMapCharacterization
+
+@[expose] public section
 
 section UltrametricSummability
 

@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.FlowExtension
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
-import Desingularization.LogResolution.ValuationCharts.NewtonIteration
-import Desingularization.LogResolution.ThickLocalUniformization.SharpClosureSubfield
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FlowExtension
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
+public import Desingularization.LogResolution.ValuationCharts.NewtonIteration
+public import Desingularization.LogResolution.ThickLocalUniformization.SharpClosureSubfield
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

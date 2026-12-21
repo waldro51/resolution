@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.NormResidueField
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.NormResidueField
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.FiberSystems.ProjectiveTensorNorm
 
 universe u

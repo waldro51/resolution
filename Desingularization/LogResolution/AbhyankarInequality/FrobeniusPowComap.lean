@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
+
+@[expose] public section
+
 open IntermediateField
 
 universe u

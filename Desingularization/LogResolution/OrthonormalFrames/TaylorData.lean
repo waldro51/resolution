@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.BaseMapSubstitution
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.BaseMapSubstitution
+public import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

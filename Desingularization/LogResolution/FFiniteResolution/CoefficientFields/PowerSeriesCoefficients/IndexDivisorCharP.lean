@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StableConvergentModels
-import Desingularization.LogResolution.UniformizationStates.DivisionData
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PerfectPrimeField
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PrimeSubfield
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StableConvergentModels
+public import Desingularization.LogResolution.UniformizationStates.DivisionData
+public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PerfectPrimeField
+public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PrimeSubfield
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

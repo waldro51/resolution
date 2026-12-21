@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.CoordinateLineSubstitution
+module
+
+public import Desingularization.LogResolution.ContractionFlows.CoordinateLineSubstitution
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ScaledSystem
 open MvPowerSeries

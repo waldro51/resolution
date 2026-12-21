@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.PointClassOver
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.PointClassOver
+
+@[expose] public section
+
 open Set IntermediateField Polynomial
 open scoped NNReal
 

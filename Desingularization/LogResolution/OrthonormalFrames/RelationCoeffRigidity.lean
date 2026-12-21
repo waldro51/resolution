@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.TaylorCoeffField
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinates
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TaylorCoeffField
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinates
+
+@[expose] public section
 
 section ExactBasisIndex
 

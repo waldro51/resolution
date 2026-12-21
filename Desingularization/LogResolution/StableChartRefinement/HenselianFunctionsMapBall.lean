@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ShiftedDynamics
-import Desingularization.LogResolution.StableChartRefinement.SpecializedParameterTranslation
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ShiftedDynamics
+public import Desingularization.LogResolution.StableChartRefinement.SpecializedParameterTranslation
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

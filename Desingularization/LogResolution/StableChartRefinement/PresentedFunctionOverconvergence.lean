@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.DoubleCoeffBounds
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.DoubleCoeffBounds
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower
 

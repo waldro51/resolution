@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
-import Desingularization.LogResolution.ThickLocalUniformization.CoordinatesAtOtherCenters
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LocalUniformizationCriterion
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
+public import Desingularization.LogResolution.ThickLocalUniformization.CoordinatesAtOtherCenters
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LocalUniformizationCriterion
+
+@[expose] public section
 
 section ValuationChart
 

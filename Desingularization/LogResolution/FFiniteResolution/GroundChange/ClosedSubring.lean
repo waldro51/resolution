@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameEnlargement
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameEnlargement
+
+@[expose] public section
 
 section RelationIdealRename
 

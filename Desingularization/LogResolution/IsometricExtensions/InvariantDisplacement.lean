@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.AutomorphismGroupInverse
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.AutomorphismGroupInverse
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc
 
 universe u

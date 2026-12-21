@@ -1,6 +1,11 @@
-import Desingularization.HahnEmbedding.GaussFamily
-import Desingularization.HahnEmbedding.AbsorbingWord
-import Desingularization.HahnEmbedding.AdditiveCover
+module
+
+public import Desingularization.HahnEmbedding.GaussFamily
+public import Desingularization.HahnEmbedding.AbsorbingWord
+public import Desingularization.HahnEmbedding.AdditiveCover
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.AdditiveWords
 
 def IsAttachedSystem {k K κ I : Type*} [Field k] [Field K] [Field κ] [Algebra k K] [Algebra k κ]

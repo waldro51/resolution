@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
-import Desingularization.LogResolution.PolydiscSubstitutions.EvalTsum
+module
+
+public import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
+public import Desingularization.LogResolution.PolydiscSubstitutions.EvalTsum
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

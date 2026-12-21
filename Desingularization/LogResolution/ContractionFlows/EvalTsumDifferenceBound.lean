@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.EvalAtPoint
-import Desingularization.LogResolution.UniformizationStates.LowDegreeEvaluationBound
+module
+
+public import Desingularization.LogResolution.ContractionFlows.EvalAtPoint
+public import Desingularization.LogResolution.UniformizationStates.LowDegreeEvaluationBound
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

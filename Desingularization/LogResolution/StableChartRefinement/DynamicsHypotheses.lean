@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.DynamicsBallAndTransport
-import Desingularization.HenselianFunctions.TranslationDisc
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DynamicsBallAndTransport
+public import Desingularization.HenselianFunctions.TranslationDisc
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

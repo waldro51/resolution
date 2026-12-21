@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.ConjugateOfIdentity
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ConjugateOfIdentity
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

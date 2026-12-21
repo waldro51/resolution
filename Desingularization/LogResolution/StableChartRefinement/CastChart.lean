@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.CastField
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CastField
+
+@[expose] public section
 
 section AdjoinTupleRecursion
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.LimitFrameDatum
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.LimitFrameDatum
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.ResidualIndependence.AmbientFrame

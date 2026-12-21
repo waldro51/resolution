@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.UniformizationStates.RadicalApproximation
-import Desingularization.HahnEmbedding.MovingCoefficients
-import Desingularization.HahnEmbedding.LeadingTermGraph
+module
+
+public import Desingularization.LogResolution.UniformizationStates.RadicalApproximation
+public import Desingularization.HahnEmbedding.MovingCoefficients
+public import Desingularization.HahnEmbedding.LeadingTermGraph
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

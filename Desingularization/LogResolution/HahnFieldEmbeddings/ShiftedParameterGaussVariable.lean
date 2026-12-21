@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendedPointGaussVariable
-import Desingularization.LogResolution.HahnFieldEmbeddings.LocalSubalgebraPrinciples
-import Desingularization.LogResolution.StableChartRefinement.RelativelyClose
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendedPointGaussVariable
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LocalSubalgebraPrinciples
+public import Desingularization.LogResolution.StableChartRefinement.RelativelyClose
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

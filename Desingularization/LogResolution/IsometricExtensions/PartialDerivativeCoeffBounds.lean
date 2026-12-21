@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
-import Desingularization.CompleteValuedFields.AdmissibleSubst
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
+public import Desingularization.CompleteValuedFields.AdmissibleSubst
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

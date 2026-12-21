@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldedNextChart
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldedNextChart
+
+@[expose] public section
+
 open scoped IntermediateField
 open Polynomial
 

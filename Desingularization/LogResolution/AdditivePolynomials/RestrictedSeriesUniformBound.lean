@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluationMultiplicative
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluationMultiplicative
+
+@[expose] public section
 
 section CoefficientLiftOfAction
 

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.TruncatedApproximation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.TruncatedApproximation
+
+@[expose] public section
 
 section BaseCombination
 

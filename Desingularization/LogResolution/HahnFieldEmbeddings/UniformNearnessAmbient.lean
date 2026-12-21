@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.UniformNearnessOfMonomialization
-import Desingularization.LogResolution.StableChartRefinement.LocalMonomialization
-import Desingularization.LogResolution.StableChartRefinement.PushedBallLemma
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.UniformNearnessOfMonomialization
+public import Desingularization.LogResolution.StableChartRefinement.LocalMonomialization
+public import Desingularization.LogResolution.StableChartRefinement.PushedBallLemma
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

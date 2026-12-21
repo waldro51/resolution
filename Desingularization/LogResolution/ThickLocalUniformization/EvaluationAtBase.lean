@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.AdmissibleValueSubringInverse
-import Desingularization.LogResolution.HahnFieldEmbeddings.FinitenessOfHenselianPresentation
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.HenselPresentationOver
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.AdmissibleValueSubringInverse
+public import Desingularization.LogResolution.HahnFieldEmbeddings.FinitenessOfHenselianPresentation
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.HenselPresentationOver
+
+@[expose] public section
 
 section SubringResidue
 

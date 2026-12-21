@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ContractionFlows.ImageArcCoeffBounds
-import Desingularization.LogResolution.ContractionFlows.NormalFormSeriesEvaluation
-import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
-import Desingularization.LogResolution.ContractionFlows.BaseSeriesCoordinateChange
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ImageArcCoeffBounds
+public import Desingularization.LogResolution.ContractionFlows.NormalFormSeriesEvaluation
+public import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
+public import Desingularization.LogResolution.ContractionFlows.BaseSeriesCoordinateChange
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

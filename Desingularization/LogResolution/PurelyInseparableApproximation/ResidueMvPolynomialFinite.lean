@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.NormalizedFlagBasis
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.NormalizedFlagBasis
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

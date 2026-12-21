@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.HullExpansion
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.HullExpansion
+
+@[expose] public section
 
 section LiftToFiber
 

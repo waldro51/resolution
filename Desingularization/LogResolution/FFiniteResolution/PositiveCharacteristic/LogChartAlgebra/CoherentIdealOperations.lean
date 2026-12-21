@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.HomogeneousLocalizationAway
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.HomogeneousLocalizationAway
+
+@[expose] public section
 
 section NonUnitsLocus
 

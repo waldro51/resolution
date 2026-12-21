@@ -1,6 +1,10 @@
-import Desingularization.CompleteValuedFields.RingOfIntegersResidue
-import Desingularization.LogResolution.UniformizationStates.TangentModels
-import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesUniformBound
+module
+
+public import Desingularization.CompleteValuedFields.RingOfIntegersResidue
+public import Desingularization.LogResolution.UniformizationStates.TangentModels
+public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesUniformBound
+
+@[expose] public section
 
 section IntegralRestrictedSeries
 

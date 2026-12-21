@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.PureTranscendentalSumCompl
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.PureTranscendentalSumCompl
+
+@[expose] public section
 
 section NormalizedBlowupAffineChart
 

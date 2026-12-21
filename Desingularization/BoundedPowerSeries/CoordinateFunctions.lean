@@ -1,4 +1,8 @@
-import Desingularization.BoundedPowerSeries.InterFiltrationGenerators
+module
+
+public import Desingularization.BoundedPowerSeries.InterFiltrationGenerators
+
+@[expose] public section
 
 section GeneratorPowBasis
 

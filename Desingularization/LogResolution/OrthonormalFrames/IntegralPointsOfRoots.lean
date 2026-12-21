@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.BoundedSeriesHom
-import Desingularization.LogResolution.OrthonormalFrames.BaseChangeSpanImage
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.BoundedSeriesHom
+public import Desingularization.LogResolution.OrthonormalFrames.BaseChangeSpanImage
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
 
 section TateAlgebraHom
 

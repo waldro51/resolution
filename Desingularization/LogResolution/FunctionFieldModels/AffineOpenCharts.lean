@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FunctionFieldModels.SchemeCharts
+module
+
+public import Desingularization.LogResolution.FunctionFieldModels.SchemeCharts
+
+@[expose] public section
 
 section ChartSpectrum
 

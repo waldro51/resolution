@@ -1,5 +1,10 @@
-import Desingularization.HenselianFunctions.PowerShiftEvaluation
-import Desingularization.LogResolution.StableChartRefinement.AdditiveSystemNormBounds
+module
+
+public import Desingularization.HenselianFunctions.PowerShiftEvaluation
+public import Desingularization.LogResolution.StableChartRefinement.AdditiveSystemNormBounds
+
+@[expose] public section
+
 open MvPolynomial
 universe u
 namespace Desingularization.LogResolution.PushedBall

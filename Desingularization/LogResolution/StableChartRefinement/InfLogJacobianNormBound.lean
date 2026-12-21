@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.KaehlerDifferentialCoords
-import Desingularization.HenselianFunctions.DeterminantNearOne
-import Desingularization.LogResolution.StableChartRefinement.PushedJacobianBound
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.KaehlerDifferentialCoords
+public import Desingularization.HenselianFunctions.DeterminantNearOne
+public import Desingularization.LogResolution.StableChartRefinement.PushedJacobianBound
+
+@[expose] public section
 
 section DerivationCoeffMatrix
 

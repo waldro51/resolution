@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfScaledParameters
-import Desingularization.LogResolution.StableChartRefinement.ThetaPushHenselization
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfScaledParameters
+public import Desingularization.LogResolution.StableChartRefinement.ThetaPushHenselization
+
+@[expose] public section
 
 section ThetaPushAtAdmissiblePoint
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialLogJacobian
-import Desingularization.LogResolution.ThickLocalUniformization.UnitBallSubring
-import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusEvaluation
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialLogJacobian
+public import Desingularization.LogResolution.ThickLocalUniformization.UnitBallSubring
+public import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusEvaluation
+
+@[expose] public section
+
 open IntermediateField Matrix
 open scoped NNReal
 universe u

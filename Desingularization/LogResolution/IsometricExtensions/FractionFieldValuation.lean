@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
-import Desingularization.CompleteValuedFields.AmalgamationDefs
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
+public import Desingularization.CompleteValuedFields.AmalgamationDefs
+
+@[expose] public section
+
 open scoped NNReal TensorProduct
 
 universe u

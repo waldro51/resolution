@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.SphericallyCompleteFields.NormedResidueField
-import Desingularization.WeightedSupNorm.SpanPowersSeparable
+module
+
+public import Desingularization.LogResolution.SphericallyCompleteFields.NormedResidueField
+public import Desingularization.WeightedSupNorm.SpanPowersSeparable
+
+@[expose] public section
 
 section ResidueBasis
 

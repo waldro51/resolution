@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.PointsNearCoordinates
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldLiftNear
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LogJacobianNormBounds
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.PointsNearCoordinates
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldLiftNear
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LogJacobianNormBounds
+
+@[expose] public section
+
 open IntermediateField Matrix
 open scoped NNReal
 universe u

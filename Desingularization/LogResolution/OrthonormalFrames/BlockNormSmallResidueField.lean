@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.CompMapCoeffs
-import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityBound
-import Desingularization.LogResolution.IsometricExtensions.PBasisTwistedDerivation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.CompMapCoeffs
+public import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityBound
+public import Desingularization.LogResolution.IsometricExtensions.PBasisTwistedDerivation
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

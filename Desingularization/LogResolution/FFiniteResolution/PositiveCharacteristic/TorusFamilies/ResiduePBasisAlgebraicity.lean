@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ResidueSeries
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.AlgebraicOverAdjoin
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ResidueSeries
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.AlgebraicOverAdjoin
+
+@[expose] public section
 
 section ResidueSeriesFractionField
 

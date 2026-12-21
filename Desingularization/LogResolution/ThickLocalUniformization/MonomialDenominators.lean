@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.CenterLocalizationDefs
-import Desingularization.LogResolution.ThickLocalUniformization.FGClosedUnderComponents
-import Desingularization.LogResolution.FFiniteResolution.PBasis.UnitTransitionMatrix
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.CenterLocalizationDefs
+public import Desingularization.LogResolution.ThickLocalUniformization.FGClosedUnderComponents
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.UnitTransitionMatrix
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

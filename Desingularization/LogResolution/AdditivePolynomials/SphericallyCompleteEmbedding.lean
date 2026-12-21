@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
-import Desingularization.LogResolution.AdditivePolynomials.SubstitutionCoefficientUniformBound
-import Desingularization.LogResolution.AdditivePolynomials.PowerCombinationApproximation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
+public import Desingularization.LogResolution.AdditivePolynomials.SubstitutionCoefficientUniformBound
+public import Desingularization.LogResolution.AdditivePolynomials.PowerCombinationApproximation
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

@@ -1,9 +1,14 @@
-import Desingularization.LogResolution.StableChartRefinement.ParameterFixingAutomorphism
-import Desingularization.LogResolution.StableChartRefinement.AlgEquivSymmMap
-import Desingularization.LogResolution.StableChartRefinement.EmbeddingMapOfAlgEquiv
-import Desingularization.LogResolution.StableChartRefinement.BaseFieldImage
-import Desingularization.LogResolution.HahnFieldEmbeddings.LetterOfFamily
-import Desingularization.LogResolution.ValuationCharts.NewtonIteration
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ParameterFixingAutomorphism
+public import Desingularization.LogResolution.StableChartRefinement.AlgEquivSymmMap
+public import Desingularization.LogResolution.StableChartRefinement.EmbeddingMapOfAlgEquiv
+public import Desingularization.LogResolution.StableChartRefinement.BaseFieldImage
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LetterOfFamily
+public import Desingularization.LogResolution.ValuationCharts.NewtonIteration
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

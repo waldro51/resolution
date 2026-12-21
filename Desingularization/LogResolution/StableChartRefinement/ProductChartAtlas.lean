@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.AlgHomRingHomCorrespondence
-import Desingularization.LogResolution.StableChartRefinement.LetterWords
-import Desingularization.LogResolution.ValuationCharts.AtlasOfChartsTrivialValuation
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AlgHomRingHomCorrespondence
+public import Desingularization.LogResolution.StableChartRefinement.LetterWords
+public import Desingularization.LogResolution.ValuationCharts.AtlasOfChartsTrivialValuation
+
+@[expose] public section
+
 open MvPolynomial IntermediateField
 open scoped NNReal
 universe u

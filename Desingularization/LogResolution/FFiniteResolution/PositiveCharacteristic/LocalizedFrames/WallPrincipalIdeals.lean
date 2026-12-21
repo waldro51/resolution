@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.MonomialsIntegralClosure
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.MonomialsIntegralClosure
+
+@[expose] public section
 
 section WallIdealStability
 

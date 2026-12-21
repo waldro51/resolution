@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.UnitTimesMonomial
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.UnitTimesMonomial
+
+@[expose] public section
 
 section ProductChartInLocalHenselization
 

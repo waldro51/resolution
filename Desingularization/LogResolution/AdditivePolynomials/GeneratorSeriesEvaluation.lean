@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.UniformizationStates.FrameMatrices
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
-import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluationMultiplicative
-import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesApprox
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FormallySmoothOfPBasis
+module
+
+public import Desingularization.LogResolution.UniformizationStates.FrameMatrices
+public import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+public import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluationMultiplicative
+public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesApprox
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FormallySmoothOfPBasis
+
+@[expose] public section
 
 section WeightedSpace
 

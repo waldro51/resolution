@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ContractionFlows.OverconvergenceCriteria
+module
+
+public import Desingularization.LogResolution.ContractionFlows.OverconvergenceCriteria
+
+@[expose] public section
 
 section NormPreservingTsum
 

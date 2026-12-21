@@ -1,5 +1,9 @@
-import Desingularization.BoundedPowerSeries.CoordinateFunctions
-import Desingularization.LogResolution.UniformizationStates.ArcSetting
+module
+
+public import Desingularization.BoundedPowerSeries.CoordinateFunctions
+public import Desingularization.LogResolution.UniformizationStates.ArcSetting
+
+@[expose] public section
 
 section AdditiveSpan
 

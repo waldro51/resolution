@@ -1,5 +1,10 @@
-import Desingularization.OrthogonalPBasis.OrthogonalPowExpansion
-import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+module
+
+public import Desingularization.OrthogonalPBasis.OrthogonalPowExpansion
+public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 
 universe u

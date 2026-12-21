@@ -1,6 +1,11 @@
-import Desingularization.HahnEmbedding.AdditiveCommutingWordShape
-import Desingularization.HahnEmbedding.WordSupportRelativeRank
-import Desingularization.LogResolution.HahnFieldEmbeddings.BalancedWord
+module
+
+public import Desingularization.HahnEmbedding.AdditiveCommutingWordShape
+public import Desingularization.HahnEmbedding.WordSupportRelativeRank
+public import Desingularization.LogResolution.HahnFieldEmbeddings.BalancedWord
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.AdditiveWords

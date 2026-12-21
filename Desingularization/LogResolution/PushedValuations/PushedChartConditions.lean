@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
-import Desingularization.LogResolution.StableChartRefinement.MonomialDenominatorsTransitivity
-import Desingularization.LogResolution.StableChartRefinement.HenselizationOverSeries
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleSubtuple
-import Desingularization.LogResolution.StableChartRefinement.GaussTuplePermutation
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
+public import Desingularization.LogResolution.StableChartRefinement.MonomialDenominatorsTransitivity
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationOverSeries
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleSubtuple
+public import Desingularization.LogResolution.StableChartRefinement.GaussTuplePermutation
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

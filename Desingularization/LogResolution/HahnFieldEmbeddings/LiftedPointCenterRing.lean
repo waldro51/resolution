@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.EqualizerSubalgebra
-import Desingularization.LogResolution.StableChartRefinement.GenericConjugateOfGaussTuple
-import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.EqualizerSubalgebra
+public import Desingularization.LogResolution.StableChartRefinement.GenericConjugateOfGaussTuple
+public import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+
+@[expose] public section
 
 section ShiftedParameter
 

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalFrames.RadicialSubstitutionInverse
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.RadicialSubstitutionInverse
+
+@[expose] public section
 
 section RadicialSubstitutionSumEmpty
 

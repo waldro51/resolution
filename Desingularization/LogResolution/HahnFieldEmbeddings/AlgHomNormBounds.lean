@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
-import Desingularization.LogResolution.StableChartRefinement.UniformNormBound
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+public import Desingularization.LogResolution.StableChartRefinement.UniformNormBound
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

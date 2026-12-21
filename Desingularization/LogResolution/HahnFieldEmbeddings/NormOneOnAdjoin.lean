@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.ChartGeneratorSet
-import Desingularization.LogResolution.StableChartRefinement.UniformNearIdentity
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ChartGeneratorSet
+public import Desingularization.LogResolution.StableChartRefinement.UniformNearIdentity
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

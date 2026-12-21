@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
-import Desingularization.LogResolution.PurelyInseparableApproximation.SeriesEvaluation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
+public import Desingularization.LogResolution.PurelyInseparableApproximation.SeriesEvaluation
+
+@[expose] public section
+
 open MvPowerSeries
 open scoped NNReal
 

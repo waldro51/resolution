@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

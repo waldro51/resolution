@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussSectionOfResidueIndependence
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussSectionOfResidueIndependence
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis

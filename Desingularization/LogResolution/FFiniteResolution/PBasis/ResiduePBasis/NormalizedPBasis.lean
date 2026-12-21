@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.ResiduePBasis
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.ResiduePBasis
+
+@[expose] public section
+
 open scoped NNReal
 
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange.CenterLocalizationPBasis

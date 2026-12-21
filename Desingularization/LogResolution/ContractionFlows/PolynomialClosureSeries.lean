@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.PolynomialClosure
+module
+
+public import Desingularization.LogResolution.ContractionFlows.PolynomialClosure
+
+@[expose] public section
+
 open Filter Polynomial
 open scoped Topology
 

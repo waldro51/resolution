@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
-import Desingularization.CompleteValuedFields.PBasisDistance
-import Desingularization.CompleteValuedFields.FiniteSeparableZerosPerfect
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
+public import Desingularization.CompleteValuedFields.PBasisDistance
+public import Desingularization.CompleteValuedFields.FiniteSeparableZerosPerfect
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

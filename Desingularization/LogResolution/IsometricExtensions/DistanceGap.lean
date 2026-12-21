@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.NormAlgHom
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.NormAlgHom
+
+@[expose] public section
 
 section MatrixDistance
 

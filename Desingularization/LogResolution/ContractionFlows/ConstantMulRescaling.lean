@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ContractionFlows.IsometricLevelMap
-import Desingularization.LogResolution.ContractionFlows.JacobianOfSubstitution
-import Desingularization.LogResolution.ContractionFlows.UniversalLeaf
+module
+
+public import Desingularization.LogResolution.ContractionFlows.IsometricLevelMap
+public import Desingularization.LogResolution.ContractionFlows.JacobianOfSubstitution
+public import Desingularization.LogResolution.ContractionFlows.UniversalLeaf
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels

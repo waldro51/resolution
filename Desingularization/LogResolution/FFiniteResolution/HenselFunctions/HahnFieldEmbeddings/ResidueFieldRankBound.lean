@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ResidueAction
-import Desingularization.LogResolution.ThickLocalUniformization.FlatSupportBound
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ResidueAction
+public import Desingularization.LogResolution.ThickLocalUniformization.FlatSupportBound
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses.ResidueIntermediateField

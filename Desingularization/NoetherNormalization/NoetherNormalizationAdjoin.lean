@@ -1,4 +1,8 @@
-import Desingularization.NoetherNormalization.IntegralElements
+module
+
+public import Desingularization.NoetherNormalization.IntegralElements
+
+@[expose] public section
 
 open Polynomial
 

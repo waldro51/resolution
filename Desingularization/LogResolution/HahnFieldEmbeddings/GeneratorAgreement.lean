@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.PresentedValue
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.PresentedValue
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

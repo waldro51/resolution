@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.UnitBallResidueRing
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.UnitBallResidueRing
+
+@[expose] public section
 
 section ResidueRingAction
 

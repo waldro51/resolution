@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.ThickLocalUniformization.GenericMatrixSeries
-import Desingularization.LogResolution.ThickLocalUniformization.HenselFunctionSolution
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.GenericMatrixSeries
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselFunctionSolution
+
+@[expose] public section
 
 section DualNumberEntryEquations
 

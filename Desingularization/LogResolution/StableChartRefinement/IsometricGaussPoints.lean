@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.LetterExtensionOfMonomial
-import Desingularization.LogResolution.StableChartRefinement.ChartPointTower
-import Desingularization.LogResolution.StableChartRefinement.AtlasOfAllCharts
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.LetterExtensionOfMonomial
+public import Desingularization.LogResolution.StableChartRefinement.ChartPointTower
+public import Desingularization.LogResolution.StableChartRefinement.AtlasOfAllCharts
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

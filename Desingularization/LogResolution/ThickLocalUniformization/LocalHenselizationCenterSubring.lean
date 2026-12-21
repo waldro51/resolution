@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.CompletionImageClosure
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.Henselization.HenselizationOverGround
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.CompletionImageClosure
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.Henselization.HenselizationOverGround
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

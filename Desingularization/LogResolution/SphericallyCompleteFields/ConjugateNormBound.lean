@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.SphericallyCompleteFields.LowerTriangularFrame
+module
+
+public import Desingularization.LogResolution.SphericallyCompleteFields.LowerTriangularFrame
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames IntermediateField Polynomial
 
 universe u

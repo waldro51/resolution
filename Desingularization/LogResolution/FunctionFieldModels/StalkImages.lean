@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FunctionFieldModels.FunctionFieldModelProperties
+module
+
+public import Desingularization.LogResolution.FunctionFieldModels.FunctionFieldModelProperties
+
+@[expose] public section
+
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 namespace Desingularization.LogResolution.SchemeModels
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels

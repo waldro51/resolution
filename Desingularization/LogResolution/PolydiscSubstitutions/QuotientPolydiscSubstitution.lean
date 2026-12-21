@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTowerOrbits
-import Desingularization.LogResolution.IsometricExtensions.SeriesCoefficientMap
-import Desingularization.LogResolution.IsometricExtensions.AdmissibleTupleGroup
-import Desingularization.LogResolution.IsometricExtensions.PullbackOrthonormalBasis
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTowerOrbits
+public import Desingularization.LogResolution.IsometricExtensions.SeriesCoefficientMap
+public import Desingularization.LogResolution.IsometricExtensions.AdmissibleTupleGroup
+public import Desingularization.LogResolution.IsometricExtensions.PullbackOrthonormalBasis
+
+@[expose] public section
 
 section PolydiscSubstitutionPullback
 

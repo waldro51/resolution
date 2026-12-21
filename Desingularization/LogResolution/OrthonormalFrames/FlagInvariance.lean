@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.BaseSeriesIsometry
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.BaseSeriesIsometry
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

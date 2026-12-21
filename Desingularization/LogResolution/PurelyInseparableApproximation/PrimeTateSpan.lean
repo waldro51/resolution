@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.SeparablePowerIndependence
-import Desingularization.LogResolution.PurelyInseparableApproximation.NormOneTateRepresentation
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.SeparablePowerIndependence
+public import Desingularization.LogResolution.PurelyInseparableApproximation.NormOneTateRepresentation
+
+@[expose] public section
 
 section DigitMultiIndex
 

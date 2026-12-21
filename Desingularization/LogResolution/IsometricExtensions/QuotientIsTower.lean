@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.AdmissibleTupleGroup
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.AdmissibleTupleGroup
+
+@[expose] public section
 
 section PrimePowerCardinality
 

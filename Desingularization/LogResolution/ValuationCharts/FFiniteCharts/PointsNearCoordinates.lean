@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialLogJacobian
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ValuationNormedField
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialLogJacobian
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ValuationNormedField
+
+@[expose] public section
+
 open IntermediateField Matrix
 open scoped NNReal
 universe u

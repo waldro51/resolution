@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.BoundedUpToDegree
+module
+
+public import Desingularization.LogResolution.UniformizationStates.BoundedUpToDegree
+
+@[expose] public section
 
 section IteratedTaylorSubstitution
 

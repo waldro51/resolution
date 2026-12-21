@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.BlockNormTensorNorm
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BlockNormTensorNorm
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

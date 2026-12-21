@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.InitialFamilyData
-import Desingularization.LogResolution.StableChartRefinement.FlowExtension
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.InitialFamilyData
+public import Desingularization.LogResolution.StableChartRefinement.FlowExtension
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.AdditiveWords
 open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions Desingularization.LogResolution.ThickLocalUniformization
 

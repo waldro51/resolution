@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.ResidueAutomorphism
+module
+
+public import Desingularization.HahnEmbedding.ResidueAutomorphism
+
+@[expose] public section
 
 open Set
 

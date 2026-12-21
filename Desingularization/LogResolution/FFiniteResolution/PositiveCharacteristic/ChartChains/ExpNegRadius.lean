@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.ExtensionFixingVariables
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CubeChartConditions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.ExtensionFixingVariables
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CubeChartConditions
+
+@[expose] public section
 
 section CubePrincipalPullback
 

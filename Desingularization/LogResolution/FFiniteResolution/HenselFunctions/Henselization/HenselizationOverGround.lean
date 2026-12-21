@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ThickGround
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ThickGround
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

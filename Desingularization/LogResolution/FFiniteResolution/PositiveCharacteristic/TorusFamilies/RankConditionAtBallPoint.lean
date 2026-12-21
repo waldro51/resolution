@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.BallConditions
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.HasCodimensionBound
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.BallConditions
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.HasCodimensionBound
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies

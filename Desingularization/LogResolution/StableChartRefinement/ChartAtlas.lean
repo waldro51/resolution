@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctions
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctions
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 universe u

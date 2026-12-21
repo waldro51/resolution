@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.FamilyPreservingPointsAndBalls
-import Desingularization.LogResolution.StableChartRefinement.AdditiveSystemNormBounds
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FamilyPreservingPointsAndBalls
+public import Desingularization.LogResolution.StableChartRefinement.AdditiveSystemNormBounds
+
+@[expose] public section
 
 section AdditiveSystemCoeffTables
 

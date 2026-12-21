@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.AdjoinImageGenerators
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AdjoinImageGenerators
+
+@[expose] public section
 
 section ChartQuotients
 

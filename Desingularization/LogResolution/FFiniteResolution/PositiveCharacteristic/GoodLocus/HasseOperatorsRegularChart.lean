@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ExtOfPthPowerGenerators
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.BotSubalgebraHom
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ScaleVars
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ExtOfPthPowerGenerators
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.BotSubalgebraHom
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ScaleVars
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ScaledDirectionTransfers

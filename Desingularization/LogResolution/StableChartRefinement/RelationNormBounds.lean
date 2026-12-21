@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.Homogenization
-import Desingularization.HenselianFunctions.MonicPowersQuotientFree
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.Homogenization
+public import Desingularization.HenselianFunctions.MonicPowersQuotientFree
+
+@[expose] public section
 
 section RelationIdealQuotient
 

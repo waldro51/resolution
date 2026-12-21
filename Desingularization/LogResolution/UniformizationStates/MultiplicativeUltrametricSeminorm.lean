@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.TensorSpectrum
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TensorSpectrum
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AlgClosedValuedFields.TowerConnectedness
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis

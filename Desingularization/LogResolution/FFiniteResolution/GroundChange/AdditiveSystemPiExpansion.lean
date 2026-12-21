@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AffineContraction
 
 open Finset

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.OverconvergenceCriteria
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.ContractionFlows.OverconvergenceCriteria
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.GaussPointDecomposition
 

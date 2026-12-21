@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RegularModelsInCompletion.LocalizationRegularModelOfPExpansion
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RegularModelsInCompletion.LocalizationRegularModelOfPExpansion
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open IsLocalRing
 

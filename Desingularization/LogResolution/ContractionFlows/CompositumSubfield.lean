@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ContractionFlows.UnitBallCoefficients
+module
+
+public import Desingularization.LogResolution.ContractionFlows.UnitBallCoefficients
+
+@[expose] public section
 
 section CoefficientFieldEmbedding
 

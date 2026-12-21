@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.WallRelativeEquivalence
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegreeTrdegFormula
-import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.WallRelativeEquivalence
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegreeTrdegFormula
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
 
 universe u

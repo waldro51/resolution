@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.ValuationLocalRing
-import Desingularization.LogResolution.ThickLocalUniformization.NoetherianRepresentingSubring
-import Desingularization.LogResolution.ThickLocalUniformization.HenselFunctionIdentityPrinciple
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.ValuationLocalRing
+public import Desingularization.LogResolution.ThickLocalUniformization.NoetherianRepresentingSubring
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselFunctionIdentityPrinciple
+
+@[expose] public section
 
 section PointExtensionToCompletion
 

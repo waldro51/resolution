@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.PolynomialLattice
-import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnected
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PolynomialLattice
+public import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnected
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

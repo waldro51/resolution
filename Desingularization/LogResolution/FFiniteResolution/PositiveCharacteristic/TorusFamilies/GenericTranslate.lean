@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.SeminormPointLocalization
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.SeminormPointLocalization
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.SeminormPoints
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations MvPowerSeries
 universe u

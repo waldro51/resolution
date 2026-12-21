@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.IdealNormIntegralClosure
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.CubeChartCenters
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.IdealNormIntegralClosure
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.CubeChartCenters
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts

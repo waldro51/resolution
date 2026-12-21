@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.TateExpansionOverFields
-import Desingularization.LogResolution.StableChartRefinement.ApproximateRoots
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.DoubleCoeffBounds
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TangentExpansion
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TateExpansionOverFields
+public import Desingularization.LogResolution.StableChartRefinement.ApproximateRoots
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.DoubleCoeffBounds
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TangentExpansion
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.PushedBall

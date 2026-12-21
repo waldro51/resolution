@@ -1,6 +1,11 @@
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 

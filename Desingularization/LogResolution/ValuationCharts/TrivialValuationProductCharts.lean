@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationGauss
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
+module
+
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationGauss
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

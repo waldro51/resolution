@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+
+@[expose] public section
+
 open MvPolynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
 
 universe u

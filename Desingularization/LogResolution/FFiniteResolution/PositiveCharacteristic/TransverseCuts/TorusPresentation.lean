@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.UnitPowerSeries
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PGeneratingSets
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.UnitPowerSeries
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PGeneratingSets
+
+@[expose] public section
 
 section TorusPresentationPBasis
 

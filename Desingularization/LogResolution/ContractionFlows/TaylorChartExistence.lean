@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.BoundedTwist
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.LogResolution.ContractionFlows.BoundedTwist
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries (map subst HasSubst)
 

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.BasisComponent
-import Desingularization.LogResolution.AdditivePolynomials.CoefficientFunctional
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BasisComponent
+public import Desingularization.LogResolution.AdditivePolynomials.CoefficientFunctional
+
+@[expose] public section
 
 section TriangularCoefficients
 

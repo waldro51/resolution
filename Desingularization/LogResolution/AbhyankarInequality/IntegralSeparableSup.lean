@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
-import Desingularization.LogResolution.AbhyankarInequality.HenselizationBasicProperties
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
+public import Desingularization.LogResolution.AbhyankarInequality.HenselizationBasicProperties
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

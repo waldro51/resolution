@@ -1,4 +1,8 @@
-import Desingularization.HironakaResolution.Schemes.AffineOpens
+module
+
+public import Desingularization.HironakaResolution.Schemes.AffineOpens
+
+@[expose] public section
 
 universe u
 

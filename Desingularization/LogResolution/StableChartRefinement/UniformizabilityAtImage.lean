@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.ThetaPushNearPoint
-import Desingularization.LogResolution.StableChartRefinement.FullOfMonomialization
-import Desingularization.LogResolution.StableChartRefinement.CloseMovesAndJacobianBound
-import Desingularization.LogResolution.HahnFieldEmbeddings.UniformNearnessAmbient
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ThetaPushNearPoint
+public import Desingularization.LogResolution.StableChartRefinement.FullOfMonomialization
+public import Desingularization.LogResolution.StableChartRefinement.CloseMovesAndJacobianBound
+public import Desingularization.LogResolution.HahnFieldEmbeddings.UniformNearnessAmbient
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

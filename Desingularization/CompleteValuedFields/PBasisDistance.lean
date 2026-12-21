@@ -1,4 +1,9 @@
-import Desingularization.CompleteValuedFields.ScaledDifference
+module
+
+public import Desingularization.CompleteValuedFields.ScaledDifference
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.ChartBasic
-import Desingularization.LogResolution.ThickLocalUniformization.ThickPBasisRing
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.ChartBasic
+public import Desingularization.LogResolution.ThickLocalUniformization.ThickPBasisRing
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 universe u

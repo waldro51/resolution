@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.LocalHenselizationClosure
-import Desingularization.LogResolution.StableChartRefinement.ProductChartHenselization
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LocalHenselizationClosure
+public import Desingularization.LogResolution.StableChartRefinement.ProductChartHenselization
+
+@[expose] public section
 
 section SpecializationClosure
 

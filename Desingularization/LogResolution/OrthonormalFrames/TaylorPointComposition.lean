@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointTransfer
-import Desingularization.LogResolution.OrthonormalFrames.RingHomRigidity
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointEvaluation
-import Desingularization.LogResolution.AdditivePolynomials.ClosePair
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointTransfer
+public import Desingularization.LogResolution.OrthonormalFrames.RingHomRigidity
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointEvaluation
+public import Desingularization.LogResolution.AdditivePolynomials.ClosePair
+
+@[expose] public section
 
 section TaylorPoint
 

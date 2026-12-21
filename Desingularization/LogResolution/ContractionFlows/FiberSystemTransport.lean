@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.PthPowerSubalgebra
-import Desingularization.LogResolution.ContractionFlows.RadicialSubstitution
+module
+
+public import Desingularization.LogResolution.ContractionFlows.PthPowerSubalgebra
+public import Desingularization.LogResolution.ContractionFlows.RadicialSubstitution
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems IntermediateField
 
 universe u

@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.VanishingConstantCoeffs
-import Desingularization.LogResolution.AdditivePolynomials.FiberCoefficients
-import Desingularization.LogResolution.AdditivePolynomials.TupleEvaluation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.VanishingConstantCoeffs
+public import Desingularization.LogResolution.AdditivePolynomials.FiberCoefficients
+public import Desingularization.LogResolution.AdditivePolynomials.TupleEvaluation
+
+@[expose] public section
 
 section BaseMapTaylor
 

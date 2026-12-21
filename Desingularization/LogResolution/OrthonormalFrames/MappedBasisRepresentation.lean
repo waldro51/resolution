@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.CoeffNormSupNormBound
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.CoeffNormSupNormBound
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+
+@[expose] public section
 
 section RestrictedTaylorHom
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CoeffsInAdjoin
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.LiftedPresentationInduces
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CoeffsInAdjoin
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.LiftedPresentationInduces
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeFamilyLifts

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ExtensionWithPointLetters
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.HenselPresentationOver
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ExtensionWithPointLetters
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.HenselPresentationOver
+
+@[expose] public section
+
 open Set MvPolynomial
 open scoped NNReal
 namespace Desingularization.LogResolution.ThickLocalUniformization.MoveChains

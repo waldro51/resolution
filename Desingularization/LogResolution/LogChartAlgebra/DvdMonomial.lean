@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+module
+
+public import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+
+@[expose] public section
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.BirationalAlgebra.LogCharts
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.BirationalAlgebra

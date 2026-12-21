@@ -1,5 +1,10 @@
-import Desingularization.BoundedPowerSeries.PolydiscSeriesSupNorm
-import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
+module
+
+public import Desingularization.BoundedPowerSeries.PolydiscSeriesSupNorm
+public import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

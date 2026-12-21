@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CongruenceModNonUnits
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.RenameEquivAppend
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.BallLocalization
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CongruenceModNonUnits
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.RenameEquivAppend
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.BallLocalization
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CongruenceModNonUnits

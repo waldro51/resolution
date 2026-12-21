@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.MonomialOverCubePoints
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.MonomialCubeCenter
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.Absorption
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.MonomialOverCubePoints
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.MonomialCubeCenter
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.Absorption
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies

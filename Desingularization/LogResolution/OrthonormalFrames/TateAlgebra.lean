@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.KernelSquarePolynomialRelations
-import Desingularization.BoundedPowerSeries.BoundedSeriesSupNorm
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.KernelSquarePolynomialRelations
+public import Desingularization.BoundedPowerSeries.BoundedSeriesSupNorm
+
+@[expose] public section
+
 open MvPowerSeries Filter Topology
 
 universe u

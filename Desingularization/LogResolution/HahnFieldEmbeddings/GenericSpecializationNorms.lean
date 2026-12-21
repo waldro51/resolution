@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.GivenByPresentedFunction
-import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
-import Desingularization.LogResolution.AdjoinedVariables.GaussTupleVariables
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GivenByPresentedFunction
+public import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+public import Desingularization.LogResolution.AdjoinedVariables.GaussTupleVariables
+
+@[expose] public section
 
 section SpecializationNorm
 

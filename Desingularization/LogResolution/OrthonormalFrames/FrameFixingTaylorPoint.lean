@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.SetYZero
-import Desingularization.LogResolution.OrthonormalFrames.LinearRelations
-import Desingularization.LogResolution.OrthonormalFrames.BallResidueExpansion
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.SetYZero
+public import Desingularization.LogResolution.OrthonormalFrames.LinearRelations
+public import Desingularization.LogResolution.OrthonormalFrames.BallResidueExpansion
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

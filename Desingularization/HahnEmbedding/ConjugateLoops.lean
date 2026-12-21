@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.FiberGroupAction
-import Desingularization.HahnEmbedding.LegalWord
+module
+
+public import Desingularization.HahnEmbedding.FiberGroupAction
+public import Desingularization.HahnEmbedding.LegalWord
+
+@[expose] public section
 
 open Set
 

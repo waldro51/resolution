@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.BinomialShiftMatrix
-import Desingularization.LogResolution.OrthonormalFrames.FlagMatrixImage
-import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.BinomialShiftMatrix
+public import Desingularization.LogResolution.OrthonormalFrames.FlagMatrixImage
+public import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems Finset
 
 universe u

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.PolynomialNormEstimates
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.PolynomialNormEstimates
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 

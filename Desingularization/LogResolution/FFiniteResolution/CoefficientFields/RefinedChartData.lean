@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ToricRefinementOfChain
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ToricRefinementOfChain
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open Polynomial
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.LocalizedFrames.PatchingAndCharts
-import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
+module
+
+public import Desingularization.LogResolution.LocalizedFrames.PatchingAndCharts
+public import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
+
+@[expose] public section
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.FrameTowers
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.Patching.ResolutionConditions

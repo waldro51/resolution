@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.SpecializationTimesUnit
-import Desingularization.LogResolution.AdjoinedVariables.GaussTupleNorms
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.SpecializationTimesUnit
+public import Desingularization.LogResolution.AdjoinedVariables.GaussTupleNorms
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

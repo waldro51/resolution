@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.SpanRangeSubring
-import Desingularization.LogResolution.PurelyInseparableApproximation.EtalePresentation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.SpanRangeSubring
+public import Desingularization.LogResolution.PurelyInseparableApproximation.EtalePresentation
+
+@[expose] public section
 
 section ClosedGeneratedSubring
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ThickGroundChange
-import Desingularization.LogResolution.FFiniteResolution.PBasis.GroundFieldChangeReductions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ThickGroundChange
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.GroundFieldChangeReductions
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open IntermediateField
 

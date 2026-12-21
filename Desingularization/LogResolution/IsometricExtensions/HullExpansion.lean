@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCombination
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCombination
+
+@[expose] public section
 
 section RestrictedJacobianInverse
 

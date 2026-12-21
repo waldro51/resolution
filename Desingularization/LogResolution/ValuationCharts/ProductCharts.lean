@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ValuationCharts.LocalUniformizationDescent
+module
+
+public import Desingularization.LogResolution.ValuationCharts.LocalUniformizationDescent
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

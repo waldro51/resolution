@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.SphericallyCompleteFields.IsometricEmbeddingPair
+module
+
+public import Desingularization.LogResolution.SphericallyCompleteFields.IsometricEmbeddingPair
+
+@[expose] public section
 
 section LiftedEquationError
 

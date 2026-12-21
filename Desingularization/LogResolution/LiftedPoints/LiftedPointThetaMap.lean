@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.LiftedPoints.ShiftedParameterValues
-import Desingularization.LogResolution.HahnFieldEmbeddings.SecondChartAgreement
+module
+
+public import Desingularization.LogResolution.LiftedPoints.ShiftedParameterValues
+public import Desingularization.LogResolution.HahnFieldEmbeddings.SecondChartAgreement
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

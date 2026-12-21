@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames Polynomial
 
 universe u

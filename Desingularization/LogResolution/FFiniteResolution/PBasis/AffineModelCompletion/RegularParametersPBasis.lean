@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CompletionChartPropositions
-import Desingularization.LogResolution.FFiniteResolution.PBasis.SmallValuationOfResidueLift
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CompletionChartPropositions
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.SmallValuationOfResidueLift
+
+@[expose] public section
 
 section FrobeniusFiniteOfPBasis
 

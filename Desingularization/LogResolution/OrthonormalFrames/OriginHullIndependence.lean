@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.LiftedTaylorIntegrality
-import Desingularization.LogResolution.OrthonormalFrames.LiftedTaylorIndependence
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.LiftedTaylorIntegrality
+public import Desingularization.LogResolution.OrthonormalFrames.LiftedTaylorIndependence
+
+@[expose] public section
 
 section LiftedTaylorSpan
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.TranslationCoeffUniqueness
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TranslationCoeffUniqueness
+
+@[expose] public section
+
 open IntermediateField
 universe u
 namespace Desingularization.LogResolution.PushedBall

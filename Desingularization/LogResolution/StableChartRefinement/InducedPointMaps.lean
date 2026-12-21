@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.TowerExistence
-import Desingularization.LogResolution.StableChartRefinement.LetterWordRelations
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TowerExistence
+public import Desingularization.LogResolution.StableChartRefinement.LetterWordRelations
+
+@[expose] public section
 
 section WordEvaluationAppend
 

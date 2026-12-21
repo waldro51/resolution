@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.CoordinateTranslation
-import Desingularization.LogResolution.ThickLocalUniformization.HenselFactorOfAction
-import Desingularization.LogResolution.ThickLocalUniformization.SharpClosurePBasis
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.CoordinateTranslation
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselFactorOfAction
+public import Desingularization.LogResolution.ThickLocalUniformization.SharpClosurePBasis
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+
+@[expose] public section
 
 section UniformPolynomialLimit
 

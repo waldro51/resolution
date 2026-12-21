@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesApprox
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesApprox
+
+@[expose] public section
 
 section MonomialSpan
 

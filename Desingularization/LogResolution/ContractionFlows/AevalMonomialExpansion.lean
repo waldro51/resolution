@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.UnitBallCoefficients
+module
+
+public import Desingularization.LogResolution.ContractionFlows.UnitBallCoefficients
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis MvPowerSeries
 
 universe u

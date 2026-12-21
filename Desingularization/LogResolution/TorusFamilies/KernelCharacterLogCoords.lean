@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.TorusFamilies.TorificCharts
+module
+
+public import Desingularization.LogResolution.TorusFamilies.TorificCharts
+
+@[expose] public section
 
 section FiniteSubsetAdjoin
 

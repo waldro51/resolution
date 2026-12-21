@@ -1,5 +1,10 @@
-import Desingularization.Imports.LocalRings
-import Desingularization.LogResolution.PurelyInseparableApproximation.PurelyInseparableApproximation
+module
+
+public import Desingularization.Imports.LocalRings
+public import Desingularization.LogResolution.PurelyInseparableApproximation.PurelyInseparableApproximation
+
+@[expose] public section
+
 open Polynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction UniqueFactorizationMonoid
 open scoped Cardinal Classical
 

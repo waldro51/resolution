@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ElementWithDenominator
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ElementWithDenominator
+
+@[expose] public section
 
 section ScaledCoefficientMembership
 

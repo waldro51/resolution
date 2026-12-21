@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependentAppend
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.GaussVariableCorank
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependentAppend
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.GaussVariableCorank
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

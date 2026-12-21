@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.ImageOnEmptyAdjoin
-import Desingularization.LogResolution.ValuationCharts.NearnessBounds
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ImageOnEmptyAdjoin
+public import Desingularization.LogResolution.ValuationCharts.NearnessBounds
+
+@[expose] public section
 
 section ValuationChartOfAffineModel
 

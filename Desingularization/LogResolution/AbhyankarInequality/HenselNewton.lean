@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AbhyankarInequality.MonicRootApproximation
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.MonicRootApproximation
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

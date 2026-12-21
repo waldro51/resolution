@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.ExtendedPoint
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ExtendedPoint
+
+@[expose] public section
 
 section EvaluationOverSubalgebra
 

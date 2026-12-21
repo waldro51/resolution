@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StableConvergentModels
-import Desingularization.LogResolution.AbhyankarInequality.RankTrdegRestrict
-import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StableConvergentModels
+public import Desingularization.LogResolution.AbhyankarInequality.RankTrdegRestrict
+public import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

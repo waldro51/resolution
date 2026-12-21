@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 universe u

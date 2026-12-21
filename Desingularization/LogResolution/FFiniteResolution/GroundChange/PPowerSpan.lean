@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthoPBasisSeparableExtension
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthoPBasisSeparableExtension
+
+@[expose] public section
+
 open scoped NNReal Topology IntermediateField
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CompletionExtension
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CompletionExtension
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions

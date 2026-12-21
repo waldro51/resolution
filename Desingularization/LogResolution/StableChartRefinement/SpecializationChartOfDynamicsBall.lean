@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.DynamicsBallAndTransport
-import Desingularization.LogResolution.HahnFieldEmbeddings.MonomialBasisChange
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DynamicsBallAndTransport
+public import Desingularization.LogResolution.HahnFieldEmbeddings.MonomialBasisChange
+
+@[expose] public section
 
 section MonomialZPow
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CompletionChartPropositions
-import Desingularization.LogResolution.ValuationCharts.CenterSubalgebraMap
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CompletionChartPropositions
+public import Desingularization.LogResolution.ValuationCharts.CenterSubalgebraMap
+
+@[expose] public section
+
 open scoped NNReal
 
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion

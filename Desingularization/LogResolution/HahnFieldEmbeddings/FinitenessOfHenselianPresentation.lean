@@ -1,5 +1,10 @@
-import Desingularization.HahnEmbedding.NewtonSequence
-import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianPresentation
+module
+
+public import Desingularization.HahnEmbedding.NewtonSequence
+public import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianPresentation
+
+@[expose] public section
+
 open Set MvPolynomial
 
 namespace Desingularization.LogResolution.AdditiveWords.GenericTupleMoves

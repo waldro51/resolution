@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.OrthonormalFrames.IsometricPointEmbedding
-import Desingularization.LogResolution.OrthonormalFrames.RenameSumEmptyEquiv
-import Desingularization.LogResolution.IsometricExtensions.SeparatingBasisOfPowMem
-import Desingularization.LogResolution.OrthonormalFrames.CardLtResidueField
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.IsometricPointEmbedding
+public import Desingularization.LogResolution.OrthonormalFrames.RenameSumEmptyEquiv
+public import Desingularization.LogResolution.IsometricExtensions.SeparatingBasisOfPowMem
+public import Desingularization.LogResolution.OrthonormalFrames.CardLtResidueField
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

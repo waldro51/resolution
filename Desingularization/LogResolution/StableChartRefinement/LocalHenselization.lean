@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.PreservesBallNorms
-import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PreservesBallNorms
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

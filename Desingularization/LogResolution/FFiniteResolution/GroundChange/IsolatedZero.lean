@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesProperties
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesProperties
+
+@[expose] public section
+
 open MvPowerSeries Filter Topology Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.IsolatedZeroVanishingIdeal

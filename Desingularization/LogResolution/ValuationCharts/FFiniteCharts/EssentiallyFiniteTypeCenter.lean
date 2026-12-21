@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ChartsOfAffineModels
-import Desingularization.LogResolution.AbhyankarInequality.IndependentValuesResidues
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ChartsOfAffineModels
+public import Desingularization.LogResolution.AbhyankarInequality.IndependentValuesResidues
+
+@[expose] public section
 
 section AlgebraicIndependentResidues
 

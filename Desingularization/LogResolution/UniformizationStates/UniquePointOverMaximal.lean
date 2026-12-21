@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.TensorSpectrumIntegralBound
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TensorSpectrumIntegralBound
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+
+@[expose] public section
 
 section OrthonormalTensorDecomposition
 

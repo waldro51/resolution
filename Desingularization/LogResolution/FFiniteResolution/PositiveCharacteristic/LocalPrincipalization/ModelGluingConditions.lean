@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PresentationChains.ToricResolutionHypotheses
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PresentationChains.ToricResolutionHypotheses
+
+@[expose] public section
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations

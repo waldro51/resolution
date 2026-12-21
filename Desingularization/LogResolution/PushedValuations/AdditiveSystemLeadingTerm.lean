@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.AdditiveSystemNormBounds
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AdditiveSystemNormBounds
+
+@[expose] public section
 
 section GaussPointRadiusOne
 

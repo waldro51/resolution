@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeTranscendenceDegree
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeTranscendenceDegree
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.TaylorSeries
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorSeries
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.DeckTransformations
 
 universe u

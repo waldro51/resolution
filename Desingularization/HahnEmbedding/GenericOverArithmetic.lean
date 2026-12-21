@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.FiberGroupAction
+module
+
+public import Desingularization.HahnEmbedding.FiberGroupAction
+
+@[expose] public section
 
 open Set
 

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.GenericSolutionPredicates
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GenericSolutionPredicates
+
+@[expose] public section
 
 section UltrametricProductEstimates
 

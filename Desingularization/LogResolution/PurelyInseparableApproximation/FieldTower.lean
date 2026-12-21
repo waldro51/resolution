@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
-import Desingularization.LogResolution.IsometricExtensions.HomogeneousPolydiscTangent
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
+public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+public import Desingularization.LogResolution.IsometricExtensions.HomogeneousPolydiscTangent
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

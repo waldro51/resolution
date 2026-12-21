@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.ClosedOrthonormalPBasis
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ClosedOrthonormalPBasis
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.DeckExistence

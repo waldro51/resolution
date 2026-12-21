@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ValuationCharts.ChartProperties
-import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
-import Desingularization.LogResolution.ValuationCharts.NewtonIteration
-import Desingularization.LogResolution.AbhyankarInequality.DerivationCoeffPolynomial
+module
+
+public import Desingularization.LogResolution.ValuationCharts.ChartProperties
+public import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
+public import Desingularization.LogResolution.ValuationCharts.NewtonIteration
+public import Desingularization.LogResolution.AbhyankarInequality.DerivationCoeffPolynomial
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 open IntermediateField.algebraAdjoinAdjoin

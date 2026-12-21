@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.DimensionInduction
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegree
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.DimensionInduction
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegree
+
+@[expose] public section
 
 section CodimensionTranscendenceDegree
 

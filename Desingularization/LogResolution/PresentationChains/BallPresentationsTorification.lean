@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PresentationChains.LogBlowupProperties
-import Desingularization.LocalUniformization.ResolutionAndUniformization
+module
+
+public import Desingularization.LogResolution.PresentationChains.LogBlowupProperties
+public import Desingularization.LocalUniformization.ResolutionAndUniformization
+
+@[expose] public section
+
 open MvPowerSeries
 namespace Desingularization.LogResolution.BallPresentations
 universe u

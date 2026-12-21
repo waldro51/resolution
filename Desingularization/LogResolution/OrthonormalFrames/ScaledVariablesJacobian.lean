@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.ExpansionOnField
-import Desingularization.LogResolution.IsometricExtensions.JacobianEvaluationBounds
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.ExpansionOnField
+public import Desingularization.LogResolution.IsometricExtensions.JacobianEvaluationBounds
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

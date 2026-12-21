@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.CoordinateTuple
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CoordinateTuple
+
+@[expose] public section
 
 section EmbeddingInClosureSubfield
 

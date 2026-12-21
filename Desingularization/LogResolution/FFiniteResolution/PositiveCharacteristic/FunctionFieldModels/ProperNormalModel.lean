@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.NormalizationModelStalks
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.IsoOfAffineSections
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.NormalizationModelStalks
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.IsoOfAffineSections
+
+@[expose] public section
+
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels.NormalizationModels
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations

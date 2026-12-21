@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.InducedPointMaps
-import Desingularization.LogResolution.StableChartRefinement.LetterExtensionUpTower
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.InducedPointMaps
+public import Desingularization.LogResolution.StableChartRefinement.LetterExtensionUpTower
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 universe u

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.CommutatorCloseness
-import Desingularization.LogResolution.StableChartRefinement.PaddedLetters
-import Desingularization.LogResolution.StableChartRefinement.TowerDatumPropositions
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CommutatorCloseness
+public import Desingularization.LogResolution.StableChartRefinement.PaddedLetters
+public import Desingularization.LogResolution.StableChartRefinement.TowerDatumPropositions
+
+@[expose] public section
+
 open MvPolynomial IntermediateField
 open scoped NNReal
 universe u

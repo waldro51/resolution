@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
-import Desingularization.CompleteValuedFields.RingOfIntegersResidue
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+public import Desingularization.CompleteValuedFields.RingOfIntegersResidue
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

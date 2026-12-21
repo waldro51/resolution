@@ -1,6 +1,10 @@
-import Desingularization.HahnEmbedding.MoveSystem
-import Desingularization.HahnEmbedding.AlgebraicMatroidClosureField
-import Desingularization.HahnEmbedding.RelativeIndependence
+module
+
+public import Desingularization.HahnEmbedding.MoveSystem
+public import Desingularization.HahnEmbedding.AlgebraicMatroidClosureField
+public import Desingularization.HahnEmbedding.RelativeIndependence
+
+@[expose] public section
 
 open Set Pointwise
 

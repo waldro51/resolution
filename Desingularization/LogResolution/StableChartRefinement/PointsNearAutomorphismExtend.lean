@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.NearAlgHomExtension
-import Desingularization.LogResolution.StableChartRefinement.GenericSolutionHypotheses
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.NearAlgHomExtension
+public import Desingularization.LogResolution.StableChartRefinement.GenericSolutionHypotheses
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

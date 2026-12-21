@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.UnitPolydiscInvariance
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.RationalPBasisMoves
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.UnitPolydiscInvariance
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.RationalPBasisMoves
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts

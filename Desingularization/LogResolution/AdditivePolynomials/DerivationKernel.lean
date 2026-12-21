@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

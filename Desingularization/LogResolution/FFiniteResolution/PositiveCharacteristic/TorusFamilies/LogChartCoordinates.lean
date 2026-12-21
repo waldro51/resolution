@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.LogCoordinateTranslation
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.LogCoordinatesPthPowers
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.LogCoordinateTranslation
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.LogCoordinatesPthPowers
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.LogCoordinateSystems

@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.TorusActionMonomialization
-import Desingularization.LogResolution.StableChartRefinement.PushforwardHypotheses
-import Desingularization.LogResolution.StableChartRefinement.FamilyParamsGaussTuple
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.StableChartRefinement.MovedGround.TorusActionGaussTuple
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TorusActionMonomialization
+public import Desingularization.LogResolution.StableChartRefinement.PushforwardHypotheses
+public import Desingularization.LogResolution.StableChartRefinement.FamilyParamsGaussTuple
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+public import Desingularization.LogResolution.StableChartRefinement.MovedGround.TorusActionGaussTuple
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

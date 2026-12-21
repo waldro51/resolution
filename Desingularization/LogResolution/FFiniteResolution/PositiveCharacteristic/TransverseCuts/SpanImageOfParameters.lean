@@ -1,4 +1,8 @@
-import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
+module
+
+public import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
+
+@[expose] public section
 
 section SpanCardinalityBounds
 

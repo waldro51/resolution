@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.NormalizedBlowupPoints
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.TorusExpansions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.NormalizedBlowupPoints
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.TorusExpansions
+
+@[expose] public section
 
 section StrictlyStableIntegralClosure
 

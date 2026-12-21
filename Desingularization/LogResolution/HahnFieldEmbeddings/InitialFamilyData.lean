@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HahnSeriesTranslationFamily
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
-import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HahnSeriesTranslationFamily
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
-import Desingularization.LogResolution.StableChartRefinement.NormLtOneIdeal
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
-import Desingularization.LogResolution.StableChartRefinement.MovedGround.SharpClosure
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+public import Desingularization.LogResolution.StableChartRefinement.NormLtOneIdeal
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+public import Desingularization.LogResolution.StableChartRefinement.MovedGround.SharpClosure
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 universe u

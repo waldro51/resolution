@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.CompatibleAutomorphism
-import Desingularization.LogResolution.StableChartRefinement.InvariantHenselizationExistence
-import Desingularization.LogResolution.StableChartRefinement.PointExtensionNear
-import Desingularization.LogResolution.StableChartRefinement.RestrictToAdjoin
-import Desingularization.LogResolution.StableChartRefinement.LiesOverThetaMap
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CompatibleAutomorphism
+public import Desingularization.LogResolution.StableChartRefinement.InvariantHenselizationExistence
+public import Desingularization.LogResolution.StableChartRefinement.PointExtensionNear
+public import Desingularization.LogResolution.StableChartRefinement.RestrictToAdjoin
+public import Desingularization.LogResolution.StableChartRefinement.LiesOverThetaMap
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

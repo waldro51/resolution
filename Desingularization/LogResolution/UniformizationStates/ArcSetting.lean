@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.ConvergentArcs
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ConvergentArcs
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.SphericallyCompleteFields.AnisotropicPrincipalPart
-import Desingularization.LogResolution.OrthonormalPBasis.FrameReductionDegreeBound
+module
+
+public import Desingularization.LogResolution.SphericallyCompleteFields.AnisotropicPrincipalPart
+public import Desingularization.LogResolution.OrthonormalPBasis.FrameReductionDegreeBound
+
+@[expose] public section
 
 section LimitFieldHom
 

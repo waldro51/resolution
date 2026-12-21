@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalPBasis.FrameReductionDegreeBound
-import Desingularization.LogResolution.SphericallyCompleteFields.FrameDistance
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.FrameReductionDegreeBound
+public import Desingularization.LogResolution.SphericallyCompleteFields.FrameDistance
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames Desingularization.LogResolution.AdditivePolynomials.PivotBasis MvPolynomial
 
 universe u

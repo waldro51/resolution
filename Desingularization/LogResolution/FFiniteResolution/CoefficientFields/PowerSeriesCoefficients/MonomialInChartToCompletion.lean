@@ -1,7 +1,12 @@
-import Desingularization.Imports.LocalRings
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChainToZeroPotential
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionClosure
+module
+
+public import Desingularization.Imports.LocalRings
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChainToZeroPotential
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionClosure
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open Polynomial
 

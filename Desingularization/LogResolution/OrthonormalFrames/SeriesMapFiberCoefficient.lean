@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.SupNormTransfer
-import Desingularization.LogResolution.AdditivePolynomials.BlockNormTensorNorm
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointEvaluation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.SupNormTransfer
+public import Desingularization.LogResolution.AdditivePolynomials.BlockNormTensorNorm
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointEvaluation
+
+@[expose] public section
 
 section EvalFlagTaylor
 

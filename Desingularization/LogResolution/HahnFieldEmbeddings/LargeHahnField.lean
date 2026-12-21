@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.AdditivePointMap
-import Desingularization.LogResolution.ThickLocalUniformization.IsometricExtension
-import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.AdditivePointMap
+public import Desingularization.LogResolution.ThickLocalUniformization.IsometricExtension
+public import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
+
+@[expose] public section
+
 open Set IntermediateField Cardinal
 open scoped NNReal
 universe u

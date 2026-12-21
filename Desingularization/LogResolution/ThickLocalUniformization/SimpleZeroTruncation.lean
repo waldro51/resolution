@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.PresentedFunctionValues
-import Desingularization.LogResolution.ThickLocalUniformization.TruncatedJacobian
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.PresentedFunctionValues
+public import Desingularization.LogResolution.ThickLocalUniformization.TruncatedJacobian
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalFrames.TensorLift
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TensorLift
+
+@[expose] public section
 
 section TensorLiftThroughHull
 

@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.ConnectedSubgroupSup
+module
+
+public import Desingularization.HahnEmbedding.ConnectedSubgroupSup
+
+@[expose] public section
 
 open Set Pointwise
 open scoped commutatorElement

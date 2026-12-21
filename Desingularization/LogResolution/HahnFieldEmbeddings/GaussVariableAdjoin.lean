@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.SurfaceSubstitution
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfVariables
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.SurfaceSubstitution
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfVariables
+
+@[expose] public section
 
 section SecondScaleRatio
 

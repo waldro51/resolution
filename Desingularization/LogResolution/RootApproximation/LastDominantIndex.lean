@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.RootApproximation.GoodCharts
-import Desingularization.LogResolution.ValuationCharts.LocalUniformizationDescent
+module
+
+public import Desingularization.LogResolution.RootApproximation.GoodCharts
+public import Desingularization.LogResolution.ValuationCharts.LocalUniformizationDescent
+
+@[expose] public section
+
 open Polynomial
 open scoped NNReal
 

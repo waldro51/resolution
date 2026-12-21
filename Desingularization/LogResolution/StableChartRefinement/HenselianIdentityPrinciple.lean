@@ -1,5 +1,10 @@
-import Desingularization.HenselianFunctions.HenselianFunction
-import Desingularization.HenselianFunctions.HenselOverconvergence
+module
+
+public import Desingularization.HenselianFunctions.HenselianFunction
+public import Desingularization.HenselianFunctions.HenselOverconvergence
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.PushedBall
 namespace HenselLifting

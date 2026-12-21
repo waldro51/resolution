@@ -1,9 +1,14 @@
-import Desingularization.LogResolution.ContractionFlows.TangentModelInduction
-import Desingularization.LogResolution.ContractionFlows.VirtualCoordinates
-import Desingularization.LogResolution.ContractionFlows.FrobeniusPowerExpansion
-import Desingularization.LogResolution.UniformizationStates.FinitePBasis
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.ValuationTrivialOnConstants
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ThickFinitePBasis
+module
+
+public import Desingularization.LogResolution.ContractionFlows.TangentModelInduction
+public import Desingularization.LogResolution.ContractionFlows.VirtualCoordinates
+public import Desingularization.LogResolution.ContractionFlows.FrobeniusPowerExpansion
+public import Desingularization.LogResolution.UniformizationStates.FinitePBasis
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.ValuationTrivialOnConstants
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ThickFinitePBasis
+
+@[expose] public section
+
 open MvPowerSeries
 open scoped NNReal
 

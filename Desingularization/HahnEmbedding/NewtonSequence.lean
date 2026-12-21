@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.GaussPointIsometry
+module
+
+public import Desingularization.HahnEmbedding.GaussPointIsometry
+
+@[expose] public section
 
 section ClosedUnitBallPolynomial
 

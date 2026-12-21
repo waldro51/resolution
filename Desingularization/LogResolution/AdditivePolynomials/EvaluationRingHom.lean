@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.BaseInclusion
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BaseInclusion
+
+@[expose] public section
 
 section DeckDisplacement
 

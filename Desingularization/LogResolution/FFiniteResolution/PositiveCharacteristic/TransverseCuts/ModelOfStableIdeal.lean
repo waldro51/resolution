@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.TrivialPresentation
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegree
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.GaussLifts
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.TrivialPresentation
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegree
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.GaussLifts
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 

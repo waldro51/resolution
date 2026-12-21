@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.NormalFormEverywhere
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PerfectPrimeField
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.NormalFormEverywhere
+public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PerfectPrimeField
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.InductionHypotheses.NormalFormEverywhere

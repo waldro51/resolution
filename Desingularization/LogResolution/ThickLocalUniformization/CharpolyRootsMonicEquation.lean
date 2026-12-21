@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.WeilRestrictionSolutions
-import Desingularization.LogResolution.ThickLocalUniformization.MonicEquationOverFiniteFree
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.WeilRestrictionSolutions
+public import Desingularization.LogResolution.ThickLocalUniformization.MonicEquationOverFiniteFree
+
+@[expose] public section
+
 open MvPolynomial
 open scoped TensorProduct
 

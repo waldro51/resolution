@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.CubeReindex
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.LocalHypothesesAndConclusions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.CubeReindex
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.LocalHypothesesAndConclusions
+
+@[expose] public section
 
 section CubeInclusion
 

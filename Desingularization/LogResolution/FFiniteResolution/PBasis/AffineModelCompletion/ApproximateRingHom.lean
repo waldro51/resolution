@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.AdicSeries
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.AdicSeries
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion.ApproxRingHomModPow

@@ -1,7 +1,12 @@
-import Desingularization.ReductionOrder.IteratedOrderIdeal
-import Desingularization.ReductionOrder.DivXOfFirstVarNorm
-import Desingularization.ReductionOrder.SumExponentTaylor
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+module
+
+public import Desingularization.ReductionOrder.IteratedOrderIdeal
+public import Desingularization.ReductionOrder.DivXOfFirstVarNorm
+public import Desingularization.ReductionOrder.SumExponentTaylor
+public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems
 
 universe u

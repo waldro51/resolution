@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.DistanceViaDerivation
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
+module
+
+public import Desingularization.LogResolution.UniformizationStates.DistanceViaDerivation
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AlgClosedValuedFields.OrthogonalPBasisTaylor
 

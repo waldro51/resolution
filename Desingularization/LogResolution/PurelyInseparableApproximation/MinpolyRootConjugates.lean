@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictedSeriesSpecialization
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictedSeriesSpecialization
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+
+@[expose] public section
+
 open Polynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.DeckTransformations.RestrictedSeriesEvaluation UniqueFactorizationMonoid
 open scoped Classical
 

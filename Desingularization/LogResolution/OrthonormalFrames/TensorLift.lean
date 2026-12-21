@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.UnitBallResidueMap
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
-import Desingularization.BoundedPowerSeries.ImagesClosure
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.UnitBallResidueMap
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+public import Desingularization.BoundedPowerSeries.ImagesClosure
+
+@[expose] public section
 
 section SubstitutionFiber
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.ThickPBasisRing
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CompletionExtension
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.ThickPBasisRing
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CompletionExtension
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
+
+@[expose] public section
+
 open scoped NNReal
 open MvPolynomial Desingularization.LogResolution.FFiniteRings.SharpClosureProperties Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
 

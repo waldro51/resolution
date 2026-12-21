@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.DegreeZeroPart
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.DegreeZeroPart
+
+@[expose] public section
 
 section PowerSumNonvanishing
 

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalFrames.FrobeniusRootSpanSet
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.FrobeniusRootSpanSet
+
+@[expose] public section
 
 section MonomialMulPowBasis
 

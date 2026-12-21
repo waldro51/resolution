@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictTaylor
-import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictTaylor
+public import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances
 

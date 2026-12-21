@@ -1,5 +1,10 @@
-import Desingularization.CompleteValuedFields.IntegralBasisRepr
-import Desingularization.LogResolution.UniformizationStates.PolynomialLatticeFinitelyGenerated
+module
+
+public import Desingularization.CompleteValuedFields.IntegralBasisRepr
+public import Desingularization.LogResolution.UniformizationStates.PolynomialLatticeFinitelyGenerated
+
+@[expose] public section
+
 open Module
 
 universe u

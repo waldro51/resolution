@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.MonomialCountGrowth
-import Desingularization.LogResolution.UniformizationStates.CoefficientReduction
-import Desingularization.LogResolution.UniformizationStates.UnitFractionField
+module
+
+public import Desingularization.LogResolution.UniformizationStates.MonomialCountGrowth
+public import Desingularization.LogResolution.UniformizationStates.CoefficientReduction
+public import Desingularization.LogResolution.UniformizationStates.UnitFractionField
+
+@[expose] public section
 
 section ClosureAdjoinRange
 

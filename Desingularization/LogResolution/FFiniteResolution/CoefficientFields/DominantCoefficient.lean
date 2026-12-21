@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 
 universe u

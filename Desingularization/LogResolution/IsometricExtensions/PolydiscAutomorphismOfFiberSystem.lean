@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.JacobianConstantCoeff
-import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityIsometry
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.JacobianConstantCoeff
+public import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityIsometry
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.FiberSystems.GenericTaylorMap

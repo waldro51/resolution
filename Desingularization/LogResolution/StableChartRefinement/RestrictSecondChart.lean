@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.EvalSecondChart
-import Desingularization.LogResolution.StableChartRefinement.BallPointExtension
-import Desingularization.LogResolution.StableChartRefinement.ScaledParameterNorms
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.EvalSecondChart
+public import Desingularization.LogResolution.StableChartRefinement.BallPointExtension
+public import Desingularization.LogResolution.StableChartRefinement.ScaledParameterNorms
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

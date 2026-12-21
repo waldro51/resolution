@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.AdditiveParameterOfNilpotent
-import Desingularization.BoundedPowerSeries.ChooseModPrime
-import Desingularization.BoundedPowerSeries.AdditiveSubstitution
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.AdditiveParameterOfNilpotent
+public import Desingularization.BoundedPowerSeries.ChooseModPrime
+public import Desingularization.BoundedPowerSeries.AdditiveSubstitution
+
+@[expose] public section
 
 section FormalOneParameterGroupUnwinding
 

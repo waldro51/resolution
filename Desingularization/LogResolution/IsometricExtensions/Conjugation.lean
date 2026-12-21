@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.PolydiscAutomorphismAdmissible
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.PolydiscAutomorphismAdmissible
+
+@[expose] public section
 
 section SupNormCompEstimates
 

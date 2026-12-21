@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.FinitePBasis
+module
+
+public import Desingularization.LogResolution.UniformizationStates.FinitePBasis
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

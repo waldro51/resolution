@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.SeparableStabilization
+module
+
+public import Desingularization.LogResolution.UniformizationStates.SeparableStabilization
+
+@[expose] public section
+
 open Filter Topology
 
 universe u

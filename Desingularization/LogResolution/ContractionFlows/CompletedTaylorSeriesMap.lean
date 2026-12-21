@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.BaseCoordinateImage
-import Desingularization.LogResolution.ContractionFlows.HasseExpansion
+module
+
+public import Desingularization.LogResolution.ContractionFlows.BaseCoordinateImage
+public import Desingularization.LogResolution.ContractionFlows.HasseExpansion
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.HasseExpansion

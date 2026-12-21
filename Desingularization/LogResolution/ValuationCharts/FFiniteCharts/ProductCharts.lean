@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.AdaptedProductCharts
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.CofinalProductCharts
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialLogJacobian
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeTranscendenceDegree
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.AdaptedProductCharts
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.CofinalProductCharts
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialLogJacobian
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeTranscendenceDegree
+
+@[expose] public section
 
 section PDegreeOverGround
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.PulledPointFunctionInverse
-import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendedPointGaussVariable
-import Desingularization.LogResolution.StableChartRefinement.SpecializationTimesUnit
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.PulledPointFunctionInverse
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendedPointGaussVariable
+public import Desingularization.LogResolution.StableChartRefinement.SpecializationTimesUnit
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

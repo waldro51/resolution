@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.CoordinateChange
-import Desingularization.BoundedPowerSeries.UnitPolydiscAut
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.CoordinateChange
+public import Desingularization.BoundedPowerSeries.UnitPolydiscAut
+
+@[expose] public section
 
 section BoundedSeriesCoordinateChange
 

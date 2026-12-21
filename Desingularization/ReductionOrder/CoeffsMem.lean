@@ -1,5 +1,10 @@
-import Desingularization.ReductionOrder.PowApproxByPullback
-import Desingularization.CompleteValuedFields.WeightedCoeffBound
+module
+
+public import Desingularization.ReductionOrder.PowApproxByPullback
+public import Desingularization.CompleteValuedFields.WeightedCoeffBound
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

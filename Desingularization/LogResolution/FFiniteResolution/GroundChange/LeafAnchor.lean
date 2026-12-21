@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorFlowBounds
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisRingEquiv
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PosCoeffNormBound
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorFlowBounds
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisRingEquiv
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PosCoeffNormBound
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

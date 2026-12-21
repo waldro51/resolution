@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.GenericIntegralPoint
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.GenericIntegralPoint
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

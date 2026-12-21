@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.ClopenDiagonalNeighborhood
-import Desingularization.LogResolution.UniformizationStates.SeparableDiagonalLocus
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ClopenDiagonalNeighborhood
+public import Desingularization.LogResolution.UniformizationStates.SeparableDiagonalLocus
+
+@[expose] public section
+
 open scoped TensorProduct
 
 universe u

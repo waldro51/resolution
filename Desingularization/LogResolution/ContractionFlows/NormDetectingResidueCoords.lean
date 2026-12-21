@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.VisibleFlows
-import Desingularization.ReductionOrder.AlgebraicReduction
+module
+
+public import Desingularization.LogResolution.ContractionFlows.VisibleFlows
+public import Desingularization.ReductionOrder.AlgebraicReduction
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

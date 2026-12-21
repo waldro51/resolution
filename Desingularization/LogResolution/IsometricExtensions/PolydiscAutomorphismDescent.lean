@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.SeriesBaseChange
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.SeriesBaseChange
+
+@[expose] public section
 
 section OrderOfDifference
 

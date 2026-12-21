@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.GaussPointTensorSpectrum
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.GaussPointTensorSpectrum
+
+@[expose] public section
 
 section IsometricMatrixDistance
 

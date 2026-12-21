@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.RationalSpecialization
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleHeadTail
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.RationalSpecialization
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleHeadTail
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 universe u

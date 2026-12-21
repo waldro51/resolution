@@ -1,4 +1,8 @@
-import Desingularization.Imports.Schemes
+module
+
+public import Desingularization.Imports.Schemes
+
+@[expose] public section
 
 universe u
 

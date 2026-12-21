@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.StabilizingChartCorankInduction
-import Desingularization.LogResolution.StableChartRefinement.ToricRefinementTower
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StabilizingChartCorankInduction
+public import Desingularization.LogResolution.StableChartRefinement.ToricRefinementTower
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

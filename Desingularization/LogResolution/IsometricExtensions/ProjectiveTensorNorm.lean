@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.OrthonormalFamily
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.OrthonormalFamily
+
+@[expose] public section
+
 open scoped NNReal TensorProduct
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 

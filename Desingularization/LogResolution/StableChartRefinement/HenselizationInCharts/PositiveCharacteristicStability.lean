@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.UnitBall
-import Desingularization.LogResolution.ThickLocalUniformization.CoeffNormEstimates
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.StableToricRefinement
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialProperties
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.UnitBall
+public import Desingularization.LogResolution.ThickLocalUniformization.CoeffNormEstimates
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.StableToricRefinement
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialProperties
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

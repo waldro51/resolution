@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.LiftModPowConductor
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness MvPolynomial
 

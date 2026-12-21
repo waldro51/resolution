@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.BaseFieldImage
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.BaseFieldImage
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Filter Topology Set
 open scoped NNReal
 universe u

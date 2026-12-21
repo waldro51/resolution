@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesUniformBound
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesUniformBound
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

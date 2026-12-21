@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.TotalOrderBound
+module
+
+public import Desingularization.LogResolution.ContractionFlows.TotalOrderBound
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc
 
 universe u

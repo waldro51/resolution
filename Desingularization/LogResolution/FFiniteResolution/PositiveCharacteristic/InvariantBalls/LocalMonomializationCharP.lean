@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.UniversalAmbientField
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LocalUniformizationCriterion
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.UniversalAmbientField
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LocalUniformizationCriterion
+
+@[expose] public section
+
 open scoped NNReal
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussExtensionTransfer.ThicknessInvariance

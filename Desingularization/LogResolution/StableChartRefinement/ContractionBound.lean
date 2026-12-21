@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.UniquePointOfImage
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.UniquePointOfImage
+
+@[expose] public section
 
 section ImageOnBaseExtension
 

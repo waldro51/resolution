@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.AffineModelCenterToHenselization
-import Desingularization.LogResolution.StableChartRefinement.GaussBaseField
-import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AffineModelCenterToHenselization
+public import Desingularization.LogResolution.StableChartRefinement.GaussBaseField
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.PushedBall
 open Desingularization.LogResolution.AdditiveWords Desingularization.AbsorbingWords Desingularization.LogResolution.LocalMonomialization

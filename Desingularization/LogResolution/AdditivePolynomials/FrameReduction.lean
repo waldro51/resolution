@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
-import Desingularization.LogResolution.UniformizationStates.BestApproximation
-import Desingularization.LogResolution.AdditivePolynomials.TriangularSubstitutionEchelon
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
+public import Desingularization.LogResolution.UniformizationStates.BestApproximation
+public import Desingularization.LogResolution.AdditivePolynomials.TriangularSubstitutionEchelon
+
+@[expose] public section
 
 section NormResidue
 

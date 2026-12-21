@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.UniversallySeenFunctions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.UniversallySeenFunctions
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ValuationSpaceTower.UniversallySeenLoci
 open Set
 variable {G : ValuationSpaceTower}

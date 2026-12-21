@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.UniformizationStates.LargeResidueFieldIsometry
-import Desingularization.LogResolution.UniformizationStates.RadicalApproximation
-import Desingularization.LogResolution.UniformizationStates.PBasisNonvanishing
+module
+
+public import Desingularization.LogResolution.UniformizationStates.LargeResidueFieldIsometry
+public import Desingularization.LogResolution.UniformizationStates.RadicalApproximation
+public import Desingularization.LogResolution.UniformizationStates.PBasisNonvanishing
+
+@[expose] public section
+
 open Filter Topology
 open scoped NNReal
 

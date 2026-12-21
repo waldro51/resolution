@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.SeriesWithCoefficients
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.UnitDeterminantLocalRing
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.SeriesWithCoefficients
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.UnitDeterminantLocalRing
+
+@[expose] public section
 
 section BoxExponent
 

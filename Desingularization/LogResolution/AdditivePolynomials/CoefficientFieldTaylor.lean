@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.GaussPoint
-import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.GaussPoint
+public import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+
+@[expose] public section
+
 open MvPowerSeries Topology
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc
 

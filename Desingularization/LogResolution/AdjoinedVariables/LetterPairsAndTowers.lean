@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.AdditivePointMap
-import Desingularization.LogResolution.StableChartRefinement.ToricRefinementTower
-import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.AdditivePointMap
+public import Desingularization.LogResolution.StableChartRefinement.ToricRefinementTower
+public import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
+
+@[expose] public section
+
 open Set IntermediateField
 open scoped NNReal
 

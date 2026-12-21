@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.CastChart
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CastChart
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

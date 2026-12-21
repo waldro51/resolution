@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TotalDegreeTruncation
-import Desingularization.LogResolution.IsometricExtensions.RestrictedSeriesTranslation
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TotalDegreeTruncation
+public import Desingularization.LogResolution.IsometricExtensions.RestrictedSeriesTranslation
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

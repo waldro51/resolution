@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.CoeffFieldClosed
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorRestrictionEssFiniteType
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.CoeffFieldClosed
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorRestrictionEssFiniteType
+
+@[expose] public section
+
 open scoped Topology
 universe u
 namespace Desingularization.LogResolution.DeckTransformations.ReductionRelations

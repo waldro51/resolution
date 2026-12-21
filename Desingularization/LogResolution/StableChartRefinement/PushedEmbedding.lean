@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
-import Desingularization.LogResolution.StableChartRefinement.MovedGround.AdmissibleClosedSet
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+public import Desingularization.LogResolution.StableChartRefinement.MovedGround.AdmissibleClosedSet
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Filter Topology
 open scoped NNReal
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ProductOfClosureIdeals
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ProductOfClosureIdeals
+
+@[expose] public section
 
 section PartialPrincipalization
 

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.IntegrallyClosedPolynomialAdjoin
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.IntegrallyClosedPolynomialAdjoin
+
+@[expose] public section
 
 section AdjoinAwayProd
 

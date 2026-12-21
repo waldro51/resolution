@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleAlgHomExtension
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleSubtuple
-import Desingularization.LogResolution.StableChartRefinement.FlowFamilyConstruction
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleAlgHomExtension
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleSubtuple
+public import Desingularization.LogResolution.StableChartRefinement.FlowFamilyConstruction
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

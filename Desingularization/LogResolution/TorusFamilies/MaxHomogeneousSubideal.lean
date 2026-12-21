@@ -1,7 +1,11 @@
-import Desingularization.Imports.Schemes
-import Desingularization.LogResolution.TorusFamilies.TorificCharts
-import Desingularization.LogResolution.TorusFamilies.ComapSpec
-import Desingularization.LogResolution.TorusFamilies.GradingByPowers
+module
+
+public import Desingularization.Imports.Schemes
+public import Desingularization.LogResolution.TorusFamilies.TorificCharts
+public import Desingularization.LogResolution.TorusFamilies.ComapSpec
+public import Desingularization.LogResolution.TorusFamilies.GradingByPowers
+
+@[expose] public section
 
 section PowerWeight
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.IsometryIntegralCoeffs
-import Desingularization.LogResolution.PolydiscSubstitutions.TangentModelOfVisible
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.IsometryIntegralCoeffs
+public import Desingularization.LogResolution.PolydiscSubstitutions.TangentModelOfVisible
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

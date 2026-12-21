@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.ResidueLiftRingHom
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ResidueLiftRingHom
+
+@[expose] public section
+
 open scoped NNReal
 open Filter Topology
 

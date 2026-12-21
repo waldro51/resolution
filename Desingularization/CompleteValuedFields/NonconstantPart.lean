@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.IntegralConstantCoeffLtOne
+module
+
+public import Desingularization.CompleteValuedFields.IntegralConstantCoeffLtOne
+
+@[expose] public section
 
 section EvalAtTuple
 

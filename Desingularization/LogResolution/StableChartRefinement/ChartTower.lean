@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
-import Desingularization.LogResolution.StableChartRefinement.LetterWordRelations
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+public import Desingularization.LogResolution.StableChartRefinement.LetterWordRelations
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

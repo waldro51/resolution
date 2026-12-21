@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.CoordinateSystemDefs
-import Desingularization.LogResolution.ThickLocalUniformization.CenterLocalization
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisOfFields
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.CoordinateSystemDefs
+public import Desingularization.LogResolution.ThickLocalUniformization.CenterLocalization
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisOfFields
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

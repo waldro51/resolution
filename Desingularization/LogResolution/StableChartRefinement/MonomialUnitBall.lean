@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.UnitBallPowerSeries
-import Desingularization.LogResolution.ValuationCharts.Monomials
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.UnitBallPowerSeries
+public import Desingularization.LogResolution.ValuationCharts.Monomials
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

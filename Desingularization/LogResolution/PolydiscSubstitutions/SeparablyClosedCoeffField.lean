@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.SimpleRootsNearRange
-import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.SimpleRootsNearRange
+public import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
+
+@[expose] public section
+
 open Polynomial
 
 universe u

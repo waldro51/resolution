@@ -1,4 +1,9 @@
-import Desingularization.CommutativeAlgebra.ProdOneAddXZPow
+module
+
+public import Desingularization.CommutativeAlgebra.ProdOneAddXZPow
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.ProductsOfOneAddX

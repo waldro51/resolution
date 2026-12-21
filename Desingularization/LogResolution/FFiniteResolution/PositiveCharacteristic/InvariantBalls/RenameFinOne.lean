@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.GaussExtensionDirections
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.FlattenSum
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.GaussExtensionDirections
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.FlattenSum
+
+@[expose] public section
 
 section TorusFractionField
 

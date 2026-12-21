@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.NormComparisonWindow
+module
+
+public import Desingularization.LogResolution.UniformizationStates.NormComparisonWindow
+
+@[expose] public section
+
 open scoped TensorProduct
 
 universe u

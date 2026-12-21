@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.ResidueClassAutomorphisms
-import Desingularization.LogResolution.HahnFieldEmbeddings.FixingPairSubgroup
-import Desingularization.HahnEmbedding.SolvablePrimePowerExponent
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ResidueClassAutomorphisms
+public import Desingularization.LogResolution.HahnFieldEmbeddings.FixingPairSubgroup
+public import Desingularization.HahnEmbedding.SolvablePrimePowerExponent
+
+@[expose] public section
 
 namespace Desingularization.LogResolution.AdditiveWords.ResidueClassMoves
 open Desingularization.AbsorbingWords.AlgebraicClosureMatroid

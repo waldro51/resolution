@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.ExtensionMap
-import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.ExtensionMap
+public import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.FiberSystems Desingularization.LogResolution.DeckTransformations Desingularization.LogResolution.ArtinSchreierFlows.BoundedSeriesIsometricMap

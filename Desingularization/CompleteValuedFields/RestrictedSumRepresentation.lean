@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
+module
+
+public import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
+
+@[expose] public section
 
 section LeadingPositionOrder
 

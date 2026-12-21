@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.ModelPointLocality
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.SeparatedValuativeCriterion
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.ModelPointLocality
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.SeparatedValuativeCriterion
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
 universe u
 

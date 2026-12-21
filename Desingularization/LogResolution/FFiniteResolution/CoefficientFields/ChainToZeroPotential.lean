@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.FrobeniusApproximation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.FrobeniusApproximation
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open Polynomial
 

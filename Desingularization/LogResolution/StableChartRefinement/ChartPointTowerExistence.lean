@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartPointTowerOfDenseValueGroup
-import Desingularization.LogResolution.StableChartRefinement.AffineAdaptedTowerDatum
-import Desingularization.LogResolution.StableChartRefinement.LetterMapsAsTowerExtensions
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartPointTowerOfDenseValueGroup
+public import Desingularization.LogResolution.StableChartRefinement.AffineAdaptedTowerDatum
+public import Desingularization.LogResolution.StableChartRefinement.LetterMapsAsTowerExtensions
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

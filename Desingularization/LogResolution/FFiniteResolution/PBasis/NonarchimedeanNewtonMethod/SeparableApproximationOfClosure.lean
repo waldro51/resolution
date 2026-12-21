@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.SeparableApproximation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.SeparableApproximation
+
+@[expose] public section
+
 open scoped NNReal
 open MvPolynomial
 

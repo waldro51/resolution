@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameEnlargementKernel
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizingFamily
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameEnlargementKernel
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizingFamily
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

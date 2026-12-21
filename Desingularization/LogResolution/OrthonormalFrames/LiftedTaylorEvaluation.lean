@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.OrthonormalFrames.CoeffsInUnitBall
-import Desingularization.LogResolution.OrthonormalFrames.OrthonormalExpansionNormBound
-import Desingularization.LogResolution.OrthonormalFrames.AdjoinImageIntegrality
-import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesEvaluation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.CoeffsInUnitBall
+public import Desingularization.LogResolution.OrthonormalFrames.OrthonormalExpansionNormBound
+public import Desingularization.LogResolution.OrthonormalFrames.AdjoinImageIntegrality
+public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesEvaluation
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

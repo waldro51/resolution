@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.BaseChangeBaseMap
-import Desingularization.LogResolution.IsometricExtensions.SeparatingBasis
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.BaseChangeBaseMap
+public import Desingularization.LogResolution.IsometricExtensions.SeparatingBasis
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems.ConstantDisplacement Desingularization.LogResolution.FiberSystems.BaseChangeMap
 
 universe u

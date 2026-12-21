@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.IsometryIntegralCoeffs
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.IsometryIntegralCoeffs
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.ArtinSchreierFlows.IsometricHull
 
 lemma linearIndependent_const_of_ne_zero {F V : Type*} [Field F] [AddCommGroup V] [Module F V] (x : V) (hx : x ≠ 0) :

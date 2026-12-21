@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.UnitBallResidue
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.UnitBallResidue
+
+@[expose] public section
 
 section ResiduePBasis
 

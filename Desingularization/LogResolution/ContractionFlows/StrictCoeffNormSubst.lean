@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.EvalAtPoint
+module
+
+public import Desingularization.LogResolution.ContractionFlows.EvalAtPoint
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

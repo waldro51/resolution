@@ -1,5 +1,10 @@
-import Desingularization.CompleteValuedFields.VanishesBelowDegree
-import Desingularization.LogResolution.UniformizationStates.TangentModels
+module
+
+public import Desingularization.CompleteValuedFields.VanishesBelowDegree
+public import Desingularization.LogResolution.UniformizationStates.TangentModels
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

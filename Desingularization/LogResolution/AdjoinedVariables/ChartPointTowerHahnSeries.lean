@@ -1,9 +1,14 @@
-import Desingularization.LogResolution.StableChartRefinement.FirstChartOfTowers
-import Desingularization.LogResolution.StableChartRefinement.ChartPointTowerExistence
-import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
-import Desingularization.LogResolution.StableChartRefinement.LeadingTermLetterExtension
-import Desingularization.LogResolution.StableChartRefinement.DenseValueGroup
-import Desingularization.LogResolution.AdjoinedVariables.ShiftLetterData
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FirstChartOfTowers
+public import Desingularization.LogResolution.StableChartRefinement.ChartPointTowerExistence
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
+public import Desingularization.LogResolution.StableChartRefinement.LeadingTermLetterExtension
+public import Desingularization.LogResolution.StableChartRefinement.DenseValueGroup
+public import Desingularization.LogResolution.AdjoinedVariables.ShiftLetterData
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

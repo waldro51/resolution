@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.SimpleNormalCrossings.StrictLogResolution
+module
+
+public import Desingularization.LogResolution.SimpleNormalCrossings.StrictLogResolution
+
+@[expose] public section
+
 open AlgebraicGeometry CategoryTheory
 
 universe u

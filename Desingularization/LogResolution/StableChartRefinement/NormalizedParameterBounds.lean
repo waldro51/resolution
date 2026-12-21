@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussNormPreservationStatements
-import Desingularization.LogResolution.StableChartRefinement.NormValuationCompleteness
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussNormPreservationStatements
+public import Desingularization.LogResolution.StableChartRefinement.NormValuationCompleteness
+
+@[expose] public section
 
 section CenteredPointExtension
 

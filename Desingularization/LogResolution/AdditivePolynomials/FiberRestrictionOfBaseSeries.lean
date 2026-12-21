@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.TaylorProperties
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorProperties
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

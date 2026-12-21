@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.MonomialEvalDigits
+module
+
+public import Desingularization.CompleteValuedFields.MonomialEvalDigits
+
+@[expose] public section
 
 section MonomialEvalNorm
 

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.RelativelyAlgClosedClosure
-import Desingularization.CompleteValuedFields.AmalgamationDefs
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.RelativelyAlgClosedClosure
+public import Desingularization.CompleteValuedFields.AmalgamationDefs
+
+@[expose] public section
 
 section SmallExtensionEmbedding
 

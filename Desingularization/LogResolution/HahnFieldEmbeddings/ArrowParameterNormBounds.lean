@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.PulledPointFunctionInverse
-import Desingularization.LogResolution.StableChartRefinement.RestrictedPointAdmissibility
-import Desingularization.LogResolution.StableChartRefinement.ConstantParameterPoint
-import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.PulledPointFunctionInverse
+public import Desingularization.LogResolution.StableChartRefinement.RestrictedPointAdmissibility
+public import Desingularization.LogResolution.StableChartRefinement.ConstantParameterPoint
+public import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

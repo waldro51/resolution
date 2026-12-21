@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.PolynomialActions
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

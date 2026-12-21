@@ -1,4 +1,8 @@
-import Desingularization.SeparableResidueExtensions.NormedFieldResidue
+module
+
+public import Desingularization.SeparableResidueExtensions.NormedFieldResidue
+
+@[expose] public section
 
 section SeparableRangeCriterion
 

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.SmallNormalizedCoefficients
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.SmallNormalizedCoefficients
+
+@[expose] public section
 
 section DecayingCoefficients
 

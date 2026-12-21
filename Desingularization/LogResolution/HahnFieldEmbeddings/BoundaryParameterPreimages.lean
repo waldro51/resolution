@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.CenteredPointInclusion
-import Desingularization.LogResolution.StableChartRefinement.ShiftedDynamics
-import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.CenteredPointInclusion
+public import Desingularization.LogResolution.StableChartRefinement.ShiftedDynamics
+public import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+
+@[expose] public section
 
 section SpecializedParameterBound
 

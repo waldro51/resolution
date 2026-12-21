@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.PartialMonomialSum
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationProductCharts
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PartialMonomialSum
+public import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationProductCharts
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 universe u

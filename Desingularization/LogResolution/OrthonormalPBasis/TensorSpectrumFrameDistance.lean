@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalPBasis.TaylorWindowData
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.TaylorWindowData
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames MvPowerSeries
 open scoped TensorProduct
 

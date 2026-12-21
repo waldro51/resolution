@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.FinerChartLift
-import Desingularization.LogResolution.StableChartRefinement.AppendExponents
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FinerChartLift
+public import Desingularization.LogResolution.StableChartRefinement.AppendExponents
+
+@[expose] public section
 
 section GaussTupleScaling
 

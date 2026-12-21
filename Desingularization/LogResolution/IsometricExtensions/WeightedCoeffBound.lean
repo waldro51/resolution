@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+
+@[expose] public section
 
 section FormalInverseLowDegree
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.DistanceToSubfield
+module
+
+public import Desingularization.LogResolution.UniformizationStates.DistanceToSubfield
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

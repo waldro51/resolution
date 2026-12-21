@@ -1,5 +1,9 @@
-import Desingularization.Imports.Algebra
-import Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky
+module
+
+public import Desingularization.Imports.Algebra
+public import Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky
+
+@[expose] public section
 
 namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.FactorialityOfRegularLocalRings.AuslanderBuchsbaumFactoriality
 

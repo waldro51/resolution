@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.TaylorHasseDeriv
-import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorHasseDeriv
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

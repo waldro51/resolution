@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesBasic
-import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesTransferDefs
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesBasic
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesTransferDefs
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 
 universe u

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.GroundedLetters
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.GroundedLetters
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.AdditiveActions
 open Desingularization.LogResolution.AdditiveWords Desingularization.AbsorbingWords
 universe u

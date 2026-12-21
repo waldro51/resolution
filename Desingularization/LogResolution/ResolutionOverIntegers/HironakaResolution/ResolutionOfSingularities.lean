@@ -1,4 +1,9 @@
-import Desingularization.HironakaResolution.BlowupUniversalProperty
+module
+
+public import Desingularization.HironakaResolution.BlowupUniversalProperty
+
+@[expose] public section
+
 section
 
 universe u v

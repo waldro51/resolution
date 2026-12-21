@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ToricRefinementOfChain
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExchangeStepMonomials
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ToricRefinementOfChain
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExchangeStepMonomials
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open Polynomial
 

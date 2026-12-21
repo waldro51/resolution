@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
-import Desingularization.LogResolution.ThickLocalUniformization.UniqueSolutions
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.OverconvergenceRescaling
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
+public import Desingularization.LogResolution.ThickLocalUniformization.UniqueSolutions
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.OverconvergenceRescaling
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 

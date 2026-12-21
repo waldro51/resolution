@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableTranslationCharts.StableChartDescentAllGrounds
-import Desingularization.HahnEmbedding.HahnSeriesAutomorphismConditions
-import Desingularization.LogResolution.AdjoinedVariables.LetterPairsAndTowers
+module
+
+public import Desingularization.LogResolution.StableTranslationCharts.StableChartDescentAllGrounds
+public import Desingularization.HahnEmbedding.HahnSeriesAutomorphismConditions
+public import Desingularization.LogResolution.AdjoinedVariables.LetterPairsAndTowers
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

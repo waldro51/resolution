@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.DynamicsHypotheses
-import Desingularization.LogResolution.StableChartRefinement.MonomialElements
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DynamicsHypotheses
+public import Desingularization.LogResolution.StableChartRefinement.MonomialElements
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

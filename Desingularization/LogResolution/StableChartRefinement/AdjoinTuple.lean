@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
-import Desingularization.LogResolution.StableChartRefinement.AppendExponents
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleSwap
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
+public import Desingularization.LogResolution.StableChartRefinement.AppendExponents
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleSwap
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

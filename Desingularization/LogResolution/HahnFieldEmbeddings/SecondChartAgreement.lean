@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.SecondChartRestrictionOfNear
-import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraExtension
-import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendedPointGaussVariable
-import Desingularization.LogResolution.HahnFieldEmbeddings.FirstChartAgreement
-import Desingularization.LogResolution.HahnFieldEmbeddings.SecondChartNearExtension
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.SecondChartRestrictionOfNear
+public import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraExtension
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendedPointGaussVariable
+public import Desingularization.LogResolution.HahnFieldEmbeddings.FirstChartAgreement
+public import Desingularization.LogResolution.HahnFieldEmbeddings.SecondChartNearExtension
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

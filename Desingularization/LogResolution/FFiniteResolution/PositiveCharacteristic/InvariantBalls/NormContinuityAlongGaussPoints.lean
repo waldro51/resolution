@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.FiniteCenters
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.AlgebraicIndependentEvaluation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.FiniteCenters
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.AlgebraicIndependentEvaluation
+
+@[expose] public section
+
 open scoped BigOperators
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.IntegerMonomials
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.IntegerMonomials
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+
+@[expose] public section
+
 open scoped BigOperators
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.LogCoordinates

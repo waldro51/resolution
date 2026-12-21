@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.LinearSubstitution
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.LinearSubstitution
+
+@[expose] public section
 
 section CoefficientRetraction
 

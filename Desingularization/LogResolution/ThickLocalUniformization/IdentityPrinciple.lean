@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesExtendToSubrings
-import Desingularization.LogResolution.ThickLocalUniformization.HenselFunctionIdentityPrinciple
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesExtendToSubrings
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselFunctionIdentityPrinciple
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 

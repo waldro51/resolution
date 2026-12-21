@@ -1,4 +1,8 @@
-import Desingularization.BoundedPowerSeries.ChooseModPrime
+module
+
+public import Desingularization.BoundedPowerSeries.ChooseModPrime
+
+@[expose] public section
 
 section AdditivePolynomial
 

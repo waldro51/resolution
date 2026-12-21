@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
-import Desingularization.NoetherNormalization.WeightedMonomialSpan
-import Desingularization.LogResolution.PurelyInseparableApproximation.NormContracting
-import Desingularization.LogResolution.PurelyInseparableApproximation.TranscendentalAdjoin
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
+public import Desingularization.NoetherNormalization.WeightedMonomialSpan
+public import Desingularization.LogResolution.PurelyInseparableApproximation.NormContracting
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TranscendentalAdjoin
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.DeckTransformations.NormContracting

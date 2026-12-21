@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.NearCoefficientMaps
-import Desingularization.HahnEmbedding.AlgebraicSpecialization
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.NearCoefficientMaps
+public import Desingularization.HahnEmbedding.AlgebraicSpecialization
+
+@[expose] public section
 
 section Specialization
 

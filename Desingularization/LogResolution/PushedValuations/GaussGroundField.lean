@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.PushedValuations.ThirdChartBaseAlgHom
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleAlgHomExtension
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleCriteria
+module
+
+public import Desingularization.LogResolution.PushedValuations.ThirdChartBaseAlgHom
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleAlgHomExtension
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleCriteria
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

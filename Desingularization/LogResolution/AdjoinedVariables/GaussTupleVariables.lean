@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussBaseField
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussBaseField
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

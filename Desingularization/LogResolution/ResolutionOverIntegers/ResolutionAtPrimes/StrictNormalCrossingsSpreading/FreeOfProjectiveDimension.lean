@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.StrictNormalCrossingsSpreading.FiniteGlobalDimension
+module
+
+public import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.StrictNormalCrossingsSpreading.FiniteGlobalDimension
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.FactorialityOfRegularLocalRings.AuslanderBuchsbaumFactoriality.RegularityOfFiniteProjectiveDimension
 
 universe u

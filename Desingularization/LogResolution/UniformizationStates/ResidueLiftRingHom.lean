@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.UniformizationStates.ResidueLift
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeTranscendenceDegree
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisOfFields
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ResidueLift
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeTranscendenceDegree
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisOfFields
+
+@[expose] public section
+
 open scoped NNReal
 open Filter Topology
 

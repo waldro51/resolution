@@ -1,10 +1,15 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.ContractionFlows.CurriedSeriesFlow
-import Desingularization.LogResolution.ContractionFlows.CoefficientwiseTaylorExpansion
-import Desingularization.LogResolution.ContractionFlows.NormalFormJacobian
-import Desingularization.LogResolution.ContractionFlows.BaseSubfieldConstants
-import Desingularization.LogResolution.ContractionFlows.CompletedTaylorSeriesMap
-import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.LogResolution.ContractionFlows.CurriedSeriesFlow
+public import Desingularization.LogResolution.ContractionFlows.CoefficientwiseTaylorExpansion
+public import Desingularization.LogResolution.ContractionFlows.NormalFormJacobian
+public import Desingularization.LogResolution.ContractionFlows.BaseSubfieldConstants
+public import Desingularization.LogResolution.ContractionFlows.CompletedTaylorSeriesMap
+public import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

@@ -1,4 +1,8 @@
-import Desingularization.BoundedPowerSeries.PolydiscSeriesSupNorm
+module
+
+public import Desingularization.BoundedPowerSeries.PolydiscSeriesSupNorm
+
+@[expose] public section
 
 section SubstOrderBounds
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleExtension
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleExtension
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 namespace Desingularization.LogResolution.AdditiveWords.GaussTupleAppend

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.LogChartAlgebra.DifferenceSubgroup
-import Desingularization.LogResolution.LogChartAlgebra.IntegralTaylorFactor
+module
+
+public import Desingularization.LogResolution.LogChartAlgebra.DifferenceSubgroup
+public import Desingularization.LogResolution.LogChartAlgebra.IntegralTaylorFactor
+
+@[expose] public section
+
 open MvPowerSeries
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.BirationalAlgebra
 namespace Desingularization.LogResolution.BirationalAlgebra.LogCharts.GoodLogCharts

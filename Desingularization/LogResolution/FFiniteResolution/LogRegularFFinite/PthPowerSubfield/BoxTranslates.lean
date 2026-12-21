@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+
+@[expose] public section
+
 open scoped BigOperators
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.ExponentBox

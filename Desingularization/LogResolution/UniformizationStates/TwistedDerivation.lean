@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.TaylorStarData
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TaylorStarData
+
+@[expose] public section
 
 section ValueGroupCountability
 

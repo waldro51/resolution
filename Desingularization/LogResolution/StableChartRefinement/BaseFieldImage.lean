@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.FamilyParamsGaussTuple
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FamilyParamsGaussTuple
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Filter Topology Set
 open scoped NNReal
 universe u

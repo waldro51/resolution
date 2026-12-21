@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CodimensionUnderBlowup
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CodimensionUnderBlowup
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
 universe u

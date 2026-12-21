@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ContractionFlows.ClosedUnitBallSeries
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
-import Desingularization.LogResolution.ContractionFlows.PBasisExpChar
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ClosedUnitBallSeries
+public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+public import Desingularization.LogResolution.ContractionFlows.PBasisExpChar
+
+@[expose] public section
+
 open Polynomial Matrix
 
 universe u

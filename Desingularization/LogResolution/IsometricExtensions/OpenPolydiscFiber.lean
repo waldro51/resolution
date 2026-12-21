@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
+module
+
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
+
+@[expose] public section
 
 section IntegralNoConstantSeries
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.RestrictedPointAdmissibility
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.RestrictedPointAdmissibility
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

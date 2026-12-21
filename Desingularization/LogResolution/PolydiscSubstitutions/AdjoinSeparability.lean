@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.RelativePBasis
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.RelativePBasis
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.FiberAlgHom
 open IntermediateField Desingularization.LogResolution.FiberSystems

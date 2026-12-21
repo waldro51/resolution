@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.NormalizationFiniteness
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.NormalizationFiniteness
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.IdentitySubstitution
-import Desingularization.LogResolution.IsometricExtensions.CoeffCloseIntegralCoeffs
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.IdentitySubstitution
+public import Desingularization.LogResolution.IsometricExtensions.CoeffCloseIntegralCoeffs
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems.ConstantDisplacement
 
 universe u

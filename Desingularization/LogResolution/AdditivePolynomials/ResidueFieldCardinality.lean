@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

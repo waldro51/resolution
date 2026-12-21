@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.SupAdjoinEvaluation
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleCriteria
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.SupAdjoinEvaluation
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleCriteria
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

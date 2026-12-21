@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.ScaledParameters
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ScaledParameters
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

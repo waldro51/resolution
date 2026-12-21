@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 namespace Desingularization.LogResolution.AdditiveWords.GaussTupleAppend

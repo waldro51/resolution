@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.BaseFiberRestriction
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BaseFiberRestriction
+
+@[expose] public section
 
 section IsometricOnCombinations
 

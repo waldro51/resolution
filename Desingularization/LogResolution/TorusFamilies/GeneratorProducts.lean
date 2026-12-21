@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.TorusFamilies.NonUnitsApproximation
+module
+
+public import Desingularization.LogResolution.TorusFamilies.NonUnitsApproximation
+
+@[expose] public section
 
 section CharacterMonomial
 

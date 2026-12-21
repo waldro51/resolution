@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.FamilyMapsUnitBalls
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleExtensionBounds
-import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FamilyMapsUnitBalls
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleExtensionBounds
+public import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

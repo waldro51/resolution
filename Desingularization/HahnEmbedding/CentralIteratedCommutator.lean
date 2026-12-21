@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.RelativeLowerCentralSeries
+module
+
+public import Desingularization.HahnEmbedding.RelativeLowerCentralSeries
+
+@[expose] public section
 
 open Set
 open scoped commutatorElement

@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.UniformizationStates.TangentModels
-import Desingularization.CompleteValuedFields.GaussField
-import Desingularization.LogResolution.UniformizationStates.FrameMatrices
-import Desingularization.LogResolution.UniformizationStates.ConvergentArcs
-import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TangentModels
+public import Desingularization.CompleteValuedFields.GaussField
+public import Desingularization.LogResolution.UniformizationStates.FrameMatrices
+public import Desingularization.LogResolution.UniformizationStates.ConvergentArcs
+public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

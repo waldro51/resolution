@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.NormalizedHasseDerivPrimePow
-import Desingularization.LogResolution.ContractionFlows.SubstZeroAtVar
+module
+
+public import Desingularization.LogResolution.ContractionFlows.NormalizedHasseDerivPrimePow
+public import Desingularization.LogResolution.ContractionFlows.SubstZeroAtVar
+
+@[expose] public section
 
 section StableDerivBound
 

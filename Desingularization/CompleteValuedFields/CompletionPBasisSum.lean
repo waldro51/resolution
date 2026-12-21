@@ -1,4 +1,9 @@
-import Desingularization.CompleteValuedFields.SeriesPBasisSum
+module
+
+public import Desingularization.CompleteValuedFields.SeriesPBasisSum
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

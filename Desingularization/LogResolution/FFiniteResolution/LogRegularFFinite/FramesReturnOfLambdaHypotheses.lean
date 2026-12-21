@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.WallRelativeEquivalence
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.CodimensionBounds.ChainMovesConstants
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.WallRelativeEquivalence
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.CodimensionBounds.ChainMovesConstants
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

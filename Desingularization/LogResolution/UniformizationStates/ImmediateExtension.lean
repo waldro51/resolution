@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.AbhyankarInequality.IndependentValuesResidues
-import Desingularization.LogResolution.UniformizationStates.TaylorStarData
-import Desingularization.LogResolution.AbhyankarInequality.SpectralValuation
-import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
-import Desingularization.LogResolution.AbhyankarInequality.RankTrdegRestrict
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.IndependentValuesResidues
+public import Desingularization.LogResolution.UniformizationStates.TaylorStarData
+public import Desingularization.LogResolution.AbhyankarInequality.SpectralValuation
+public import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+public import Desingularization.LogResolution.AbhyankarInequality.RankTrdegRestrict
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

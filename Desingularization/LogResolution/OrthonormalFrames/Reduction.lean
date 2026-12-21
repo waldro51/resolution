@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.NormResidue
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.NormResidue
+
+@[expose] public section
 
 section ResidueOfEvaluation
 

@@ -1,5 +1,10 @@
-import Desingularization.ReductionOrder.QuotientBasisCoordinates
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+module
+
+public import Desingularization.ReductionOrder.QuotientBasisCoordinates
+public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

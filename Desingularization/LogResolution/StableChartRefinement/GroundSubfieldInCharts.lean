@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ApproximationOnFiber
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ApproximationOnFiber
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

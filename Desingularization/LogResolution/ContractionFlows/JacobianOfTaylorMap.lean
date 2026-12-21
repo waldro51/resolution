@@ -1,6 +1,10 @@
-import Desingularization.ReductionOrder.CurriedTaylor
-import Desingularization.ReductionOrder.IteratedOrderIdeal
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+module
+
+public import Desingularization.ReductionOrder.CurriedTaylor
+public import Desingularization.ReductionOrder.IteratedOrderIdeal
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+
+@[expose] public section
 
 section TaylorMapInCoords
 

@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StepListRecords
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.LaurentMonomials
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionEval
-import Desingularization.LogResolution.ValuationCharts.CenterSubalgebraMap
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StepListRecords
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.LaurentMonomials
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionEval
+public import Desingularization.LogResolution.ValuationCharts.CenterSubalgebraMap
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 
 universe u

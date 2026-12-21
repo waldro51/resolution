@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
 
 section TranslateSubst
 

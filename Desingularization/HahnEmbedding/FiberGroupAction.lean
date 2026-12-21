@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.GenericOver
-import Desingularization.HahnEmbedding.LeastSupport
+module
+
+public import Desingularization.HahnEmbedding.GenericOver
+public import Desingularization.HahnEmbedding.LeastSupport
+
+@[expose] public section
 
 open Set Pointwise
 

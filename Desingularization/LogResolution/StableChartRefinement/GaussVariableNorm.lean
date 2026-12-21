@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.FieldRangeEquiv
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FieldRangeEquiv
+
+@[expose] public section
 
 section PushedPointData
 

@@ -1,5 +1,10 @@
-import Desingularization.Imports.ValuedFields
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+module
+
+public import Desingularization.Imports.ValuedFields
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.DualDerivations

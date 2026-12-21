@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.IdealNormBallSupBound
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.IdealNormBallSupBound
+
+@[expose] public section
+
 open scoped BigOperators Pointwise
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending

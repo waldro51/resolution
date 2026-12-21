@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.FrameReduction
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.FrameReduction
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.ThetaAtZero
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ThetaAtZero
+
+@[expose] public section
 
 section ClosureAdjoinParameters
 

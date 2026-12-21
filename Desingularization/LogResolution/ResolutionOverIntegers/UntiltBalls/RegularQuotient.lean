@@ -1,11 +1,16 @@
-import Mathlib.RingTheory.WittVector.Teichmuller
-import Mathlib.RingTheory.WittVector.Complete
-import Mathlib.RingTheory.MvPowerSeries.Substitution
-import Mathlib.RingTheory.Valuation.Basic
-import Mathlib.Data.NNReal.Basic
-import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.CotangentIndependenceCriteria
-import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.RegularQuotientOfLinearIndependent
-import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
+module
+
+public import Mathlib.RingTheory.WittVector.Teichmuller
+public import Mathlib.RingTheory.WittVector.Complete
+public import Mathlib.RingTheory.MvPowerSeries.Substitution
+public import Mathlib.RingTheory.Valuation.Basic
+public import Mathlib.Data.NNReal.Basic
+public import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.CotangentIndependenceCriteria
+public import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.RegularQuotientOfLinearIndependent
+public import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart
 
 namespace RegularQuotientCotangent

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateAlgebraMembership
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateAlgebraMembership
+
+@[expose] public section
 
 section TateSeriesNormBound
 

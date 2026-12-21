@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.PreservationOfLocalizationAndRadical
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.PreservationOfNormalization
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.PrincipalSpanInGenericTranslate
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.PreservationOfLocalizationAndRadical
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.PreservationOfNormalization
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.PrincipalSpanInGenericTranslate
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]

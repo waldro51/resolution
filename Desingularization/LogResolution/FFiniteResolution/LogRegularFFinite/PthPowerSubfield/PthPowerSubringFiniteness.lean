@@ -1,7 +1,12 @@
-import Desingularization.NormalizedBlowupModels.ToricLogRegularity
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFinite
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogRegularFFinite
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.SubringOfPowers
+module
+
+public import Desingularization.NormalizedBlowupModels.ToricLogRegularity
+public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFinite
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogRegularFFinite
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.SubringOfPowers
+
+@[expose] public section
+
 open scoped BigOperators
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.PthPowerFiniteness.PthPowerSubring

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
-import Desingularization.CompleteValuedFields.EvalTsum
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+public import Desingularization.CompleteValuedFields.EvalTsum
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalFrames.BaseChangeSpanImage
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.BaseChangeSpanImage
+
+@[expose] public section
 
 section AevalMapCoeffNorm
 

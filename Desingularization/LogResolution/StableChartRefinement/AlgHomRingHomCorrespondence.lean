@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionCompositionSubtraction
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionCompositionSubtraction
+
+@[expose] public section
+
 open MvPolynomial IntermediateField
 open scoped NNReal
 universe u

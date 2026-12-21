@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.DifferenceSystem
+module
+
+public import Desingularization.CompleteValuedFields.DifferenceSystem
+
+@[expose] public section
 
 section LowerTriangularTransition
 

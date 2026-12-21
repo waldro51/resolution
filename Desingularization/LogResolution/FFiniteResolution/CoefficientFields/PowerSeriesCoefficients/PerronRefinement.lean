@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.RefinedChartData
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.RefinedChartData
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open Polynomial
 

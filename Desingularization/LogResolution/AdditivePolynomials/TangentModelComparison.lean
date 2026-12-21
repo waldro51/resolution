@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.TangentModelTriangularAutomorphism
-import Desingularization.LogResolution.AdditivePolynomials.TangentModelTranslation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.TangentModelTriangularAutomorphism
+public import Desingularization.LogResolution.AdditivePolynomials.TangentModelTranslation
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames

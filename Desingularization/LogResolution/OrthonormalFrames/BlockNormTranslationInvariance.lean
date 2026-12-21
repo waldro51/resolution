@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.BlockNormSmallResidueField
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.BlockNormSmallResidueField
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.DeckTransformations
 

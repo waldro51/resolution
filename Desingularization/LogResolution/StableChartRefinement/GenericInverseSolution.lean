@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussBoundMatrix
-import Desingularization.LogResolution.StableChartRefinement.NormalizedParameterBounds
-import Desingularization.LogResolution.StableChartRefinement.DerivationExtensionClosure
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussVariableAdjoin
-import Desingularization.LogResolution.StableChartRefinement.TorusActionEqualizer
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussBoundMatrix
+public import Desingularization.LogResolution.StableChartRefinement.NormalizedParameterBounds
+public import Desingularization.LogResolution.StableChartRefinement.DerivationExtensionClosure
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussVariableAdjoin
+public import Desingularization.LogResolution.StableChartRefinement.TorusActionEqualizer
+
+@[expose] public section
 
 section AdditiveSystemClosure
 

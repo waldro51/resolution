@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.AttachedSystemMoves
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.AttachedSystemMoves
+
+@[expose] public section
 
 section ConnectedNilpotentSystem
 

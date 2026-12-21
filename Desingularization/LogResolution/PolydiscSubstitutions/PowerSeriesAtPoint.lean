@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.WeightedCoeffBound
-import Desingularization.LogResolution.UniformizationStates.TangentModels
+module
+
+public import Desingularization.CompleteValuedFields.WeightedCoeffBound
+public import Desingularization.LogResolution.UniformizationStates.TangentModels
+
+@[expose] public section
 
 section CoeffNormLeOne
 

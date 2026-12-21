@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.LogRegularGaussCenters
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.CoherentMinorsIdealStability
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.LogRegularGaussCenters
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.CoherentMinorsIdealStability
+
+@[expose] public section
 
 section CutOutByBoundary
 

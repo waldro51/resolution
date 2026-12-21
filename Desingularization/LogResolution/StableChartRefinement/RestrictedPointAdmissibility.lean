@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.ThetaMapConjugacy
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleIsometryExtension
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfConjugate
-import Desingularization.LogResolution.StableChartRefinement.IsometricExtension
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ThetaMapConjugacy
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleIsometryExtension
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfConjugate
+public import Desingularization.LogResolution.StableChartRefinement.IsometricExtension
+
+@[expose] public section
 
 section SmallAdjoinedTuples
 

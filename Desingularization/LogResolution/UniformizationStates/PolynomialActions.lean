@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.LocalMonomialization.LocalMonomialization
+module
+
+public import Desingularization.LogResolution.LocalMonomialization.LocalMonomialization
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

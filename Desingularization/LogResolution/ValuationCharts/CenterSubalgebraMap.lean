@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.LocalUniformizationDescent
-import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
+module
+
+public import Desingularization.LogResolution.ValuationCharts.LocalUniformizationDescent
+public import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

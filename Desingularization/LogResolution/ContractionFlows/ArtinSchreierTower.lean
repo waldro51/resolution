@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ContractionFlows.ZeroConstantSubstitution
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ZeroConstantSubstitution
+
+@[expose] public section
 
 section IntegralLift
 

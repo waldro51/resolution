@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 

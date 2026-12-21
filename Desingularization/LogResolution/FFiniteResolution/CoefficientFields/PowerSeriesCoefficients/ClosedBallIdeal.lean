@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.FrobeniusApproximation
-import Desingularization.LogResolution.ValuationCharts.CenterSubalgebraMap
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.FrobeniusApproximation
+public import Desingularization.LogResolution.ValuationCharts.CenterSubalgebraMap
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

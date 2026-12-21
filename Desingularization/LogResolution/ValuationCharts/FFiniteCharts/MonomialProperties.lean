@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.RegularChartRing
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.DualDerivations
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialDenominators
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.DominatedMonomials
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.RegularChartRing
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.DualDerivations
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialDenominators
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.DominatedMonomials
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 

@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.TruncBoxSeries
+module
+
+public import Desingularization.CompleteValuedFields.TruncBoxSeries
+
+@[expose] public section
 
 open scoped NNReal Topology
 open MvPowerSeries Filter

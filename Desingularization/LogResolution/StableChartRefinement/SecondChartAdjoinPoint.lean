@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.EvalThroughSecondChart
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.EvalThroughSecondChart
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

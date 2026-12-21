@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.ResidueMap
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ResidueMap
+
+@[expose] public section
 
 section ResidueActionPolynomial
 

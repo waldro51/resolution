@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalPBasis.CoeffPowRoot
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.CoeffPowRoot
+
+@[expose] public section
+
 open MvPolynomial Desingularization.LogResolution.AdditivePolynomials.AdditiveNormalForm
 
 universe u

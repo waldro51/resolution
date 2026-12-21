@@ -1,4 +1,9 @@
-import Desingularization.HenselianFunctions.MultivariateNewtonIteration
+module
+
+public import Desingularization.HenselianFunctions.MultivariateNewtonIteration
+
+@[expose] public section
+
 open MvPolynomial
 universe u
 namespace Desingularization.HenselianFunctions

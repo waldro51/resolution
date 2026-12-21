@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnectedTower
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnectedTower
+
+@[expose] public section
 
 section DirectedIntersectionConnected
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.GroupLawOfAdditiveThetaPush
-import Desingularization.LogResolution.StableChartRefinement.HenselizationOverMap
-import Desingularization.LogResolution.AbhyankarInequality.HenselizationBasicProperties
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GroupLawOfAdditiveThetaPush
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationOverMap
+public import Desingularization.LogResolution.AbhyankarInequality.HenselizationBasicProperties
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Set
 open scoped NNReal
 universe u

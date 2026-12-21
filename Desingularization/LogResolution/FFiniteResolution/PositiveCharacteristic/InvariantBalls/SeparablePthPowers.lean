@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.GroupLawSeries
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PGeneratingSets
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.GroupLawSeries
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PGeneratingSets
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries IntermediateField
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.BallPushProperties

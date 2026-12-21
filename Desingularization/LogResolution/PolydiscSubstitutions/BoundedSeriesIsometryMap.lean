@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.VisibleFlows
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.ContractionFlows.VisibleFlows
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PushedValuations.GenericParamGaussPoint
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleExtensionBounds
+module
+
+public import Desingularization.LogResolution.PushedValuations.GenericParamGaussPoint
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleExtensionBounds
+
+@[expose] public section
 
 section ScaledCoeffTables
 

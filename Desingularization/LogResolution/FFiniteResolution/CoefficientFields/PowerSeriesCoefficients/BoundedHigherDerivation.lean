@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HasseOperatorBound
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HasseOperatorBound
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.AdmissibleSubst
+module
+
+public import Desingularization.CompleteValuedFields.AdmissibleSubst
+
+@[expose] public section
 
 open scoped NNReal Topology
 open MvPowerSeries Filter

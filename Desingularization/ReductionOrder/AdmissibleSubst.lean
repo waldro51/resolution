@@ -1,4 +1,9 @@
-import Desingularization.ReductionOrder.DivXOfFirstVarNorm
+module
+
+public import Desingularization.ReductionOrder.DivXOfFirstVarNorm
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

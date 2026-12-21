@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.SeparatingBasisOfPowMem
-import Desingularization.LogResolution.IsometricExtensions.VanishingOnPBasis
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.SeparatingBasisOfPowMem
+public import Desingularization.LogResolution.IsometricExtensions.VanishingOnPBasis
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.FiberSystems.GenericTaylorMap

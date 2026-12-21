@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussVariableAdjoin
-import Desingularization.LogResolution.AdjoinedVariables.GaussNormSeries
-import Desingularization.LogResolution.AdjoinedVariables.GaussTupleVariables
-import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussVariableAdjoin
+public import Desingularization.LogResolution.AdjoinedVariables.GaussNormSeries
+public import Desingularization.LogResolution.AdjoinedVariables.GaussTupleVariables
+public import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+
+@[expose] public section
 
 section LaurentExponent
 

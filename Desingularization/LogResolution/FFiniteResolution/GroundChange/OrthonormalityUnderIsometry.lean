@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
-import Desingularization.LogResolution.ContractionFlows.CoefficientMap
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
+public import Desingularization.LogResolution.ContractionFlows.CoefficientMap
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

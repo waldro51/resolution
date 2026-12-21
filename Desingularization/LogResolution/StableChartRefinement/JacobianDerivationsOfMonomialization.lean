@@ -1,7 +1,12 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.StableChartRefinement.DerivationOnClosureAndFieldRange
-import Desingularization.LogResolution.StableChartRefinement.DualDerivationBound
-import Desingularization.LogResolution.StableChartRefinement.RestrictedPowerSeriesGaussNorm
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.LogResolution.StableChartRefinement.DerivationOnClosureAndFieldRange
+public import Desingularization.LogResolution.StableChartRefinement.DualDerivationBound
+public import Desingularization.LogResolution.StableChartRefinement.RestrictedPowerSeriesGaussNorm
+
+@[expose] public section
+
 open IntermediateField Matrix
 open scoped NNReal
 universe u

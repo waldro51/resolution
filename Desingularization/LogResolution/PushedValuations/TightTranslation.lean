@@ -1,9 +1,14 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
-import Desingularization.LogResolution.StableChartRefinement.CorankZeroToricRefinement
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleSwap
-import Desingularization.LogResolution.StableChartRefinement.FlowFamilyConstruction
-import Desingularization.LogResolution.StableChartRefinement.TranslationSeries
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
+public import Desingularization.LogResolution.StableChartRefinement.CorankZeroToricRefinement
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleSwap
+public import Desingularization.LogResolution.StableChartRefinement.FlowFamilyConstruction
+public import Desingularization.LogResolution.StableChartRefinement.TranslationSeries
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

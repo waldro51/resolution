@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.OrbitCharpoly
-import Desingularization.CompleteValuedFields.EvalTsum
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.OrbitCharpoly
+public import Desingularization.CompleteValuedFields.EvalTsum
+
+@[expose] public section
 
 section ReducedInvariants
 

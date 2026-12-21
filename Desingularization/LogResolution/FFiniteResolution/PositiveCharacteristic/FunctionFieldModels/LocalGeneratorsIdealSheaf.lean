@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.ChartSpectrum
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.SeparatedValuativeCriterion
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.ChartSpectrum
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.SeparatedValuativeCriterion
+
+@[expose] public section
 
 section IntegrallyClosedStalksVariety
 

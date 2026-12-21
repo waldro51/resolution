@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.PthPowersLinearIndependence
-import Desingularization.LogResolution.PurelyInseparableApproximation.EtalePresentation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.PthPowersLinearIndependence
+public import Desingularization.LogResolution.PurelyInseparableApproximation.EtalePresentation
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.DeckTransformations.PthPowers
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.DeckTransformations Desingularization.LogResolution.DeckTransformations.TateSubring

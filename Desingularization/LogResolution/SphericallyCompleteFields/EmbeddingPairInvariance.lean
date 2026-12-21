@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.SphericallyCompleteFields.SphericallyCompleteLimitFrame
-import Desingularization.LogResolution.SphericallyCompleteFields.FrameApproxOfPairInvariance
-import Desingularization.LogResolution.SphericallyCompleteFields.AmalgamationPairInvariance
+module
+
+public import Desingularization.LogResolution.SphericallyCompleteFields.SphericallyCompleteLimitFrame
+public import Desingularization.LogResolution.SphericallyCompleteFields.FrameApproxOfPairInvariance
+public import Desingularization.LogResolution.SphericallyCompleteFields.AmalgamationPairInvariance
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 
 universe u

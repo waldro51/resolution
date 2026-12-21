@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.ValuationSubalgebraComap
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.GoodIdealOnSquareConditions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.ValuationSubalgebraComap
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.GoodIdealOnSquareConditions
+
+@[expose] public section
 
 section MonomialGenerator
 

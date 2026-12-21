@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
-import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxiomsOfCharts
-import Desingularization.LogResolution.LogChartAlgebra.GradedCharts
-import Desingularization.LogResolution.LogChartAlgebra.EtaleLogCharts
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
+public import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxiomsOfCharts
+public import Desingularization.LogResolution.LogChartAlgebra.GradedCharts
+public import Desingularization.LogResolution.LogChartAlgebra.EtaleLogCharts
+
+@[expose] public section
+
 open scoped BigOperators
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.HomogeneousGeneratingSet

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.JacobianDerivations
-import Desingularization.LogResolution.StableChartRefinement.JacobianDeterminantMonomial
-import Desingularization.HenselianFunctions.DeterminantNormBound
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.JacobianDerivations
+public import Desingularization.LogResolution.StableChartRefinement.JacobianDeterminantMonomial
+public import Desingularization.HenselianFunctions.DeterminantNormBound
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

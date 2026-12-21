@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+
+@[expose] public section
 
 section NormValuationSubring
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.StabilityHypotheses
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.StableChartRefinement.AdjoinTuple
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StabilityHypotheses
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+public import Desingularization.LogResolution.StableChartRefinement.AdjoinTuple
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

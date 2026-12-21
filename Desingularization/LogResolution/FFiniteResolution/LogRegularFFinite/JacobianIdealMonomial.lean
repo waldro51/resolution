@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullPresentation
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.LogChartsOverPerfectField
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.FFiniteReduction
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.JacobianIdealStability
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullPresentation
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.LogChartsOverPerfectField
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.FFiniteReduction
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.JacobianIdealStability
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

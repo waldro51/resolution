@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTower
-import Desingularization.LogResolution.ContractionFlows.TaylorShiftSubstitution
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTower
+public import Desingularization.LogResolution.ContractionFlows.TaylorShiftSubstitution
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels

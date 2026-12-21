@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.PrincipalIdealAt
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.PrincipalIdealAt
+
+@[expose] public section
 
 section NormalizedBlowupPrincipalization
 

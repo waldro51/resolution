@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.SphericallyCompleteFields.LimitFieldHomRatio
-import Desingularization.LogResolution.OrthonormalPBasis.RescaledUltralimitExistence
+module
+
+public import Desingularization.LogResolution.SphericallyCompleteFields.LimitFieldHomRatio
+public import Desingularization.LogResolution.OrthonormalPBasis.RescaledUltralimitExistence
+
+@[expose] public section
+
 open scoped Topology
 open MvPolynomial Filter
 

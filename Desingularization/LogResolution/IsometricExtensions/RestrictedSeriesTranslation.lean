@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.TateAlgebra
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.TateAlgebra
+
+@[expose] public section
 
 section TateAlgebraEvaluation
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.FrameReduction
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.FrameReduction
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.ReducedInvariants
 

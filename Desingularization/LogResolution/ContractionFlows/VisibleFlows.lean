@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
-import Desingularization.LogResolution.ContractionFlows.OverconvergentFlowOfUnitArc
+module
+
+public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+public import Desingularization.LogResolution.ContractionFlows.OverconvergentFlowOfUnitArc
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

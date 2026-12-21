@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
-import Desingularization.CompleteValuedFields.RingOfIntegersResidue
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
+public import Desingularization.CompleteValuedFields.RingOfIntegersResidue
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

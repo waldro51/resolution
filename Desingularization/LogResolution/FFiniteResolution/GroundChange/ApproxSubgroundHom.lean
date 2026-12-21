@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PolydiscHull
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundTies
-import Desingularization.LogResolution.OrthonormalFrames.AnchorData
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PolydiscHull
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundTies
+public import Desingularization.LogResolution.OrthonormalFrames.AnchorData
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 universe u

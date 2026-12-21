@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
-import Desingularization.LogResolution.PresentationChains.BallPresentationsTorification
-import Desingularization.LogResolution.LogChartAlgebra.LogCharts
-import Desingularization.LogResolution.TorusFamilies.ResidueTranscendenceBasis
+module
+
+public import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
+public import Desingularization.LogResolution.PresentationChains.BallPresentationsTorification
+public import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+public import Desingularization.LogResolution.TorusFamilies.ResidueTranscendenceBasis
+
+@[expose] public section
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.Torification.HomogeneousCoordinates
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.BirationalAlgebra

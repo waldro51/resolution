@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.NormalizationAdjoinConditions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.NormalizationAdjoinConditions
+
+@[expose] public section
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ValuativeNormalization
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations

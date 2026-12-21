@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.HigherPartOrder
+module
+
+public import Desingularization.LogResolution.UniformizationStates.HigherPartOrder
+
+@[expose] public section
 
 section NewtonMap
 

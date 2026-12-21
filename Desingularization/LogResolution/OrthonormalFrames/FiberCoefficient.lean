@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
-import Desingularization.LogResolution.AdditivePolynomials.SupportedBelow
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+public import Desingularization.LogResolution.AdditivePolynomials.SupportedBelow
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.DeckTransformations.VerticalExpansion

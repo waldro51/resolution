@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ContractionBound
-import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ContractionBound
+public import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

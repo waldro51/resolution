@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.SubstApproxCoeffBound
-import Desingularization.CompleteValuedFields.UltrametricSeminorm
+module
+
+public import Desingularization.CompleteValuedFields.SubstApproxCoeffBound
+public import Desingularization.CompleteValuedFields.UltrametricSeminorm
+
+@[expose] public section
 
 open scoped NNReal
 universe u

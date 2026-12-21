@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.MonomialsAtLogBlowupPoint
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.MonomialsAtLogBlowupPoint
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 

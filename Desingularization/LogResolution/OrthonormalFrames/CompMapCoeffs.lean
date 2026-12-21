@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.AppendPoint
-import Desingularization.LogResolution.ContractionFlows.BaseMapJacobian
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.AppendPoint
+public import Desingularization.LogResolution.ContractionFlows.BaseMapJacobian
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.PeriodicContraction
-import Desingularization.CompleteValuedFields.DividedDifferenceNorm
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PeriodicContraction
+public import Desingularization.CompleteValuedFields.DividedDifferenceNorm
+
+@[expose] public section
 
 section DividedDifferenceUnit
 

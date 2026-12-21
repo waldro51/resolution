@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedEmbedding
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.StableChartRefinement.MovedGround.SharpClosure
-import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesExtendToSubrings
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedEmbedding
+public import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+public import Desingularization.LogResolution.StableChartRefinement.MovedGround.SharpClosure
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesExtendToSubrings
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

@@ -1,4 +1,9 @@
-import Desingularization.HenselianFunctions.OverconvergentEvaluation
+module
+
+public import Desingularization.HenselianFunctions.OverconvergentEvaluation
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 universe u

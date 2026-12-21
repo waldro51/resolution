@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.ExtensionOverSubalgebraAdjoin
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ExtensionOverSubalgebraAdjoin
+
+@[expose] public section
 
 section EvalAlongAlgHomNorms
 

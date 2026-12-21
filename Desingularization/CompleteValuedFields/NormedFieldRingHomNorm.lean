@@ -1,7 +1,22 @@
-import Mathlib.Analysis.Normed.Field.WithAbs
-import Mathlib.Analysis.Normed.Group.Ultra
-import Mathlib.RingTheory.Valuation.ExtendToLocalization
-import Mathlib.RingTheory.Valuation.Quotient
+module
+
+public import Mathlib.Analysis.Normed.Field.WithAbs
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.RingTheory.Valuation.ExtendToLocalization
+public import Mathlib.RingTheory.Valuation.Quotient
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Analysis.Normed.MulAction
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.List.Enum
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Topology.WithTopology
+
+@[expose] public section
 
 open scoped NNReal
 

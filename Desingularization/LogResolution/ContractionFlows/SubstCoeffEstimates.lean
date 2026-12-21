@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.CoeffWeightedTendstoZero
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+module
+
+public import Desingularization.LogResolution.ContractionFlows.CoeffWeightedTendstoZero
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+
+@[expose] public section
 
 section WeightedCoeffBounded
 

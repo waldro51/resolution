@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
+
+@[expose] public section
+
 open scoped NNReal TensorProduct
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.TranslationFamilyExistence
-import Desingularization.LogResolution.ThickLocalUniformization.IsometricExtension
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.TranslationFamilyExistence
+public import Desingularization.LogResolution.ThickLocalUniformization.IsometricExtension
+
+@[expose] public section
+
 open IntermediateField Cardinal MvPolynomial
 open scoped NNReal
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.SeparableLinearDerivation
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.SeparableLinearDerivation
+
+@[expose] public section
 
 section CoefficientMapSubst
 

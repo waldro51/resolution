@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
-import Desingularization.LogResolution.AdditivePolynomials.SupportedBelow
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
+public import Desingularization.LogResolution.AdditivePolynomials.SupportedBelow
+
+@[expose] public section
 
 section SeparableTail
 

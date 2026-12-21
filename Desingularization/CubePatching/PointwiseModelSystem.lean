@@ -1,4 +1,9 @@
-import Desingularization.CubePatching.UniformizationGerms
+module
+
+public import Desingularization.CubePatching.UniformizationGerms
+
+@[expose] public section
+
 namespace Desingularization.Patching
 open Set
 

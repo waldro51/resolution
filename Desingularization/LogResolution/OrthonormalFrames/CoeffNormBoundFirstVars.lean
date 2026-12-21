@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
+
+@[expose] public section
 
 section NormOfPowerApproximation
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.MinpolyOrbitProduct
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.MinpolyOrbitProduct
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
+
 open Polynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction
 open scoped Cardinal
 

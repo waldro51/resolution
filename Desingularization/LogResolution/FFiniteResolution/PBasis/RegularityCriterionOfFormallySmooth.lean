@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
-import Desingularization.LogResolution.FunctionFieldModels.CotangentRank
-import Desingularization.LogResolution.LogChartAlgebra.DimensionFormula
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
+public import Desingularization.LogResolution.FunctionFieldModels.CotangentRank
+public import Desingularization.LogResolution.LogChartAlgebra.DimensionFormula
+
+@[expose] public section
 
 section KaehlerDifferentialRank
 

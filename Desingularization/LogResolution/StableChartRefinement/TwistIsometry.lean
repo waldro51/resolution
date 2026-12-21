@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
-import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
+public import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 universe u
 namespace Desingularization.LogResolution.ThickLocalUniformization.NondegenerateZeros

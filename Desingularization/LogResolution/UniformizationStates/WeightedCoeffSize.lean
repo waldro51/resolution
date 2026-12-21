@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.TaylorStarData
-import Desingularization.CompleteValuedFields.WeightedCoeffNorm
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TaylorStarData
+public import Desingularization.CompleteValuedFields.WeightedCoeffNorm
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

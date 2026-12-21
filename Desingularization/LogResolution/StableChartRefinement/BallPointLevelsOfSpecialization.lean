@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.RestrictSecondChart
-import Desingularization.LogResolution.StableChartRefinement.BallPointLevels
-import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.RestrictSecondChart
+public import Desingularization.LogResolution.StableChartRefinement.BallPointLevels
+public import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

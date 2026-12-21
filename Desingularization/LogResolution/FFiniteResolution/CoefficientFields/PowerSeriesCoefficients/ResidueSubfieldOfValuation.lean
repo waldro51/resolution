@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ThickGroundChange
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ThickGroundChange
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+
+@[expose] public section
+
 open scoped NNReal
 open MvPolynomial
 

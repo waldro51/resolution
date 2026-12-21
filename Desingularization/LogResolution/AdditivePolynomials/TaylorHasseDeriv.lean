@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.RootComponentDecomposition
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.RootComponentDecomposition
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

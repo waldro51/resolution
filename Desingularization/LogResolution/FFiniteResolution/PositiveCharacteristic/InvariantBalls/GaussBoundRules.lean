@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.BoundedOnPolydiscCompExpansion
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.BoundedRootsOfMonic
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.BoundedOnPolydiscCompExpansion
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.BoundedRootsOfMonic
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.FrameConstructions.ResidueFieldCardPointEmbedding
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.DeckTransformations

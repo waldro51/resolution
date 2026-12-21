@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.NormEvalNearRoots
-import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
+module
+
+public import Desingularization.CompleteValuedFields.NormEvalNearRoots
+public import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
+
+@[expose] public section
 
 section ImmediateExtension
 

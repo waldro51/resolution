@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.BoundedCoeffs
+module
+
+public import Desingularization.CompleteValuedFields.BoundedCoeffs
+
+@[expose] public section
 
 open scoped NNReal
 open MvPowerSeries

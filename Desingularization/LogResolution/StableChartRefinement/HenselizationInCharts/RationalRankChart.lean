@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PointEvaluation
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfVariables
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.DerivationClosure
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PointEvaluation
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfVariables
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.DerivationClosure
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

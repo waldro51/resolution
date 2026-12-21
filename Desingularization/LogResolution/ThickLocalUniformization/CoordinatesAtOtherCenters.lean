@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.CoordinatesAtVanishingPoints
-import Desingularization.LogResolution.ThickLocalUniformization.ResidueIntegrality
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.CoordinatesAtVanishingPoints
+public import Desingularization.LogResolution.ThickLocalUniformization.ResidueIntegrality
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

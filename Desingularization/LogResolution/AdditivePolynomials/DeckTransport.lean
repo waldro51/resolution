@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.BlockNormTensorNorm
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BlockNormTensorNorm
+
+@[expose] public section
 
 section PointwiseOrthonormalFrame
 

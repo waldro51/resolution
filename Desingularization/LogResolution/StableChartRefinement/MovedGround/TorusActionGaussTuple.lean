@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.TorusActionMonomialization
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TorusActionMonomialization
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 universe u

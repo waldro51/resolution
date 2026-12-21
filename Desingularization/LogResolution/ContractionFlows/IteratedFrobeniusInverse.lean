@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.RemainderMonomialDecomposition
+module
+
+public import Desingularization.LogResolution.ContractionFlows.RemainderMonomialDecomposition
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

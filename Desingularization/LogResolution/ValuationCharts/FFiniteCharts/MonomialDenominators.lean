@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ChartRingPBasis
-import Desingularization.LogResolution.ThickLocalUniformization.FGClosedUnderComponents
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ChartRingPBasis
+public import Desingularization.LogResolution.ThickLocalUniformization.FGClosedUnderComponents
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

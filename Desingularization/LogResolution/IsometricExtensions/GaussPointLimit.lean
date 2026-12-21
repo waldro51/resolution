@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.LimitSubfield
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.LimitSubfield
+
+@[expose] public section
+
 open scoped Topology
 open Filter Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 

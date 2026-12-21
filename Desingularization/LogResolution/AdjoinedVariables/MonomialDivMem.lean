@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ValuationCharts.Monomials
+module
+
+public import Desingularization.LogResolution.ValuationCharts.Monomials
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.LocalMonomialization

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ClosedBallIdeal
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialChartUniformization
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ClosedBallIdeal
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialChartUniformization
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open Polynomial
 

@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralAdjoinAlgebraic
-import Desingularization.NoetherNormalization.NoetherNormalizationAdjoin
-import Desingularization.NoetherNormalization.SpanOfMulMem
-import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralAevalSpan
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralAdjoinAlgebraic
+public import Desingularization.NoetherNormalization.NoetherNormalizationAdjoin
+public import Desingularization.NoetherNormalization.SpanOfMulMem
+public import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralAevalSpan
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.DeckTransformations

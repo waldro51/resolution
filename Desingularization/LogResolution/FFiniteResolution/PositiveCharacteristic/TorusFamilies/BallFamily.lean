@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.BallInLogCoordinates
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PGeneratingSets
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.BallInLogCoordinates
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PGeneratingSets
+
+@[expose] public section
 
 section BallTranslationAdapted
 

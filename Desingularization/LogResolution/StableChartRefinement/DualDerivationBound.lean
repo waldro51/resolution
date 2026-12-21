@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleCenterRing
-import Desingularization.HenselianFunctions.DeterminantNormBound
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleCenterRing
+public import Desingularization.HenselianFunctions.DeterminantNormBound
+
+@[expose] public section
+
 open IntermediateField Matrix
 open scoped NNReal
 universe u

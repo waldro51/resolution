@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.UniformizationStates.UncountableResidueTranscendence
-import Desingularization.LogResolution.UniformizationStates.ArcsOfLargeResidueField
-import Desingularization.LogResolution.UniformizationStates.FractionFieldAbsoluteValue
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+module
+
+public import Desingularization.LogResolution.UniformizationStates.UncountableResidueTranscendence
+public import Desingularization.LogResolution.UniformizationStates.ArcsOfLargeResidueField
+public import Desingularization.LogResolution.UniformizationStates.FractionFieldAbsoluteValue
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+
+@[expose] public section
 
 section CardinalityIsometry
 

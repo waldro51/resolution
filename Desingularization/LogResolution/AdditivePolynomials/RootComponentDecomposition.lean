@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.VarsSubsetPBasis
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.VarsSubsetPBasis
+
+@[expose] public section
 
 section CharPowMonomials
 

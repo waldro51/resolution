@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.StableGaussValuationChart
-import Desingularization.LogResolution.StableChartRefinement.ExtendedSeriesHom
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StableGaussValuationChart
+public import Desingularization.LogResolution.StableChartRefinement.ExtendedSeriesHom
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

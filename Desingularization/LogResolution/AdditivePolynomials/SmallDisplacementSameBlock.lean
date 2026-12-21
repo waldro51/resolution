@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.FiberAtZero
-import Desingularization.LogResolution.AdditivePolynomials.BestApproximation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.FiberAtZero
+public import Desingularization.LogResolution.AdditivePolynomials.BestApproximation
+
+@[expose] public section
 
 section PolydiscAutomorphismSupNorm
 

@@ -1,6 +1,11 @@
-import Desingularization.CompleteValuedFields.UltrapowerAlgClosed
-import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
-import Desingularization.LogResolution.AbhyankarInequality.SpectralValuation
+module
+
+public import Desingularization.CompleteValuedFields.UltrapowerAlgClosed
+public import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
+public import Desingularization.LogResolution.AbhyankarInequality.SpectralValuation
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

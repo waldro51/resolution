@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationSubalgebra
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationSubalgebra
+
+@[expose] public section
 
 section LaurentMonomialFractions
 

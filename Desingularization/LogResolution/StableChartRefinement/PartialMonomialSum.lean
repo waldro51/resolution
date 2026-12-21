@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.RationalSpecialization
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.RationalSpecialization
+
+@[expose] public section
 
 section GaussTupleCoeffBounds
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.AdditivePolynomials.ConjugateDeckPair
-import Desingularization.LogResolution.AdditivePolynomials.TangentModelMap
-import Desingularization.LogResolution.AdditivePolynomials.ResidueFieldCardinality
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ConjugateDeckPair
+public import Desingularization.LogResolution.AdditivePolynomials.TangentModelMap
+public import Desingularization.LogResolution.AdditivePolynomials.ResidueFieldCardinality
+
+@[expose] public section
+
 open MvPowerSeries Set
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames

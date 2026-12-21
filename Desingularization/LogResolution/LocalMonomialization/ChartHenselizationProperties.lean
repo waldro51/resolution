@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+module
+
+public import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

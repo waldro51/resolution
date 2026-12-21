@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTower
-import Desingularization.LogResolution.ContractionFlows.BaseMapBaseChange
-import Desingularization.LogResolution.IsometricExtensions.SeriesCoefficientMap
-import Desingularization.LogResolution.IsometricExtensions.SeriesBaseChange
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTower
+public import Desingularization.LogResolution.ContractionFlows.BaseMapBaseChange
+public import Desingularization.LogResolution.IsometricExtensions.SeriesCoefficientMap
+public import Desingularization.LogResolution.IsometricExtensions.SeriesBaseChange
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels

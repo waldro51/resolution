@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.AdjoinImageIntegrality
-import Desingularization.LogResolution.OrthonormalFrames.OrthonormalExpansionNormBound
-import Desingularization.LogResolution.OrthonormalFrames.Reduction
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.AdjoinImageIntegrality
+public import Desingularization.LogResolution.OrthonormalFrames.OrthonormalExpansionNormBound
+public import Desingularization.LogResolution.OrthonormalFrames.Reduction
+
+@[expose] public section
 
 section ReductionHom
 

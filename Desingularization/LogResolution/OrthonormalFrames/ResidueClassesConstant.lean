@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.OrthonormalFrames.BallResidueExpansion
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
-import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictTaylor
-import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
-import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralityConductor
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.BallResidueExpansion
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
+public import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictTaylor
+public import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+public import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralityConductor
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries Set
 

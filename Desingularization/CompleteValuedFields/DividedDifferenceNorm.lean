@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.DividedDifference
-import Desingularization.CompleteValuedFields.SeparableZerosDefs
+module
+
+public import Desingularization.CompleteValuedFields.DividedDifference
+public import Desingularization.CompleteValuedFields.SeparableZerosDefs
+
+@[expose] public section
 
 section OrthonormalPBasisNorm
 

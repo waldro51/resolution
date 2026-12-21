@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.SupNormPreservation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.SupNormPreservation
+
+@[expose] public section
 
 section CoordinateRepresentation
 

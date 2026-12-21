@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.FiberCoeffTaylor
-import Desingularization.LogResolution.AdditivePolynomials.TaylorPointHom
-import Desingularization.LogResolution.AdditivePolynomials.TaylorSeries
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.FiberCoeffTaylor
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorPointHom
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorSeries
+
+@[expose] public section
 
 section DeckConstruction
 

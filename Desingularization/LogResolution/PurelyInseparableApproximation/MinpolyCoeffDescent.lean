@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.MinpolyOrbitFactorization
-import Desingularization.LogResolution.PurelyInseparableApproximation.MapCoeffsLinear
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.MinpolyOrbitFactorization
+public import Desingularization.LogResolution.PurelyInseparableApproximation.MapCoeffsLinear
+
+@[expose] public section
+
 open Polynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.DeckTransformations.RestrictedSeriesEvaluation
 
 universe u

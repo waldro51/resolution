@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ContractionFlows.VisibleFlows
-import Desingularization.LogResolution.IsometricExtensions.FormalInverseCoeffBounds
-import Desingularization.CompleteValuedFields.RingOfIntegersResidue
+module
+
+public import Desingularization.LogResolution.ContractionFlows.VisibleFlows
+public import Desingularization.LogResolution.IsometricExtensions.FormalInverseCoeffBounds
+public import Desingularization.CompleteValuedFields.RingOfIntegersResidue
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

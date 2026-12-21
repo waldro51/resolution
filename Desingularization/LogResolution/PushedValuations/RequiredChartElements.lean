@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PushedValuations.AffineModelExtension
+module
+
+public import Desingularization.LogResolution.PushedValuations.AffineModelExtension
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

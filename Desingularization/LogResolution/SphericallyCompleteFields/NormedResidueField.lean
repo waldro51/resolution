@@ -1,5 +1,9 @@
-import Desingularization.WeightedSupNorm.TopologicalClosureAdjoin
-import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
+module
+
+public import Desingularization.WeightedSupNorm.TopologicalClosureAdjoin
+public import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
+
+@[expose] public section
 
 section IntegralOrthonormalBasis
 

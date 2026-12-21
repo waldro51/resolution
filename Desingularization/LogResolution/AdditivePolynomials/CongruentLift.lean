@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.ResidueOfNormLeOne
-import Desingularization.CompleteValuedFields.EvalTsum
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ResidueOfNormLeOne
+public import Desingularization.CompleteValuedFields.EvalTsum
+
+@[expose] public section
+
 open scoped NNReal
 open MvPolynomial
 

@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.ConjugateLoops
-import Desingularization.HahnEmbedding.ConnectedSubgroupSup
+module
+
+public import Desingularization.HahnEmbedding.ConjugateLoops
+public import Desingularization.HahnEmbedding.ConnectedSubgroupSup
+
+@[expose] public section
 
 open Set
 

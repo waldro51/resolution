@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.TorusActionNearIdentity
-import Desingularization.LogResolution.StableChartRefinement.IsometricAutomorphismOfVariables
-import Desingularization.LogResolution.StableChartRefinement.IsometricTorusAction
-import Desingularization.LogResolution.StableChartRefinement.GenericAtIdentity
-import Desingularization.LogResolution.StableChartRefinement.NormLtOneIdeal
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TorusActionNearIdentity
+public import Desingularization.LogResolution.StableChartRefinement.IsometricAutomorphismOfVariables
+public import Desingularization.LogResolution.StableChartRefinement.IsometricTorusAction
+public import Desingularization.LogResolution.StableChartRefinement.GenericAtIdentity
+public import Desingularization.LogResolution.StableChartRefinement.NormLtOneIdeal
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

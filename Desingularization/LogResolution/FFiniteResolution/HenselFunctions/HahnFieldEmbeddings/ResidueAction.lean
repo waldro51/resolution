@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.AttachedSystemExistence
-import Desingularization.LogResolution.HahnFieldEmbeddings.SystemOfFamilies
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.AttachedSystemExistence
+public import Desingularization.LogResolution.HahnFieldEmbeddings.SystemOfFamilies
+
+@[expose] public section
+
 open Set Cardinal
 universe v
 

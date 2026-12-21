@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.SetupWithInverseBase
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ClosedSubringPBasis
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.AttachedSystemMoves
-import Desingularization.LogResolution.HahnFieldEmbeddings.WordLetters
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.SetupWithInverseBase
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ClosedSubringPBasis
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.AttachedSystemMoves
+public import Desingularization.LogResolution.HahnFieldEmbeddings.WordLetters
+
+@[expose] public section
 
 section EvalShape
 

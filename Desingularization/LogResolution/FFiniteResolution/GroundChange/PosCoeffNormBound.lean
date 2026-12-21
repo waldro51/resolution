@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRangeFinrank
-import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRangeFinrank
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
+
+@[expose] public section
+
 open scoped NNReal
 open PowerSeries
 

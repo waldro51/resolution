@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.VanishesBelowDegree
+module
+
+public import Desingularization.CompleteValuedFields.VanishesBelowDegree
+
+@[expose] public section
 
 universe u
 namespace Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm

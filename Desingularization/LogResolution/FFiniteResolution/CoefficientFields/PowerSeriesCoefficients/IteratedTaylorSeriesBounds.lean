@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StableConvergentModels
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisComponents
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
-import Desingularization.LogResolution.AdditivePolynomials.AdditivePowerSeries
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StableConvergentModels
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisComponents
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+public import Desingularization.LogResolution.AdditivePolynomials.AdditivePowerSeries
+
+@[expose] public section
+
 open scoped NNReal
 open Filter
 

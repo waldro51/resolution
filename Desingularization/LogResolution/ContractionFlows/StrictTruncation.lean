@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ContractionFlows.MonomialOfFamily
+module
+
+public import Desingularization.LogResolution.ContractionFlows.MonomialOfFamily
+
+@[expose] public section
 
 section FirstOrderRemainder
 

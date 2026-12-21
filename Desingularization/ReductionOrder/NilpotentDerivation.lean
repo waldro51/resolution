@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.AffineLineFibrationDefs
-import Desingularization.ReductionOrder.DerivationKernel
+module
+
+public import Desingularization.CompleteValuedFields.AffineLineFibrationDefs
+public import Desingularization.ReductionOrder.DerivationKernel
+
+@[expose] public section
 
 universe u
 

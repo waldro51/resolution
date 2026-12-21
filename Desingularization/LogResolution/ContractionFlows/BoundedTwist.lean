@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ContractionFlows.OrthonormalPBasisMap
+module
+
+public import Desingularization.LogResolution.ContractionFlows.OrthonormalPBasisMap
+
+@[expose] public section
 
 section DenseSubringOrthonormal
 

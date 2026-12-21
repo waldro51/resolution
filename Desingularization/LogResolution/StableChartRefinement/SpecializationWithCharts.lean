@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ProductChartExistence
-import Desingularization.LogResolution.StableChartRefinement.ProductChartHenselization
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ProductChartExistence
+public import Desingularization.LogResolution.StableChartRefinement.ProductChartHenselization
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

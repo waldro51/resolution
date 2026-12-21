@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.InvariantTrace
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.InvariantTrace
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

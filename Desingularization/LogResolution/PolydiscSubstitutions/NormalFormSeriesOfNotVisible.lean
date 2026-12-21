@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.IterativeAt
-import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
-import Desingularization.CompleteValuedFields.BoundedCoeffs
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.IterativeAt
+public import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
+public import Desingularization.CompleteValuedFields.BoundedCoeffs
+
+@[expose] public section
 
 section AmbientFlowHom
 

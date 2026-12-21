@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
-import Desingularization.CompleteValuedFields.AmalgamationDefs
-import Desingularization.CompleteValuedFields.EvalTsum
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
+public import Desingularization.CompleteValuedFields.AmalgamationDefs
+public import Desingularization.CompleteValuedFields.EvalTsum
+
+@[expose] public section
+
 open scoped Topology
 open Filter
 

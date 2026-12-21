@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionComp
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionComp
+
+@[expose] public section
+
 open MvPolynomial
 universe u
 namespace Desingularization.LogResolution.PushedBall

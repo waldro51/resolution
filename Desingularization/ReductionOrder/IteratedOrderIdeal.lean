@@ -1,4 +1,8 @@
-import Desingularization.ReductionOrder.DivXOfFirstVar
+module
+
+public import Desingularization.ReductionOrder.DivXOfFirstVar
+
+@[expose] public section
 
 section OrderIdeal
 

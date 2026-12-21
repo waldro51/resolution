@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.SeparableRootInAdjoin
+module
+
+public import Desingularization.LogResolution.UniformizationStates.SeparableRootInAdjoin
+
+@[expose] public section
 
 section ResidueMvPolyIndependence
 

@@ -1,6 +1,11 @@
-import Desingularization.OrthogonalPBasis.CompletionPBasis
-import Desingularization.LogResolution.UniformizationStates.TriangularFrames
-import Desingularization.CompleteValuedFields.AmalgamationDefs
+module
+
+public import Desingularization.OrthogonalPBasis.CompletionPBasis
+public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+public import Desingularization.CompleteValuedFields.AmalgamationDefs
+
+@[expose] public section
+
 open MvPowerSeries UniformSpace
 
 universe u

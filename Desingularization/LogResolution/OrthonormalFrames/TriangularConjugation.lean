@@ -1,5 +1,10 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.OrthonormalFrames.BaseSubstitution
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.LogResolution.OrthonormalFrames.BaseSubstitution
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.IsometryImage
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.IsometryImage
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

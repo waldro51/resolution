@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.LogChartAlgebra.LinearCoeffDerivation
+module
+
+public import Desingularization.LogResolution.LogChartAlgebra.LinearCoeffDerivation
+
+@[expose] public section
+
 open MvPowerSeries
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.BirationalAlgebra
 namespace Desingularization.LogResolution.BirationalAlgebra.LogCharts.GoodLogCharts

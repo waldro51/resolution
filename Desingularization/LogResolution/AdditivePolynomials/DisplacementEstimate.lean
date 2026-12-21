@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.DeckBaseChange
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DeckBaseChange
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.PointwiseOrthonormalFrame

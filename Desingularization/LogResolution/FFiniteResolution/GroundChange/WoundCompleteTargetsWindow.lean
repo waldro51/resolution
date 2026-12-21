@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PivotBasis
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RestrictedWeighted
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.CoeffNormBounded
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.DiagonalTwist
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PivotBasis
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RestrictedWeighted
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.CoeffNormBounded
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.DiagonalTwist
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis

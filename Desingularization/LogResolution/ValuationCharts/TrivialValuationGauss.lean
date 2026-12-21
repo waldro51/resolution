@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationDerivations
-import Desingularization.LogResolution.ValuationCharts.GaussExtensionRank
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LogJacobianPerfectField
+module
+
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationDerivations
+public import Desingularization.LogResolution.ValuationCharts.GaussExtensionRank
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LogJacobianPerfectField
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

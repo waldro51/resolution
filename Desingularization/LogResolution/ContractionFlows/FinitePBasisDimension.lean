@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
-import Desingularization.LogResolution.ContractionFlows.PBasisExpChar
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+public import Desingularization.LogResolution.ContractionFlows.PBasisExpChar
+
+@[expose] public section
+
 open IntermediateField
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.FinitePBasisDimension

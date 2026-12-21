@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.EnlargedMatrix
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.EnlargedMatrix
+
+@[expose] public section
 
 section IndependentGenerator
 

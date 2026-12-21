@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PushedValuations.QuotientNorms
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.MovedGroundAffineModel
+module
+
+public import Desingularization.LogResolution.PushedValuations.QuotientNorms
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.MovedGroundAffineModel
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

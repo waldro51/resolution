@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.ChartsOfVariety
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.ChartsOfVariety
+
+@[expose] public section
+
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ThickLocalUniformization.CoordinateSystemDefs
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.CoordinateSystemDefs
+
+@[expose] public section
+
 open scoped NNReal
 open Polynomial
 

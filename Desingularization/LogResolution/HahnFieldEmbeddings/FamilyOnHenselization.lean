@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.BalancedWord
-import Desingularization.LogResolution.HahnFieldEmbeddings.SystemOfFamilies
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.BalancedWord
+public import Desingularization.LogResolution.HahnFieldEmbeddings.SystemOfFamilies
+
+@[expose] public section
+
 open Set IntermediateField
 open scoped NNReal
 

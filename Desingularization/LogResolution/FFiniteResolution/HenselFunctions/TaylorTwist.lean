@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorUniqueness
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorUniqueness
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.TaylorHom

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.IsometricAlgEquivExtension
-import Desingularization.LogResolution.PolydiscSubstitutions.PolydiscAutomorphism
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.IsometricAlgEquivExtension
+public import Desingularization.LogResolution.PolydiscSubstitutions.PolydiscAutomorphism
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

@@ -1,4 +1,9 @@
-import Desingularization.BoundedPowerSeries.IsometryMap
+module
+
+public import Desingularization.BoundedPowerSeries.IsometryMap
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

@@ -1,4 +1,9 @@
-import Desingularization.HenselianFunctions.HenselianFunctionRingOps
+module
+
+public import Desingularization.HenselianFunctions.HenselianFunctionRingOps
+
+@[expose] public section
+
 open MvPolynomial
 universe u
 namespace Desingularization.HenselianFunctions

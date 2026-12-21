@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointEvaluation
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointEvaluation
+
+@[expose] public section
 
 section TaylorPointAlgEquiv
 

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.NormalizedParameterBounds
-import Desingularization.LogResolution.StableChartRefinement.CoordinateTuple
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.NormalizedParameterBounds
+public import Desingularization.LogResolution.StableChartRefinement.CoordinateTuple
+
+@[expose] public section
 
 section SeriesExpansionAtPoint
 

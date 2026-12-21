@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AbhyankarInequality.DerivationCoeffPolynomial
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.DerivationCoeffPolynomial
+
+@[expose] public section
 
 section DerivationBounds
 

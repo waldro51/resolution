@@ -1,4 +1,9 @@
-import Desingularization.CompleteValuedFields.IntegralSeries
+module
+
+public import Desingularization.CompleteValuedFields.IntegralSeries
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

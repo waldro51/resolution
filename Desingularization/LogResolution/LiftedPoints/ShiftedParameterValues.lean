@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.LiftedPoints.NormZpowEstimates
-import Desingularization.LogResolution.HahnFieldEmbeddings.LiftedPointCenterRing
-import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendedPointGaussVariable
+module
+
+public import Desingularization.LogResolution.LiftedPoints.NormZpowEstimates
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LiftedPointCenterRing
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendedPointGaussVariable
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

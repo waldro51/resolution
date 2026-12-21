@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.VisibleFlows
-import Desingularization.CompleteValuedFields.SeparableZerosDefs
+module
+
+public import Desingularization.LogResolution.ContractionFlows.VisibleFlows
+public import Desingularization.CompleteValuedFields.SeparableZerosDefs
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows

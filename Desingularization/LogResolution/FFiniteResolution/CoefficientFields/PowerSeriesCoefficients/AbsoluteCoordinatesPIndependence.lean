@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExchangeFieldConditions
-import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.GaussNormOfRoots
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExchangeFieldConditions
+public import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.GaussNormOfRoots
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open Polynomial
 

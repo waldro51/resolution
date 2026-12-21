@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.InverseParameter
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.AutomorphismExpansion
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ExtendedTaylorMap
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.InverseParameter
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.AutomorphismExpansion
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ExtendedTaylorMap
+
+@[expose] public section
+
 open IntermediateField Filter Topology
 open scoped NNReal
 universe u

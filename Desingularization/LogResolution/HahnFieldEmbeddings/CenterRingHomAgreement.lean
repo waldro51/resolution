@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraAdjoin
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraAdjoin
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

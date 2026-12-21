@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.EvaluationOnAdjoin
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.EvaluationOnAdjoin
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

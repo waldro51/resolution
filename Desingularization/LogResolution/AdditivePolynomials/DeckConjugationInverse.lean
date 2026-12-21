@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.DeckBaseChange
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DeckBaseChange
+
+@[expose] public section
 
 section DeckConjugation
 

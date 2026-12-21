@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.IsometricAlgClosedExtension
+module
+
+public import Desingularization.CompleteValuedFields.IsometricAlgClosedExtension
+
+@[expose] public section
 
 section UltrametricFunctionalExtension
 

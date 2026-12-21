@@ -1,5 +1,9 @@
-import Desingularization.Ultralimits.IntegralMatrix
-import Desingularization.Ultralimits.OrthonormalExtension
+module
+
+public import Desingularization.Ultralimits.IntegralMatrix
+public import Desingularization.Ultralimits.OrthonormalExtension
+
+@[expose] public section
 
 section IntegralMatrixProduct
 

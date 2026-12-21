@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.ClosedBallIdeal
-import Desingularization.HenselianFunctions.HenselianFunctionRingOps
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ClosedBallIdeal
+public import Desingularization.HenselianFunctions.HenselianFunctionRingOps
+
+@[expose] public section
 
 section JacobianNormalizedSystem
 

@@ -1,4 +1,8 @@
-import Desingularization.ReductionOrder.CurryPowerSeries
+module
+
+public import Desingularization.ReductionOrder.CurryPowerSeries
+
+@[expose] public section
 
 namespace Desingularization.NilpotentDerivations.TaylorFlow
 open MvPowerSeries

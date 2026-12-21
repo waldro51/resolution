@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
+
+@[expose] public section
 
 section ApproximableLimitField
 

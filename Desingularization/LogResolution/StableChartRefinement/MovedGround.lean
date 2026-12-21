@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
-import Desingularization.LogResolution.ValuationCharts.Monomials
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+public import Desingularization.LogResolution.ValuationCharts.Monomials
+
+@[expose] public section
+
 open IntermediateField Cardinal
 open scoped NNReal
 universe u

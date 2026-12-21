@@ -1,5 +1,9 @@
-import Desingularization.ReductionOrder.PowerSeriesOrder
-import Desingularization.ReductionOrder.NewtonLimit
+module
+
+public import Desingularization.ReductionOrder.PowerSeriesOrder
+public import Desingularization.ReductionOrder.NewtonLimit
+
+@[expose] public section
 
 open MvPowerSeries
 

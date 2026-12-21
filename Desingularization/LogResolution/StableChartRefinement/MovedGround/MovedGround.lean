@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.BaseFieldImage
-import Desingularization.LogResolution.StableChartRefinement.PushforwardHypotheses
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.BaseFieldImage
+public import Desingularization.LogResolution.StableChartRefinement.PushforwardHypotheses
+
+@[expose] public section
+
 open IntermediateField
 universe u
 namespace Desingularization.LogResolution.PushedBall.PushedHenselization.MovedGround

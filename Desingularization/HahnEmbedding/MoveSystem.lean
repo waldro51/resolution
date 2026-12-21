@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
-import Desingularization.HahnEmbedding.AlgebraicMatroid
+module
+
+public import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
+public import Desingularization.HahnEmbedding.AlgebraicMatroid
+
+@[expose] public section
 
 open Set
 

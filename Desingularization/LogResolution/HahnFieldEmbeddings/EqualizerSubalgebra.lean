@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.LocalSubalgebraPrinciples
-import Desingularization.LogResolution.StableChartRefinement.LiesOverThetaMap
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LocalSubalgebraPrinciples
+public import Desingularization.LogResolution.StableChartRefinement.LiesOverThetaMap
+
+@[expose] public section
 
 section PulledPointFunction
 

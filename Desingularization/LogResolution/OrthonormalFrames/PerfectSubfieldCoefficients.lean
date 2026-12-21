@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
-import Desingularization.LogResolution.IsometricExtensions.TaylorMapCharacterization
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+public import Desingularization.LogResolution.IsometricExtensions.TaylorMapCharacterization
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

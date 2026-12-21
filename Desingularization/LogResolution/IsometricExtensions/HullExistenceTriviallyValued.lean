@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.UniversalPolydiscSubstitution
-import Desingularization.LogResolution.IsometricExtensions.PolydiscAutomorphismCoordinates
-import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityIsometry
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.UniversalPolydiscSubstitution
+public import Desingularization.LogResolution.IsometricExtensions.PolydiscAutomorphismCoordinates
+public import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityIsometry
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.NormalizedBlowupModels.ToricLogRegularity
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+module
+
+public import Desingularization.NormalizedBlowupModels.ToricLogRegularity
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+
+@[expose] public section
+
 open scoped BigOperators
 
 universe u

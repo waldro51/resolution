@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.TaylorMapHypotheses
-import Desingularization.LogResolution.ContractionFlows.PowVarSubst
+module
+
+public import Desingularization.LogResolution.ContractionFlows.TaylorMapHypotheses
+public import Desingularization.LogResolution.ContractionFlows.PowVarSubst
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems
 
 universe u

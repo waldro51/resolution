@@ -1,9 +1,14 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
-import Desingularization.HenselianFunctions.TranslationDisc
-import Desingularization.LogResolution.StableChartRefinement.NormValuationBounds
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleHeadTail
-import Desingularization.LogResolution.StableChartRefinement.HenselianIdentityPrinciple
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
+public import Desingularization.HenselianFunctions.TranslationDisc
+public import Desingularization.LogResolution.StableChartRefinement.NormValuationBounds
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleHeadTail
+public import Desingularization.LogResolution.StableChartRefinement.HenselianIdentityPrinciple
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

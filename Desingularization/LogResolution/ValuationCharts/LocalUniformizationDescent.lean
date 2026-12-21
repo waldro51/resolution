@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ValuationCharts.ChartProperties
+module
+
+public import Desingularization.LogResolution.ValuationCharts.ChartProperties
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

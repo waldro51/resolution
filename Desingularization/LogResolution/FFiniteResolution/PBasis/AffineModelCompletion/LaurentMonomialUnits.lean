@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CenterLocalization
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.MonomialDenominator
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.FullSupport
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CenterLocalization
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.MonomialDenominator
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.FullSupport
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open IsLocalRing
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.BaseFiberDecomposition
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BaseFiberDecomposition
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.PointwiseOrthonormalFrame

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisDerivationDeterminant
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisDerivationDeterminant
+
+@[expose] public section
+
 open Finset
 
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents

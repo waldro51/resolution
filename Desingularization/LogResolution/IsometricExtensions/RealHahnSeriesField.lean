@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.NormResidueField
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.NormResidueField
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
+
 open scoped NNReal Cardinal
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.AbsorbingWords
 

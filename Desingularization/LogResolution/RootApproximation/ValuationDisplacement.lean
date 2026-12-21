@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.RootApproximation.GoodCharts
+module
+
+public import Desingularization.LogResolution.RootApproximation.GoodCharts
+
+@[expose] public section
 
 section MinpolyRootInvariants
 

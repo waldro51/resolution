@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.PowerConductor
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.LogCoordinates
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.LogRegularLocalRing
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.PowerConductor
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.LogCoordinates
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.LogRegularLocalRing
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts

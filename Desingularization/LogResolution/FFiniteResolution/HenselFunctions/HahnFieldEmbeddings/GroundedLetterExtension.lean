@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ParametrizedPointLetters
-import Desingularization.LogResolution.ThickLocalUniformization.LetterOfBase
-import Desingularization.LogResolution.ThickLocalUniformization.SetupWithHenselValues
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.GroundedLetters
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ParametrizedPointLetters
+public import Desingularization.LogResolution.ThickLocalUniformization.LetterOfBase
+public import Desingularization.LogResolution.ThickLocalUniformization.SetupWithHenselValues
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.GroundedLetters
+
+@[expose] public section
+
 open Set MvPolynomial
 open scoped NNReal
 

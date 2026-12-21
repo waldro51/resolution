@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.ConstantNormEvaluation
-import Desingularization.LogResolution.ContractionFlows.PBasisReindexing
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ConstantNormEvaluation
+public import Desingularization.LogResolution.ContractionFlows.PBasisReindexing
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.FiberSystems
 
 universe u

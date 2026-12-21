@@ -1,4 +1,9 @@
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

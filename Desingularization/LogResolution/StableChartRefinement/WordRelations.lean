@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.NearnessInHenselization
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.NearnessInHenselization
+
+@[expose] public section
 
 section LowerTermsEvaluation
 

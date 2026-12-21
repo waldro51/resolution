@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.TruncatedApproximation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.TruncatedApproximation
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.AnalyticFrames.ContractiveFiniteSums Cardinal
 
 universe u

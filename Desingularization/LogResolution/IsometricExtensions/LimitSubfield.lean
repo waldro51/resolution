@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.Ultralimit
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.Ultralimit
+
+@[expose] public section
+
 open scoped Topology
 open Filter Polynomial
 

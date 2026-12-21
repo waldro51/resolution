@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.FiberEvaluation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.FiberEvaluation
+
+@[expose] public section
 
 section PolydiscAutomorphismComposition
 

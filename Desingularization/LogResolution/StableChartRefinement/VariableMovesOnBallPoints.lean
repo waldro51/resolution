@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.NearOneNorms
-import Desingularization.LogResolution.StableChartRefinement.UniformNormBound
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.NearOneNorms
+public import Desingularization.LogResolution.StableChartRefinement.UniformNormBound
+
+@[expose] public section
 
 section UnitMovesOnBalls
 

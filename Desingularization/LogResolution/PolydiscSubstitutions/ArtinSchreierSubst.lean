@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.ArtinSchreierCoeffBounds
-import Desingularization.CompleteValuedFields.TranslateSubst
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.ArtinSchreierCoeffBounds
+public import Desingularization.CompleteValuedFields.TranslateSubst
+
+@[expose] public section
 
 section PowerSeriesMvFinOneEquiv
 

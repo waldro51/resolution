@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.BoundaryParameterPreimages
-import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependenceOfGaussTuple
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.BoundaryParameterPreimages
+public import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependenceOfGaussTuple
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

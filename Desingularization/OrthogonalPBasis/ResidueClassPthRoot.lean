@@ -1,5 +1,10 @@
-import Desingularization.OrthogonalPBasis.PthPowerCombination
-import Desingularization.CompleteValuedFields.SupNormMul
+module
+
+public import Desingularization.OrthogonalPBasis.PthPowerCombination
+public import Desingularization.CompleteValuedFields.SupNormMul
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

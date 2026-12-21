@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.TransportedTaylorMap
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.TransportedTaylorMap
+
+@[expose] public section
 
 section MappedCenter
 

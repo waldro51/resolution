@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.MapAlgHomSpan
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorFlowBounds
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
-import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.MapAlgHomSpan
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorFlowBounds
+public import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+public import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

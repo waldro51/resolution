@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.IntegralOfLevelCorrection
-import Desingularization.LogResolution.ContractionFlows.ShearSubst
+module
+
+public import Desingularization.LogResolution.ContractionFlows.IntegralOfLevelCorrection
+public import Desingularization.LogResolution.ContractionFlows.ShearSubst
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems
 
 universe u

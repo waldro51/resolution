@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.ExtensionComposition
-import Desingularization.LogResolution.PolydiscSubstitutions.SurjectiveIsometryTransport
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.ExtensionComposition
+public import Desingularization.LogResolution.PolydiscSubstitutions.SurjectiveIsometryTransport
+
+@[expose] public section
 
 section RescaledLineSubst
 

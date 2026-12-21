@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendedPointGaussVariable
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendedPointGaussVariable
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalPBasis.UnipotentCoordinateTower
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.UnipotentCoordinateTower
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

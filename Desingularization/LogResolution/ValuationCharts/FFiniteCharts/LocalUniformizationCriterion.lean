@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialChartUniformization
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialProperties
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialChartUniformization
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialProperties
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 universe u

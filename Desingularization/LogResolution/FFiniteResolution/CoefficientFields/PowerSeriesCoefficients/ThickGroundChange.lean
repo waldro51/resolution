@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.CorankZeroUniformization
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisMonomial
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ThickComponents
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.CorankZeroUniformization
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisMonomial
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ThickComponents
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open IntermediateField
 

@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.ResidueSubfieldReduction
-import Desingularization.LogResolution.OrthonormalFrames.AdjoinRangeTranscendence
-import Desingularization.LogResolution.OrthonormalFrames.CompletedSeriesConstantSubfield
-import Desingularization.LogResolution.IsometricExtensions.NormResidueField
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.ResidueSubfieldReduction
+public import Desingularization.LogResolution.OrthonormalFrames.AdjoinRangeTranscendence
+public import Desingularization.LogResolution.OrthonormalFrames.CompletedSeriesConstantSubfield
+public import Desingularization.LogResolution.IsometricExtensions.NormResidueField
+
+@[expose] public section
 
 section GeneratedSubringReduction
 

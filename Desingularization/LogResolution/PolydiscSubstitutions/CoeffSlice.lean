@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
-import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCoeffBounds
+module
+
+public import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
+public import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCoeffBounds
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

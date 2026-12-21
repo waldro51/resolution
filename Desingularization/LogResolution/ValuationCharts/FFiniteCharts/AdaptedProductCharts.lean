@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.GaussTupleChartExtension
-import Desingularization.LogResolution.ValuationCharts.PositiveLatticeBasis
-import Desingularization.LogResolution.ValuationCharts.PositiveBasisChange
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.GaussTupleChartExtension
+public import Desingularization.LogResolution.ValuationCharts.PositiveLatticeBasis
+public import Desingularization.LogResolution.ValuationCharts.PositiveBasisChange
+
+@[expose] public section
 
 section ChartAdjoinGaussUnits
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.OrthonormalFrames.OrthonormalTaylorExpansion
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.LogResolution.OrthonormalFrames.OrthonormalTaylorExpansion
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

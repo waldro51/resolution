@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.CenterRingClosure
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PIndependentSubalgebras
-import Desingularization.LogResolution.ThickLocalUniformization.CenterLocalizationPBasis
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.CenterRingClosure
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PIndependentSubalgebras
+public import Desingularization.LogResolution.ThickLocalUniformization.CenterLocalizationPBasis
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

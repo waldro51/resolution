@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.UniformizationStates.DistanceViaDerivation
-import Desingularization.LogResolution.UniformizationStates.TaylorStarData
-import Desingularization.LogResolution.UniformizationStates.TerminalPresentation
-import Desingularization.LogResolution.UniformizationStates.SeparatingOrthoPBasis
+module
+
+public import Desingularization.LogResolution.UniformizationStates.DistanceViaDerivation
+public import Desingularization.LogResolution.UniformizationStates.TaylorStarData
+public import Desingularization.LogResolution.UniformizationStates.TerminalPresentation
+public import Desingularization.LogResolution.UniformizationStates.SeparatingOrthoPBasis
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

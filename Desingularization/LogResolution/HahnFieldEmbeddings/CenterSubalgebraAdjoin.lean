@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.NormOneOnAdjoin
-import Desingularization.LogResolution.StableChartRefinement.PointExtensionNear
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.NormOneOnAdjoin
+public import Desingularization.LogResolution.StableChartRefinement.PointExtensionNear
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

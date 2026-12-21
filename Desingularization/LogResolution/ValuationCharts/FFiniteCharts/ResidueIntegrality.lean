@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.AdaptedMonomialBasis
-import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.AdaptedMonomialBasis
+public import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

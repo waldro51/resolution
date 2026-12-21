@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartPointTower
-import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
-import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ChartDescentOfNormSurjectivity
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartPointTower
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
+public import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ChartDescentOfNormSurjectivity
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

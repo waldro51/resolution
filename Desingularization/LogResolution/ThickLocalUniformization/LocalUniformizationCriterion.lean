@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.ChartScalarExtension
-import Desingularization.LogResolution.ValuationCharts.PositiveLatticeBasis
-import Desingularization.LogResolution.ValuationCharts.PositiveBasisChange
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.ChartScalarExtension
+public import Desingularization.LogResolution.ValuationCharts.PositiveLatticeBasis
+public import Desingularization.LogResolution.ValuationCharts.PositiveBasisChange
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 universe u

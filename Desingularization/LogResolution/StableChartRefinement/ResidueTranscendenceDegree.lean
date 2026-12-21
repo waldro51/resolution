@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleOverNormIdentity
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleOverNormIdentity
+
+@[expose] public section
 
 section PrincipalUnitNorms
 

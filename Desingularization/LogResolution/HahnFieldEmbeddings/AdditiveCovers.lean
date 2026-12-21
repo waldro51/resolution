@@ -1,6 +1,10 @@
-import Desingularization.HahnEmbedding.FiberGroupAction
-import Desingularization.HahnEmbedding.VectorSubgroupParametrization
-import Desingularization.LogResolution.HahnFieldEmbeddings.WordExtension
+module
+
+public import Desingularization.HahnEmbedding.FiberGroupAction
+public import Desingularization.HahnEmbedding.VectorSubgroupParametrization
+public import Desingularization.LogResolution.HahnFieldEmbeddings.WordExtension
+
+@[expose] public section
 
 section AlgebraicMatroid
 

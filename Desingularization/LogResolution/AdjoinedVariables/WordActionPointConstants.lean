@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.GenericValuesSubgroup
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GenericValuesSubgroup
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.AdditiveActions.WordActions

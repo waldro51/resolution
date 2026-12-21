@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.HomogeneousFiberSystem
-import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityIsometry
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.HomogeneousFiberSystem
+public import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityIsometry
+
+@[expose] public section
 
 section GenericTaylorFiberSystem
 

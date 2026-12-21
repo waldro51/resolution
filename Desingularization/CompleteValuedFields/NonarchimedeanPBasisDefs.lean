@@ -1,5 +1,9 @@
-import Desingularization.LocalUniformization.ResolutionAndUniformization
-import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
+module
+
+public import Desingularization.LocalUniformization.ResolutionAndUniformization
+public import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
+
+@[expose] public section
 
 open scoped NNReal
 open MvPowerSeries

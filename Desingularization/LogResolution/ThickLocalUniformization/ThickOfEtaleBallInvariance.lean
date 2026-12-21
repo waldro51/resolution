@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ThickLocalUniformization.ChevalleyLemmaDefs
-import Desingularization.LogResolution.ThickLocalUniformization.ThickComap
-import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusEvaluation
-import Desingularization.LogResolution.ThickLocalUniformization.CompleteAlgClosedAmbient
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.ChevalleyLemmaDefs
+public import Desingularization.LogResolution.ThickLocalUniformization.ThickComap
+public import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusEvaluation
+public import Desingularization.LogResolution.ThickLocalUniformization.CompleteAlgClosedAmbient
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

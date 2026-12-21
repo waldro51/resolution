@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ScalarLaurentMonomial
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ScaledDirectionTransfer
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ScalarLaurentMonomial
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ScaledDirectionTransfer
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts
 open Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
 universe u

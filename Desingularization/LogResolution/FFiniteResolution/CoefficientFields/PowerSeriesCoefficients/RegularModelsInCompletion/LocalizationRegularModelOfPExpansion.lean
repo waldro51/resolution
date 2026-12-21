@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RegularModelsInCompletion.CompletionRegularWithCoordinates
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RegularModelsInCompletion.CompletionRegularWithCoordinates
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+
+@[expose] public section
 
 section FiniteSubalgebraPExpansion
 

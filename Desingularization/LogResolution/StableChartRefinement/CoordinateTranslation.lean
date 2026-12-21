@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.FormalFlow
-import Desingularization.LogResolution.StableChartRefinement.TranslationFromCoordinates
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.FormalFlow
+public import Desingularization.LogResolution.StableChartRefinement.TranslationFromCoordinates
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PushedValuations.PushedSubalgebra
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.GaussTupleAppend
+module
+
+public import Desingularization.LogResolution.PushedValuations.PushedSubalgebra
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.GaussTupleAppend
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

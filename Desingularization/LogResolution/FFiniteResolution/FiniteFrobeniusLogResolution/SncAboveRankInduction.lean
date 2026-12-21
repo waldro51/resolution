@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.StratumResolution
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ProductIdealPrincipality
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.StratumResolution
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ProductIdealPrincipality
+
+@[expose] public section
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.StrataInduction
 open Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.ResolveDeepStrata

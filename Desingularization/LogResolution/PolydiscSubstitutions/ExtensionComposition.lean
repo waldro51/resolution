@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.SumFinZeroRename
-import Desingularization.LogResolution.UniformizationStates.PowerSeriesAlgHomExt
-import Desingularization.LogResolution.ContractionFlows.ScaledLineSubstitution
-import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.SumFinZeroRename
+public import Desingularization.LogResolution.UniformizationStates.PowerSeriesAlgHomExt
+public import Desingularization.LogResolution.ContractionFlows.ScaledLineSubstitution
+public import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

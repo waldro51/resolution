@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.SubstitutionSystem
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.SubstitutionSystem
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries Desingularization.LogResolution.FiberSystems.VirtualCoordinateFiberSystem Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 

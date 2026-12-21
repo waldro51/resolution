@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.CompatibleModels
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.CompatibleModels
+
+@[expose] public section
+
 open AlgebraicGeometry CategoryTheory
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations

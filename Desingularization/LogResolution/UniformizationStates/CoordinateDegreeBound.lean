@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.IntegralCoordinateDegreeBound
-import Desingularization.LogResolution.UniformizationStates.CommonDenominatorDegreeBound
+module
+
+public import Desingularization.LogResolution.UniformizationStates.IntegralCoordinateDegreeBound
+public import Desingularization.LogResolution.UniformizationStates.CommonDenominatorDegreeBound
+
+@[expose] public section
+
 open MvPolynomial Desingularization.LogResolution.AlgClosedValuedFields.CommonDenominators Desingularization.NonarchimedeanAnalysis.Homogenization
 
 universe u

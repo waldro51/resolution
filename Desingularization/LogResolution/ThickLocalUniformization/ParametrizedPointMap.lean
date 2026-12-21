@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.ThickLocalUniformization.ChartParamPullback
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ClosedSubringPBasis
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.ChartParamPullback
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ClosedSubringPBasis
+
+@[expose] public section
 
 section HenselRepresentation
 

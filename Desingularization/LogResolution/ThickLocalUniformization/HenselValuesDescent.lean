@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesExtendToSubrings
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesExtendToSubrings
+
+@[expose] public section
+
 open Polynomial Filter Topology
 open scoped NNReal
 

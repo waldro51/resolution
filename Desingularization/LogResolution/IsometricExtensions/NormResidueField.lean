@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.BestApproximation
-import Desingularization.HahnEmbedding.TensorProductDomain
+module
+
+public import Desingularization.LogResolution.UniformizationStates.BestApproximation
+public import Desingularization.HahnEmbedding.TensorProductDomain
+
+@[expose] public section
+
 open scoped NNReal
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 

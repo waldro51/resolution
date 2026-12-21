@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.ContractingMapIteration
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.ContractingMapIteration
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+
+@[expose] public section
 
 section TruncatedExpansion
 

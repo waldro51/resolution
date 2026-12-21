@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.LetterActionProduct
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.LetterLipschitzBounds
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.EquivariantLipschitzLetters
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.LetterActionProduct
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.LetterLipschitzBounds
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.EquivariantLipschitzLetters
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 

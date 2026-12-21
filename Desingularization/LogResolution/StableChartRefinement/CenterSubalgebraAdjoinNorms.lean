@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleNormBounds
-import Desingularization.LogResolution.StableChartRefinement.UniformNormBound
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleNormBounds
+public import Desingularization.LogResolution.StableChartRefinement.UniformNormBound
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

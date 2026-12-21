@@ -1,4 +1,8 @@
-import Desingularization.OrthogonalPBasis.LimitNormKernel
+module
+
+public import Desingularization.OrthogonalPBasis.LimitNormKernel
+
+@[expose] public section
 
 open Filter Topology
 

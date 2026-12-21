@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.FiberSystemRenaming
-import Desingularization.LogResolution.ContractionFlows.PBasisExpChar
+module
+
+public import Desingularization.LogResolution.ContractionFlows.FiberSystemRenaming
+public import Desingularization.LogResolution.ContractionFlows.PBasisExpChar
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems
 
 universe u

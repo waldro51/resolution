@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StableConvergentModels
-import Desingularization.LogResolution.UniformizationStates.ResidueLiftRingHom
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StableConvergentModels
+public import Desingularization.LogResolution.UniformizationStates.ResidueLiftRingHom
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

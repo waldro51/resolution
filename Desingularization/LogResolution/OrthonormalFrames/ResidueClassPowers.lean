@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.UltrametricPolynomialEstimates
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.PowerSeriesOrder.SimpleRootPowMem
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.UltrametricPolynomialEstimates
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.PowerSeriesOrder.SimpleRootPowMem
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

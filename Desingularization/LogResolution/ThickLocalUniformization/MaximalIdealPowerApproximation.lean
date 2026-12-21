@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ThickLocalUniformization.SeriesSolutionsOfEquations
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.SeriesSolutionsOfEquations
+
+@[expose] public section
 
 section SeriesLimitEvaluation
 

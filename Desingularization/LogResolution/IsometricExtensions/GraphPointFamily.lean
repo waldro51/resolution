@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.GaussPointLimit
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.GaussPointLimit
+
+@[expose] public section
 
 section LimitOfSeriesEvaluation
 

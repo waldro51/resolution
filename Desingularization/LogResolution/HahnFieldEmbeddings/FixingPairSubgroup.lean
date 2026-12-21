@@ -1,5 +1,10 @@
-import Desingularization.HahnEmbedding.FixingPairSubgroup
-import Desingularization.HahnEmbedding.TypeStabilizer
+module
+
+public import Desingularization.HahnEmbedding.FixingPairSubgroup
+public import Desingularization.HahnEmbedding.TypeStabilizer
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.AdditiveWords

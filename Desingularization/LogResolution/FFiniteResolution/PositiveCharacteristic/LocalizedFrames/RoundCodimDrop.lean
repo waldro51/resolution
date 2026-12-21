@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.GaussNormExpansionBound
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.LogRegularOfUnit
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.BallPresentationCoeff
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.GaussNormExpansionBound
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.LogRegularOfUnit
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.BallPresentationCoeff
+
+@[expose] public section
+
 open scoped BigOperators Pointwise
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.CoefficientFieldTaylor
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.CoefficientFieldTaylor
+
+@[expose] public section
 
 section BoundedSeriesSubring
 

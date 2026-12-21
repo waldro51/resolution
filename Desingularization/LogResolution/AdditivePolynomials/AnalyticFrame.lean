@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.AdditivePolynomials.SupNormLinearCombination
-import Desingularization.LogResolution.AdditivePolynomials.ResidueFieldCardinality
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ThickFinitePBasis
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.SupNormLinearCombination
+public import Desingularization.LogResolution.AdditivePolynomials.ResidueFieldCardinality
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ThickFinitePBasis
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

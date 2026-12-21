@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.IterateEqZeroExpansion
+module
+
+public import Desingularization.LogResolution.ContractionFlows.IterateEqZeroExpansion
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc
 
 universe u

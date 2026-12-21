@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.WeightedCoeffBound
-import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.WeightedCoeffBound
+public import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.FiberSystems.NewtonFormalInverse
 
 universe u

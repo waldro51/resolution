@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionCompositionSubtraction
-import Desingularization.LogResolution.StableChartRefinement.LetterWords
-import Desingularization.LogResolution.HahnFieldEmbeddings.LetterExtension
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionCompositionSubtraction
+public import Desingularization.LogResolution.StableChartRefinement.LetterWords
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LetterExtension
+
+@[expose] public section
+
 open MvPolynomial IntermediateField
 open scoped NNReal
 universe u

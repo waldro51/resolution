@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ContractionFlows.BaseSeriesCoordinateChange
-import Desingularization.LogResolution.ContractionFlows.UniversalPolydisc
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+module
+
+public import Desingularization.LogResolution.ContractionFlows.BaseSeriesCoordinateChange
+public import Desingularization.LogResolution.ContractionFlows.UniversalPolydisc
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

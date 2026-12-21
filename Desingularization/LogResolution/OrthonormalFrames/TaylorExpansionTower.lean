@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.IteratedArtinSchreier
-import Desingularization.LogResolution.IsometricExtensions.SubstitutionOrder
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.IteratedArtinSchreier
+public import Desingularization.LogResolution.IsometricExtensions.SubstitutionOrder
+
+@[expose] public section
 
 section TaylorRemainder
 

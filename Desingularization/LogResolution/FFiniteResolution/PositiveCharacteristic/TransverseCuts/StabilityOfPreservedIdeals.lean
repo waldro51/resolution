@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.FamiliesAtPoint
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.FamiliesAtPoint
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 

@@ -1,4 +1,8 @@
-import Desingularization.ReductionOrder.PowerSeriesOrder
+module
+
+public import Desingularization.ReductionOrder.PowerSeriesOrder
+
+@[expose] public section
 
 section ExpandSubst
 

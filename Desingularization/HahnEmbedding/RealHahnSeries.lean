@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.GradedTrivialAutomorphisms
+module
+
+public import Desingularization.HahnEmbedding.GradedTrivialAutomorphisms
+
+@[expose] public section
 
 open Set
 

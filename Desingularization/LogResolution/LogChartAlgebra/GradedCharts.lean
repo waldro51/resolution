@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
+module
+
+public import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
+
+@[expose] public section
 
 section HomogeneousParts
 

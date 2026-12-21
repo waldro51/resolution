@@ -1,9 +1,14 @@
-import Desingularization.LogResolution.AbhyankarInequality.HenselizationAndAbhyankar
-import Desingularization.LogResolution.AbhyankarInequality.DerivationExtension
-import Desingularization.LogResolution.AbhyankarInequality.CloseApproximation
-import Desingularization.LogResolution.AbhyankarInequality.ArtinSchreierReduction
-import Desingularization.LogResolution.AbhyankarInequality.ArtinSchreierTypeFourPoint
-import Desingularization.LogResolution.ValuationCharts.ChartProperties
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.HenselizationAndAbhyankar
+public import Desingularization.LogResolution.AbhyankarInequality.DerivationExtension
+public import Desingularization.LogResolution.AbhyankarInequality.CloseApproximation
+public import Desingularization.LogResolution.AbhyankarInequality.ArtinSchreierReduction
+public import Desingularization.LogResolution.AbhyankarInequality.ArtinSchreierTypeFourPoint
+public import Desingularization.LogResolution.ValuationCharts.ChartProperties
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

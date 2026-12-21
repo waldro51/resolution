@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.RestrictedSeriesTranslation
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.RestrictedSeriesTranslation
+
+@[expose] public section
 
 section ApproximateRepresentation
 

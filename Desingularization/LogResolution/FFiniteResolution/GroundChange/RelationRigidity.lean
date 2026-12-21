@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.OrthonormalPBasis.TensorSpectrumFrameDistance
-import Desingularization.LogResolution.SphericallyCompleteFields.UnramifiedFrameOfWound
-import Desingularization.LogResolution.IsometricExtensions.FiberFinitenessAndFlatDescent
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorRowIdentity
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.TensorSpectrumFrameDistance
+public import Desingularization.LogResolution.SphericallyCompleteFields.UnramifiedFrameOfWound
+public import Desingularization.LogResolution.IsometricExtensions.FiberFinitenessAndFlatDescent
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorRowIdentity
+
+@[expose] public section
+
 theorem Desingularization.LogResolution.AdditivePolynomials.separableExtensionUnramified.{uC} (p : ℕ) [Fact p.Prime] : Desingularization.LogResolution.AdditivePolynomials.SeparableExtensionUnramified.{uC} p :=
   Desingularization.LogResolution.AdditivePolynomials.separableExtensionUnramified_of_existsDenseOrthonormalFamily (Desingularization.LogResolution.FiberSystems.FlatDescentAndHulls.existsDenseOrthonormalFamily p) Desingularization.LogResolution.AdditivePolynomials.orthonormalPBasis_properties
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.ToricResolutionOfFFinite
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.WallRelativeEquivalence
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.CharPReduction
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.ToricResolutionOfFFinite
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.WallRelativeEquivalence
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.CharPReduction
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes

@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartDescent
-import Desingularization.LogResolution.StableChartRefinement.BallNormPreservation
-import Desingularization.LogResolution.PushedValuations.SolutionsPreserveGeneric
-import Desingularization.LogResolution.HahnFieldEmbeddings.InverseDynamicsIntoBall
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartDescent
+public import Desingularization.LogResolution.StableChartRefinement.BallNormPreservation
+public import Desingularization.LogResolution.PushedValuations.SolutionsPreserveGeneric
+public import Desingularization.LogResolution.HahnFieldEmbeddings.InverseDynamicsIntoBall
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.PushedBall
 open Desingularization.LogResolution.AdditiveWords Desingularization.AbsorbingWords Desingularization.LogResolution.LocalMonomialization

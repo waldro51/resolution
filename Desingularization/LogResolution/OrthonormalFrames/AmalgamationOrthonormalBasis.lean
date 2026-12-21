@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
-import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
-import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+public import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
+public import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+
+@[expose] public section
 
 section AmalgamData
 

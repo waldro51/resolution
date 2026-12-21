@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.CountableNearbyFiberDefs
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ThickComponents
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.CountableNearbyFiberDefs
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ThickComponents
+
+@[expose] public section
+
 open scoped NNReal
 universe u v
 namespace Desingularization.LogResolution.ThickLocalUniformization.FrobeniusComponents

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.ConjugateTaylorPair
-import Desingularization.LogResolution.IsometricExtensions.PolydiscSeriesTranslation
-import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityBound
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.ConjugateTaylorPair
+public import Desingularization.LogResolution.IsometricExtensions.PolydiscSeriesTranslation
+public import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityBound
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 

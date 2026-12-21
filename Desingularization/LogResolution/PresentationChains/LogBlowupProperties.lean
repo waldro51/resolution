@@ -1,5 +1,9 @@
-import Desingularization.Imports.LocalRings
-import Desingularization.NormalizedBlowupModels.ToricLogRegularity
+module
+
+public import Desingularization.Imports.LocalRings
+public import Desingularization.NormalizedBlowupModels.ToricLogRegularity
+
+@[expose] public section
 
 section PresentationFamilies
 

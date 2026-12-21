@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.RelativeAlgebraicClosure
+module
+
+public import Desingularization.LogResolution.UniformizationStates.RelativeAlgebraicClosure
+
+@[expose] public section
+
 open scoped NNReal TensorProduct
 
 universe u

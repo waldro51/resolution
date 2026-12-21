@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalPBasis.PBasisMonomials
-import Desingularization.LogResolution.OrthonormalPBasis.UnitBallPoints
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.PBasisMonomials
+public import Desingularization.LogResolution.OrthonormalPBasis.UnitBallPoints
+
+@[expose] public section
 
 section UnitriangularSubstitution
 

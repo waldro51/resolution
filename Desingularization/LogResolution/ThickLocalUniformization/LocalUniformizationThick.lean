@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
+module
+
+public import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 
 universe u

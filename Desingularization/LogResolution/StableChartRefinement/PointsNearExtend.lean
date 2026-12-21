@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.LiesOverFamilyMap
-import Desingularization.LogResolution.StableChartRefinement.CompatibleAutomorphism
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.LiesOverFamilyMap
+public import Desingularization.LogResolution.StableChartRefinement.CompatibleAutomorphism
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

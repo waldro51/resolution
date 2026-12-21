@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.SphericallyCompleteEmbedding
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.SphericallyCompleteEmbedding
+
+@[expose] public section
 
 section IntegralRingHomExtension
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.SecondChartAgreement
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.SecondChartAgreement
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

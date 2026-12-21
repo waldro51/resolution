@@ -1,5 +1,9 @@
-import Desingularization.HenselianFunctions.MonicPowersQuotientFree
-import Desingularization.HenselianFunctions.DeterminantNormBound
+module
+
+public import Desingularization.HenselianFunctions.MonicPowersQuotientFree
+public import Desingularization.HenselianFunctions.DeterminantNormBound
+
+@[expose] public section
 
 section PowerSumLinearSystem
 

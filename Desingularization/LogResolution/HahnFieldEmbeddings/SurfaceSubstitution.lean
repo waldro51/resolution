@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.SpecializationCharts
-import Desingularization.LogResolution.StableChartRefinement.GaussVariableNorm
-import Desingularization.LogResolution.StableChartRefinement.RestrictedPowerSeriesGaussNorm
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
-import Desingularization.LogResolution.StableChartRefinement.GroundSubfieldInCharts
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.SpecializationCharts
+public import Desingularization.LogResolution.StableChartRefinement.GaussVariableNorm
+public import Desingularization.LogResolution.StableChartRefinement.RestrictedPowerSeriesGaussNorm
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+public import Desingularization.LogResolution.StableChartRefinement.GroundSubfieldInCharts
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Filter Topology
 open scoped NNReal
 universe u

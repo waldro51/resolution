@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

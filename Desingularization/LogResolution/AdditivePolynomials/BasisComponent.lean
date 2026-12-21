@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.WeightEchelonBasisExistence
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.WeightEchelonBasisExistence
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

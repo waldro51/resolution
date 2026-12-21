@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.LetterWords
-import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendAlongGauss
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleCriteria
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.LetterWords
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendAlongGauss
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleCriteria
+
+@[expose] public section
 
 section IsometricExtensionOfAdjoinTuple
 

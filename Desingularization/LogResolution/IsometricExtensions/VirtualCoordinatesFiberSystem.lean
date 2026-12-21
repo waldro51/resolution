@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.FiberSystemOfRelativePBasis
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystemOfRelativePBasis
+
+@[expose] public section
 
 section ApproximationBySpan
 

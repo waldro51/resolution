@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.FlowExtension
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FlowExtension
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

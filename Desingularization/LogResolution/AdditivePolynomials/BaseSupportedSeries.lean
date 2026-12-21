@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.BallSubgroup
-import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BallSubgroup
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.BallSubgroup

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
-import Desingularization.LogResolution.IsometricExtensions.HullExpansionSupNorm
-import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityIsometry
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
+public import Desingularization.LogResolution.IsometricExtensions.HullExpansionSupNorm
+public import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityIsometry
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 open scoped Cardinal
 

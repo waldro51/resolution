@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerLevels
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerLevels
+
+@[expose] public section
+
 open MvPolynomial IntermediateField
 open scoped NNReal
 universe u

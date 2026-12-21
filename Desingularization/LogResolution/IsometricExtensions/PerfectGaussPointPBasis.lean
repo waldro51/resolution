@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.PPowerBasisExpansion
-import Desingularization.LogResolution.IsometricExtensions.TranslatedJacobian
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.PPowerBasisExpansion
+public import Desingularization.LogResolution.IsometricExtensions.TranslatedJacobian
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.FiberSystems.RadiusBoundedSeries
 
 universe u

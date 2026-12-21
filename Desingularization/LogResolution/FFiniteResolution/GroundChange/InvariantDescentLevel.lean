@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.FiberFinitenessAndFlatDescent
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PerfectPrimeField
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FiberFinitenessAndFlatDescent
+public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PerfectPrimeField
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances

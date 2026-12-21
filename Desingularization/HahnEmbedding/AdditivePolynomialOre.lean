@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.AdditivePolynomial
+module
+
+public import Desingularization.HahnEmbedding.AdditivePolynomial
+
+@[expose] public section
 
 open Set Polynomial
 

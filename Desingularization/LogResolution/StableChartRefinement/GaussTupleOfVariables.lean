@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.AdjoinVariables
-import Desingularization.LogResolution.StableChartRefinement.MonomialSumAdjoinTuple
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AdjoinVariables
+public import Desingularization.LogResolution.StableChartRefinement.MonomialSumAdjoinTuple
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

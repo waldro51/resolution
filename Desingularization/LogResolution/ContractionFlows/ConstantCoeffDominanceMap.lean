@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.ScaledLineSubstitution
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ScaledLineSubstitution
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.ScaledParameterNorms
-import Desingularization.LogResolution.StableChartRefinement.StableToricRefinementOfProductChart
-import Desingularization.UltrametricPolynomials.UltrametricPolynomialEstimates
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ScaledParameterNorms
+public import Desingularization.LogResolution.StableChartRefinement.StableToricRefinementOfProductChart
+public import Desingularization.UltrametricPolynomials.UltrametricPolynomialEstimates
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

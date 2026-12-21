@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
-import Desingularization.LogResolution.ThickLocalUniformization.CommonPresentation
-import Desingularization.LogResolution.ThickLocalUniformization.PowerSeriesTailBound
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
+public import Desingularization.LogResolution.ThickLocalUniformization.CommonPresentation
+public import Desingularization.LogResolution.ThickLocalUniformization.PowerSeriesTailBound
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 
 universe u

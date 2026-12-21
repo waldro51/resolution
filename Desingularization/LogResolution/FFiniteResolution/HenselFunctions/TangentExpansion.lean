@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CoeffCompletion
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CoeffCompletion
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 
 universe u

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.SphericallyCompleteAlgClosed
-import Desingularization.LogResolution.AbhyankarInequality.HenselizationBasicProperties
+module
+
+public import Desingularization.LogResolution.UniformizationStates.SphericallyCompleteAlgClosed
+public import Desingularization.LogResolution.AbhyankarInequality.HenselizationBasicProperties
+
+@[expose] public section
 
 section PerfectClosureApproximation
 

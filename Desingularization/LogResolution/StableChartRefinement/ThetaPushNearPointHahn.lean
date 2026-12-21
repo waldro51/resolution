@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.UniformizabilityAtImage
-import Desingularization.LogResolution.StableChartRefinement.PushedValuationFamilies
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.UniformizabilityAtImage
+public import Desingularization.LogResolution.StableChartRefinement.PushedValuationFamilies
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

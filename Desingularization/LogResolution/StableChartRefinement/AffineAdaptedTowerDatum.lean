@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.MonomialDenominatorCharts
-import Desingularization.LogResolution.StableChartRefinement.IsometricGaussPoints
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.MonomialDenominatorCharts
+public import Desingularization.LogResolution.StableChartRefinement.IsometricGaussPoints
+
+@[expose] public section
+
 open MvPolynomial IntermediateField
 open scoped NNReal
 universe u

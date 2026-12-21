@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.PBasisStabilization
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PBasisStabilization
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AlgClosedValuedFields
 

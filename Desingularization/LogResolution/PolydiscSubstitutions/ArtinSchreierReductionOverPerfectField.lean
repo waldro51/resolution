@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.ArtinSchreierReduction
-import Desingularization.LogResolution.ContractionFlows.DominantExponent
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.ArtinSchreierReduction
+public import Desingularization.LogResolution.ContractionFlows.DominantExponent
+
+@[expose] public section
+
 open scoped Topology
 
 universe u

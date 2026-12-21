@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ContractionFlows.EvalAtPoint
+module
+
+public import Desingularization.LogResolution.ContractionFlows.EvalAtPoint
+
+@[expose] public section
 
 section ClosedSubring
 

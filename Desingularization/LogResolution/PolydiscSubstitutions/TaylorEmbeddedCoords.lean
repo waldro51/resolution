@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.ContractionFlows.BaseSeriesCoordinateChange
-import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
-import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCoeffBounds
-import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictedSeriesSubst
-import Desingularization.CompleteValuedFields.NormIntegralElements
+module
+
+public import Desingularization.LogResolution.ContractionFlows.BaseSeriesCoordinateChange
+public import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
+public import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCoeffBounds
+public import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictedSeriesSubst
+public import Desingularization.CompleteValuedFields.NormIntegralElements
+
+@[expose] public section
 
 section TaylorOfOrthonormalPBasis
 

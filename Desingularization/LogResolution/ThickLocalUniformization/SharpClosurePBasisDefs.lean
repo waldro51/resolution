@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization

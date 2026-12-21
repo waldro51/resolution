@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.ConnectedFibers
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ConnectedFibers
+
+@[expose] public section
+
 open scoped TensorProduct
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.IsometricRingEquivMap
-import Desingularization.LogResolution.ContractionFlows.FlatQuotientConditions
+module
+
+public import Desingularization.LogResolution.ContractionFlows.IsometricRingEquivMap
+public import Desingularization.LogResolution.ContractionFlows.FlatQuotientConditions
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.FiberSystems
 
 universe u

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.PowerSeriesAlgHomExt
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PowerSeriesAlgHomExt
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.AlgClosedValuedFields.TaylorCharts

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.WordExpansion
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.HomogeneousMonomialFactor
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.HomogeneousMaximalIdeal
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.WordExpansion
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.HomogeneousMonomialFactor
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.HomogeneousMaximalIdeal
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 

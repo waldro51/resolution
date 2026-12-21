@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ImageHomToRange
-import Desingularization.LogResolution.StableChartRefinement.ThetaAtZero
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ImageHomToRange
+public import Desingularization.LogResolution.StableChartRefinement.ThetaAtZero
+
+@[expose] public section
+
 open Set IntermediateField
 open scoped NNReal
 universe u

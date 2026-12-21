@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.AdjoinImageIntegrality
-import Desingularization.LogResolution.OrthonormalFrames.OrthonormalExpansionNormBound
-import Desingularization.LogResolution.OrthonormalFrames.LiftedTaylorEvaluation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.AdjoinImageIntegrality
+public import Desingularization.LogResolution.OrthonormalFrames.OrthonormalExpansionNormBound
+public import Desingularization.LogResolution.OrthonormalFrames.LiftedTaylorEvaluation
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

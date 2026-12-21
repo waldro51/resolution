@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.IntegralPerturbation
-import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
+module
+
+public import Desingularization.CompleteValuedFields.IntegralPerturbation
+public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
+
+@[expose] public section
 
 section ArtinSchreierSubstitution
 

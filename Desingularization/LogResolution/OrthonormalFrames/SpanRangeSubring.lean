@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.TateAlgebra
-import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFlagBasis
-import Desingularization.LogResolution.OrthonormalFrames.TateAlgebraDecomposition
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TateAlgebra
+public import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFlagBasis
+public import Desingularization.LogResolution.OrthonormalFrames.TateAlgebraDecomposition
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

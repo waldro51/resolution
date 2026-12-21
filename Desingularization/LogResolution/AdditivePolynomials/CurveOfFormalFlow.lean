@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.ReducedDerivativeMatrix
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ReducedDerivativeMatrix
+
+@[expose] public section
 
 section FrameEvaluationNorm
 

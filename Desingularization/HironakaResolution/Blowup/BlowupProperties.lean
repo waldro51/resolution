@@ -1,5 +1,9 @@
-import Desingularization.Imports.Schemes
-import Desingularization.HironakaResolution.BlowupUniversalProperty
+module
+
+public import Desingularization.Imports.Schemes
+public import Desingularization.HironakaResolution.BlowupUniversalProperty
+
+@[expose] public section
 
 universe u
 

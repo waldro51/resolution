@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
-import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
+public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+
+@[expose] public section
 
 section LowerBandMatrix
 

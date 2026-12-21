@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.IdentityPrinciple
-import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesDescent
-import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationCenterSubring
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.IdentityPrinciple
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesDescent
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationCenterSubring
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

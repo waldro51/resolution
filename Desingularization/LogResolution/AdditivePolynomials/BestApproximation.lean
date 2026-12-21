@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.JacobianUnitBall
-import Desingularization.LogResolution.UniformizationStates.BestApproximation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.JacobianUnitBall
+public import Desingularization.LogResolution.UniformizationStates.BestApproximation
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

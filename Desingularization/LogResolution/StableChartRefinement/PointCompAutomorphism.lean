@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.UniquePointOfImage
-import Desingularization.LogResolution.StableChartRefinement.InjectiveAlgHomExtension
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.UniquePointOfImage
+public import Desingularization.LogResolution.StableChartRefinement.InjectiveAlgHomExtension
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

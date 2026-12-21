@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.BallInvariance
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.ExpNegRadius
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.BallInvariance
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.ExpNegRadius
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ThetaCubeExists

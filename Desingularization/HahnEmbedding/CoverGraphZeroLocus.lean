@@ -1,4 +1,9 @@
-import Desingularization.HahnEmbedding.ClosureMembership
+module
+
+public import Desingularization.HahnEmbedding.ClosureMembership
+
+@[expose] public section
+
 open Set Polynomial
 
 namespace Desingularization.AbsorbingWords

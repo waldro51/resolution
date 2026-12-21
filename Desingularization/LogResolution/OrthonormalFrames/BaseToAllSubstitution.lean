@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.CoordinateChange
-import Desingularization.LogResolution.OrthonormalFrames.ArtinSchreierTowerAutomorphism
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.CoordinateChange
+public import Desingularization.LogResolution.OrthonormalFrames.ArtinSchreierTowerAutomorphism
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

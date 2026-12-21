@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.PushforwardHypotheses
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.StableChartRefinement.TorusInvariantField
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushforwardHypotheses
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+public import Desingularization.LogResolution.StableChartRefinement.TorusInvariantField
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.IsometricExtension
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.IsometricExtension
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

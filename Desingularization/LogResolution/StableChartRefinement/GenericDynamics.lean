@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

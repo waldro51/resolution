@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.ThickLocalUniformization.ChartRingCoordinates
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
-import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalFormCoefficients
-import Desingularization.RegularLocalRing.IntegrallyClosedOfQuotient
-import Desingularization.LogResolution.FunctionFieldModels.FunctionFieldModelProperties
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.ChartRingCoordinates
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalFormCoefficients
+public import Desingularization.RegularLocalRing.IntegrallyClosedOfQuotient
+public import Desingularization.LogResolution.FunctionFieldModels.FunctionFieldModelProperties
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

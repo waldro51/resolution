@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.CoeffCloseIntegralCoeffs
-import Desingularization.LogResolution.IsometricExtensions.SeriesCoefficientMap
-import Desingularization.LogResolution.ContractionFlows.ConstantNormEvaluation
-import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTowerOrbits
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.CoeffCloseIntegralCoeffs
+public import Desingularization.LogResolution.IsometricExtensions.SeriesCoefficientMap
+public import Desingularization.LogResolution.ContractionFlows.ConstantNormEvaluation
+public import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTowerOrbits
+
+@[expose] public section
 
 section OrthonormalBasisCoefficients
 

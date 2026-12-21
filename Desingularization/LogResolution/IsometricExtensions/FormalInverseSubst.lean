@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.FormalInverseCoeffBounds
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FormalInverseCoeffBounds
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

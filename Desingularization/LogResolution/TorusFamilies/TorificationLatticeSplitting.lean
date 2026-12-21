@@ -1,5 +1,10 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.TorusFamilies.TorificChartMonoidSplitting
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.LogResolution.TorusFamilies.TorificChartMonoidSplitting
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.Torification
 
 theorem torificationLatticeSplitting : TorificationLatticeSplitting := by

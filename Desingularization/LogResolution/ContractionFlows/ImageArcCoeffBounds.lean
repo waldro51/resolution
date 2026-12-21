@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ContractionFlows.ImageArc
-import Desingularization.LogResolution.ContractionFlows.EvalTsumDifferenceBound
-import Desingularization.LogResolution.ContractionFlows.OneVariableEvalCoeffBound
-import Desingularization.LogResolution.ContractionFlows.StrictCoeffNormSubst
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ImageArc
+public import Desingularization.LogResolution.ContractionFlows.EvalTsumDifferenceBound
+public import Desingularization.LogResolution.ContractionFlows.OneVariableEvalCoeffBound
+public import Desingularization.LogResolution.ContractionFlows.StrictCoeffNormSubst
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

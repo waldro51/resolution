@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+module
+
+public import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+
+@[expose] public section
 
 section TaylorReparametrization
 

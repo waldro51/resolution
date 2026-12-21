@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.ArcSetting
-import Desingularization.LogResolution.UniformizationStates.ArcsOfLargeResidueField
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ArcSetting
+public import Desingularization.LogResolution.UniformizationStates.ArcsOfLargeResidueField
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

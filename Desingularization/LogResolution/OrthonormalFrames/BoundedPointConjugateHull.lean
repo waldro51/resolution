@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.RestrictTaylorHom
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointsDetermined
-import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.RestrictTaylorHom
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointsDetermined
+public import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

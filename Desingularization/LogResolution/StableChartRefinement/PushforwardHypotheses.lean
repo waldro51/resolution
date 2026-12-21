@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
-import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
+public import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

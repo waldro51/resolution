@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussVariableNorm
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationGauss
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussVariableNorm
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationGauss
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Set
 open scoped NNReal
 universe u

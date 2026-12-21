@@ -1,5 +1,10 @@
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.CompleteValuedFields.DividedDifference
+module
+
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.CompleteValuedFields.DividedDifference
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

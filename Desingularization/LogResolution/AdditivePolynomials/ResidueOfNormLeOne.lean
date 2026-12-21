@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.SpanImageSubring
-import Desingularization.LogResolution.OrthonormalFrames.UnitBallPBasis
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.SpanImageSubring
+public import Desingularization.LogResolution.OrthonormalFrames.UnitBallPBasis
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

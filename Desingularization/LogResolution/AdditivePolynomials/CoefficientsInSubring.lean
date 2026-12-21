@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.ExpansionCoeffCardinality
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ExpansionCoeffCardinality
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.GenericExpansion
 

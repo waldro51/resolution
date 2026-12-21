@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.LimitLift
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.LimitLift
+
+@[expose] public section
 
 section LimitLiftMul
 

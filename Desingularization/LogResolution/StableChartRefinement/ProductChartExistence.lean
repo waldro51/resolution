@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.SpecializationCharts
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfVariables
-import Desingularization.LogResolution.HahnFieldEmbeddings.RefinedSecondChart
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.SpecializationCharts
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfVariables
+public import Desingularization.LogResolution.HahnFieldEmbeddings.RefinedSecondChart
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

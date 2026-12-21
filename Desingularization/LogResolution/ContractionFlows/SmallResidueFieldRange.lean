@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.GroundFieldApproximation
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.GroundFieldApproximation
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ResidueFieldCardBound
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
-import Desingularization.LogResolution.ValuationCharts.PositiveLatticeBasis
-import Desingularization.LogResolution.ValuationCharts.PositiveBasisChange
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
+public import Desingularization.LogResolution.ValuationCharts.PositiveLatticeBasis
+public import Desingularization.LogResolution.ValuationCharts.PositiveBasisChange
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open Polynomial
 

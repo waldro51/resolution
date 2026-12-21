@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedEmbedding
-import Desingularization.LogResolution.StableChartRefinement.AppendExponents
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedEmbedding
+public import Desingularization.LogResolution.StableChartRefinement.AppendExponents
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Filter Topology Set
 open scoped NNReal
 universe u

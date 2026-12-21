@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.TranslationInverse
-import Desingularization.LogResolution.IsometricExtensions.FormalInverseIntegrality
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.TranslationInverse
+public import Desingularization.LogResolution.IsometricExtensions.FormalInverseIntegrality
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

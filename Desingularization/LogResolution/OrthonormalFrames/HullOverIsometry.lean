@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.MoveAlongIsometry
-import Desingularization.CompleteValuedFields.AmalgamationDefs
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.MoveAlongIsometry
+public import Desingularization.CompleteValuedFields.AmalgamationDefs
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

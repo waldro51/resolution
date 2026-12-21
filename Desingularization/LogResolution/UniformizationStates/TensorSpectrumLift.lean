@@ -1,7 +1,12 @@
-import Desingularization.CompleteValuedFields.NormedFieldRingHomNorm
-import Desingularization.LogResolution.UniformizationStates.ClosureAlgebraicClosure
-import Desingularization.CompleteValuedFields.PurelyInseparablePowers
-import Desingularization.CompleteValuedFields.AmalgamationDefs
+module
+
+public import Desingularization.CompleteValuedFields.NormedFieldRingHomNorm
+public import Desingularization.LogResolution.UniformizationStates.ClosureAlgebraicClosure
+public import Desingularization.CompleteValuedFields.PurelyInseparablePowers
+public import Desingularization.CompleteValuedFields.AmalgamationDefs
+
+@[expose] public section
+
 open scoped TensorProduct
 
 universe u

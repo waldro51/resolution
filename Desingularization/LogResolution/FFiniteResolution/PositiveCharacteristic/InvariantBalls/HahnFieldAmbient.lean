@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.AmbientFieldLargeResidue
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.HahnFieldEmbedding
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PerfectPrimeField
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.AmbientFieldLargeResidue
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.HahnFieldEmbedding
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PerfectPrimeField
+
+@[expose] public section
+
 open Cardinal
 open scoped NNReal
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussExtensionTransfer

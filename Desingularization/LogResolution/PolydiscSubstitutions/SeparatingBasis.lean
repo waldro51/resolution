@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.AdjoinSeparability
-import Desingularization.LogResolution.PolydiscSubstitutions.PowerSeriesAtPoint
-import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTowerOrbits
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.AdjoinSeparability
+public import Desingularization.LogResolution.PolydiscSubstitutions.PowerSeriesAtPoint
+public import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTowerOrbits
+
+@[expose] public section
 
 section LeafFiberAlgHom
 

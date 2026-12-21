@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.PowerCombinationApproximation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.PowerCombinationApproximation
+
+@[expose] public section
 
 section PowerCombinationApprox
 

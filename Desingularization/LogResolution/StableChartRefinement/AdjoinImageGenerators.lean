@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedChartConditions
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PresentedFunction
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedChartConditions
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PresentedFunction
+
+@[expose] public section
 
 section ChartGenerators
 

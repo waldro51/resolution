@@ -1,5 +1,10 @@
-import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
-import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+module
+
+public import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
+public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+
+@[expose] public section
+
 open scoped NNReal TensorProduct
 open MvPowerSeries
 

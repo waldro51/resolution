@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.AbhyankarInequality.StableDiscs
-import Desingularization.LogResolution.AbhyankarInequality.HenselizationDescent
-import Desingularization.LogResolution.UniformizationStates.OrthoPBasis
-import Desingularization.LogResolution.UniformizationStates.ImmediateExtension
-import Desingularization.LogResolution.UniformizationStates.DivisionData
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.StableDiscs
+public import Desingularization.LogResolution.AbhyankarInequality.HenselizationDescent
+public import Desingularization.LogResolution.UniformizationStates.OrthoPBasis
+public import Desingularization.LogResolution.UniformizationStates.ImmediateExtension
+public import Desingularization.LogResolution.UniformizationStates.DivisionData
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

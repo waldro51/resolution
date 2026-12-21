@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.NormConstCoeffLeOneOtherLtOne
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.NormConstCoeffLeOneOtherLtOne
+
+@[expose] public section
+
 open scoped BigOperators
 
 universe u

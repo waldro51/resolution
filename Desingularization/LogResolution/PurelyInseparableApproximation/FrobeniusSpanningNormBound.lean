@@ -1,5 +1,9 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.PurelyInseparableApproximation.RowDeterminant
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.LogResolution.PurelyInseparableApproximation.RowDeterminant
+
+@[expose] public section
 
 section FrobeniusSpan
 

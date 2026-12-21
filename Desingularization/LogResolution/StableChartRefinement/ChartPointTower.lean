@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussExtension
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussExtension
+public import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

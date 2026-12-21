@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisOfFields
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisOfFields
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents
 
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Polynomial

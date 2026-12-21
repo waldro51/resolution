@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AbhyankarInequality.RootDistanceEstimates
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.RootDistanceEstimates
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

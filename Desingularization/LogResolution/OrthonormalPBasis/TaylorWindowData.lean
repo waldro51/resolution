@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.OrthonormalPBasis.WeightedCoeffBound
-import Desingularization.LogResolution.UniformizationStates.TensorSpectrum
-import Desingularization.CompleteValuedFields.NormedFieldRingHomNorm
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.WeightedCoeffBound
+public import Desingularization.LogResolution.UniformizationStates.TensorSpectrum
+public import Desingularization.CompleteValuedFields.NormedFieldRingHomNorm
+
+@[expose] public section
 
 section TensorSpectrum
 

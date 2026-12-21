@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.AmbientBlock
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.AmbientBlock
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.RadicialSubstitution
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.RadicialSubstitution
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.ExpansionSums
-import Desingularization.LogResolution.AdditivePolynomials.BestApproximation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ExpansionSums
+public import Desingularization.LogResolution.AdditivePolynomials.BestApproximation
+
+@[expose] public section
 
 section OrthonormalSpanExtension
 

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.ProjectiveTensorNorm
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.ProjectiveTensorNorm
+
+@[expose] public section
 
 section ProjectiveTensorNormUltrametric
 

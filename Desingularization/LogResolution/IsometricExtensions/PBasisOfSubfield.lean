@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.UniformizationStates.PolynomialActions
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinationSubfield
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRangeFinrank
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinationSubfield
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRangeFinrank
+
+@[expose] public section
+
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Desingularization.LogResolution.PBasisDegree.PDegree
 
 universe u

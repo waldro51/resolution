@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
-import Desingularization.LogResolution.IsometricExtensions.UniversalIsometricExtension
-import Desingularization.LogResolution.IsometricExtensions.BigIsometricExtension
-import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
+public import Desingularization.LogResolution.IsometricExtensions.UniversalIsometricExtension
+public import Desingularization.LogResolution.IsometricExtensions.BigIsometricExtension
+public import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open scoped NNReal Cardinal
 open MvPowerSeries
 

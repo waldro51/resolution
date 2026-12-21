@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorTwist
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitFunctionClosure
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.DegenerateTaylorDatum
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorTwist
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitFunctionClosure
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.DegenerateTaylorDatum
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 
 universe u

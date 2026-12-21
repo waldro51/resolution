@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.InvariantHenselization
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleEvaluation
-import Desingularization.LogResolution.StableChartRefinement.AppendExponents
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.InvariantHenselization
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleEvaluation
+public import Desingularization.LogResolution.StableChartRefinement.AppendExponents
+
+@[expose] public section
 
 section GaussTupleUnderIsometry
 

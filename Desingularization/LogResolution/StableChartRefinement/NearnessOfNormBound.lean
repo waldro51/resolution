@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ImageHomToRange
-import Desingularization.LogResolution.StableChartRefinement.MonomialDenominators
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ImageHomToRange
+public import Desingularization.LogResolution.StableChartRefinement.MonomialDenominators
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

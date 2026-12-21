@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.PullbackOrthonormalBasis
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.PullbackOrthonormalBasis
+
+@[expose] public section
 
 section RadicialSubstitution
 

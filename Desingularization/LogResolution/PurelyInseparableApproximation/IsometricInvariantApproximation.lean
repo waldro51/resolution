@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.SpectralNorm
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.SpectralNorm
+
+@[expose] public section
+
 open Polynomial IntermediateField
 open scoped Cardinal
 

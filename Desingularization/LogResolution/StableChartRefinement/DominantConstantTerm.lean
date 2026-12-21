@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.RationalRankOfImage
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.RationalRankOfImage
+
+@[expose] public section
 
 section GaussVariableTranscendence
 

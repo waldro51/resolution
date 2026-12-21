@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.DominatingCharts
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DominatingCharts
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

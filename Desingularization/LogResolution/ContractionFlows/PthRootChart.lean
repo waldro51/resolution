@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.OrthoPBasisRepresentation
-import Desingularization.LogResolution.ContractionFlows.PowVariableCoordinateChange
+module
+
+public import Desingularization.LogResolution.ContractionFlows.OrthoPBasisRepresentation
+public import Desingularization.LogResolution.ContractionFlows.PowVariableCoordinateChange
+
+@[expose] public section
+
 open scoped NNReal
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 

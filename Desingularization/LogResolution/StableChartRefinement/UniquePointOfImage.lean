@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.ImageOnBase
-import Desingularization.LogResolution.StableChartRefinement.CompatibleFamilyCriterion
-import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ImageOnBase
+public import Desingularization.LogResolution.StableChartRefinement.CompatibleFamilyCriterion
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+
+@[expose] public section
 
 section CenterSubalgebraAdjoinTuple
 

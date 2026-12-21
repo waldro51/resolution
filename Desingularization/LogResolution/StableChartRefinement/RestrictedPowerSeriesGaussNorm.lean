@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 universe u
 namespace Desingularization.LogResolution.PushedBall

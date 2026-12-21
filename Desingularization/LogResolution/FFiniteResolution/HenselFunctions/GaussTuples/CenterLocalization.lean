@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.GaussTupleMonomialization

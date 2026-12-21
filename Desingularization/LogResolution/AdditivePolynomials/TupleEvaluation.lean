@@ -1,5 +1,10 @@
-import Desingularization.BoundedPowerSeries.IsometryMap
-import Desingularization.LogResolution.PurelyInseparableApproximation.GroundFieldApproximation
+module
+
+public import Desingularization.BoundedPowerSeries.IsometryMap
+public import Desingularization.LogResolution.PurelyInseparableApproximation.GroundFieldApproximation
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

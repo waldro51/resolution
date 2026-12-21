@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.PolynomialActions
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.PBasisRingExpChar
 open Desingularization.LogResolution.ThickLocalUniformization

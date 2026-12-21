@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.IdempotentPIndepValues
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.IdempotentPIndepValues
+
+@[expose] public section
 
 section RestrictedMultipliersSpan
 

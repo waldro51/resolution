@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.PointCompAutomorphism
-import Desingularization.LogResolution.StableChartRefinement.SecondChartRingHom
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleUpdate
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PointCompAutomorphism
+public import Desingularization.LogResolution.StableChartRefinement.SecondChartRingHom
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleUpdate
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

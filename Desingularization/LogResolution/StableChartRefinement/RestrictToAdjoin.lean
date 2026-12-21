@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleAppend
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleAppend
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

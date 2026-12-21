@@ -1,58 +1,76 @@
-import Mathlib.Algebra.AlgebraicCard
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.CharP.Quotient
-import Mathlib.Algebra.DualNumber
-import Mathlib.Algebra.FreeAlgebra.Cardinality
-import Mathlib.Algebra.Group.MinimalAxioms
-import Mathlib.Algebra.Group.Subgroup.Finsupp
-import Mathlib.Algebra.Group.Submonoid.Finsupp
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Algebra.Polynomial.Homogenize
-import Mathlib.Combinatorics.Nullstellensatz
-import Mathlib.Data.Finsupp.Encodable
-import Mathlib.Data.Multiset.DershowitzManna
-import Mathlib.Data.Nat.Choose.Dvd
-import Mathlib.Data.Nat.Choose.Lucas
-import Mathlib.Data.Nat.Nth
-import Mathlib.Data.Set.Card.Arithmetic
-import Mathlib.FieldTheory.FinTrdeg
-import Mathlib.FieldTheory.Finite.Polynomial
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.IsAlgClosed.Classification
-import Mathlib.FieldTheory.PrimeField
-import Mathlib.FieldTheory.PurelyInseparable.Exponent
-import Mathlib.FieldTheory.PurelyInseparable.Tower
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.FieldTheory.Relrank
-import Mathlib.FieldTheory.SeparablyGenerated
-import Mathlib.GroupTheory.GroupAction.Support
-import Mathlib.GroupTheory.IndexNormal
-import Mathlib.GroupTheory.Nilpotent
-import Mathlib.LinearAlgebra.Eigenspace.Charpoly
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.RingTheory.HahnSeries.PowerSeries
-import Mathlib.RingTheory.HahnSeries.Summable
-import Mathlib.RingTheory.Ideal.HasGoingUp
-import Mathlib.RingTheory.Invariant.Basic
-import Mathlib.RingTheory.KrullDimension.Polynomial
-import Mathlib.RingTheory.MvPowerSeries.Derivative
-import Mathlib.RingTheory.MvPowerSeries.Equiv
-import Mathlib.RingTheory.MvPowerSeries.Expand
-import Mathlib.RingTheory.NoetherNormalization
-import Mathlib.RingTheory.Nullstellensatz
-import Mathlib.RingTheory.OrderOfVanishing.Basic
-import Mathlib.RingTheory.Polynomial.GaussNorm
-import Mathlib.RingTheory.Polynomial.Vieta
-import Mathlib.RingTheory.PowerSeries.Restricted
-import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
-import Mathlib.RingTheory.RegularLocalRing.Defs
-import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
-import Mathlib.RingTheory.Valuation.AlgebraInstances
-import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
-import Mathlib.RingTheory.Valuation.Extension
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.RingTheory.Valuation.Quotient
-import Mathlib.Tactic.Linarith.NNRealPreprocessor
-import Mathlib.Tactic.Replace
+module
+
+public import Mathlib.Algebra.AlgebraicCard
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.CharP.Quotient
+public import Mathlib.Algebra.DualNumber
+public import Mathlib.Algebra.FreeAlgebra.Cardinality
+public import Mathlib.Algebra.Group.MinimalAxioms
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finsupp
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.Polynomial.Homogenize
+public import Mathlib.Combinatorics.Nullstellensatz
+public import Mathlib.Data.Finsupp.Encodable
+public import Mathlib.Data.Multiset.DershowitzManna
+public import Mathlib.Data.Nat.Choose.Dvd
+public import Mathlib.Data.Nat.Choose.Lucas
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Data.Set.Card.Arithmetic
+public import Mathlib.FieldTheory.FinTrdeg
+public import Mathlib.FieldTheory.Finite.Polynomial
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.FieldTheory.IsAlgClosed.Classification
+public import Mathlib.FieldTheory.PrimeField
+public import Mathlib.FieldTheory.PurelyInseparable.Exponent
+public import Mathlib.FieldTheory.PurelyInseparable.Tower
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.FieldTheory.Relrank
+public import Mathlib.FieldTheory.SeparablyGenerated
+public import Mathlib.GroupTheory.GroupAction.Support
+public import Mathlib.GroupTheory.IndexNormal
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.RingTheory.HahnSeries.PowerSeries
+public import Mathlib.RingTheory.HahnSeries.Summable
+public import Mathlib.RingTheory.Ideal.HasGoingUp
+public import Mathlib.RingTheory.Invariant.Basic
+public import Mathlib.RingTheory.KrullDimension.Polynomial
+public import Mathlib.RingTheory.MvPowerSeries.Derivative
+public import Mathlib.RingTheory.MvPowerSeries.Equiv
+public import Mathlib.RingTheory.MvPowerSeries.Expand
+public import Mathlib.RingTheory.NoetherNormalization
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.RingTheory.OrderOfVanishing.Basic
+public import Mathlib.RingTheory.Polynomial.GaussNorm
+public import Mathlib.RingTheory.Polynomial.Vieta
+public import Mathlib.RingTheory.PowerSeries.Restricted
+public import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
+public import Mathlib.RingTheory.Valuation.AlgebraInstances
+public import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
+public import Mathlib.RingTheory.Valuation.Extension
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Mathlib.RingTheory.Valuation.Quotient
+public import Mathlib.Tactic.Linarith.NNRealPreprocessor
+public import Mathlib.Tactic.Replace
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Data.List.Enum
+public import Mathlib.GroupTheory.QuotientGroup.ModEq
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.PowerSeries.Ideal
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.RingTheory.Valuation.IsTrivialOn
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Topology.WithTopology

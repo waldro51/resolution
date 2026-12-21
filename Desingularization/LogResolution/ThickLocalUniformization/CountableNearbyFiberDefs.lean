@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
-import Desingularization.HahnEmbedding.HahnSeriesAutomorphismConditions
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+public import Desingularization.HahnEmbedding.HahnSeriesAutomorphismConditions
+
+@[expose] public section
+
 open Set
 open scoped NNReal
 

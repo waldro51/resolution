@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.FlowResidue
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.FlowResidue
+
+@[expose] public section
 
 section IntegralTaylorReduction
 

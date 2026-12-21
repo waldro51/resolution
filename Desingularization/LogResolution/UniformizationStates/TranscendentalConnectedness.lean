@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.SeminormOfRadiusContinuous
-import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnected
+module
+
+public import Desingularization.CompleteValuedFields.SeminormOfRadiusContinuous
+public import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnected
+
+@[expose] public section
 
 section EvalAtTmulOne
 

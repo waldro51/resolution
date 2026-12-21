@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.FiniteTypeCenterPBasis
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PointExtensionInCharP
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.FiniteTypeCenterPBasis
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PointExtensionInCharP
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
+
+@[expose] public section
 
 section PMonomialExpansion
 

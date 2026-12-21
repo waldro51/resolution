@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.GenericOverArithmetic
+module
+
+public import Desingularization.HahnEmbedding.GenericOverArithmetic
+
+@[expose] public section
 
 open Set
 

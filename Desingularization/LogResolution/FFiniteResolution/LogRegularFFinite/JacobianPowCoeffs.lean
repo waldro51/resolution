@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.TaylorCoeffJacobian
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.TaylorCoeffJacobian
+
+@[expose] public section
 
 open MvPowerSeries
 

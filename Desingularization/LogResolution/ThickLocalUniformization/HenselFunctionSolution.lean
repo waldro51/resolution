@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
+
+@[expose] public section
+
 open MvPolynomial Matrix
 
 universe u

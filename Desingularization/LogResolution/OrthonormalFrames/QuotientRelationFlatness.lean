@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.ArtinSchreierTowerFibers
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.ArtinSchreierTowerFibers
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

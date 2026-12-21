@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.ResiduePBasis
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.ResiduePBasis
+
+@[expose] public section
 
 section ResidueTranscendenceDegree
 

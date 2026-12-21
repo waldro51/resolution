@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.ConnectedSubgroupCommutator
-import Desingularization.HahnEmbedding.NilpotencyCriteria
+module
+
+public import Desingularization.HahnEmbedding.ConnectedSubgroupCommutator
+public import Desingularization.HahnEmbedding.NilpotencyCriteria
+
+@[expose] public section
 
 open Set
 open scoped commutatorElement

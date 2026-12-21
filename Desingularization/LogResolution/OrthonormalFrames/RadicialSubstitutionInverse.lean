@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.TaylorMapBaseField
-import Desingularization.LogResolution.OrthonormalFrames.OrthonormalTaylorExpansion
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TaylorMapBaseField
+public import Desingularization.LogResolution.OrthonormalFrames.OrthonormalTaylorExpansion
+
+@[expose] public section
 
 section BaseToAllArtinSchreierTower
 

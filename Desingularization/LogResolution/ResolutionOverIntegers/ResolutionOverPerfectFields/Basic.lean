@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ResolutionOverIntegers.ExistenceOfResolution
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.ResolutionOfSingularities
+module
+
+public import Desingularization.LogResolution.ResolutionOverIntegers.ExistenceOfResolution
+public import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.ResolutionOfSingularities
+
+@[expose] public section
+
 open AlgebraicGeometry CategoryTheory
 
 universe u

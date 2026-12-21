@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.CoeffNormBound
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.CoeffNormBound
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.PBasisDigits
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AnalyticFrames

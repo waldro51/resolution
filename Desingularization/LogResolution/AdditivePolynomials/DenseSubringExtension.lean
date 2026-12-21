@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.BoundedMove
-import Desingularization.LogResolution.UniformizationStates.BestApproximation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BoundedMove
+public import Desingularization.LogResolution.UniformizationStates.BestApproximation
+
+@[expose] public section
 
 section OrthonormalRepresentation
 

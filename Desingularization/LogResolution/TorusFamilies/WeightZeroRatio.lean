@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.TorusFamilies.ComapSpec
+module
+
+public import Desingularization.LogResolution.TorusFamilies.ComapSpec
+
+@[expose] public section
 
 section WeightGenerators
 

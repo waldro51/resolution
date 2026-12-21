@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.UniformizationStates.OrthoPBasis
-import Desingularization.LogResolution.AdditivePolynomials.SupportedBelow
-import Desingularization.LogResolution.ContractionFlows.PBasisExpChar
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.LogResolution.UniformizationStates.OrthoPBasis
+public import Desingularization.LogResolution.AdditivePolynomials.SupportedBelow
+public import Desingularization.LogResolution.ContractionFlows.PBasisExpChar
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.BlockHomogeneity

@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.ContractionFlows.ConstantMulRescaling
-import Desingularization.LogResolution.ContractionFlows.TaylorShiftReparametrization
-import Desingularization.LogResolution.ContractionFlows.ArtinSchreierSymmetry
-import Desingularization.LogResolution.ContractionFlows.UniversalLeafDisc
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ConstantMulRescaling
+public import Desingularization.LogResolution.ContractionFlows.TaylorShiftReparametrization
+public import Desingularization.LogResolution.ContractionFlows.ArtinSchreierSymmetry
+public import Desingularization.LogResolution.ContractionFlows.UniversalLeafDisc
+
+@[expose] public section
 
 section ArtinSchreierSplittingRadii
 

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
-import Desingularization.LogResolution.UniformizationStates.DistanceToSubfield
+module
+
+public import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
+public import Desingularization.LogResolution.UniformizationStates.DistanceToSubfield
+
+@[expose] public section
 
 section IntegralCoeffReduction
 

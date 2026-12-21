@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ContractionFlows.StrictTruncation
+module
+
+public import Desingularization.LogResolution.ContractionFlows.StrictTruncation
+
+@[expose] public section
 
 section Overconvergence
 

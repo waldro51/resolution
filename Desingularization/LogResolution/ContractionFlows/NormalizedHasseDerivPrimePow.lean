@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.LevelDataExistence
-import Desingularization.LogResolution.ContractionFlows.CoeffwiseLimit
+module
+
+public import Desingularization.LogResolution.ContractionFlows.LevelDataExistence
+public import Desingularization.LogResolution.ContractionFlows.CoeffwiseLimit
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems
 
 universe u

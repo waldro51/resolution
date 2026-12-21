@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.CodimensionBound
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogRegularFFinite
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.TaylorCoeffJacobian
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.CodimensionBound
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogRegularFFinite
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.TaylorCoeffJacobian
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

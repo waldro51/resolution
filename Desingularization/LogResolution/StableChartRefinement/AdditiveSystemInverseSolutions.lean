@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.GenericSolutionHypotheses
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GenericSolutionHypotheses
+
+@[expose] public section
 
 section AdditiveSystemFamilySolutions
 

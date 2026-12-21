@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateAlgebraPolynomialValues
-import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralTateSubring
-import Desingularization.LogResolution.IsometricExtensions.RestrictedSeriesTranslation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateAlgebraPolynomialValues
+public import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralTateSubring
+public import Desingularization.LogResolution.IsometricExtensions.RestrictedSeriesTranslation
+
+@[expose] public section
+
 open MvPowerSeries Filter
 open scoped Topology
 

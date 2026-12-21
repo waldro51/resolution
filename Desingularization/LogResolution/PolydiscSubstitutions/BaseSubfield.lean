@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.BaseSeriesAtStart
-import Desingularization.LogResolution.PolydiscSubstitutions.ApproxBySumPPow
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.BaseSeriesAtStart
+public import Desingularization.LogResolution.PolydiscSubstitutions.ApproxBySumPPow
+
+@[expose] public section
+
 open MvPowerSeries
 open scoped NNReal
 

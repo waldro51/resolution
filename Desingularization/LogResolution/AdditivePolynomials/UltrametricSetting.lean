@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
-import Desingularization.CompleteValuedFields.SeparableZerosDefs
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
+public import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+public import Desingularization.CompleteValuedFields.SeparableZerosDefs
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.ConjugateInvariantSeries
-import Desingularization.CompleteValuedFields.ScaledDifference
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ConjugateInvariantSeries
+public import Desingularization.CompleteValuedFields.ScaledDifference
+
+@[expose] public section
 
 section OrthonormalPBasisExt
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldCharts
-import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldCharts
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
+
+@[expose] public section
+
 open IntermediateField Matrix
 open scoped NNReal
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PowerSeriesFlow
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PowerSeriesFlow
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

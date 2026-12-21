@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalTaylorExpansion
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalTaylorExpansion
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

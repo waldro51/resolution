@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.HullOverIsometry
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.HullOverIsometry
+
+@[expose] public section
+
 open MvPowerSeries
 open scoped NNReal
 

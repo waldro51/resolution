@@ -1,4 +1,9 @@
-import Desingularization.SeparableResidueExtensions.SimpleRootsNearRangeSeries
+module
+
+public import Desingularization.SeparableResidueExtensions.SimpleRootsNearRangeSeries
+
+@[expose] public section
+
 open scoped NNReal
 open Polynomial
 

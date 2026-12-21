@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
-import Desingularization.LogResolution.PresentationChains.BallPresentationsTorification
-import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+module
+
+public import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
+public import Desingularization.LogResolution.PresentationChains.BallPresentationsTorification
+public import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+
+@[expose] public section
 
 section SpanIn
 

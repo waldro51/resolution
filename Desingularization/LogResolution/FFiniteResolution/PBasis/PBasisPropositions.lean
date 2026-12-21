@@ -1,6 +1,11 @@
-import Desingularization.Imports.ValuedFields
-import Desingularization.Imports.LocalRings
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+module
+
+public import Desingularization.Imports.ValuedFields
+public import Desingularization.Imports.LocalRings
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+
+@[expose] public section
+
 open IsLocalRing
 
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness

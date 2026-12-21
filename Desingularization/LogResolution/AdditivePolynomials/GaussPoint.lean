@@ -1,5 +1,9 @@
-import Desingularization.BoundedPowerSeries.ImagesClosure
-import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
+module
+
+public import Desingularization.BoundedPowerSeries.ImagesClosure
+public import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
+
+@[expose] public section
 
 section SubfieldReduction
 

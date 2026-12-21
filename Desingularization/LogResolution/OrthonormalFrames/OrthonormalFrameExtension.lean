@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

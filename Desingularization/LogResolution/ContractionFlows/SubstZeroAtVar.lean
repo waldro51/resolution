@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.IterateEqZeroExpansion
+module
+
+public import Desingularization.LogResolution.ContractionFlows.IterateEqZeroExpansion
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.ArtinSchreierFlows.HasseDerivativeAlong
 
 open MvPowerSeries

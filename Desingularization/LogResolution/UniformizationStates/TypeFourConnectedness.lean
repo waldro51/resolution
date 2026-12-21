@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.AlgebraicOverZMod
-import Desingularization.LogResolution.UniformizationStates.DenseAdjoinConnectedness
+module
+
+public import Desingularization.LogResolution.UniformizationStates.AlgebraicOverZMod
+public import Desingularization.LogResolution.UniformizationStates.DenseAdjoinConnectedness
+
+@[expose] public section
 
 section RangeIntermediateField
 

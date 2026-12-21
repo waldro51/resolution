@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.LocalSubalgebraPrinciples
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.IdentityPrinciple
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LocalSubalgebraPrinciples
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.IdentityPrinciple
+
+@[expose] public section
 
 section HenselizationPresentation
 

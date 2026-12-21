@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.SphericallyCompleteFields.ValuationSubringMap
+module
+
+public import Desingularization.LogResolution.SphericallyCompleteFields.ValuationSubringMap
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames Desingularization.LogResolution.AdditivePolynomials.PivotBasis MvPolynomial
 
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.FiberRestrictionOfBaseSeries
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.FiberRestrictionOfBaseSeries
+
+@[expose] public section
 
 section OrthonormalFrame
 

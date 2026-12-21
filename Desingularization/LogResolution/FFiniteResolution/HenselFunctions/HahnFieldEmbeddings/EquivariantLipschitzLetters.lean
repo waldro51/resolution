@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.BalancedWord
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.BalancedWord
+
+@[expose] public section
+
 open scoped NNReal
 
 namespace Desingularization.LogResolution.AdditiveWords

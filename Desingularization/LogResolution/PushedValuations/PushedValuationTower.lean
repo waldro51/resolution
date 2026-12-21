@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
-import Desingularization.LogResolution.StableChartRefinement.MonomialDenominatorsTransitivity
-import Desingularization.LogResolution.StableChartRefinement.FamilyTransportAlongEq
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.TorusActionMonomialization
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
+public import Desingularization.LogResolution.StableChartRefinement.MonomialDenominatorsTransitivity
+public import Desingularization.LogResolution.StableChartRefinement.FamilyTransportAlongEq
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.TorusActionMonomialization
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.ReductionOrder.QuotientBasisCoordinates
-import Desingularization.ReductionOrder.PowApproxByPullback
+module
+
+public import Desingularization.ReductionOrder.QuotientBasisCoordinates
+public import Desingularization.ReductionOrder.PowApproxByPullback
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

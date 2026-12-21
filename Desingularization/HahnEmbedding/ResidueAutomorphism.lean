@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.GaussFamily
-import Desingularization.HahnEmbedding.FixingPairSubgroup
+module
+
+public import Desingularization.HahnEmbedding.GaussFamily
+public import Desingularization.HahnEmbedding.FixingPairSubgroup
+
+@[expose] public section
 
 open Set
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.LocalizationNormBounds
-import Desingularization.LogResolution.StableChartRefinement.TorusActionEqualizer
-import Desingularization.LogResolution.StableChartRefinement.HenselizationOverSeries
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LocalizationNormBounds
+public import Desingularization.LogResolution.StableChartRefinement.TorusActionEqualizer
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationOverSeries
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

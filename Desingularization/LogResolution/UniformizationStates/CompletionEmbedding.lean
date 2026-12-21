@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.GaussNormMultiplicative
-import Desingularization.LogResolution.AbhyankarInequality.SpectralValuation
+module
+
+public import Desingularization.LogResolution.UniformizationStates.GaussNormMultiplicative
+public import Desingularization.LogResolution.AbhyankarInequality.SpectralValuation
+
+@[expose] public section
+
 open scoped NNReal
 open Filter Topology
 

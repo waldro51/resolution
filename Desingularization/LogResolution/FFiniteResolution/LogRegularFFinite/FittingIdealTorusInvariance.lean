@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FittingIdealPresentationIndependence
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FittingIdealPresentationIndependence
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.WeightedHomogeneousJacobian
 open MvPolynomial Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
 

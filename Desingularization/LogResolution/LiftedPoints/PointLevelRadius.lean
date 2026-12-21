@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.LiftedPoints.NormZpowEstimates
-import Desingularization.LogResolution.StableChartRefinement.HenselianFunctionsIntoSubalgebra
-import Desingularization.LogResolution.HahnFieldEmbeddings.CenteredPointTranslate
-import Desingularization.LogResolution.StableChartRefinement.ExtendedPoint
+module
+
+public import Desingularization.LogResolution.LiftedPoints.NormZpowEstimates
+public import Desingularization.LogResolution.StableChartRefinement.HenselianFunctionsIntoSubalgebra
+public import Desingularization.LogResolution.HahnFieldEmbeddings.CenteredPointTranslate
+public import Desingularization.LogResolution.StableChartRefinement.ExtendedPoint
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

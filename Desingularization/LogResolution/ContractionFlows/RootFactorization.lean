@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ContractionFlows.PolynomialClosure
+module
+
+public import Desingularization.LogResolution.ContractionFlows.PolynomialClosure
+
+@[expose] public section
 
 section NormPreservingMap
 

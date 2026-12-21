@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
-import Desingularization.LogResolution.AdditivePolynomials.TaylorProperties
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorProperties
+
+@[expose] public section
 
 section PointEmbeddingExpansion
 

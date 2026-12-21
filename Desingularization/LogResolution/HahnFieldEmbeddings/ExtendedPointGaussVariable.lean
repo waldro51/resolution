@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.UnitMulLaurentMonomial
-import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.UnitMulLaurentMonomial
+public import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

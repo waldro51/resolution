@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.GroundFieldChangePropositions
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisMonomial
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.GroundFieldChangePropositions
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisMonomial
+
+@[expose] public section
+
 open scoped NNReal
 
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange.MutuallyDenseRestriction

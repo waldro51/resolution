@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
-import Desingularization.LogResolution.ValuationCharts.AtlasOfChartsTrivialValuation
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
+public import Desingularization.LogResolution.ValuationCharts.AtlasOfChartsTrivialValuation
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

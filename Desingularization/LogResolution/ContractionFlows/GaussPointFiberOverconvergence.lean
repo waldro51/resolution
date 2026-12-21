@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ContractionFlows.OverconvergenceOfApproximableSolution
-import Desingularization.LogResolution.ContractionFlows.GaussPointRationalApproximation
-import Desingularization.LogResolution.ContractionFlows.RationalApproxInPowRoot
-import Desingularization.LogResolution.ContractionFlows.EvalFlowIdentity
+module
+
+public import Desingularization.LogResolution.ContractionFlows.OverconvergenceOfApproximableSolution
+public import Desingularization.LogResolution.ContractionFlows.GaussPointRationalApproximation
+public import Desingularization.LogResolution.ContractionFlows.RationalApproxInPowRoot
+public import Desingularization.LogResolution.ContractionFlows.EvalFlowIdentity
+
+@[expose] public section
+
 open MvPowerSeries Filter Polynomial
 
 universe u

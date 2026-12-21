@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.OrderAndAgreement
-import Desingularization.LogResolution.IsometricExtensions.SeriesCoefficientMap
-import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierPolynomial
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.OrderAndAgreement
+public import Desingularization.LogResolution.IsometricExtensions.SeriesCoefficientMap
+public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierPolynomial
+
+@[expose] public section
 
 section TranslateSubst
 

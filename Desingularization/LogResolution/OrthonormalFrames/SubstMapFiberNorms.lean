@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.RestrictionToFiber
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.RestrictionToFiber
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

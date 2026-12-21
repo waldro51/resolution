@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.LocalPrincipalization.StandingHypotheses
+module
+
+public import Desingularization.LogResolution.LocalPrincipalization.StandingHypotheses
+
+@[expose] public section
 
 section MonomialSubmodules
 

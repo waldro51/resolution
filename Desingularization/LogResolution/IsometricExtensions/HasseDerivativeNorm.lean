@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.FrobeniusDecomposition
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FrobeniusDecomposition
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
 
 section CurryPowerSeries
 

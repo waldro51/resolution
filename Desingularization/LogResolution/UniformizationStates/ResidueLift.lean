@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.TeichmullerRingHom
-import Desingularization.LogResolution.UniformizationStates.WeierstrassDivisionExistence
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TeichmullerRingHom
+public import Desingularization.LogResolution.UniformizationStates.WeierstrassDivisionExistence
+
+@[expose] public section
+
 open scoped NNReal
 open Filter Topology
 

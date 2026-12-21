@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.TorusFamilies.MaxHomogeneousSubideal
-import Desingularization.LogResolution.TorusFamilies.LaurentMonomialUnits
+module
+
+public import Desingularization.LogResolution.TorusFamilies.MaxHomogeneousSubideal
+public import Desingularization.LogResolution.TorusFamilies.LaurentMonomialUnits
+
+@[expose] public section
 
 section HomogeneousLocalization
 

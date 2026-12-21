@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.DeckTransformation
-import Desingularization.LogResolution.OrthonormalFrames.ArtinSchreierTowerFibers
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.DeckTransformation
+public import Desingularization.LogResolution.OrthonormalFrames.ArtinSchreierTowerFibers
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

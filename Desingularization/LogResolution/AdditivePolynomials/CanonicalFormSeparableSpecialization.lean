@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.StabilizerCurveLevel
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.StabilizerCurveLevel
+
+@[expose] public section
 
 section StabilizerCurveLevelExistence
 

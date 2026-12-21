@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraAdjoinExtension
-import Desingularization.LogResolution.StableChartRefinement.FieldRangeEquiv
-import Desingularization.LogResolution.StableChartRefinement.NormOnCenterRing
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraExtension
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraAdjoinExtension
+public import Desingularization.LogResolution.StableChartRefinement.FieldRangeEquiv
+public import Desingularization.LogResolution.StableChartRefinement.NormOnCenterRing
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraExtension
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

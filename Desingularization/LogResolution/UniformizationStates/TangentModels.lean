@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.UniformizationStates
-import Desingularization.CompleteValuedFields.AffineLineFibrationDefs
+module
+
+public import Desingularization.LogResolution.UniformizationStates.UniformizationStates
+public import Desingularization.CompleteValuedFields.AffineLineFibrationDefs
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

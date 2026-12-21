@@ -1,5 +1,9 @@
-import Desingularization.HenselianFunctions.HenselianFunction
-import Desingularization.HenselianFunctions.HenselLemmaForSystems
+module
+
+public import Desingularization.HenselianFunctions.HenselianFunction
+public import Desingularization.HenselianFunctions.HenselLemmaForSystems
+
+@[expose] public section
 
 section UnitBallHenselSolution
 

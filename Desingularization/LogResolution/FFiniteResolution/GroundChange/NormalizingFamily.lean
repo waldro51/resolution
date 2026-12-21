@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.DependentGenerator
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.DependentGenerator
+
+@[expose] public section
 
 section FrameEnlargementSphericallyComplete
 

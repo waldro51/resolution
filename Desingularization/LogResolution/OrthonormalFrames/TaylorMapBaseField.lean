@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.TangentModelFiberSystem
-import Desingularization.LogResolution.OrthonormalFrames.SeriesRename
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TangentModelFiberSystem
+public import Desingularization.LogResolution.OrthonormalFrames.SeriesRename
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

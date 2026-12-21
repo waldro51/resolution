@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.ChartDefs
-import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
+module
+
+public import Desingularization.LogResolution.ValuationCharts.ChartDefs
+public import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

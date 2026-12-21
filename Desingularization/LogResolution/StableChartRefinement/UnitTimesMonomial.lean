@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.InversePoint
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfVariables
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.InversePoint
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfVariables
+
+@[expose] public section
 
 section LaurentMonomial
 

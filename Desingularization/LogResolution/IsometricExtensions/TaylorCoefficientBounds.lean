@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.PowOrthonormalBoxBasis
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.PowOrthonormalBoxBasis
+
+@[expose] public section
 
 section TaylorPolynomialLevelComponents
 

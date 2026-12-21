@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
-import Desingularization.LogResolution.PurelyInseparableApproximation.PolynomialCoefficientApproximation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+public import Desingularization.LogResolution.PurelyInseparableApproximation.PolynomialCoefficientApproximation
+
+@[expose] public section
 
 section SmallValueReduction
 

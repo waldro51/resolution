@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ChartCriteria
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ChartCriteria
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

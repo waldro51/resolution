@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinNorms
-import Desingularization.LogResolution.StableChartRefinement.SpecializationProperties
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinNorms
+public import Desingularization.LogResolution.StableChartRefinement.SpecializationProperties
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 

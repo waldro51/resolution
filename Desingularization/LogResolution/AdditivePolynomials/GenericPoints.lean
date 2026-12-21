@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesEvaluation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesEvaluation
+
+@[expose] public section
 
 section IntegralCoefficientSeriesReduction
 

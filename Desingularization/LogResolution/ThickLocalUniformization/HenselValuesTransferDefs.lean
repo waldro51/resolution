@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationDefs
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationDefs
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization

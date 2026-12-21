@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationCharts
+module
+
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationCharts
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

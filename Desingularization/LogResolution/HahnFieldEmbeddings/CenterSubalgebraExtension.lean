@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebra
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebra
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.AdditiveWords.PulledPointFunction

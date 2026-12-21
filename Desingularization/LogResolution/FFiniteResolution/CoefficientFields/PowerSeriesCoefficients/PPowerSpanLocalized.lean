@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdjoinSeparableRootInvariant
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.CompletionPBasis
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdjoinSeparableRootInvariant
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.CompletionPBasis
+
+@[expose] public section
+
 open scoped NNReal
 open Polynomial
 

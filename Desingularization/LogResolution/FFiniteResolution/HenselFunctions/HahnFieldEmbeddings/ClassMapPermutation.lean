@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ClassMap
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.NiceBasePointsOfFiniteFibers
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ClassMap
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.NiceBasePointsOfFiniteFibers
+
+@[expose] public section
 
 section NiceBasePointsSpecialization
 

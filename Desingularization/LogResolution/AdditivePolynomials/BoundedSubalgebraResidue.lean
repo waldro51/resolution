@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.ResidueCharacteristic
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ResidueCharacteristic
+
+@[expose] public section
 
 section JacobianResiduePBasis
 

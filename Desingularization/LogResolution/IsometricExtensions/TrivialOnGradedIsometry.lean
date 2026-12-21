@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.PowerSeriesCardinality
-import Desingularization.LogResolution.IsometricExtensions.TrivialOnGradedAutomorphism
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.PowerSeriesCardinality
+public import Desingularization.LogResolution.IsometricExtensions.TrivialOnGradedAutomorphism
+
+@[expose] public section
 
 section IsometricRingHomExtension
 

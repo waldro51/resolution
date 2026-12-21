@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
-import Desingularization.LogResolution.IsometricExtensions.FreeAutGroupOfFinite
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+public import Desingularization.LogResolution.IsometricExtensions.FreeAutGroupOfFinite
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems Desingularization.LogResolution.FiberSystems.ConstantDisplacement
 
 universe u

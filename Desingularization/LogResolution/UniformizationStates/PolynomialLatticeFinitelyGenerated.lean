@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.UniformizationStates.PolynomialLattice
-import Desingularization.CompleteValuedFields.GradedGenerators
-import Desingularization.CompleteValuedFields.DenominatorTotalDegree
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PolynomialLattice
+public import Desingularization.CompleteValuedFields.GradedGenerators
+public import Desingularization.CompleteValuedFields.DenominatorTotalDegree
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

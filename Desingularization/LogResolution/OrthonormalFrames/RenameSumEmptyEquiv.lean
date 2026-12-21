@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorCenterData
-import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictedSeriesSubst
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorCenterData
+public import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictedSeriesSubst
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

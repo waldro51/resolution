@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PowerSeriesFlow
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PowerSeriesFlow
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

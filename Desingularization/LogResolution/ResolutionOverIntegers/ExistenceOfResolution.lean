@@ -1,4 +1,8 @@
-import Desingularization.LocalUniformization.ResolutionAndUniformization
+module
+
+public import Desingularization.LocalUniformization.ResolutionAndUniformization
+
+@[expose] public section
 
 universe u
 

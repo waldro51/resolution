@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
 
 open Set Polynomial
 

@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.FractionFieldAbsoluteValue
-import Desingularization.CompleteValuedFields.AmalgamationDefs
-import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
+module
+
+public import Desingularization.LogResolution.UniformizationStates.FractionFieldAbsoluteValue
+public import Desingularization.CompleteValuedFields.AmalgamationDefs
+public import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
+
+@[expose] public section
 
 section TensorMapLeft
 

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.OrthonormalPowerBasis
+module
+
+public import Desingularization.LogResolution.UniformizationStates.OrthonormalPowerBasis
+
+@[expose] public section
 
 section PthPowerSpan
 

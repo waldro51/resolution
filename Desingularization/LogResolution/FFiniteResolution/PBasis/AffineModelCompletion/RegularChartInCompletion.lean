@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CompletionChartPropositions
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisComponents
-import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalizationOfPBasisSubalgebra
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CompletionChartPropositions
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisComponents
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalizationOfPBasisSubalgebra
+
+@[expose] public section
 
 section FiniteSubalgebraPSpan
 

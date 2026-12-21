@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ThickLocalUniformization.CountableNearbyFiberDefs
-import Desingularization.LogResolution.ThickLocalUniformization.ApproximatingPolynomials
-import Desingularization.LogResolution.ThickLocalUniformization.ContractionInvariantPoints
-import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusPresentation
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.CountableNearbyFiberDefs
+public import Desingularization.LogResolution.ThickLocalUniformization.ApproximatingPolynomials
+public import Desingularization.LogResolution.ThickLocalUniformization.ContractionInvariantPoints
+public import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusPresentation
+
+@[expose] public section
+
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Finset
 
 universe u v w

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.TensorDistance
-import Desingularization.LogResolution.UniformizationStates.NormComparisonWindow
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TensorDistance
+public import Desingularization.LogResolution.UniformizationStates.NormComparisonWindow
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.AlgClosedValuedFields

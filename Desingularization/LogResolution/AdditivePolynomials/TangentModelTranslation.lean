@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.VarsSubsetTranslation
-import Desingularization.LogResolution.AdditivePolynomials.ResidueFieldCardinality
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.VarsSubsetTranslation
+public import Desingularization.LogResolution.AdditivePolynomials.ResidueFieldCardinality
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.PolydiscAutomorphismCriterion

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.PowerSeriesTranslation
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PowerSeriesTranslation
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.NonarchimedeanAnalysis.DividedDifferenceStructure
 
 universe u

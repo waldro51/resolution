@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.AdditiveCharacter
+module
+
+public import Desingularization.HahnEmbedding.AdditiveCharacter
+
+@[expose] public section
 
 open Polynomial
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.PullbackPolynomial
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PullbackPolynomial
+
+@[expose] public section
+
 open Polynomial IntermediateField
 
 universe u

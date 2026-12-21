@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.LocalMonomialization.ChartHenselizationProperties
+module
+
+public import Desingularization.LogResolution.LocalMonomialization.ChartHenselizationProperties
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

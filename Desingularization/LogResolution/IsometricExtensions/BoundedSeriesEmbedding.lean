@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.SubstitutionOrder
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.SubstitutionOrder
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

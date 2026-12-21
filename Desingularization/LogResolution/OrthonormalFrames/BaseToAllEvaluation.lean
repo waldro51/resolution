@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TotalDegreeTruncation
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
-import Desingularization.LogResolution.OrthonormalFrames.FiberCoefficient
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TotalDegreeTruncation
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+public import Desingularization.LogResolution.OrthonormalFrames.FiberCoefficient
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

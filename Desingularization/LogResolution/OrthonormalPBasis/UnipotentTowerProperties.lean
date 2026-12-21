@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalPBasis.MonicTriangularBasis
-import Desingularization.LogResolution.OrthonormalPBasis.ZeroPrefixSubstitution
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.MonicTriangularBasis
+public import Desingularization.LogResolution.OrthonormalPBasis.ZeroPrefixSubstitution
+
+@[expose] public section
+
 open MvPolynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames Desingularization.LogResolution.AdditivePolynomials.GenericUnitriangular
 
 universe u

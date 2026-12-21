@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.FamilyPreservingPointsAndBalls
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FamilyPreservingPointsAndBalls
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

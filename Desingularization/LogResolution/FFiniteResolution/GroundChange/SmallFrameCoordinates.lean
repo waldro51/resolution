@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundTies
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundTies
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundFrameCorrespondence

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+module
+
+public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.HasseDerivativeAlong
 

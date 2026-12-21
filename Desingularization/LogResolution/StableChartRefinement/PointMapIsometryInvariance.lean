@@ -1,5 +1,10 @@
-import Desingularization.HenselianFunctions.HenselianFunctionAxioms
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+module
+
+public import Desingularization.HenselianFunctions.HenselianFunctionAxioms
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 universe u

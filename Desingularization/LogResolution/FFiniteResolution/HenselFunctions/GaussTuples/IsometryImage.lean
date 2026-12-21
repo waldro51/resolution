@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.TwistTaylorSeries
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.Henselization.HenselizationOverGround
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.TwistTaylorSeries
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.Henselization.HenselizationOverGround
+
+@[expose] public section
+
 open MvPolynomial
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.GaussTupleMonomialization

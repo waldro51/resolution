@@ -1,4 +1,9 @@
-import Desingularization.Imports.ValuedFields
+module
+
+public import Desingularization.Imports.ValuedFields
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.HenselianFunctions.DualNumberJacobian

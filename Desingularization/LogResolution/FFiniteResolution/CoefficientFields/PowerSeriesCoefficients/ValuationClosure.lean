@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.FrobeniusApproximation
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ThickComponents
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.FrobeniusApproximation
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ThickComponents
+
+@[expose] public section
+
 open scoped NNReal
 open Polynomial
 

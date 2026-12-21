@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.MaximalIdealPowerApproximation
-import Desingularization.LogResolution.ThickLocalUniformization.CommonPresentation
-import Desingularization.LogResolution.ThickLocalUniformization.RepresentingSubringDefs
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.MaximalIdealPowerApproximation
+public import Desingularization.LogResolution.ThickLocalUniformization.CommonPresentation
+public import Desingularization.LogResolution.ThickLocalUniformization.RepresentingSubringDefs
+
+@[expose] public section
+
 open IsLocalRing MvPolynomial
 
 universe u

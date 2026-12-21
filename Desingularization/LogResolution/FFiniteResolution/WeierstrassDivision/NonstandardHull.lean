@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.RestrictedSystems
-import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.FullValueGroupHull
-import Desingularization.LogResolution.UniformizationStates.MaximalImmediateExtension
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.RestrictedSystems
+public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.FullValueGroupHull
+public import Desingularization.LogResolution.UniformizationStates.MaximalImmediateExtension
+
+@[expose] public section
+
 open scoped TensorProduct NNReal
 open Filter Topology Polynomial IntermediateField
 

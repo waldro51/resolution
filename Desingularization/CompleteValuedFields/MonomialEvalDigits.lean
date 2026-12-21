@@ -1,5 +1,10 @@
-import Desingularization.CompleteValuedFields.GaussField
-import Desingularization.CompleteValuedFields.SeparableZerosDefs
+module
+
+public import Desingularization.CompleteValuedFields.GaussField
+public import Desingularization.CompleteValuedFields.SeparableZerosDefs
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

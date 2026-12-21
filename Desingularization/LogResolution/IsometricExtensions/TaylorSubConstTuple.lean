@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.CompTaylor
-import Desingularization.LogResolution.IsometricExtensions.Conjugation
-import Desingularization.LogResolution.IsometricExtensions.TaylorEvaluationNonvanishing
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.CompTaylor
+public import Desingularization.LogResolution.IsometricExtensions.Conjugation
+public import Desingularization.LogResolution.IsometricExtensions.TaylorEvaluationNonvanishing
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc
 
 universe u

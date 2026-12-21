@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.GradedPointClass
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.GradedPointClass
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses

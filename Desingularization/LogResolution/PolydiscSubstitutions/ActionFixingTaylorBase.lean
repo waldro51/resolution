@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.TaylorCoordChange
-import Desingularization.LogResolution.PolydiscSubstitutions.BaseSubfield
-import Desingularization.LogResolution.PolydiscSubstitutions.EvalTsumSubst
-import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.TaylorCoordChange
+public import Desingularization.LogResolution.PolydiscSubstitutions.BaseSubfield
+public import Desingularization.LogResolution.PolydiscSubstitutions.EvalTsumSubst
+public import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

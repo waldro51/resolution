@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.CoordinateSeriesEvaluation
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.FormalFlow
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationProductCharts
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CoordinateSeriesEvaluation
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.FormalFlow
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationProductCharts
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

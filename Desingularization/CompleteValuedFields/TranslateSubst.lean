@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.SubstAlgHom
+module
+
+public import Desingularization.CompleteValuedFields.SubstAlgHom
+
+@[expose] public section
 
 open scoped NNReal Topology
 open MvPowerSeries Filter

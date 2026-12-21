@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.SphericallyCompleteFields.FrameDistance
+module
+
+public import Desingularization.LogResolution.SphericallyCompleteFields.FrameDistance
+
+@[expose] public section
 
 section SeparableAdjoin
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullPresentation
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.JacobianPowCoeffs
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisDifferentialDeterminant
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullPresentation
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.JacobianPowCoeffs
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisDifferentialDeterminant
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

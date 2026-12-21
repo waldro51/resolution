@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionAlgebra
-import Desingularization.HenselianFunctions.HenselianFunctionFiniteFree
-import Desingularization.LogResolution.ThickLocalUniformization.CharpolyRootsMonicEquation
-import Desingularization.LogResolution.ThickLocalUniformization.HenselFunctionIdentityPrinciple
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionAlgebra
+public import Desingularization.HenselianFunctions.HenselianFunctionFiniteFree
+public import Desingularization.LogResolution.ThickLocalUniformization.CharpolyRootsMonicEquation
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselFunctionIdentityPrinciple
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 open scoped NNReal
 universe u

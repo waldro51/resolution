@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ThickLocalUniformization.UnitBallSubring
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.UnitBallSubring
+
+@[expose] public section
 
 section WeightedTaylorBounds
 

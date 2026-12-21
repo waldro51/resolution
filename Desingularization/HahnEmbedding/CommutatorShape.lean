@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.GenericConjugateSubgroup
-import Desingularization.HahnEmbedding.CentralIteratedCommutator
+module
+
+public import Desingularization.HahnEmbedding.GenericConjugateSubgroup
+public import Desingularization.HahnEmbedding.CentralIteratedCommutator
+
+@[expose] public section
 
 section GenericConjugateSubgroupMembership
 

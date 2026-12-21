@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
-import Desingularization.LogResolution.AdditivePolynomials.SupportedBelow
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
+public import Desingularization.LogResolution.AdditivePolynomials.SupportedBelow
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
 
 section OriginFixingAutomorphism
 

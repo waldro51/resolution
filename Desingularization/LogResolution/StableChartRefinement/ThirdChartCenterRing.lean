@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.ConstantParameterPoint
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ConstantParameterPoint
+
+@[expose] public section
 
 section ParameterPoint
 

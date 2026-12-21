@@ -1,4 +1,9 @@
-import Desingularization.LocalUniformization.ResolutionAndUniformization
+module
+
+public import Desingularization.LocalUniformization.ResolutionAndUniformization
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

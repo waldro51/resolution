@@ -1,4 +1,8 @@
-import Desingularization.Imports.Algebra
+module
+
+public import Desingularization.Imports.Algebra
+
+@[expose] public section
 
 universe u
 namespace Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm

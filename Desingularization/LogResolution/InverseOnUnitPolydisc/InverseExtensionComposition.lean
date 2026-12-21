@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ScaledVariables
-import Desingularization.LogResolution.InverseOnUnitPolydisc.LeftInverseOnUnitPolydisc
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ScaledVariables
+public import Desingularization.LogResolution.InverseOnUnitPolydisc.LeftInverseOnUnitPolydisc
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

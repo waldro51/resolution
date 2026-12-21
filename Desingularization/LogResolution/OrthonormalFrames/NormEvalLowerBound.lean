@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalFrames.BoundedSeriesSubalgebra
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.BoundedSeriesSubalgebra
+
+@[expose] public section
 
 section NormEvalFarFromRoots
 

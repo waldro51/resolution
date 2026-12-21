@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.IdealSheafOfIdeal
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.SeparatedValuativeCriterion
-import Desingularization.HironakaResolution.Schemes.IdealSheafData
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.IdealSheafOfIdeal
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.SeparatedValuativeCriterion
+public import Desingularization.HironakaResolution.Schemes.IdealSheafData
+
+@[expose] public section
 
 section CompatibleMorphismDomination
 

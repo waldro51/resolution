@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.TaylorShiftSubstitution
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+module
+
+public import Desingularization.LogResolution.ContractionFlows.TaylorShiftSubstitution
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels

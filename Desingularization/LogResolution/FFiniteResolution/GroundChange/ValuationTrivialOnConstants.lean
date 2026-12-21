@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundDataGroundField
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundDataGroundField
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

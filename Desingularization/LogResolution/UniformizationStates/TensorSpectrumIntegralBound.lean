@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConditions
-import Desingularization.LogResolution.IsometricExtensions.ProjectiveTensorNorm
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConditions
+public import Desingularization.LogResolution.IsometricExtensions.ProjectiveTensorNorm
+
+@[expose] public section
+
 open scoped TensorProduct
 
 universe u

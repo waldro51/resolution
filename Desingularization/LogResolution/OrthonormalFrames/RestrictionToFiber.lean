@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.VirtualCoordinateConjugation
-import Desingularization.LogResolution.ContractionFlows.JacobianChainRule
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.VirtualCoordinateConjugation
+public import Desingularization.LogResolution.ContractionFlows.JacobianChainRule
+
+@[expose] public section
 
 section BaseEmbeddingConjugation
 

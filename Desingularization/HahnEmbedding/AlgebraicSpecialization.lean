@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.LinearDisjointClosure
+module
+
+public import Desingularization.HahnEmbedding.LinearDisjointClosure
+
+@[expose] public section
 
 open Set Algebra
 

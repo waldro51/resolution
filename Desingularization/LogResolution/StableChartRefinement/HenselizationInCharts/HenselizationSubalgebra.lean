@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ToricRefinementPredicates
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ChartRingPBasis
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ToricRefinementPredicates
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ChartRingPBasis
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

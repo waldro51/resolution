@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ChartRingPBasis
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.PrimeCoordinateIdeal
-import Desingularization.RegularLocalRing.IntegrallyClosedOfQuotient
-import Desingularization.LogResolution.FunctionFieldModels.FunctionFieldModelProperties
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ChartRingPBasis
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.PrimeCoordinateIdeal
+public import Desingularization.RegularLocalRing.IntegrallyClosedOfQuotient
+public import Desingularization.LogResolution.FunctionFieldModels.FunctionFieldModelProperties
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalPBasis.CoeffPowRoot
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.CoeffPowRoot
+
+@[expose] public section
 
 section AdditivityDefect
 

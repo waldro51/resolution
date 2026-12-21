@@ -1,9 +1,14 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
-import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxiomsOfCharts
-import Desingularization.LogResolution.LogChartAlgebra.NormalVarieties
-import Desingularization.LogResolution.LogChartAlgebra.FiniteNormalization
-import Desingularization.LogResolution.FunctionFieldModels.AffineOpenCharts
-import Desingularization.RegularLocalRing.IntegrallyClosedOfQuotient
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
+public import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxiomsOfCharts
+public import Desingularization.LogResolution.LogChartAlgebra.NormalVarieties
+public import Desingularization.LogResolution.LogChartAlgebra.FiniteNormalization
+public import Desingularization.LogResolution.FunctionFieldModels.AffineOpenCharts
+public import Desingularization.RegularLocalRing.IntegrallyClosedOfQuotient
+
+@[expose] public section
+
 open scoped BigOperators
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.OpenRegularLocus

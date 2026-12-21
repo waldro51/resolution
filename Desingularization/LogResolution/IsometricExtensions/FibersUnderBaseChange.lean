@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.TaylorSubConstTuple
-import Desingularization.LogResolution.IsometricExtensions.PolydiscAutomorphismDescent
-import Desingularization.LogResolution.IsometricExtensions.FiberThroughOrigin
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.TaylorSubConstTuple
+public import Desingularization.LogResolution.IsometricExtensions.PolydiscAutomorphismDescent
+public import Desingularization.LogResolution.IsometricExtensions.FiberThroughOrigin
+
+@[expose] public section
 
 section DeckSet
 

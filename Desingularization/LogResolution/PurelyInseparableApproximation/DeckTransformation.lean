@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.GroundFieldApproximation
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.GroundFieldApproximation
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

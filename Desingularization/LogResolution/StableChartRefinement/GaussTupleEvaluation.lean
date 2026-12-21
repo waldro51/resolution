@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinExtension
-import Desingularization.LogResolution.StableChartRefinement.UnitBallPowerSeries
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinExtension
+public import Desingularization.LogResolution.StableChartRefinement.UnitBallPowerSeries
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

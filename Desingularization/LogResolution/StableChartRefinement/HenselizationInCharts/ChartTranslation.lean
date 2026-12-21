@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.GroupLawCondition
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.CenterSubalgebra
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ChartRingPBasis
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.GroupLawCondition
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.CenterSubalgebra
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ChartRingPBasis
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

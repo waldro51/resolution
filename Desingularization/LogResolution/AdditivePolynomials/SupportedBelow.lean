@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.BlockHomogeneity

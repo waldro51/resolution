@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
+module
+
+public import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
+
+@[expose] public section
+
 open scoped BigOperators
 
 universe u

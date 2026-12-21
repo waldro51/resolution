@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateModule
-import Desingularization.LogResolution.UniformizationStates.TateSubmoduleGenerators
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateModule
+public import Desingularization.LogResolution.UniformizationStates.TateSubmoduleGenerators
+
+@[expose] public section
 
 section SubtypeSeries
 

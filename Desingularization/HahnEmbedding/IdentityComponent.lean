@@ -1,6 +1,10 @@
-import Desingularization.HahnEmbedding.AdditivePolynomialOre
-import Desingularization.HahnEmbedding.AlgebraicMatroidClosureField
-import Desingularization.HahnEmbedding.ConnectedSubgroupSup
+module
+
+public import Desingularization.HahnEmbedding.AdditivePolynomialOre
+public import Desingularization.HahnEmbedding.AlgebraicMatroidClosureField
+public import Desingularization.HahnEmbedding.ConnectedSubgroupSup
+
+@[expose] public section
 
 section AutomorphismClosure
 

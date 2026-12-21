@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.CompositumSubfield
-import Desingularization.LogResolution.ContractionFlows.RestrictedTaylorHom
+module
+
+public import Desingularization.LogResolution.ContractionFlows.CompositumSubfield
+public import Desingularization.LogResolution.ContractionFlows.RestrictedTaylorHom
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems Desingularization.LogResolution.DeckTransformations MvPowerSeries Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

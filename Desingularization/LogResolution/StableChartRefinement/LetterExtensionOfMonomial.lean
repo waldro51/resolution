@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.LetterExtensionUpTower
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.LetterExtensionUpTower
+
+@[expose] public section
 
 section ResidueOnePresentedFunctions
 

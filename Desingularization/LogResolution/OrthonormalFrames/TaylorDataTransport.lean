@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.SeriesMapFiberCoefficient
-import Desingularization.LogResolution.OrthonormalFrames.BlockOnFibers
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.SeriesMapFiberCoefficient
+public import Desingularization.LogResolution.OrthonormalFrames.BlockOnFibers
+
+@[expose] public section
 
 section BlockNormConstantOnFibers
 

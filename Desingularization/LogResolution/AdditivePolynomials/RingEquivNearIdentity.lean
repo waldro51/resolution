@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
-import Desingularization.LogResolution.AdditivePolynomials.BoundedCoefficients
-import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+public import Desingularization.LogResolution.AdditivePolynomials.BoundedCoefficients
+public import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluation
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

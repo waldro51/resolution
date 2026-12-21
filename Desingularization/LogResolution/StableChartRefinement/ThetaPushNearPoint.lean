@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussCloseTransition
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussCloseTransition
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Set
 open scoped NNReal
 universe u

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.WordSystem
-import Desingularization.LogResolution.StableChartRefinement.EventuallyOnCharts
-import Desingularization.LogResolution.ValuationCharts.AdaptedMonomials
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.WordSystem
+public import Desingularization.LogResolution.StableChartRefinement.EventuallyOnCharts
+public import Desingularization.LogResolution.ValuationCharts.AdaptedMonomials
+
+@[expose] public section
+
 open MvPolynomial IntermediateField
 open scoped NNReal
 universe u

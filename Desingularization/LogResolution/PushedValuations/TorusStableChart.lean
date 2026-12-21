@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

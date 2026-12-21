@@ -1,6 +1,11 @@
-import Desingularization.Imports.LocalRings
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
-import Desingularization.LogResolution.ContractionFlows.PBasisExpansion
+module
+
+public import Desingularization.Imports.LocalRings
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+public import Desingularization.LogResolution.ContractionFlows.PBasisExpansion
+
+@[expose] public section
+
 open Polynomial IntermediateField
 open scoped Pointwise
 

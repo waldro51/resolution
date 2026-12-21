@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularityCriterionOfFormallySmooth
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FormallySmoothOfPBasis
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularityCriterionOfFormallySmooth
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FormallySmoothOfPBasis
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents
 
 universe u

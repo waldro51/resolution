@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.IndependentSpanningFamily
-import Desingularization.LogResolution.UniformizationStates.BestApproximation
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.IndependentSpanningFamily
+public import Desingularization.LogResolution.UniformizationStates.BestApproximation
+
+@[expose] public section
 
 section OrthonormalFlag
 

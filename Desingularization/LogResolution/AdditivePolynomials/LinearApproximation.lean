@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.PointwiseOrthonormalFrame

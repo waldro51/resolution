@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartTower
-import Desingularization.LogResolution.HahnFieldEmbeddings.AdditivePointMap
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartTower
+public import Desingularization.LogResolution.HahnFieldEmbeddings.AdditivePointMap
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

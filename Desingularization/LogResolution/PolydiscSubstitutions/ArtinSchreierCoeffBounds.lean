@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTowerOrbits
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTowerOrbits
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierUniversal
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis

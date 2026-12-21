@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.AlgHomNormBounds
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinNorms
-import Desingularization.LogResolution.StableChartRefinement.BallPoints
-import Desingularization.LogResolution.StableChartRefinement.ProductChartExistence
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.AlgHomNormBounds
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinNorms
+public import Desingularization.LogResolution.StableChartRefinement.BallPoints
+public import Desingularization.LogResolution.StableChartRefinement.ProductChartExistence
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

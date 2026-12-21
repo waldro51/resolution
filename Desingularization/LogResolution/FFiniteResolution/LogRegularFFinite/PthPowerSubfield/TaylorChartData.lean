@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
-import Desingularization.CommutativeAlgebra.MonomialProjection
-import Desingularization.CommutativeAlgebra.ZeroVars
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
+public import Desingularization.CommutativeAlgebra.MonomialProjection
+public import Desingularization.CommutativeAlgebra.ZeroVars
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries IsLocalRing
 

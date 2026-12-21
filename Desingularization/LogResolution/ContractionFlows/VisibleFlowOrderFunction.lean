@@ -1,9 +1,14 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.ReductionOrder.PrimePowApprox
-import Desingularization.LogResolution.ContractionFlows.JacobianOfTaylorMap
-import Desingularization.LogResolution.ContractionFlows.TaylorBasisCoordinates
-import Desingularization.LogResolution.ContractionFlows.ScaledLineExpansion
-import Desingularization.HahnEmbedding.ResidueAutomorphism
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.ReductionOrder.PrimePowApprox
+public import Desingularization.LogResolution.ContractionFlows.JacobianOfTaylorMap
+public import Desingularization.LogResolution.ContractionFlows.TaylorBasisCoordinates
+public import Desingularization.LogResolution.ContractionFlows.ScaledLineExpansion
+public import Desingularization.HahnEmbedding.ResidueAutomorphism
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

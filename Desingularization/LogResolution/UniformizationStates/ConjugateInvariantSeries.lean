@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.NonconstantPart
-import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
+module
+
+public import Desingularization.CompleteValuedFields.NonconstantPart
+public import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
+
+@[expose] public section
 
 section RecenteringJacobian
 

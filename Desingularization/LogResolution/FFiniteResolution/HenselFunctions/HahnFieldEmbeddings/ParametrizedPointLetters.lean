@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ClassMapPermutation
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ExtensionWithPointLetters
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ClassMapPermutation
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ExtensionWithPointLetters
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
+
+@[expose] public section
+
 open Set MvPolynomial
 open scoped NNReal
 

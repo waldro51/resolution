@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrameExtension
-import Desingularization.LogResolution.OrthonormalFrames.FrameExtendsIndependent
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrameExtension
+public import Desingularization.LogResolution.OrthonormalFrames.FrameExtendsIndependent
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.DeckTransformations
 

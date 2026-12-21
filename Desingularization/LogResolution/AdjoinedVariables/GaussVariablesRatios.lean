@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.DynamicsHypotheses
-import Desingularization.LogResolution.StableChartRefinement.PushedParameterNorms
-import Desingularization.LogResolution.AdjoinedVariables.OpenUnitBallIdeal
-import Desingularization.LogResolution.AdjoinedVariables.GaussTupleNorms
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DynamicsHypotheses
+public import Desingularization.LogResolution.StableChartRefinement.PushedParameterNorms
+public import Desingularization.LogResolution.AdjoinedVariables.OpenUnitBallIdeal
+public import Desingularization.LogResolution.AdjoinedVariables.GaussTupleNorms
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

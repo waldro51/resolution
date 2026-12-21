@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianValues
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianValues
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+
+@[expose] public section
+
 open MvPolynomial
 
 namespace Desingularization.LogResolution.AdditiveWords.ClosureEvaluation

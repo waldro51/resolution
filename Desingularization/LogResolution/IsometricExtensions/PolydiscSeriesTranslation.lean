@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.JacobianEvaluationBounds
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.JacobianEvaluationBounds
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

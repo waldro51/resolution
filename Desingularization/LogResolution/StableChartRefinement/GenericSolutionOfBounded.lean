@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.LetterFamilyMoveCancellation
-import Desingularization.LogResolution.StableChartRefinement.GenericSolutionPredicates
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.LetterFamilyMoveCancellation
+public import Desingularization.LogResolution.StableChartRefinement.GenericSolutionPredicates
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

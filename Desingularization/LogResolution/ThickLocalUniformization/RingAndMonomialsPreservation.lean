@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.CoeffNormEstimates
-import Desingularization.LogResolution.ThickLocalUniformization.ThickOfEtaleBallInvariance
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ChartLocalization
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.CoeffNormEstimates
+public import Desingularization.LogResolution.ThickLocalUniformization.ThickOfEtaleBallInvariance
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ChartLocalization
+
+@[expose] public section
+
 open scoped NNReal
 open MvPolynomial
 

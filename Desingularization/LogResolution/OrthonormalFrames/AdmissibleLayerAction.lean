@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.BaseToAllSubstitution
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
-import Desingularization.LogResolution.OrthonormalFrames.CardLtResidueField
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.BaseToAllSubstitution
+public import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+public import Desingularization.LogResolution.OrthonormalFrames.CardLtResidueField
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

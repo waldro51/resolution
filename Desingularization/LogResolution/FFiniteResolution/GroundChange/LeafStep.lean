@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FlowParameterNorm
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FlowParameterNorm
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
 

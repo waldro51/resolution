@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.PointCompAutomorphismExtension
-import Desingularization.LogResolution.StableChartRefinement.CenteredPointBounds
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PointCompAutomorphismExtension
+public import Desingularization.LogResolution.StableChartRefinement.CenteredPointBounds
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
+
+@[expose] public section
 
 section MapOfSupAdjoin
 

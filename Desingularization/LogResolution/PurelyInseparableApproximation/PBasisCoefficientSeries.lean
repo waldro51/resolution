@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.SeriesEvaluation
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.SeriesEvaluation
+
+@[expose] public section
+
 open MvPowerSeries Filter
 open scoped Topology
 

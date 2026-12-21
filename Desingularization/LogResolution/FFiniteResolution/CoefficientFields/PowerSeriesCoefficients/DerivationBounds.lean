@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.FrobeniusApproximation
-import Desingularization.LogResolution.AbhyankarInequality.ValuationCompletionEmbedding
-import Desingularization.LogResolution.PurelyInseparableApproximation.SpectralNorm
-import Desingularization.LogResolution.ValuationCharts.NewtonIteration
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.FrobeniusApproximation
+public import Desingularization.LogResolution.AbhyankarInequality.ValuationCompletionEmbedding
+public import Desingularization.LogResolution.PurelyInseparableApproximation.SpectralNorm
+public import Desingularization.LogResolution.ValuationCharts.NewtonIteration
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open Polynomial
 

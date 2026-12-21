@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.SeparablePowerSpanning
-import Desingularization.LogResolution.UniformizationStates.IntegralCoordinateDegreeBound
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.SeparablePowerSpanning
+public import Desingularization.LogResolution.UniformizationStates.IntegralCoordinateDegreeBound
+
+@[expose] public section
 
 namespace Desingularization.LogResolution.DeckTransformations.DigitMonomials
 open MvPolynomial

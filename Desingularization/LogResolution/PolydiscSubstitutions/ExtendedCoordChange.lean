@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.SumFinZeroFinOneRename
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.SumFinZeroFinOneRename
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

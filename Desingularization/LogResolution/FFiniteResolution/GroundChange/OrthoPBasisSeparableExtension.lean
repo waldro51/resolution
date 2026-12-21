@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
-import Desingularization.LogResolution.UniformizationStates.MaximalImmediateExtension
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
+public import Desingularization.LogResolution.UniformizationStates.MaximalImmediateExtension
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

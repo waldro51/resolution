@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleScaledParameters
-import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleScaledParameters
+public import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+
+@[expose] public section
 
 section ArrowParameterValues
 

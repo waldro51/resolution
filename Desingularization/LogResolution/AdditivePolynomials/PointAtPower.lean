@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluation
+
+@[expose] public section
 
 section UltrametricNormInequalities
 

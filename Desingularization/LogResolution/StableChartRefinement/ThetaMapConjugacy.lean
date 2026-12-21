@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.SecondChartRingHom
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.SecondChartRingHom
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

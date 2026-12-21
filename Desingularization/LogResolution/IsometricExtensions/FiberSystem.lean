@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.UniformizationStates.TangentModels
-import Desingularization.LogResolution.UniformizationStates.ClopenDiagonalNeighborhood
-import Desingularization.LogResolution.UniformizationStates.ConvergentArcs
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TangentModels
+public import Desingularization.LogResolution.UniformizationStates.ClopenDiagonalNeighborhood
+public import Desingularization.LogResolution.UniformizationStates.ConvergentArcs
+
+@[expose] public section
+
 open scoped NNReal Cardinal
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 

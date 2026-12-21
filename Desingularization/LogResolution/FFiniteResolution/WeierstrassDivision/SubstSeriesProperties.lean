@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesDefs
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesDefs
+
+@[expose] public section
 
 universe u
 

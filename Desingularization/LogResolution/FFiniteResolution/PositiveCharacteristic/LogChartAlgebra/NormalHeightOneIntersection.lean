@@ -1,5 +1,9 @@
-import Desingularization.Imports.LocalRings
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.LogCharts
+module
+
+public import Desingularization.Imports.LocalRings
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.LogCharts
+
+@[expose] public section
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts
 universe u

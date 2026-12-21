@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalFrames.BallResidue
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.BallResidue
+
+@[expose] public section
 
 section SeparableBallResidue
 

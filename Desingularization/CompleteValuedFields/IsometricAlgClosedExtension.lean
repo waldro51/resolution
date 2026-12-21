@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.AmalgamationDefs
+module
+
+public import Desingularization.CompleteValuedFields.AmalgamationDefs
+
+@[expose] public section
 
 section AlgClosedClosure
 

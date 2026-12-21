@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalizationPSpan
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalizationPSpan
+
+@[expose] public section
+
 open IsLocalRing MvPolynomial
 
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents

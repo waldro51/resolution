@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.PBasisCoefficientSeries
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.PBasisCoefficientSeries
+
+@[expose] public section
 
 section PBasisPowerSpan
 

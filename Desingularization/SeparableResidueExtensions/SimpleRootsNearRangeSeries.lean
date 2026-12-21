@@ -1,4 +1,8 @@
-import Desingularization.SeparableResidueExtensions.ResidueSubfield
+module
+
+public import Desingularization.SeparableResidueExtensions.ResidueSubfield
+
+@[expose] public section
 
 section SimpleRootsNearRange
 

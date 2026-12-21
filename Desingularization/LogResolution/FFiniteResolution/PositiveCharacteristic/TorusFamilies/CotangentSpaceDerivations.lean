@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.DualNumberDerivations
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.DualNumberDerivations
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
+
+@[expose] public section
+
 open IsLocalRing
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.GoodnessDescendsFromGenericTranslate
 universe u

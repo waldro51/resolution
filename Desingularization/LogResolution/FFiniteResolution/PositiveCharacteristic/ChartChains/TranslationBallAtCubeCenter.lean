@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PGeneratingSets
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.RadicalInMap
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PGeneratingSets
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.RadicalInMap
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 

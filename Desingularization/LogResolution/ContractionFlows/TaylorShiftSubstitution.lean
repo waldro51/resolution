@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.TangentModels
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TangentModels
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
 
 section TaylorShiftTranslation
 

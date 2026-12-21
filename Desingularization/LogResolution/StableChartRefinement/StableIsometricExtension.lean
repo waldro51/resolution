@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.InvariantHenselizationExistence
-import Desingularization.LogResolution.StableChartRefinement.FamilyMapsUnitBalls
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.InvariantHenselizationExistence
+public import Desingularization.LogResolution.StableChartRefinement.FamilyMapsUnitBalls
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

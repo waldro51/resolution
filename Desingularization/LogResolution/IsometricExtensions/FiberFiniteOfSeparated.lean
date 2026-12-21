@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
 
 section MapEvaluation
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 
 universe u

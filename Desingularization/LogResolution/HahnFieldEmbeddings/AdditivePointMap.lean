@@ -1,6 +1,11 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianPresentation
-import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianPresentation
+public import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+
+@[expose] public section
+
 open Set IntermediateField
 open scoped NNReal
 

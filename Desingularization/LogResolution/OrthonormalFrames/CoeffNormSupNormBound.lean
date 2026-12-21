@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.ExactRepresentation
-import Desingularization.CompleteValuedFields.IntegralSeries
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.ExactRepresentation
+public import Desingularization.CompleteValuedFields.IntegralSeries
+
+@[expose] public section
 
 section RestrictedSeriesReduction
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorData
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorData
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

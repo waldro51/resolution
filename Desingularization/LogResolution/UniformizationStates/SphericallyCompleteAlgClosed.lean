@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.AlgebraicClosureApproximation
-import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugates
+module
+
+public import Desingularization.LogResolution.UniformizationStates.AlgebraicClosureApproximation
+public import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugates
+
+@[expose] public section
+
 open scoped NNReal
 open Polynomial
 

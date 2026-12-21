@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.RationalMonomialScaling
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.UnitLogJacobian
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.RationalMonomialScaling
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.UnitLogJacobian
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies

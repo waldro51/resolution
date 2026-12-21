@@ -1,4 +1,9 @@
-import Desingularization.CompleteValuedFields.FormalPartialDerivComp
+module
+
+public import Desingularization.CompleteValuedFields.FormalPartialDerivComp
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

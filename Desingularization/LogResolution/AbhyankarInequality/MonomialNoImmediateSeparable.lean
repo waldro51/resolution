@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
-import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugatesSeparable
-import Desingularization.LogResolution.AbhyankarInequality.IntegralSeparableSup
-import Desingularization.LogResolution.AbhyankarInequality.RootCoefficientBounds
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
+public import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugatesSeparable
+public import Desingularization.LogResolution.AbhyankarInequality.IntegralSeparableSup
+public import Desingularization.LogResolution.AbhyankarInequality.RootCoefficientBounds
+
+@[expose] public section
 
 section PrimeToPRootsOfTerms
 

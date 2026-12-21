@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.PowNormalForm
+module
+
+public import Desingularization.LogResolution.ContractionFlows.PowNormalForm
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 
 universe u

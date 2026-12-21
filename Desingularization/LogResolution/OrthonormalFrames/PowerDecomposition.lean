@@ -1,9 +1,14 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.IsometricExtensions.FormalInverseSubst
-import Desingularization.LogResolution.IsometricExtensions.TaylorCoefficientBounds
-import Desingularization.LogResolution.ContractionFlows.BoundedCoefficientSubstitution
-import Desingularization.LogResolution.IsometricExtensions.VariableSubsetPowExpansion
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.LogResolution.IsometricExtensions.FormalInverseSubst
+public import Desingularization.LogResolution.IsometricExtensions.TaylorCoefficientBounds
+public import Desingularization.LogResolution.ContractionFlows.BoundedCoefficientSubstitution
+public import Desingularization.LogResolution.IsometricExtensions.VariableSubsetPowExpansion
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

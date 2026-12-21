@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.TangentModels
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TangentModels
+
+@[expose] public section
+
 open scoped NNReal
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 

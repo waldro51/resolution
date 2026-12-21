@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.BoundedCoeffSeries
-import Desingularization.LogResolution.ThickLocalUniformization.CoeffsToSumMap
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.BoundedCoeffSeries
+public import Desingularization.LogResolution.ThickLocalUniformization.CoeffsToSumMap
+
+@[expose] public section
+
 open MvPowerSeries Filter Topology
 universe u
 namespace Desingularization.LogResolution.ThickLocalUniformization.SharpClosureRepresentation

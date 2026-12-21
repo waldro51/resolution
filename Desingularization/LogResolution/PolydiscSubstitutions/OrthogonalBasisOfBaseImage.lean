@@ -1,5 +1,10 @@
-import Desingularization.SeparableResidueExtensions.NormedFieldResidue
-import Desingularization.LogResolution.PolydiscSubstitutions.CoeffFieldBasisNorm
+module
+
+public import Desingularization.SeparableResidueExtensions.NormedFieldResidue
+public import Desingularization.LogResolution.PolydiscSubstitutions.CoeffFieldBasisNorm
+
+@[expose] public section
+
 open scoped NNReal
 open Polynomial
 

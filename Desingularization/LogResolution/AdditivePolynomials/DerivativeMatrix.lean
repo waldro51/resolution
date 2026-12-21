@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.ConstantsSubring
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ConstantsSubring
+
+@[expose] public section
 
 section ConstantsProjection
 

@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
-import Desingularization.LogResolution.ThickLocalUniformization.ThickComap
-import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusEvaluation
-import Desingularization.LogResolution.ThickLocalUniformization.CompleteAlgClosedAmbient
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+public import Desingularization.LogResolution.ThickLocalUniformization.ThickComap
+public import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusEvaluation
+public import Desingularization.LogResolution.ThickLocalUniformization.CompleteAlgClosedAmbient
+
+@[expose] public section
+
 open IntermediateField Filter Topology
 open scoped NNReal
 universe u

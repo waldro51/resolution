@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.SupNormMul
+module
+
+public import Desingularization.CompleteValuedFields.SupNormMul
+
+@[expose] public section
 
 section WeightedSupNorm
 

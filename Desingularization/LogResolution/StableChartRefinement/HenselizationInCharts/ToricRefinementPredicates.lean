@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldCharts
-import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationCenterSubring
-import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldCharts
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationCenterSubring
+public import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

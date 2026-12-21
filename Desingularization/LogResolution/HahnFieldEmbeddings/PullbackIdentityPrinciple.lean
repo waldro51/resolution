@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.PullbackSubalgebraMembership
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PresentedFunction
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.PullbackSubalgebraMembership
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PresentedFunction
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

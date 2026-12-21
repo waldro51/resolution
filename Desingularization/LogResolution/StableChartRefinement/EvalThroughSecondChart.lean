@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.LevelSetOfChartBall
-import Desingularization.LogResolution.StableChartRefinement.GenericParameterBounds
-import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.LevelSetOfChartBall
+public import Desingularization.LogResolution.StableChartRefinement.GenericParameterBounds
+public import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

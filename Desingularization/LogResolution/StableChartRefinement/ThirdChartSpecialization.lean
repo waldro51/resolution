@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.UnitTimesMonomial
-import Desingularization.LogResolution.StableChartRefinement.SpecializationProperties
-import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.UnitTimesMonomial
+public import Desingularization.LogResolution.StableChartRefinement.SpecializationProperties
+public import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

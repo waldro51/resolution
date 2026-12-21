@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConditions
-import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnectedTower
-import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConditions
+public import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnectedTower
+public import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+
+@[expose] public section
 
 section GeneratorTensorMatrix
 

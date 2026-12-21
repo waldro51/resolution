@@ -1,6 +1,10 @@
-import Desingularization.Imports.LocalRings
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.IntersectCompletion
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RegularModelsInCompletion.MonomialOfDvdProductPow
+module
+
+public import Desingularization.Imports.LocalRings
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.IntersectCompletion
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RegularModelsInCompletion.MonomialOfDvdProductPow
+
+@[expose] public section
 
 section RegularModelOfPSpanningMultiplier
 

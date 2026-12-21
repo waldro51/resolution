@@ -1,5 +1,10 @@
-import Desingularization.BoundedPowerSeries.MonomialPowSum
-import Desingularization.LogResolution.AdditivePolynomials.ValuedFieldEmbedding
+module
+
+public import Desingularization.BoundedPowerSeries.MonomialPowSum
+public import Desingularization.LogResolution.AdditivePolynomials.ValuedFieldEmbedding
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames
 

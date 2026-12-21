@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.WordSetup
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.WordSetup
+
+@[expose] public section
 
 section ClassMap
 

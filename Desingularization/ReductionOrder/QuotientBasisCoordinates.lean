@@ -1,4 +1,9 @@
-import Desingularization.ReductionOrder.AdmissibleSubst
+module
+
+public import Desingularization.ReductionOrder.AdmissibleSubst
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

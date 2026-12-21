@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.ExtensionValuation
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleSwap
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
-import Desingularization.LogResolution.StableChartRefinement.FourthChartPointMap
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ExtensionValuation
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleSwap
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
+public import Desingularization.LogResolution.StableChartRefinement.FourthChartPointMap
+
+@[expose] public section
 
 section ScaledParameters
 

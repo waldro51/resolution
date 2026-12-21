@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.ClosedSubring
-import Desingularization.LogResolution.PurelyInseparableApproximation.PolynomialCoefficientApproximation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.ClosedSubring
+public import Desingularization.LogResolution.PurelyInseparableApproximation.PolynomialCoefficientApproximation
+
+@[expose] public section
 
 section SubstAtYZero
 

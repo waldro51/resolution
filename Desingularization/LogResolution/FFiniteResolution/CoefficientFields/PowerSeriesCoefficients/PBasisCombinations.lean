@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ApproximatingSubalgebra
-import Desingularization.LogResolution.ThickLocalUniformization.MonomialDenominators
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ApproximatingSubalgebra
+public import Desingularization.LogResolution.ThickLocalUniformization.MonomialDenominators
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 
 universe u

@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.SeparablePowerRoots
-import Desingularization.LogResolution.UniformizationStates.ClosedApproxSpectrum
-import Desingularization.LogResolution.UniformizationStates.BijectiveBaseConnectedness
+module
+
+public import Desingularization.LogResolution.UniformizationStates.SeparablePowerRoots
+public import Desingularization.LogResolution.UniformizationStates.ClosedApproxSpectrum
+public import Desingularization.LogResolution.UniformizationStates.BijectiveBaseConnectedness
+
+@[expose] public section
 
 section ImmediateConnectedness
 

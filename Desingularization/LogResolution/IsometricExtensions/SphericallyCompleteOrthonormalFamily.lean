@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.OrthonormalTaylorSum
-import Desingularization.LogResolution.IsometricExtensions.OrthonormalFamily
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.OrthonormalTaylorSum
+public import Desingularization.LogResolution.IsometricExtensions.OrthonormalFamily
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 

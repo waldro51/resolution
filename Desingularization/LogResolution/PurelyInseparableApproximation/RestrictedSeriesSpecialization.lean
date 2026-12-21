@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.MinpolyOrbitFactorization
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.MinpolyOrbitFactorization
+
+@[expose] public section
+
 open Polynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction
 
 universe u

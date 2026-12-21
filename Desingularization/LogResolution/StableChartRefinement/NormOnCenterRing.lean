@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependenceOfGaussTuple
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependenceOfGaussTuple
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

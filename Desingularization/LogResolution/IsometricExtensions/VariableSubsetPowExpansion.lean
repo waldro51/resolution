@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.GradedTrivialAutomorphism
-import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityBound
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.GradedTrivialAutomorphism
+public import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityBound
+
+@[expose] public section
 
 section RecenteredFiberSystem
 

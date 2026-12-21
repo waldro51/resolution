@@ -1,5 +1,10 @@
-import Desingularization.Imports.LocalRings
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ClosureCompletion
+module
+
+public import Desingularization.Imports.LocalRings
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ClosureCompletion
+
+@[expose] public section
+
 open scoped NNReal
 open IsLocalRing
 

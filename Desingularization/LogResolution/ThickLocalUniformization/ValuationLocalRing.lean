@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesBasic
-import Desingularization.LogResolution.ThickLocalUniformization.MaximalIdealPowerApproximation
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesBasic
+public import Desingularization.LogResolution.ThickLocalUniformization.MaximalIdealPowerApproximation
+
+@[expose] public section
+
 open MvPolynomial IsLocalRing
 
 universe u

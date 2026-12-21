@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.AdmissiblePullbacks
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.AdmissiblePullbacks
+
+@[expose] public section
 
 section PullbackOfIdealNormBound
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.CompositeJacobian

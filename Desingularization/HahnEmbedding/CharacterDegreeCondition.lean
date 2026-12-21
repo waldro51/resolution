@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.GenericAdditiveFamily
+module
+
+public import Desingularization.HahnEmbedding.GenericAdditiveFamily
+
+@[expose] public section
 
 section NonvanishingEvaluation
 

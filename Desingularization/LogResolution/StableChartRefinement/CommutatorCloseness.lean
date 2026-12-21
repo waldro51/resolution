@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.DominatedChartInclusions
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DominatedChartInclusions
+
+@[expose] public section
 
 section LowerTermsPolynomials
 

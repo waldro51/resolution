@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
-import Desingularization.LogResolution.OrthonormalPBasis.WoundnessInvariance
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
+public import Desingularization.LogResolution.OrthonormalPBasis.WoundnessInvariance
+
+@[expose] public section
+
 open Finset MvPolynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames Desingularization.LogResolution.AdditivePolynomials Desingularization.PowerSeriesHomomorphisms Desingularization.LogResolution.AdditivePolynomials.AnisotropicDescent
 
 universe u

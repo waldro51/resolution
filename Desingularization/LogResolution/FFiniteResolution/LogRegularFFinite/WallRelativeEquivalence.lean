@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullPresentation
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.RadiusFunction
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullPresentation
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.RadiusFunction
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
-import Desingularization.LogResolution.OrthonormalPBasis.PBasisMonomial
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
+public import Desingularization.LogResolution.OrthonormalPBasis.PBasisMonomial
+
+@[expose] public section
 
 section BoundedTaylorMap
 

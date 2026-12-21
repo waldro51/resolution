@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.SeparableStabilization
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
+module
+
+public import Desingularization.LogResolution.UniformizationStates.SeparableStabilization
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinExtension
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinExtension
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

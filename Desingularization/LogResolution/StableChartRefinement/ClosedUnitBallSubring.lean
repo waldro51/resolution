@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ToricRefinementTower
-import Desingularization.LogResolution.ValuationCharts.NewtonPolynomial
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ToricRefinementTower
+public import Desingularization.LogResolution.ValuationCharts.NewtonPolynomial
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall.ChartSeriesEvaluation

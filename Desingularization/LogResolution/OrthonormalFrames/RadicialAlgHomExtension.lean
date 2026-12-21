@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalFrames.SeriesEmbeddingCompletion
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.SeriesEmbeddingCompletion
+
+@[expose] public section
 
 section RadicialBasisFieldRange
 

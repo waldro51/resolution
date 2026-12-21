@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.TorusActionMonomialization
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.StableChartRefinement.ImageGenerators
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TorusActionMonomialization
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+public import Desingularization.LogResolution.StableChartRefinement.ImageGenerators
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

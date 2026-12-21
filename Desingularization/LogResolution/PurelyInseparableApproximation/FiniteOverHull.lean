@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.FrameReductionAlgebraic
-import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluation
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FrameReductionAlgebraic
+public import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluation
+
+@[expose] public section
+
 open MvPowerSeries
 open scoped Cardinal
 

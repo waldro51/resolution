@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.FormalInverseCoeffBounds
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FormalInverseCoeffBounds
+
+@[expose] public section
 
 section BoxVanishingIdeal
 

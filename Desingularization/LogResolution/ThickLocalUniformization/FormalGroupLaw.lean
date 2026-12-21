@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ThickLocalUniformization.BoundedSeriesSubstitution
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.BoundedSeriesSubstitution
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ThickLocalUniformization.SharpClosureRepresentation

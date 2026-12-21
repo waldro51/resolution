@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinatesExistence
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalityUnderIsometry
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinatesExistence
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalityUnderIsometry
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundFrameCorrespondence

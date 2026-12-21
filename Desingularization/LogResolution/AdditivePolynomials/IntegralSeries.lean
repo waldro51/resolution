@@ -1,5 +1,10 @@
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.AdditivePolynomials.DeckGroupAction
+module
+
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.LogResolution.AdditivePolynomials.DeckGroupAction
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

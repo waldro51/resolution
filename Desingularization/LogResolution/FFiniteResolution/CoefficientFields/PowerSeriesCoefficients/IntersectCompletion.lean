@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
-import Desingularization.LogResolution.ValuationCharts.MinpolyDescent
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
+public import Desingularization.LogResolution.ValuationCharts.MinpolyDescent
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 
 universe u

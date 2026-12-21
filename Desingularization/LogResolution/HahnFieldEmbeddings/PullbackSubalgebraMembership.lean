@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.ExtensionData
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ExtensionData
+
+@[expose] public section
 
 section PullbackSubalgebra
 

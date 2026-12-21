@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.WeierstrassDivision
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.WeierstrassDivision
+
+@[expose] public section
+
 universe u
 
 open MvPowerSeries

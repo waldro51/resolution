@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ExtendedTaylorMap
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ExtendedTaylorMap
+
+@[expose] public section
 
 section GroupLawPowerSeries
 

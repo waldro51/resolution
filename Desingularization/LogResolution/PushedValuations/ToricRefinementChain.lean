@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationCharts
-import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationCharts
+public import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.FormalInverseSubst
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
-import Desingularization.CompleteValuedFields.BoundedCoeffs
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FormalInverseSubst
+public import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+public import Desingularization.CompleteValuedFields.BoundedCoeffs
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries Desingularization.LogResolution.FiberSystems.VirtualCoordinateFiberSystem
 

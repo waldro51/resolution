@@ -1,4 +1,9 @@
-import Desingularization.Imports.Algebra
+module
+
+public import Desingularization.Imports.Algebra
+
+@[expose] public section
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerWeightGradings
 

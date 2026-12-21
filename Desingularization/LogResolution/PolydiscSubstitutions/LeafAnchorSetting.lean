@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.TaylorCoordChange
-import Desingularization.LogResolution.PolydiscSubstitutions.CompatibleSetting
-import Desingularization.LogResolution.PolydiscSubstitutions.EvalTsumSubst
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorFlowBounds
-import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.TaylorCoordChange
+public import Desingularization.LogResolution.PolydiscSubstitutions.CompatibleSetting
+public import Desingularization.LogResolution.PolydiscSubstitutions.EvalTsumSubst
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorFlowBounds
+public import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussVariables
-import Desingularization.LogResolution.StableChartRefinement.ChartInclusions
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussVariables
+public import Desingularization.LogResolution.StableChartRefinement.ChartInclusions
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

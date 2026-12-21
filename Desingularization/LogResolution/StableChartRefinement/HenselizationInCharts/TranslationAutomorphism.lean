@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.IsometricExtension
-import Desingularization.LogResolution.ThickLocalUniformization.SharpClosurePBasis
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ResidueIntegrality
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationSubalgebra
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.IsometricExtension
+public import Desingularization.LogResolution.ThickLocalUniformization.SharpClosurePBasis
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ResidueIntegrality
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationSubalgebra
+
+@[expose] public section
+
 open IntermediateField Filter Topology
 open scoped NNReal
 universe u

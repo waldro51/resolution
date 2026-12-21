@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
-import Desingularization.LogResolution.PurelyInseparableApproximation.PBasisCoefficientSeries
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
+public import Desingularization.LogResolution.PurelyInseparableApproximation.PBasisCoefficientSeries
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

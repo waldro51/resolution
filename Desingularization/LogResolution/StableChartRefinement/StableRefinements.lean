@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartHenselizationDescent
-import Desingularization.LogResolution.ValuationCharts.ProductCharts
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartHenselizationDescent
+public import Desingularization.LogResolution.ValuationCharts.ProductCharts
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 universe u

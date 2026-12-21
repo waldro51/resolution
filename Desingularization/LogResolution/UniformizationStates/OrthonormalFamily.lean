@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.UnitBallResidueField
-import Desingularization.LogResolution.UniformizationStates.BestApproximation
+module
+
+public import Desingularization.LogResolution.UniformizationStates.UnitBallResidueField
+public import Desingularization.LogResolution.UniformizationStates.BestApproximation
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

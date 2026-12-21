@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.RelationCoeffRigidity
-import Desingularization.LogResolution.OrthonormalFrames.LargeValuedField
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinatesByKind
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.RelationCoeffRigidity
+public import Desingularization.LogResolution.OrthonormalFrames.LargeValuedField
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinatesByKind
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems
 
 universe u

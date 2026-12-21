@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.PolynomialCoefficientApproximation
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.PolynomialCoefficientApproximation
+
+@[expose] public section
+
 open MvPowerSeries
 open scoped NNReal
 

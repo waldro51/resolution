@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.SubstitutionJacobian
-import Desingularization.LogResolution.IsometricExtensions.SubstitutionOrder
-import Desingularization.LogResolution.IsometricExtensions.SeriesBaseChange
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.SubstitutionJacobian
+public import Desingularization.LogResolution.IsometricExtensions.SubstitutionOrder
+public import Desingularization.LogResolution.IsometricExtensions.SeriesBaseChange
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

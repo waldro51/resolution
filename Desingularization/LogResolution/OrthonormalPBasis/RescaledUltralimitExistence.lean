@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.TriangularFrames
-import Desingularization.OrthogonalPBasis.AsymptoticConeField
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+public import Desingularization.OrthogonalPBasis.AsymptoticConeField
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AdditivePolynomials
 

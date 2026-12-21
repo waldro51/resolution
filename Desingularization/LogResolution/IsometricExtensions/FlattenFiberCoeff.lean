@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.JacobianConstantCoeff
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.JacobianConstantCoeff
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.FiberSystems.GenericTaylorMap

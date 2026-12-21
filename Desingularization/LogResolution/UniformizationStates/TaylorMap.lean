@@ -1,5 +1,10 @@
-import Desingularization.Imports.LocalRings
-import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+module
+
+public import Desingularization.Imports.LocalRings
+public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

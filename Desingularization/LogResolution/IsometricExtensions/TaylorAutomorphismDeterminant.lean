@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.ClosedFieldRange
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.ClosedFieldRange
+
+@[expose] public section
 
 section FieldRangeFinrank
 

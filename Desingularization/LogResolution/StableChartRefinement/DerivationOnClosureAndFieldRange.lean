@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.DerivationExtensionFieldRange
-import Desingularization.LogResolution.StableChartRefinement.InfLogJacobianNormBound
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DerivationExtensionFieldRange
+public import Desingularization.LogResolution.StableChartRefinement.InfLogJacobianNormBound
+
+@[expose] public section
 
 section DerivationContinuity
 

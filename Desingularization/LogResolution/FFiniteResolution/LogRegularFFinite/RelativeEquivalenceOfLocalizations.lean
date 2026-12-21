@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullFrameHypotheses
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.PointwiseRelativeSeeing
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullFrameHypotheses
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.PointwiseRelativeSeeing
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

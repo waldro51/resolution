@@ -1,5 +1,10 @@
-import Desingularization.BoundedPowerSeries.IsometryMap
-import Desingularization.LogResolution.AdditivePolynomials.BaseSupportedSeries
+module
+
+public import Desingularization.BoundedPowerSeries.IsometryMap
+public import Desingularization.LogResolution.AdditivePolynomials.BaseSupportedSeries
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

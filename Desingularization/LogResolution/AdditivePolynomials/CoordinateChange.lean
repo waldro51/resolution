@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.BaseSupportedSeries
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BaseSupportedSeries
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

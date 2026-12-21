@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.LiftedPoints.ShiftedParameterValues
+module
+
+public import Desingularization.LogResolution.LiftedPoints.ShiftedParameterValues
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

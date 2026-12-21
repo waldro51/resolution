@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.GenericSolutionPredicates
-import Desingularization.LogResolution.StableChartRefinement.NormalizedParameterBounds
-import Desingularization.HenselianFunctions.PowerSumSmallSolution
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GenericSolutionPredicates
+public import Desingularization.LogResolution.StableChartRefinement.NormalizedParameterBounds
+public import Desingularization.HenselianFunctions.PowerSumSmallSolution
+
+@[expose] public section
 
 section AdditiveSystemNormEstimates
 

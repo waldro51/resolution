@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.PIndependentExtension
-import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.PIndependentExtension
+public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.FrobeniusPBasis
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents

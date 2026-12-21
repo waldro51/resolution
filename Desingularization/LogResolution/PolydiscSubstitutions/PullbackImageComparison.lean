@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.TowerLevelSubstitution
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.TowerLevelSubstitution
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.FiberSystems
 
 universe u

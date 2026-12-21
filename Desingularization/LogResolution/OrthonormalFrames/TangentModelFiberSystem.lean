@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.TaylorMapVirtualCoordinates
-import Desingularization.LogResolution.OrthonormalFrames.FlagTaylorSeriesMap
-import Desingularization.LogResolution.ContractionFlows.RelativePBasisSeparability
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TaylorMapVirtualCoordinates
+public import Desingularization.LogResolution.OrthonormalFrames.FlagTaylorSeriesMap
+public import Desingularization.LogResolution.ContractionFlows.RelativePBasisSeparability
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

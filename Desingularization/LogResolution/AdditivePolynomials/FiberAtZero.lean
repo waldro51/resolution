@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.EvaluationRingHom
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.EvaluationRingHom
+
+@[expose] public section
 
 section TaylorExpansionAtBasePoint
 

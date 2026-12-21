@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedChartConditions
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedChartConditions
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.TriangularFrames
-import Desingularization.LogResolution.UniformizationStates.ArcSetting
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+public import Desingularization.LogResolution.UniformizationStates.ArcSetting
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

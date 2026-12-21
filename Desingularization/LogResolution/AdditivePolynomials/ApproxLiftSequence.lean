@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.ApproxLift
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ApproxLift
+
+@[expose] public section
+
 open scoped NNReal Topology
 open Filter
 

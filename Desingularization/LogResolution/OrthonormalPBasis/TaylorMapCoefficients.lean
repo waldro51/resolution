@@ -1,5 +1,10 @@
-import Desingularization.OrthogonalPBasis.TaylorMap
-import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
+module
+
+public import Desingularization.OrthogonalPBasis.TaylorMap
+public import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 
 universe u

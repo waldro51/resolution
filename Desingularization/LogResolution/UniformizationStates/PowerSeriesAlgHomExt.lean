@@ -1,5 +1,10 @@
-import Desingularization.CompleteValuedFields.MonomialSpanApprox
-import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+module
+
+public import Desingularization.CompleteValuedFields.MonomialSpanApprox
+public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AlgClosedValuedFields.TaylorCharts
 open MvPowerSeries

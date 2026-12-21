@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.ReductionSubalgebraIndependence
-import Desingularization.LogResolution.IsometricExtensions.TateAlgebra
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.ReductionSubalgebraIndependence
+public import Desingularization.LogResolution.IsometricExtensions.TateAlgebra
+
+@[expose] public section
 
 section AlgebraicIndependentSpanOfReduction
 

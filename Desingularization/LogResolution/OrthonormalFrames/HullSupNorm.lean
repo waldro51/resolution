@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.LiftedTaylorHom
-import Desingularization.CompleteValuedFields.PolydiscAutomorphism
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.LiftedTaylorHom
+public import Desingularization.CompleteValuedFields.PolydiscAutomorphism
+
+@[expose] public section
 
 section PolydiscAutomorphismSupNorm
 

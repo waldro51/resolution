@@ -1,6 +1,10 @@
-import Desingularization.HahnEmbedding.AlgebraicMatroid
-import Desingularization.HahnEmbedding.TensorProductDomain
-import Desingularization.HahnEmbedding.AlgEquivExtension
+module
+
+public import Desingularization.HahnEmbedding.AlgebraicMatroid
+public import Desingularization.HahnEmbedding.TensorProductDomain
+public import Desingularization.HahnEmbedding.AlgEquivExtension
+
+@[expose] public section
 
 open Algebra Set TensorProduct Cardinal
 

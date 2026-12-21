@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorFlowCoefficient
-import Desingularization.LogResolution.PolydiscSubstitutions.CenteredLift
-import Desingularization.LogResolution.ContractionFlows.CompositumSubfield
-import Desingularization.LogResolution.IsometricExtensions.VirtualCoordinatesFiberSystem
-import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorFlowCoefficient
+public import Desingularization.LogResolution.PolydiscSubstitutions.CenteredLift
+public import Desingularization.LogResolution.ContractionFlows.CompositumSubfield
+public import Desingularization.LogResolution.IsometricExtensions.VirtualCoordinatesFiberSystem
+public import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

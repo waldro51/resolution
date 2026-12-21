@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.PerfectSubfieldLift
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.PerfectSubfieldLift
+
+@[expose] public section
 
 section ApproxTaylorHom
 

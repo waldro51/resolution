@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

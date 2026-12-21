@@ -1,4 +1,9 @@
-import Desingularization.OrthogonalPBasis.TaylorMap
+module
+
+public import Desingularization.OrthogonalPBasis.TaylorMap
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

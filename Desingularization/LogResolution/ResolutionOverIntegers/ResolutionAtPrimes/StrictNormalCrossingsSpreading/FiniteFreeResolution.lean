@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Module.StablyFree.FreeOfInvertible
-import Mathlib.RingTheory.Regular.ProjectiveDimension
-import Desingularization.Imports.LocalRings
+module
+
+public import Mathlib.Algebra.Module.StablyFree.FreeOfInvertible
+public import Mathlib.RingTheory.Regular.ProjectiveDimension
+public import Desingularization.Imports.LocalRings
+
+@[expose] public section
 
 namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.FactorialityOfRegularLocalRings.AuslanderBuchsbaumFactoriality
 

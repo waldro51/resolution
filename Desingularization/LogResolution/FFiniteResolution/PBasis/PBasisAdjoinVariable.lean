@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinations
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinations
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.PBasisDegree.PDegree
 
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Polynomial Finset

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.OrderPTranslation
+module
+
+public import Desingularization.LogResolution.UniformizationStates.OrderPTranslation
+
+@[expose] public section
 
 section OrderPComposition
 

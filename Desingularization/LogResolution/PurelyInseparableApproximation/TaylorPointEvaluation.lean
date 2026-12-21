@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictTaylor
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictTaylor
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Set
 
 universe u

@@ -1,6 +1,11 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.UniformizationStates.RecenteredVirtualCoordinates
-import Desingularization.LogResolution.UniformizationStates.NormComparisonWindow
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.LogResolution.UniformizationStates.RecenteredVirtualCoordinates
+public import Desingularization.LogResolution.UniformizationStates.NormComparisonWindow
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.AlgClosedValuedFields

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinExtension
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinExtension
+
+@[expose] public section
 
 section CenterRingMembership
 

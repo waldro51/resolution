@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.CorankDecrease
-import Desingularization.LogResolution.StableChartRefinement.FullFieldRange
-import Desingularization.LogResolution.StableChartRefinement.PushedPointTransport
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
-import Desingularization.LogResolution.StableChartRefinement.NormLtOneIdeal
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CorankDecrease
+public import Desingularization.LogResolution.StableChartRefinement.FullFieldRange
+public import Desingularization.LogResolution.StableChartRefinement.PushedPointTransport
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+public import Desingularization.LogResolution.StableChartRefinement.NormLtOneIdeal
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Set
 open scoped NNReal
 

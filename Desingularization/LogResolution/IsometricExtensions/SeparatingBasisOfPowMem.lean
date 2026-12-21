@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.IsometricExtensions.HomogeneousPolydiscTangent
-import Desingularization.LogResolution.UniformizationStates.AlgClosedValuedFieldReduction
-import Desingularization.LogResolution.IsometricExtensions.PBasisReindex
-import Desingularization.LogResolution.IsometricExtensions.PBasisOfSubfield
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.HomogeneousPolydiscTangent
+public import Desingularization.LogResolution.UniformizationStates.AlgClosedValuedFieldReduction
+public import Desingularization.LogResolution.IsometricExtensions.PBasisReindex
+public import Desingularization.LogResolution.IsometricExtensions.PBasisOfSubfield
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.FiberSystems.GenericTaylorMap
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis

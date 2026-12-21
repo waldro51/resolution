@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.StratumMaximalIdeal
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.StratumMaximalIdeal
+
+@[expose] public section
 
 section OrderOfLaurentMonomial
 

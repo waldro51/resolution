@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.AdditivePolynomials.BlockJacobian
-import Desingularization.LogResolution.AdditivePolynomials.TangentModelTriangularAutomorphism
-import Desingularization.LogResolution.AdditivePolynomials.ExtensionByZero
-import Desingularization.LogResolution.AdditivePolynomials.ResidueFieldCardinality
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BlockJacobian
+public import Desingularization.LogResolution.AdditivePolynomials.TangentModelTriangularAutomorphism
+public import Desingularization.LogResolution.AdditivePolynomials.ExtensionByZero
+public import Desingularization.LogResolution.AdditivePolynomials.ResidueFieldCardinality
+
+@[expose] public section
+
 open MvPowerSeries
 open scoped NNReal
 universe u

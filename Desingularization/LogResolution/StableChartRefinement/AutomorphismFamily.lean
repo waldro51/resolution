@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.StableRefinements
-import Desingularization.LogResolution.StableChartRefinement.ChartAtlas
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StableRefinements
+public import Desingularization.LogResolution.StableChartRefinement.ChartAtlas
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

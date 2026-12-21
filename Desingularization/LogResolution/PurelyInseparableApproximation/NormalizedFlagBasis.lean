@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.GenericPointRetraction
-import Desingularization.CompleteValuedFields.UltrametricSeminorm
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.GenericPointRetraction
+public import Desingularization.CompleteValuedFields.UltrametricSeminorm
+
+@[expose] public section
 
 section OrthogonalBasisBoundedSeries
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.GenericParameterBounds
-import Desingularization.LogResolution.StableChartRefinement.GenericConjugateOfGaussTuple
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GenericParameterBounds
+public import Desingularization.LogResolution.StableChartRefinement.GenericConjugateOfGaussTuple
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

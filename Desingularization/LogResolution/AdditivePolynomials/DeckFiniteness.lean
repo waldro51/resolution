@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.DeckTransport
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DeckTransport
+
+@[expose] public section
 
 section DeckTransformationExistence
 

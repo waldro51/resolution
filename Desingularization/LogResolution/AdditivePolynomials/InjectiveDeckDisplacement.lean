@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.PolydiscAutomorphismComp
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.PolydiscAutomorphismComp
+
+@[expose] public section
 
 section ConjugateDeckTransformation
 

@@ -1,4 +1,9 @@
-import Desingularization.CommutativeAlgebra.FarkasWeyl
+module
+
+public import Desingularization.CommutativeAlgebra.FarkasWeyl
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.SaturatedMonoidPairing
 
 open scoped BigOperators

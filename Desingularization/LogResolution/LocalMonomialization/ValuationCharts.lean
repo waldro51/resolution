@@ -1,4 +1,9 @@
-import Desingularization.LocalUniformization.ResolutionAndUniformization
+module
+
+public import Desingularization.LocalUniformization.ResolutionAndUniformization
+
+@[expose] public section
+
 namespace Desingularization.LogResolution
 
 class IsPerfectPrimeField (k : Type*) [Field k] : Prop where

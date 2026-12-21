@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.WeightInvarianceOfNormalizedAdjunction
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.WeightInvarianceOfNormalizedAdjunction
+
+@[expose] public section
 
 section SpectrumDomination
 

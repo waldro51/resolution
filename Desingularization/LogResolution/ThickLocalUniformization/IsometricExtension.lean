@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.IsometricExtensions.UniversalIsometricExtension
-import Desingularization.LogResolution.IsometricExtensions.RealHahnSeriesField
-import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
-import Desingularization.HahnEmbedding.TransformedEmbedding
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.UniversalIsometricExtension
+public import Desingularization.LogResolution.IsometricExtensions.RealHahnSeriesField
+public import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+public import Desingularization.HahnEmbedding.TransformedEmbedding
+
+@[expose] public section
+
 open Set IntermediateField Cardinal
 open scoped NNReal
 

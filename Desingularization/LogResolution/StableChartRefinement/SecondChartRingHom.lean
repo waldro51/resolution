@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ExtendedSecondChartPoint
-import Desingularization.LogResolution.StableChartRefinement.PointMapIsometryInvariance
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ExtendedSecondChartPoint
+public import Desingularization.LogResolution.StableChartRefinement.PointMapIsometryInvariance
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

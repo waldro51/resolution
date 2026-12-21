@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.AttachedSystem
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
-import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianValues
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.AttachedSystem
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
+public import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianValues
+
+@[expose] public section
+
 open Set MvPolynomial
 open scoped NNReal
 

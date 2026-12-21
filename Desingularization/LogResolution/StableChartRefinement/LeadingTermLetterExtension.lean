@@ -1,5 +1,10 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.StableChartRefinement.IsometricGaussPoints
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.LogResolution.StableChartRefinement.IsometricGaussPoints
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

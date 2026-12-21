@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableTranslationCharts.StableChartDescentAllGrounds
+module
+
+public import Desingularization.LogResolution.StableTranslationCharts.StableChartDescentAllGrounds
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties

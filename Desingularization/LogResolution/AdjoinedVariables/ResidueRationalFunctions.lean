@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.WordExtension
-import Desingularization.HahnEmbedding.ResidueAutomorphism
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.WordExtension
+public import Desingularization.HahnEmbedding.ResidueAutomorphism
+
+@[expose] public section
+
 open Set Polynomial
 
 namespace Desingularization.LogResolution.AdditiveWords.ResidueRationalFunction

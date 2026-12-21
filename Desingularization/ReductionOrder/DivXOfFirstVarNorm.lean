@@ -1,6 +1,11 @@
-import Desingularization.ReductionOrder.ReductionOrder
-import Desingularization.ReductionOrder.DivXOfFirstVar
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.ReductionOrder.ReductionOrder
+public import Desingularization.ReductionOrder.DivXOfFirstVar
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

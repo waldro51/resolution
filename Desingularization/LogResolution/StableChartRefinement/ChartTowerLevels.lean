@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.ProductChartAtlas
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ProductChartAtlas
+
+@[expose] public section
+
 open MvPolynomial IntermediateField
 open scoped NNReal
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.SphericallyCompleteFields.LowerTriangularFrame
+module
+
+public import Desingularization.LogResolution.SphericallyCompleteFields.LowerTriangularFrame
+
+@[expose] public section
 
 section RowCombination
 

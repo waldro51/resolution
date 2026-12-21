@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.LocalizationAtNormOne
-import Desingularization.LogResolution.StableChartRefinement.GaussStableMaps
-import Desingularization.LogResolution.StableChartRefinement.BallPointLevels
-import Desingularization.LogResolution.StableChartRefinement.RingOfFractionsIdentityPrinciple
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LocalizationAtNormOne
+public import Desingularization.LogResolution.StableChartRefinement.GaussStableMaps
+public import Desingularization.LogResolution.StableChartRefinement.BallPointLevels
+public import Desingularization.LogResolution.StableChartRefinement.RingOfFractionsIdentityPrinciple
+
+@[expose] public section
 
 section ChartSupAdjoinParams
 

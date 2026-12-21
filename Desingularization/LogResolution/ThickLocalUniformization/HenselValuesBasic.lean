@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.PresentedFunctionComposition
-import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationDefs
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpClosureMembership
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.PresentedFunctionComposition
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationDefs
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpClosureMembership
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

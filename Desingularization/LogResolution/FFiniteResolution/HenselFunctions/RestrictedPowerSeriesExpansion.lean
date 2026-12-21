@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 
 universe u

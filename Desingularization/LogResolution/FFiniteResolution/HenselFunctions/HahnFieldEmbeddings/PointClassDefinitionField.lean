@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.AttachedSystem
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.AttachedSystemMoves
-import Desingularization.LogResolution.HahnFieldEmbeddings.MovesOnPointsOver
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.AttachedSystem
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.AttachedSystemMoves
+public import Desingularization.LogResolution.HahnFieldEmbeddings.MovesOnPointsOver
+
+@[expose] public section
+
 open Set
 open scoped NNReal
 

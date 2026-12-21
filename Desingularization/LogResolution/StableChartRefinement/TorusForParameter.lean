@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.MovedGround.MovedGround
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.MovedGround.MovedGround
+
+@[expose] public section
+
 open IntermediateField Set
 open scoped NNReal
 universe u

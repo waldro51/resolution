@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LogDerivativeMatrix
-import Desingularization.LogResolution.ThickLocalUniformization.LiftInBall
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LogDerivativeMatrix
+public import Desingularization.LogResolution.ThickLocalUniformization.LiftInBall
+
+@[expose] public section
+
 open IntermediateField Matrix
 open scoped NNReal
 universe u

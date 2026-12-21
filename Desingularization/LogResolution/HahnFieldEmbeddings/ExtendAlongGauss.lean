@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.LetterOfFamily
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleExtension
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LetterOfFamily
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleExtension
+
+@[expose] public section
 
 section IntegerMapPresentedFunction
 

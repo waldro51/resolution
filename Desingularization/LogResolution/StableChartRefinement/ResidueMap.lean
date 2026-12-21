@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+
+@[expose] public section
 
 section ExtensionData
 

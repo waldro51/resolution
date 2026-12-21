@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedPointShift
-import Desingularization.LogResolution.HahnFieldEmbeddings.HenselizationRestriction
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedPointShift
+public import Desingularization.LogResolution.HahnFieldEmbeddings.HenselizationRestriction
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Set
 open scoped NNReal
 universe u

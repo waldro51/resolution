@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ValuationSubalgebraDomination
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ValuationSubalgebraDomination
+
+@[expose] public section
 
 section WallValuationRingPowerQuotients
 

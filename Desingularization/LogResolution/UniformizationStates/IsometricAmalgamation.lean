@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.BoundedUltrametricSeminorm
-import Desingularization.LogResolution.AbhyankarInequality.SpectralValuation
+module
+
+public import Desingularization.CompleteValuedFields.BoundedUltrametricSeminorm
+public import Desingularization.LogResolution.AbhyankarInequality.SpectralValuation
+
+@[expose] public section
 
 section UltrametricNormOfValuation
 

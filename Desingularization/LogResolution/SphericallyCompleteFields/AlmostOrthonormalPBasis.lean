@@ -1,7 +1,11 @@
-import Desingularization.WeightedSupNorm.UltrametricNormFractionField
-import Desingularization.WeightedSupNorm.PthRootDecomposition
-import Desingularization.WeightedSupNorm.BinomialMatrix
-import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+module
+
+public import Desingularization.WeightedSupNorm.UltrametricNormFractionField
+public import Desingularization.WeightedSupNorm.PthRootDecomposition
+public import Desingularization.WeightedSupNorm.BinomialMatrix
+public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+
+@[expose] public section
 
 section WeightedSupNorm
 

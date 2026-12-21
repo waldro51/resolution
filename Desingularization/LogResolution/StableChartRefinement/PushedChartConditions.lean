@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.DynamicsBallAndTransport
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DynamicsBallAndTransport
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

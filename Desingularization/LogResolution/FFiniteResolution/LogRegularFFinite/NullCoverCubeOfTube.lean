@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullFrameHypotheses
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.CodimensionBounds.ChainMovesConstants
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.NormalizedTube
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.PullbackIdeal
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullFrameHypotheses
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.CodimensionBounds.ChainMovesConstants
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.NormalizedTube
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.PullbackIdeal
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

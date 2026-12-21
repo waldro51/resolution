@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.FreeAutGroupOfFinite
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FreeAutGroupOfFinite
+
+@[expose] public section
 
 section ArtinSchreierTowerFiberCard
 

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ValuationCharts.EvalAt
+module
+
+public import Desingularization.LogResolution.ValuationCharts.EvalAt
+
+@[expose] public section
 
 section MonomialProductCharts
 

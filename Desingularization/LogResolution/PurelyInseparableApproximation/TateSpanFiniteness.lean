@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
-import Desingularization.LogResolution.UniformizationStates.ArcSetting
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+public import Desingularization.LogResolution.UniformizationStates.ArcSetting
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

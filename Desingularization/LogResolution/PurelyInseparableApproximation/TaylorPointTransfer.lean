@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorCenterData
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorCenterData
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

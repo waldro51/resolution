@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.RingEquivNearIdentity
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.RingEquivNearIdentity
+
+@[expose] public section
 
 section LiftedTaylorSubstitution
 

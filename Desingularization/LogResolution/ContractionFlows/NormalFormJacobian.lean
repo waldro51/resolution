@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ContractionFlows.VisibleFlows
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
-import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+module
+
+public import Desingularization.LogResolution.ContractionFlows.VisibleFlows
+public import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+public import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.EvalPointHom
-import Desingularization.LogResolution.StableChartRefinement.ThetaMapConjugacy
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.EvalPointHom
+public import Desingularization.LogResolution.StableChartRefinement.ThetaMapConjugacy
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

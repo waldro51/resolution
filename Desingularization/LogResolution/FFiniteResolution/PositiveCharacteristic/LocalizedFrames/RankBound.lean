@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegree
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.LogValuationIndependence
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegree
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.LogValuationIndependence
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
 universe u

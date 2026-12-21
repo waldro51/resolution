@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
-import Desingularization.LogResolution.UniformizationStates.TwistedDerivation
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+public import Desingularization.LogResolution.UniformizationStates.TwistedDerivation
+
+@[expose] public section
 
 section FormalInverseOrder
 

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.MonomialElements
-import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.MonomialElements
+public import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+
+@[expose] public section
 
 section MonomialPointNorm
 

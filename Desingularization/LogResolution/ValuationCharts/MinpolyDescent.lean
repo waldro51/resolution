@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.NewtonIteration
-import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
+module
+
+public import Desingularization.LogResolution.ValuationCharts.NewtonIteration
+public import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

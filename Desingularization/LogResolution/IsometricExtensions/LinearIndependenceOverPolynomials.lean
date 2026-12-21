@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.CoefficientReduction
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.CoefficientReduction
+
+@[expose] public section
 
 section ReductionAction
 

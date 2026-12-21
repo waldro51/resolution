@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.RangeClosure
-import Desingularization.LogResolution.HahnFieldEmbeddings.WordExtension
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.RangeClosure
+public import Desingularization.LogResolution.HahnFieldEmbeddings.WordExtension
+
+@[expose] public section
 
 section GoodPoints
 

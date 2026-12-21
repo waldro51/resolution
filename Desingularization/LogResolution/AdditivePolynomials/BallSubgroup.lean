@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.DenseSubringExtension
-import Desingularization.LogResolution.AdditivePolynomials.DeckGroupAction
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DenseSubringExtension
+public import Desingularization.LogResolution.AdditivePolynomials.DeckGroupAction
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

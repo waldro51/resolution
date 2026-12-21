@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.DegreeBoundedPolynomials
-import Desingularization.HenselianFunctions.MonicPowersQuotientFree
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DegreeBoundedPolynomials
+public import Desingularization.HenselianFunctions.MonicPowersQuotientFree
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

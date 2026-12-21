@@ -1,9 +1,14 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
-import Desingularization.LogResolution.AbhyankarInequality.SpectralValuation
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
-import Desingularization.LogResolution.OrthonormalFrames.IdentitySubstitution
-import Desingularization.LogResolution.OrthonormalFrames.ValuationIndependence
-import Desingularization.LogResolution.OrthonormalFrames.ValuationPBasis
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+public import Desingularization.LogResolution.AbhyankarInequality.SpectralValuation
+public import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+public import Desingularization.LogResolution.OrthonormalFrames.IdentitySubstitution
+public import Desingularization.LogResolution.OrthonormalFrames.ValuationIndependence
+public import Desingularization.LogResolution.OrthonormalFrames.ValuationPBasis
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

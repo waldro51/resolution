@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionComp
-import Desingularization.HenselianFunctions.HenselianFunctionOverconvergence
-import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationCenterSubring
-import Desingularization.LogResolution.ThickLocalUniformization.HenselFactorOfAction
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionComp
+public import Desingularization.HenselianFunctions.HenselianFunctionOverconvergence
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationCenterSubring
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselFactorOfAction
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 open scoped NNReal
 universe u

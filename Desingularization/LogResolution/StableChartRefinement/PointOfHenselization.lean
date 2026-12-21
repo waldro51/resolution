@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.PointOnChartRing
-import Desingularization.LogResolution.StableChartRefinement.NormLtOneIdeal
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PointOnChartRing
+public import Desingularization.LogResolution.StableChartRefinement.NormLtOneIdeal
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

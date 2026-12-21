@@ -1,5 +1,9 @@
-import Desingularization.HenselianFunctions.DualNumberEvaluation
-import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleCenterRing
+module
+
+public import Desingularization.HenselianFunctions.DualNumberEvaluation
+public import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleCenterRing
+
+@[expose] public section
 
 section EvalAdjoinGaussTuple
 

@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.NormSpectralValue
-import Desingularization.CompleteValuedFields.EvalTsum
+module
+
+public import Desingularization.CompleteValuedFields.NormSpectralValue
+public import Desingularization.CompleteValuedFields.EvalTsum
+
+@[expose] public section
 
 section DerivationOver
 

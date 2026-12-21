@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.ThickPBasisRing
-import Desingularization.LogResolution.ThickLocalUniformization.CenterLocalizationDefs
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.ThickPBasisRing
+public import Desingularization.LogResolution.ThickLocalUniformization.CenterLocalizationDefs
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

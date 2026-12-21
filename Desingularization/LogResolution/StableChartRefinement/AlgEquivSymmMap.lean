@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.PointCompAutomorphismExtension
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PointCompAutomorphismExtension
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

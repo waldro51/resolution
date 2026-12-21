@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CenterLocalization
-import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CenterLocalization
+public import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open IsLocalRing
 

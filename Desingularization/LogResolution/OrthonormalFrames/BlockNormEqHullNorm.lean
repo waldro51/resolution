@@ -1,6 +1,11 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.OrthonormalFrames.IndependentReduction
-import Desingularization.LogResolution.OrthonormalFrames.TaylorMapsCompatibility
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.LogResolution.OrthonormalFrames.IndependentReduction
+public import Desingularization.LogResolution.OrthonormalFrames.TaylorMapsCompatibility
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc
 open scoped TensorProduct
 

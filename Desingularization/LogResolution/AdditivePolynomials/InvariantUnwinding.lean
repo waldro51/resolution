@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.AdditivePowerSeries
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.AdditivePowerSeries
+
+@[expose] public section
 
 section XPowQuotient
 

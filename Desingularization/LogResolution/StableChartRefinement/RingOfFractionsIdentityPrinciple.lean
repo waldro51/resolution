@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PresentedFunction
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.StableChartRefinement.EvaluationOnAdjoin
-import Desingularization.LogResolution.HahnFieldEmbeddings.LocalSubalgebraPrinciples
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PresentedFunction
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+public import Desingularization.LogResolution.StableChartRefinement.EvaluationOnAdjoin
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LocalSubalgebraPrinciples
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall.LocalHenselizationNorms

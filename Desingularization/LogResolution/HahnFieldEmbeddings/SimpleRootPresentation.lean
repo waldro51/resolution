@@ -1,5 +1,10 @@
-import Desingularization.HenselianFunctions.OverconvergentEvaluation
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+module
+
+public import Desingularization.HenselianFunctions.OverconvergentEvaluation
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 

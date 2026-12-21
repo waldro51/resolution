@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.AdditivePolynomials.TaylorExpansionOfDeck
-import Desingularization.BoundedPowerSeries.IntegralSubstInverse
-import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesUniformBound
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorExpansionOfDeck
+public import Desingularization.BoundedPowerSeries.IntegralSubstInverse
+public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesUniformBound
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries
 

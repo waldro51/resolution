@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.InvariantHenselization
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.InvariantHenselization
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

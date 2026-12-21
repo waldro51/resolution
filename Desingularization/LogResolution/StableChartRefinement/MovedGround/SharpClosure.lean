@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesBasic
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctions
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesBasic
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctions
+
+@[expose] public section
+
 open MvPolynomial
 universe u
 namespace Desingularization.LogResolution.PushedBall.PushedHenselization.SharpClosure

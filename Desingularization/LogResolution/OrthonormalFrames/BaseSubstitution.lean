@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalFrames.GluePoint
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.GluePoint
+
+@[expose] public section
 
 section FiberSupNorm
 

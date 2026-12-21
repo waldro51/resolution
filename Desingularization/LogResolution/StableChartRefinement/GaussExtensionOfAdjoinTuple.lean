@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.FlowFamilyConstruction
-import Desingularization.LogResolution.StableChartRefinement.CorankZeroToricRefinement
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FlowFamilyConstruction
+public import Desingularization.LogResolution.StableChartRefinement.CorankZeroToricRefinement
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

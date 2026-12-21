@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.TypeTwoConnectedness
-import Desingularization.LogResolution.UniformizationStates.RelativeAlgebraicClosureTower
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TypeTwoConnectedness
+public import Desingularization.LogResolution.UniformizationStates.RelativeAlgebraicClosureTower
+
+@[expose] public section
 
 section GaussSeparableTypeTwo
 

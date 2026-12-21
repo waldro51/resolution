@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.WeaklyRegularSequence
-import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.WeaklyRegularSequence
+public import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
+
+@[expose] public section
 
 section RegularSequenceOfRegularLocal
 

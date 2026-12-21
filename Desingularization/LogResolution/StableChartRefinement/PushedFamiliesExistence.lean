@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.CloseMovesAndJacobianBound
-import Desingularization.LogResolution.StableChartRefinement.PushedValuationFamilies
-import Desingularization.LogResolution.StableChartRefinement.AdditiveThetaPushHahn
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CloseMovesAndJacobianBound
+public import Desingularization.LogResolution.StableChartRefinement.PushedValuationFamilies
+public import Desingularization.LogResolution.StableChartRefinement.AdditiveThetaPushHahn
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.PushedBall.PushedValuation
 theorem standingHypotheses_torusInvariantIsGaussExtension : Desingularization.LogResolution.AdditiveWords.StandingHypotheses.{u} fun k κ _ _ _ _ => TorusInvariantIsGaussExtension k (Desingularization.AbsorbingWords.RealHahnSeries κ) := by

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointTransfer
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointTransfer
+
+@[expose] public section
 
 section OrthogonalWithConstant
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.StabilityCongruence
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StabilityCongruence
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

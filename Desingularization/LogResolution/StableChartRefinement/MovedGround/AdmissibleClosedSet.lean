@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
-import Desingularization.LogResolution.ThickLocalUniformization.PowerSeriesTailBound
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
+public import Desingularization.LogResolution.ThickLocalUniformization.PowerSeriesTailBound
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 open scoped NNReal
 

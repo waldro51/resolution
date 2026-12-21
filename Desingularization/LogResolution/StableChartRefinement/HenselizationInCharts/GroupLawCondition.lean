@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.RegularLogChart
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.AdditiveLawExpansion
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.RegularLogChart
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.AdditiveLawExpansion
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

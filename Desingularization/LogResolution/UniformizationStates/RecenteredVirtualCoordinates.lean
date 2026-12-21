@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.LowDegreeEvaluationBound
+module
+
+public import Desingularization.LogResolution.UniformizationStates.LowDegreeEvaluationBound
+
+@[expose] public section
 
 section OrthogonalTaylorChart
 

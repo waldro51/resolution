@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.OpenPolydiscFiber
-import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerMap
-import Desingularization.LogResolution.IsometricExtensions.SeriesBaseChange
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.OpenPolydiscFiber
+public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerMap
+public import Desingularization.LogResolution.IsometricExtensions.SeriesBaseChange
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

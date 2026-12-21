@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
-import Desingularization.Ultralimits.CoeffVanishingIdeal
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
+public import Desingularization.Ultralimits.CoeffVanishingIdeal
+
+@[expose] public section
 
 section LiftedTaylor
 

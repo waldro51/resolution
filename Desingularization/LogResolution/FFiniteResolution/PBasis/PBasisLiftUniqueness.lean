@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
+
+@[expose] public section
 
 section PBasisExpansion
 

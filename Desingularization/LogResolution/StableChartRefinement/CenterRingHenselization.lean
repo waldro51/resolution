@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.MultiplicativelyIndependentValues
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
-import Desingularization.LogResolution.ValuationCharts.NewtonIteration
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.MultiplicativelyIndependentValues
+public import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+public import Desingularization.LogResolution.ValuationCharts.NewtonIteration
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Filter Topology
 open scoped NNReal
 universe u

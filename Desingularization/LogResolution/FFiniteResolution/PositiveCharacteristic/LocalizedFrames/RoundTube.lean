@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.PullbackIdeal
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.PullbackIdeal
+
+@[expose] public section
+
 open scoped BigOperators Pointwise
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Submodule Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.PullbackIdeals

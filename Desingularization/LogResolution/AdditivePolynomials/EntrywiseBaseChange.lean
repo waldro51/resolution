@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.CommutingUnitriangularMatrices
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.CommutingUnitriangularMatrices
+
+@[expose] public section
 
 section UnitriangularStabilizerDensity
 

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ValuationCharts.GaussTuples
+module
+
+public import Desingularization.LogResolution.ValuationCharts.GaussTuples
+
+@[expose] public section
 
 section ProductChartSubalgebra
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.BaseFiberSubstitution
-import Desingularization.LogResolution.ContractionFlows.IndependenceOfVariable
+module
+
+public import Desingularization.LogResolution.ContractionFlows.BaseFiberSubstitution
+public import Desingularization.LogResolution.ContractionFlows.IndependenceOfVariable
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

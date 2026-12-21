@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.IdealOrder
-import Desingularization.HironakaResolution.Schemes.AffineOpens
+module
+
+public import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.IdealOrder
+public import Desingularization.HironakaResolution.Schemes.AffineOpens
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.CharZeroEmbeddedResolution
 
 open AlgebraicGeometry TopologicalSpace

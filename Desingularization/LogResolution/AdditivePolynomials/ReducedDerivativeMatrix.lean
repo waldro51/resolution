@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.DerivativeMatrix
-import Desingularization.CompleteValuedFields.RingOfIntegersResidue
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DerivativeMatrix
+public import Desingularization.CompleteValuedFields.RingOfIntegersResidue
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.ReducedConstants
 

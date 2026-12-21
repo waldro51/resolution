@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleAlgHomExtension
-import Desingularization.LogResolution.HahnFieldEmbeddings.HenselizationRestriction
-import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleAlgHomExtension
+public import Desingularization.LogResolution.HahnFieldEmbeddings.HenselizationRestriction
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Set
 open scoped NNReal
 universe u

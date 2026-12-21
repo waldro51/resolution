@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.NearnessOfNormBound
-import Desingularization.LogResolution.StableChartRefinement.CenteredPointImage
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.NearnessOfNormBound
+public import Desingularization.LogResolution.StableChartRefinement.CenteredPointImage
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

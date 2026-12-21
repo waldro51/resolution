@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussPoints
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussPoints
+
+@[expose] public section
+
 open Set MvPolynomial
 
 namespace Desingularization.LogResolution.AdditiveWords.LetterSetup

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.LocalPrincipalization.StandingHypotheses
+module
+
+public import Desingularization.LogResolution.LocalPrincipalization.StandingHypotheses
+
+@[expose] public section
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.BirationalAlgebra
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.Patching.ResolutionConditions

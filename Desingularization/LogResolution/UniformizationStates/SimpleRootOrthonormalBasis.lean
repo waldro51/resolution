@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.UnitFractionField
+module
+
+public import Desingularization.LogResolution.UniformizationStates.UnitFractionField
+
+@[expose] public section
 
 section ApproxSpan
 

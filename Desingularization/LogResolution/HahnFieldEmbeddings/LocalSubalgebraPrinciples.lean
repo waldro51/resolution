@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.ShiftedDynamics
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ShiftedDynamics
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

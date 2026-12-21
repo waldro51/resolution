@@ -1,4 +1,8 @@
-import Desingularization.HenselianFunctions.HenselSystemConditions
+module
+
+public import Desingularization.HenselianFunctions.HenselSystemConditions
+
+@[expose] public section
 
 open Polynomial
 open scoped NNReal TensorProduct

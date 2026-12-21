@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.BaseVariableInclusion
-import Desingularization.LogResolution.ContractionFlows.ConstantNormEvaluation
-import Desingularization.ReductionOrder.AdmissibleSubst
+module
+
+public import Desingularization.LogResolution.ContractionFlows.BaseVariableInclusion
+public import Desingularization.LogResolution.ContractionFlows.ConstantNormEvaluation
+public import Desingularization.ReductionOrder.AdmissibleSubst
+
+@[expose] public section
 
 section BaseCoordChangeImage
 

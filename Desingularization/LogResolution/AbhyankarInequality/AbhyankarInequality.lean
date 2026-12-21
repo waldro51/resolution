@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AbhyankarInequality.IndependentValuesResidues
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.IndependentValuesResidues
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 open MvPolynomial

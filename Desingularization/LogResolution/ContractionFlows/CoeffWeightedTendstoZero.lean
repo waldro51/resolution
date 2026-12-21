@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.TangentModels
-import Desingularization.CompleteValuedFields.EvalTsum
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TangentModels
+public import Desingularization.CompleteValuedFields.EvalTsum
+
+@[expose] public section
 
 section ArtinSchreierSolutionSeries
 

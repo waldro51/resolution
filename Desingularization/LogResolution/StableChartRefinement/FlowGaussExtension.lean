@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.FormalFlow
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.FormalFlow
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

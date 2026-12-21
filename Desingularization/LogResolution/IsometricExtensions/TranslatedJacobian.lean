@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
-import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerMap
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
+public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerMap
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

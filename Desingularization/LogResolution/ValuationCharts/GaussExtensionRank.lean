@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.AlgebraicClosureAdjoin
-import Desingularization.LogResolution.ValuationCharts.ProductCharts
+module
+
+public import Desingularization.LogResolution.ValuationCharts.AlgebraicClosureAdjoin
+public import Desingularization.LogResolution.ValuationCharts.ProductCharts
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

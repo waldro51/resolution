@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
-import Desingularization.LogResolution.StableChartRefinement.MonomialDenominators
-import Desingularization.LogResolution.StableChartRefinement.MovedGround.GaussTupleExtension
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
+public import Desingularization.LogResolution.StableChartRefinement.MonomialDenominators
+public import Desingularization.LogResolution.StableChartRefinement.MovedGround.GaussTupleExtension
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

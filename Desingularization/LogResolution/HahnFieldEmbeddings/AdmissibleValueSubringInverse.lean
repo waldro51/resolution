@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianValueOperations
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianValueOperations
+
+@[expose] public section
 
 section AdmissibleValueSubring
 

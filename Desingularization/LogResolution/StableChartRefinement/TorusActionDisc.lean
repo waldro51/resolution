@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoin
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunction
-import Desingularization.LogResolution.StableChartRefinement.ExtendedPointFieldRange
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoin
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunction
+public import Desingularization.LogResolution.StableChartRefinement.ExtendedPointFieldRange
+
+@[expose] public section
 
 section LocalHenselizationExtension
 

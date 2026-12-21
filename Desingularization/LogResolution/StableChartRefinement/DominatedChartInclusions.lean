@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.AtlasRingEvaluation
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AtlasRingEvaluation
+
+@[expose] public section
+
 open MvPolynomial IntermediateField
 open scoped NNReal
 universe u

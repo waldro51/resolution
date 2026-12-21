@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.TranscendenceBasisCardinality
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.TranscendenceBasisCardinality
+
+@[expose] public section
 
 section IsometryExtension
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.StabilizingChartTheorem
-import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StabilizingChartTheorem
+public import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

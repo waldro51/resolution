@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.ConvergentArcs
-import Desingularization.Ultralimits.CoeffVanishingIdeal
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ConvergentArcs
+public import Desingularization.Ultralimits.CoeffVanishingIdeal
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

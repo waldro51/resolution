@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.GenericAtIdentity
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GenericAtIdentity
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

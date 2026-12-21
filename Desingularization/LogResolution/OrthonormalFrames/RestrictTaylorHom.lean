@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.IntegralPointsOfRoots
-import Desingularization.LogResolution.OrthonormalFrames.SeparatingBoundedPoints
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.IntegralPointsOfRoots
+public import Desingularization.LogResolution.OrthonormalFrames.SeparatingBoundedPoints
+
+@[expose] public section
+
 open MvPowerSeries Filter
 open scoped Topology
 

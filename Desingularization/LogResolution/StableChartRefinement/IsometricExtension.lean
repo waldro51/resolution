@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.AdditiveSystemCharacters
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AdditiveSystemCharacters
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

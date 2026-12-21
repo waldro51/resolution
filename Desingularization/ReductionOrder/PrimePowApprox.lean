@@ -1,5 +1,9 @@
-import Desingularization.ReductionOrder.CoordinatesMulMatrix
-import Desingularization.ReductionOrder.ReductionLineOrder
+module
+
+public import Desingularization.ReductionOrder.CoordinatesMulMatrix
+public import Desingularization.ReductionOrder.ReductionLineOrder
+
+@[expose] public section
 
 section RelativeNormDeterminant
 

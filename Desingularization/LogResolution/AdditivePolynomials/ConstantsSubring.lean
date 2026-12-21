@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.CoefficientwiseCoefficient
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.CoefficientwiseCoefficient
+
+@[expose] public section
 
 section CoefficientNormBounds
 

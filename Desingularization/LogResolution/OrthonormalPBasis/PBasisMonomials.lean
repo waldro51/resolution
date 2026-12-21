@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalPBasis.AnisotropicSystemBound
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.AnisotropicSystemBound
+
+@[expose] public section
+
 open Finset Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames IntermediateField
 
 universe u

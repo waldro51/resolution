@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.RelationNormBounds
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.RelationNormBounds
+
+@[expose] public section
 
 section ChainStateMonicEquation
 

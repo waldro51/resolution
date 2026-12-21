@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.TopologicalClosureAdjoin
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.RationalRankChart
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.TopologicalClosureAdjoin
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.RationalRankChart
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Topology
 open scoped NNReal
 universe u

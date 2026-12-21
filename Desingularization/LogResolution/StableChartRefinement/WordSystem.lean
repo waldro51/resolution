@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.TowerDatumPropositions
-import Desingularization.LogResolution.StableChartRefinement.WordRelations
-import Desingularization.LogResolution.StableChartRefinement.AtlasRingEvaluation
-import Desingularization.LogResolution.StableChartRefinement.WordRelationsLift
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TowerDatumPropositions
+public import Desingularization.LogResolution.StableChartRefinement.WordRelations
+public import Desingularization.LogResolution.StableChartRefinement.AtlasRingEvaluation
+public import Desingularization.LogResolution.StableChartRefinement.WordRelationsLift
+
+@[expose] public section
+
 open MvPolynomial IntermediateField
 open scoped NNReal
 universe u

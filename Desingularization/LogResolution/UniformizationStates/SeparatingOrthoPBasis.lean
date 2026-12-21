@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.TaylorMapOfPBasis
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinations
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TaylorMapOfPBasis
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinations
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

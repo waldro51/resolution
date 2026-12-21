@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogRegularFFinite
-import Desingularization.LogResolution.LogChartAlgebra.LogCharts
-import Desingularization.LogResolution.TorusFamilies.TorificCharts
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PrimeSubfield
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogRegularFFinite
+public import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+public import Desingularization.LogResolution.TorusFamilies.TorificCharts
+public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PrimeSubfield
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 

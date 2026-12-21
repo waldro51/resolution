@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PerfectPrimeField
+module
+
+public import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
+public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PerfectPrimeField
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
 
 theorem charP_bot (K : Type*) [Field K] (p : ℕ) [CharP K p] : CharP (⊥ : Subfield K) p :=

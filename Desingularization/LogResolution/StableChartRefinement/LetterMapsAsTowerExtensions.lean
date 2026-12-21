@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.CenterSubringRestriction
-import Desingularization.LogResolution.StableChartRefinement.TowerDatumPropositions
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubringRestriction
+public import Desingularization.LogResolution.StableChartRefinement.TowerDatumPropositions
+
+@[expose] public section
+
 open MvPolynomial IntermediateField
 open scoped NNReal
 universe u

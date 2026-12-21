@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalPBasis.FrameReductionLift
-import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.FrameReductionLift
+public import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
+
+@[expose] public section
 
 section UnitriangularMatrices
 

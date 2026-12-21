@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.InvariantHenselization
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunction
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.InvariantHenselization
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunction
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

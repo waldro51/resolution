@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.LogMonomialNonunit
-import Desingularization.LogResolution.LogChartAlgebra.UnitsWithCoeffsIn
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.LogMonomialNonunit
+public import Desingularization.LogResolution.LogChartAlgebra.UnitsWithCoeffsIn
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite

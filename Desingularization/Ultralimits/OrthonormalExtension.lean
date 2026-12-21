@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
+module
+
+public import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
+
+@[expose] public section
 
 section UltrametricNorm
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ExtOfPthPowerGenerators
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ExtOfPthPowerGenerators
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
 universe u
 theorem PowerSeriesHomExtensionLaws.algHom_ext_of_eq_on_algebraMap {k : Type u} [Field k] (_hB : PowerSeriesHomExtensionLaws k) {K L : Type u} [Field K] [Algebra k K] [CommRing L]

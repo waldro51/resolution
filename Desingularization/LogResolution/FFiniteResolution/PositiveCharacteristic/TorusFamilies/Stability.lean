@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.StrictStability
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.StableHull
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.StrictStability
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.StableHull
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
 universe u

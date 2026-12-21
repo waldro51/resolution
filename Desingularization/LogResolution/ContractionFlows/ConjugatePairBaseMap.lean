@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.JacobianChainRule
-import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityIsometry
+module
+
+public import Desingularization.LogResolution.ContractionFlows.JacobianChainRule
+public import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityIsometry
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.FiberSystems
 
 universe u

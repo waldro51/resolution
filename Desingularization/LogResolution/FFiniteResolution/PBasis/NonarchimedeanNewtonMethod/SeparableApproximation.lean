@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.ExpandedSystem
-import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.JacobianSeparability
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.ExpandedSystem
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.JacobianSeparability
+
+@[expose] public section
 
 section TruncatedExpansionValuation
 

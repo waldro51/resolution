@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.RealHahnSeries
+module
+
+public import Desingularization.HahnEmbedding.RealHahnSeries
+
+@[expose] public section
 
 open Set
 

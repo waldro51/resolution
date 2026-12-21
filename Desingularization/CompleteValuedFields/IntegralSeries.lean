@@ -1,5 +1,10 @@
-import Desingularization.CompleteValuedFields.RingOfIntegersResidue
-import Desingularization.CompleteValuedFields.VanishesBelowDegree
+module
+
+public import Desingularization.CompleteValuedFields.RingOfIntegersResidue
+public import Desingularization.CompleteValuedFields.VanishesBelowDegree
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

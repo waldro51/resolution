@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ImageCharts
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.IntermediateFieldFG
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ImageCharts
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.IntermediateFieldFG
+
+@[expose] public section
+
 open scoped NNReal
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts

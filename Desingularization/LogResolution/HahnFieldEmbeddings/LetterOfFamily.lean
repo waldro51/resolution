@@ -1,5 +1,9 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.HahnFieldEmbeddings.HenselizationRestriction
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.LogResolution.HahnFieldEmbeddings.HenselizationRestriction
+
+@[expose] public section
 
 section PresentedFunctionHenselization
 

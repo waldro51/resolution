@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.UnitPartLaurentMonomial
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.UnitPartLaurentMonomial
+
+@[expose] public section
 
 section TaylorMapBaseUnits
 

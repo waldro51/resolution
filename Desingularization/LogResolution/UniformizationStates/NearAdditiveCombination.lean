@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.DistToSubfield
-import Desingularization.LogResolution.UniformizationStates.PolynomialLattice
+module
+
+public import Desingularization.LogResolution.UniformizationStates.DistToSubfield
+public import Desingularization.LogResolution.UniformizationStates.PolynomialLattice
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.ArtinSchreierSubst
-import Desingularization.LogResolution.ContractionFlows.ArtinSchreierUniversal
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.ArtinSchreierSubst
+public import Desingularization.LogResolution.ContractionFlows.ArtinSchreierUniversal
+
+@[expose] public section
 
 section ArtinSchreierDecomposition
 

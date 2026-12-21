@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.BlockNorm
-import Desingularization.LogResolution.AdditivePolynomials.BestApproximation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BlockNorm
+public import Desingularization.LogResolution.AdditivePolynomials.BestApproximation
+
+@[expose] public section
 
 section OrthonormalExtension
 

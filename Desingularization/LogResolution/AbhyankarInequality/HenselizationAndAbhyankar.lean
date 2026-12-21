@@ -1,10 +1,15 @@
-import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
-import Desingularization.LogResolution.AbhyankarInequality.SpectralValuation
-import Desingularization.LogResolution.AbhyankarInequality.StableDiscs
-import Desingularization.LogResolution.AbhyankarInequality.HenselizationBasicProperties
-import Desingularization.LogResolution.AbhyankarInequality.HenselNewton
-import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugates
-import Desingularization.LogResolution.AbhyankarInequality.RankTrdegRestrict
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+public import Desingularization.LogResolution.AbhyankarInequality.SpectralValuation
+public import Desingularization.LogResolution.AbhyankarInequality.StableDiscs
+public import Desingularization.LogResolution.AbhyankarInequality.HenselizationBasicProperties
+public import Desingularization.LogResolution.AbhyankarInequality.HenselNewton
+public import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugates
+public import Desingularization.LogResolution.AbhyankarInequality.RankTrdegRestrict
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

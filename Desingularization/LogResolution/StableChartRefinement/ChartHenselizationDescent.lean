@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.StableChartsCofinal
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StableChartsCofinal
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

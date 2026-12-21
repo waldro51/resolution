@@ -1,4 +1,9 @@
-import Desingularization.CompleteValuedFields.SubstAlgHom
+module
+
+public import Desingularization.CompleteValuedFields.SubstAlgHom
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

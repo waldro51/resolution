@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ContractionFlows.FiniteFibers
+module
+
+public import Desingularization.LogResolution.ContractionFlows.FiniteFibers
+
+@[expose] public section
 
 section FiberIdealFinrank
 

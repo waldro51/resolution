@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AbhyankarInequality.TypeFourSeparableExtension
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.TypeFourSeparableExtension
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

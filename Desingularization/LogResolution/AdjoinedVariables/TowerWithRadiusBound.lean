@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdjoinedVariables.ChartPointTowerHahnSeries
-import Desingularization.LogResolution.AdjoinedVariables.InverseAdditiveLetterPair
+module
+
+public import Desingularization.LogResolution.AdjoinedVariables.ChartPointTowerHahnSeries
+public import Desingularization.LogResolution.AdjoinedVariables.InverseAdditiveLetterPair
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.PushedBall

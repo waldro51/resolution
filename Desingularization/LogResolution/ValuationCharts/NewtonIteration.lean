@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.NewtonPolynomial
-import Desingularization.LogResolution.AbhyankarInequality.HenselizationField
+module
+
+public import Desingularization.LogResolution.ValuationCharts.NewtonPolynomial
+public import Desingularization.LogResolution.AbhyankarInequality.HenselizationField
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

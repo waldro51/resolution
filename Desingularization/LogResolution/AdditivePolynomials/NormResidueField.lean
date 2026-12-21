@@ -1,6 +1,11 @@
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.UniformizationStates.ArcSeriesEvaluation
-import Desingularization.LogResolution.AdditivePolynomials.DeckGroupAction
+module
+
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.LogResolution.UniformizationStates.ArcSeriesEvaluation
+public import Desingularization.LogResolution.AdditivePolynomials.DeckGroupAction
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 
 universe u

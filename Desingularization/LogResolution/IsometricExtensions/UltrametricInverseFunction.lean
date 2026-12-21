@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.EvaluationInjectivity
-import Desingularization.LogResolution.IsometricExtensions.MonomialPowExpansionOfInjective
-import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.EvaluationInjectivity
+public import Desingularization.LogResolution.IsometricExtensions.MonomialPowExpansionOfInjective
+public import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc
 
 universe u

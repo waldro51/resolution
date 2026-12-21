@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.PolynomialActions
-import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+public import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
+
+@[expose] public section
+
 open scoped NNReal
 open Filter
 

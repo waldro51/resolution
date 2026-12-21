@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.ClosePair
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ClosePair
+
+@[expose] public section
 
 section FrobeniusDecomposition
 

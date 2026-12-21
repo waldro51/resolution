@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.ResidueSubfieldReduction
-import Desingularization.LogResolution.OrthonormalFrames.BoundedPolynomialCombination
-import Desingularization.OrthogonalPBasis.CompletionPBasis
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.ResidueSubfieldReduction
+public import Desingularization.LogResolution.OrthonormalFrames.BoundedPolynomialCombination
+public import Desingularization.OrthogonalPBasis.CompletionPBasis
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

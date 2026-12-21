@@ -1,6 +1,10 @@
-import Desingularization.HahnEmbedding.MovingCoefficients
-import Desingularization.HahnEmbedding.LeadingTermGraph
-import Desingularization.HahnEmbedding.AlgebraicMatroidClosureField
+module
+
+public import Desingularization.HahnEmbedding.MovingCoefficients
+public import Desingularization.HahnEmbedding.LeadingTermGraph
+public import Desingularization.HahnEmbedding.AlgebraicMatroidClosureField
+
+@[expose] public section
 
 open Set Polynomial
 

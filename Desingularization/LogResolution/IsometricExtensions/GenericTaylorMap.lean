@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.LinearTaylorCoefficient
-import Desingularization.LogResolution.IsometricExtensions.FlattenFiberCoeff
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.LinearTaylorCoefficient
+public import Desingularization.LogResolution.IsometricExtensions.FlattenFiberCoeff
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.FiberSystems.GenericTaylorMap

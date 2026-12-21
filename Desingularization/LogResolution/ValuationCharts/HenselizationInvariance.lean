@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.NewtonIteration
-import Desingularization.LogResolution.ValuationCharts.LocalUniformizationDescent
+module
+
+public import Desingularization.LogResolution.ValuationCharts.NewtonIteration
+public import Desingularization.LogResolution.ValuationCharts.LocalUniformizationDescent
+
+@[expose] public section
+
 open IntermediateField
 
 universe u

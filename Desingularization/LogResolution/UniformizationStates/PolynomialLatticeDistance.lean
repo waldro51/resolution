@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.MonomialQuotientNearSpan
+module
+
+public import Desingularization.LogResolution.UniformizationStates.MonomialQuotientNearSpan
+
+@[expose] public section
 
 section UniformDistanceBound
 

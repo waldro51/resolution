@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.OpenPolydiscFiber
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.OpenPolydiscFiber
+
+@[expose] public section
 
 section OpenPolydiscFiberCount
 

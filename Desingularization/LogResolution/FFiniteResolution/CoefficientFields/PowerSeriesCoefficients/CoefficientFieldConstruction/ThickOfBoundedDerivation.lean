@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.CoefficientFieldConstruction.CoefficientFieldOfFFinite
-import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusEvaluation
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.CoefficientFieldConstruction.CoefficientFieldOfFFinite
+public import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusEvaluation
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 
 universe u

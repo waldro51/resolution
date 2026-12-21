@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.AmbientFieldLargeResidue
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ImageDirection
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.AmbientFieldLargeResidue
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ImageDirection
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussExtensionTransfer.ImageDirections
 universe u
 theorem imageOfDirectionIsDirectionWithAffineCenter (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] : ExistsImageCoordinateTranslationWithAffineCenter k := by

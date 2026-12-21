@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AbhyankarInequality.HenselizationField
-import Desingularization.LogResolution.AbhyankarInequality.NewtonPolygonDominantIndex
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.HenselizationField
+public import Desingularization.LogResolution.AbhyankarInequality.NewtonPolygonDominantIndex
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.DescentLevel
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.DescentLevel
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

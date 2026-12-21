@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.DerivativeDefect
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.DerivativeDefect
+
+@[expose] public section
 
 section TowerFactorization
 

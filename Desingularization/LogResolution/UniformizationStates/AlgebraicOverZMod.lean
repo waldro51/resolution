@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.UniformizationStates.DenseSubfieldConnectedness
-import Desingularization.LogResolution.AbhyankarInequality.HenselizationDescent
-import Desingularization.LogResolution.AbhyankarInequality.TypeFourSeparableExtension
-import Desingularization.LogResolution.AbhyankarInequality.ArtinSchreierSubextension
+module
+
+public import Desingularization.LogResolution.UniformizationStates.DenseSubfieldConnectedness
+public import Desingularization.LogResolution.AbhyankarInequality.HenselizationDescent
+public import Desingularization.LogResolution.AbhyankarInequality.TypeFourSeparableExtension
+public import Desingularization.LogResolution.AbhyankarInequality.ArtinSchreierSubextension
+
+@[expose] public section
+
 open Polynomial
 open scoped NNReal
 

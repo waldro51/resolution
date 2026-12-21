@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalFrames.InSpanOfImage
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.InSpanOfImage
+
+@[expose] public section
 
 section OrthonormalFamily
 

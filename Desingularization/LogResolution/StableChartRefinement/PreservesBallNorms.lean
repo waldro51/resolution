@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.StabilityHypotheses
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StabilityHypotheses
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

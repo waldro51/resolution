@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.ResidueMvPolynomialFinite
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.ResidueMvPolynomialFinite
+public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
+
+@[expose] public section
 
 section HullRestriction
 

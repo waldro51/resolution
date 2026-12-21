@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.FourthChartPointMap
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FourthChartPointMap
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Set
 open scoped NNReal
 universe u

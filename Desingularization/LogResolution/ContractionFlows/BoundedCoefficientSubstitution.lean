@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
-import Desingularization.LogResolution.IsometricExtensions.FormalInverseCoeffBounds
-import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCoeffBounds
-import Desingularization.CompleteValuedFields.SubstAlgHom
+module
+
+public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+public import Desingularization.LogResolution.IsometricExtensions.FormalInverseCoeffBounds
+public import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCoeffBounds
+public import Desingularization.CompleteValuedFields.SubstAlgHom
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

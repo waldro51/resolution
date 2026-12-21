@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.AdditivePolynomials.GeneratorSeriesEvaluation
-import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
-import Desingularization.LogResolution.AdditivePolynomials.UnitBallResidue
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.GeneratorSeriesEvaluation
+public import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+public import Desingularization.LogResolution.AdditivePolynomials.UnitBallResidue
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PolydiscHull
-import Desingularization.LogResolution.OrthonormalFrames.RestrictionToFiber
-import Desingularization.LogResolution.AdditivePolynomials.BoundedCoefficients
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PolydiscHull
+public import Desingularization.LogResolution.OrthonormalFrames.RestrictionToFiber
+public import Desingularization.LogResolution.AdditivePolynomials.BoundedCoefficients
+
+@[expose] public section
 
 section FiberSubConstant
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.ArtinSchreierReductionOverPerfectField
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.ArtinSchreierReductionOverPerfectField
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis

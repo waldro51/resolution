@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.RelativeFiberData
-import Desingularization.LogResolution.ContractionFlows.PrimePowerApproximation
+module
+
+public import Desingularization.LogResolution.ContractionFlows.RelativeFiberData
+public import Desingularization.LogResolution.ContractionFlows.PrimePowerApproximation
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems IntermediateField Desingularization.LogResolution.ArtinSchreierFlows.RelativeFiberData
 
 universe u

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.IsometricAutomorphisms
-import Desingularization.CompleteValuedFields.EvalTsum
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.IsometricAutomorphisms
+public import Desingularization.CompleteValuedFields.EvalTsum
+
+@[expose] public section
 
 section ConvergentSeries
 

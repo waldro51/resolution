@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.DynamicsBallOfVariableMoves
-import Desingularization.LogResolution.StableChartRefinement.VariableMovesOnBallPoints
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DynamicsBallOfVariableMoves
+public import Desingularization.LogResolution.StableChartRefinement.VariableMovesOnBallPoints
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.PushedBall
 open Desingularization.LogResolution.LocalMonomialization

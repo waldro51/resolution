@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.AdmissiblePoint
-import Desingularization.LogResolution.StableChartRefinement.MovedGround.PushedHenselization
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AdmissiblePoint
+public import Desingularization.LogResolution.StableChartRefinement.MovedGround.PushedHenselization
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Set
 open scoped NNReal
 universe u

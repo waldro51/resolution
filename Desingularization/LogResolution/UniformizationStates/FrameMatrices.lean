@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.UniformizationStates.TriangularFrames
-import Desingularization.LogResolution.UniformizationStates.TangentModels
-import Desingularization.CompleteValuedFields.GaussField
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+public import Desingularization.LogResolution.UniformizationStates.TangentModels
+public import Desingularization.CompleteValuedFields.GaussField
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

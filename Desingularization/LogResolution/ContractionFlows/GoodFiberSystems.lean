@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTowerOrbits
-import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTowerOrbits
+public import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

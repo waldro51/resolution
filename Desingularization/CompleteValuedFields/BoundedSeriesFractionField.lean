@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.UnitBallConvex
+module
+
+public import Desingularization.CompleteValuedFields.UnitBallConvex
+
+@[expose] public section
 
 section PolydiscSeriesIntersection
 

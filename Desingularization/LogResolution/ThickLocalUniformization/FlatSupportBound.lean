@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.CountableNearbyFiberDefs
-import Desingularization.HahnEmbedding.CoefficientsOutsideClosure
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.CountableNearbyFiberDefs
+public import Desingularization.HahnEmbedding.CoefficientsOutsideClosure
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.ThickLocalUniformization

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.GroupLawOfParameterFixing
-import Desingularization.LogResolution.StableChartRefinement.CloseMovesAndJacobianBound
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GroupLawOfParameterFixing
+public import Desingularization.LogResolution.StableChartRefinement.CloseMovesAndJacobianBound
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

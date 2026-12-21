@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.PowerDecomposition
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.PowerDecomposition
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

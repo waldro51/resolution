@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.EmbeddingToClosedSubring
-import Desingularization.ReductionOrder.CurryPowerSeries
-import Desingularization.LogResolution.ContractionFlows.ScaledLineSubstitution
+module
+
+public import Desingularization.LogResolution.ContractionFlows.EmbeddingToClosedSubring
+public import Desingularization.ReductionOrder.CurryPowerSeries
+public import Desingularization.LogResolution.ContractionFlows.ScaledLineSubstitution
+
+@[expose] public section
 
 section ArcCoordinates
 

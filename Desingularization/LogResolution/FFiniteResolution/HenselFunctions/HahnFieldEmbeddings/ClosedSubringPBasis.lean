@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses

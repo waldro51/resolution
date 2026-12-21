@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
-import Desingularization.NoetherNormalization.IntegralElements
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
+public import Desingularization.NoetherNormalization.IntegralElements
+
+@[expose] public section
+
 open Polynomial
 
 universe u

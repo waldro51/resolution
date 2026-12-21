@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.JacobianCriterion
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullCubeLocalization
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.JacobianCriterion
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullCubeLocalization
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.FittingIdealLocalization
 open MvPolynomial Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.JacobianCriterion Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
 

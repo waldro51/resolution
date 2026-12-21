@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
-import Desingularization.LogResolution.ThickLocalUniformization.TwistTaylorSeries
-import Desingularization.LogResolution.ThickLocalUniformization.UniqueSolutions
-import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesClosure
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
+public import Desingularization.LogResolution.ThickLocalUniformization.TwistTaylorSeries
+public import Desingularization.LogResolution.ThickLocalUniformization.UniqueSolutions
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesClosure
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

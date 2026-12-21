@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.EqualizerSubalgebra
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.EqualizerSubalgebra
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StepListRecords
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.RegularLocalRingLogRegular
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StepListRecords
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.RegularLocalRingLogRegular
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open Polynomial
 

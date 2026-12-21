@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.MonomialProductIndependence
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.MonomialProductIndependence
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
 
 section RestrictedSeriesExpansion
 

@@ -1,5 +1,10 @@
-import Desingularization.Imports.ValuedFields
-import Desingularization.Imports.LocalRings
+module
+
+public import Desingularization.Imports.ValuedFields
+public import Desingularization.Imports.LocalRings
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

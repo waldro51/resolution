@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.NewtonConvergence
-import Desingularization.CompleteValuedFields.SmoothZerosSeparable
+module
+
+public import Desingularization.CompleteValuedFields.NewtonConvergence
+public import Desingularization.CompleteValuedFields.SmoothZerosSeparable
+
+@[expose] public section
 
 namespace Desingularization.NonarchimedeanAnalysis.SmoothCommonZeros
 

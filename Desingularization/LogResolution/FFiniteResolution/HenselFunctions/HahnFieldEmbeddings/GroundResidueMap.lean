@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.PointClassDefinitionField
-import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
-import Desingularization.LogResolution.HahnFieldEmbeddings.SemiInvariants
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
-import Desingularization.LogResolution.ThickLocalUniformization.FiniteNearbyPoints
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.PointClassDefinitionField
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
+public import Desingularization.LogResolution.HahnFieldEmbeddings.SemiInvariants
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
+public import Desingularization.LogResolution.ThickLocalUniformization.FiniteNearbyPoints
+
+@[expose] public section
+
 open Set Cardinal
 open scoped NNReal
 

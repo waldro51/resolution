@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.ExpansionNormBound
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
-import Desingularization.LogResolution.OrthonormalFrames.PointEmbeddingRangeCard
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.ExpansionNormBound
+public import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+public import Desingularization.LogResolution.OrthonormalFrames.PointEmbeddingRangeCard
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

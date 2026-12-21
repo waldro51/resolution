@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.LocalizedFrames.LocalizedFrame
+module
+
+public import Desingularization.LogResolution.LocalizedFrames.LocalizedFrame
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FrameTowers
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.Patching.ResolutionConditions
 universe u

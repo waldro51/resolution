@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.PBasisTwistedDerivation
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisReindex
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.PBasisTwistedDerivation
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisReindex
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.DeckTransformations.NormDetectingFibers
 

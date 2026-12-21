@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.ResiduallyFreeAction
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ResiduallyFreeAction
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
 
 section InvariantRingHom
 

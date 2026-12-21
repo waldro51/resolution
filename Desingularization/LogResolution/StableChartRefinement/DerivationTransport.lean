@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
-import Desingularization.LogResolution.ValuationCharts.DualDerivations
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.DualDerivations
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
+public import Desingularization.LogResolution.ValuationCharts.DualDerivations
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.DualDerivations
+
+@[expose] public section
+
 open IntermediateField
 universe u
 namespace Desingularization.LogResolution.PushedBall

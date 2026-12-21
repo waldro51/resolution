@@ -1,4 +1,9 @@
-import Desingularization.NormalizedBlowupModels.ToricLogRegularity
+module
+
+public import Desingularization.NormalizedBlowupModels.ToricLogRegularity
+
+@[expose] public section
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.Torification.HomogeneousCoordinates
 open Desingularization.LogRegularModels IsLocalRing MvPolynomial

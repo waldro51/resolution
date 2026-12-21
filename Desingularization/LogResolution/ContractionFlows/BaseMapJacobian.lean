@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.RelativePBasisSeparability
+module
+
+public import Desingularization.LogResolution.ContractionFlows.RelativePBasisSeparability
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.FiberSystems
 
 universe u

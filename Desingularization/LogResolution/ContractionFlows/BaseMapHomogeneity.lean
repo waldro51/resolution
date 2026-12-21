@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.FlatBaseChangeConjugatePair
-import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+module
+
+public import Desingularization.LogResolution.ContractionFlows.FlatBaseChangeConjugatePair
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.FiberSystems Desingularization.LogResolution.ArtinSchreierFlows.BaseChangeConjugation
 
 universe u

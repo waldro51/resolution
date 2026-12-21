@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.ExtendFiberByZero
-import Desingularization.LogResolution.AdditivePolynomials.FiberSupNorm
-import Desingularization.LogResolution.UniformizationStates.OrthonormalFamily
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ExtendFiberByZero
+public import Desingularization.LogResolution.AdditivePolynomials.FiberSupNorm
+public import Desingularization.LogResolution.UniformizationStates.OrthonormalFamily
+
+@[expose] public section
 
 section OrthonormalCombinationBasis
 

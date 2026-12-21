@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.MonomialSubstitution
+module
+
+public import Desingularization.LogResolution.ContractionFlows.MonomialSubstitution
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

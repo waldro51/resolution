@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdjoinedVariables.WordActionPointConstants
+module
+
+public import Desingularization.LogResolution.AdjoinedVariables.WordActionPointConstants
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.AdditiveActions.WordActions

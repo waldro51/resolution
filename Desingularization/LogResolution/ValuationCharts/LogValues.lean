@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
+module
+
+public import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

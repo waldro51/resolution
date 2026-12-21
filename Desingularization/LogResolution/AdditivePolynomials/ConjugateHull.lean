@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.AdditivePolynomials.DeckGroupAction
-import Desingularization.LogResolution.AdditivePolynomials.DerivationKernel
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
-import Desingularization.LogResolution.ContractionFlows.PBasisExpChar
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DeckGroupAction
+public import Desingularization.LogResolution.AdditivePolynomials.DerivationKernel
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+public import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+public import Desingularization.LogResolution.ContractionFlows.PBasisExpChar
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

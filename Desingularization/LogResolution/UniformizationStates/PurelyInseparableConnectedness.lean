@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.DenseSubfieldConnectedness
+module
+
+public import Desingularization.LogResolution.UniformizationStates.DenseSubfieldConnectedness
+
+@[expose] public section
+
 open scoped TensorProduct
 
 universe u

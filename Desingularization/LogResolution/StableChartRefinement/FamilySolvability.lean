@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.AdditiveSystemInverseSolutions
-import Desingularization.LogResolution.StableChartRefinement.PointsNearAutomorphismExtend
-import Desingularization.LogResolution.StableChartRefinement.AdditiveSystemSolvability
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AdditiveSystemInverseSolutions
+public import Desingularization.LogResolution.StableChartRefinement.PointsNearAutomorphismExtend
+public import Desingularization.LogResolution.StableChartRefinement.AdditiveSystemSolvability
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

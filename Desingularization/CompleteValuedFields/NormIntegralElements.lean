@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.SeparableZerosDefs
+module
+
+public import Desingularization.CompleteValuedFields.SeparableZerosDefs
+
+@[expose] public section
 
 namespace Desingularization.NonarchimedeanAnalysis.SmoothCommonZeros
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.ExtendedPointFieldRange
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ExtendedPointFieldRange
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

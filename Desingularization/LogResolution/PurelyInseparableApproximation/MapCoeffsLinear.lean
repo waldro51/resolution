@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.IsometricFixingEquiv
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.IsometricFixingEquiv
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction
 
 universe u

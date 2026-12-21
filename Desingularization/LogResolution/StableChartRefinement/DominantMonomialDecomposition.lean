@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.StableRefinements
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StableRefinements
+
+@[expose] public section
 
 section MaxMonomialNorm
 

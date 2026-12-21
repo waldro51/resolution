@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.OrthonormalFrames.FrobeniusRootExpansion
-import Desingularization.LogResolution.OrthonormalFrames.RenameSumEmptyEquiv
-import Desingularization.LogResolution.ContractionFlows.IsometricRingEquivMap
-import Desingularization.LogResolution.AdditivePolynomials.IntegralSeries
-import Desingularization.LogResolution.OrthonormalFrames.QuotientRelationFlatness
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.FrobeniusRootExpansion
+public import Desingularization.LogResolution.OrthonormalFrames.RenameSumEmptyEquiv
+public import Desingularization.LogResolution.ContractionFlows.IsometricRingEquivMap
+public import Desingularization.LogResolution.AdditivePolynomials.IntegralSeries
+public import Desingularization.LogResolution.OrthonormalFrames.QuotientRelationFlatness
+
+@[expose] public section
 
 section EvalTsumNormBound
 

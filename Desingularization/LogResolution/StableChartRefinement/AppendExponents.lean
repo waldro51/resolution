@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

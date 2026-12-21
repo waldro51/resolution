@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.SpecializationCharts
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
-import Desingularization.LogResolution.StableChartRefinement.GroundSubfieldInCharts
-import Desingularization.LogResolution.AdjoinedVariables.MonomialDivMem
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.SpecializationCharts
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+public import Desingularization.LogResolution.StableChartRefinement.GroundSubfieldInCharts
+public import Desingularization.LogResolution.AdjoinedVariables.MonomialDivMem
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

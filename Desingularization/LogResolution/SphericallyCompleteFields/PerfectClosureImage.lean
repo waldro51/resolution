@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
-import Desingularization.LogResolution.AbhyankarInequality.HenselizationBasicProperties
-import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugates
-import Desingularization.LogResolution.AbhyankarInequality.StableDiscs
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
+public import Desingularization.LogResolution.AbhyankarInequality.HenselizationBasicProperties
+public import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugates
+public import Desingularization.LogResolution.AbhyankarInequality.StableDiscs
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
 
 universe u

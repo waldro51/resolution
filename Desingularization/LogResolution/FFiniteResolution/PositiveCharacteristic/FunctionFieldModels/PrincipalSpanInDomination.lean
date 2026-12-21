@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.DominationAndSpanIn
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ChartLocalization
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.DominationAndSpanIn
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ChartLocalization
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels.BlowupModels
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
 universe u

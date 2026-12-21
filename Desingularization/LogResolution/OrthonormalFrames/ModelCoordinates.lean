@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.LinearSubstitution
-import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictedSeriesSubst
-import Desingularization.LogResolution.AdditivePolynomials.BaseInclusion
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.LinearSubstitution
+public import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictedSeriesSubst
+public import Desingularization.LogResolution.AdditivePolynomials.BaseInclusion
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

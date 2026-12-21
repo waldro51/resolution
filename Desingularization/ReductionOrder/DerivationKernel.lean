@@ -1,5 +1,9 @@
-import Desingularization.ReductionOrder.BijectiveSubst
-import Desingularization.ReductionOrder.IteratedDerivationPowers
+module
+
+public import Desingularization.ReductionOrder.BijectiveSubst
+public import Desingularization.ReductionOrder.IteratedDerivationPowers
+
+@[expose] public section
 
 open MvPowerSeries
 

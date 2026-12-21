@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.NewtonIteration
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.NewtonIteration
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.FiberSystems.RadiusBoundedSeries
 

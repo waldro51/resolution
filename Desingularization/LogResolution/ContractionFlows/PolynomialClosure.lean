@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.RootProductCoeffBound
-import Desingularization.CompleteValuedFields.NewtonConvergence
+module
+
+public import Desingularization.LogResolution.ContractionFlows.RootProductCoeffBound
+public import Desingularization.CompleteValuedFields.NewtonConvergence
+
+@[expose] public section
 
 section Rescale
 

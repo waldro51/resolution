@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.ValuationCharts.BoundaryParams
-import Desingularization.LogResolution.ValuationCharts.PrimeSubfield
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialProperties
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
+module
+
+public import Desingularization.LogResolution.ValuationCharts.BoundaryParams
+public import Desingularization.LogResolution.ValuationCharts.PrimeSubfield
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialProperties
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

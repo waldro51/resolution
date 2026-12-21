@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.ThickLocalUniformization.GaussTupleDefs
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisComponents
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.GaussTupleDefs
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisComponents
+
+@[expose] public section
 
 section PMonomialExpansionOfFG
 

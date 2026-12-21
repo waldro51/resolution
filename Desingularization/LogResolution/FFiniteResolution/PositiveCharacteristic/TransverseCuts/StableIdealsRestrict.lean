@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.PresentationsAtPoint
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.PresentationsAtPoint
+
+@[expose] public section
 
 section StableRestrictedIdeals
 

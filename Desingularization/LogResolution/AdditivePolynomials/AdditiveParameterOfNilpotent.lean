@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.EntrywiseBaseChange
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.EntrywiseBaseChange
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

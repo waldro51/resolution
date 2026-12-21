@@ -1,5 +1,10 @@
-import Desingularization.SeparableResidueExtensions.NormedFieldResidue
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+module
+
+public import Desingularization.SeparableResidueExtensions.NormedFieldResidue
+public import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+
+@[expose] public section
+
 open scoped NNReal
 open Polynomial
 

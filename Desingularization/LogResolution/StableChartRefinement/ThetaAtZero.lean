@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.KaehlerDifferentialCoords
-import Desingularization.LogResolution.StableChartRefinement.NullSeriesValueAlgebra
-import Desingularization.LogResolution.StableChartRefinement.DominantConstantTerm
-import Desingularization.LogResolution.StableChartRefinement.BaseFieldImage
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.KaehlerDifferentialCoords
+public import Desingularization.LogResolution.StableChartRefinement.NullSeriesValueAlgebra
+public import Desingularization.LogResolution.StableChartRefinement.DominantConstantTerm
+public import Desingularization.LogResolution.StableChartRefinement.BaseFieldImage
+
+@[expose] public section
 
 section ScaledParameter
 

@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.AdditivePolynomials.PolydiscAutomorphismBaseMap
-import Desingularization.LogResolution.AdditivePolynomials.InjectiveDeckDisplacement
-import Desingularization.LogResolution.AdditivePolynomials.TranslatedSubstitutionUniqueness
-import Desingularization.LogResolution.AdditivePolynomials.IsometricBaseChange
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.PolydiscAutomorphismBaseMap
+public import Desingularization.LogResolution.AdditivePolynomials.InjectiveDeckDisplacement
+public import Desingularization.LogResolution.AdditivePolynomials.TranslatedSubstitutionUniqueness
+public import Desingularization.LogResolution.AdditivePolynomials.IsometricBaseChange
+
+@[expose] public section
 
 section IsometryTransport
 

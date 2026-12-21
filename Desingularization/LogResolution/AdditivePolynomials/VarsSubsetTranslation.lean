@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.BaseVariableProjection
-import Desingularization.LogResolution.AdditivePolynomials.SeparatingPBasis
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BaseVariableProjection
+public import Desingularization.LogResolution.AdditivePolynomials.SeparatingPBasis
+
+@[expose] public section
 
 section TangentModelAutomorphism
 

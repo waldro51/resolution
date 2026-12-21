@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.ConjugatePairBaseMap
-import Desingularization.CompleteValuedFields.IntegralSeries
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ConjugatePairBaseMap
+public import Desingularization.CompleteValuedFields.IntegralSeries
+
+@[expose] public section
 
 section ConstantNormSubstitution
 

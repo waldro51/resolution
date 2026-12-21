@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.ClosedSubring
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.ClosedSubring
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

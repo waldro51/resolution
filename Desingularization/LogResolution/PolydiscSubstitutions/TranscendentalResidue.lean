@@ -1,5 +1,10 @@
-import Desingularization.SeparableResidueExtensions.ResidueSubfield
-import Desingularization.LogResolution.PurelyInseparableApproximation.GroundFieldApproximation
+module
+
+public import Desingularization.SeparableResidueExtensions.ResidueSubfield
+public import Desingularization.LogResolution.PurelyInseparableApproximation.GroundFieldApproximation
+
+@[expose] public section
+
 open scoped NNReal
 open Polynomial
 

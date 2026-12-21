@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.FiberSystems.ResidueFieldCardAlgEquiv
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.BaseSubfield
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.BaseSubfield
+
+@[expose] public section
+
 open MvPowerSeries
 open scoped NNReal
 

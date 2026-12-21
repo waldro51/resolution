@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AbhyankarInequality.ValuationCompletionEmbedding
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.ValuationCompletionEmbedding
+
+@[expose] public section
 
 section ClosureInCompletion
 

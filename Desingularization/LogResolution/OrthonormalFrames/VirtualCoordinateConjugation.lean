@@ -1,8 +1,13 @@
-import Desingularization.PowerSeriesOrder.SubstCoeffBounds
-import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
-import Desingularization.LogResolution.ContractionFlows.UniversalPolydisc
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.OrthonormalFrames.SeparatingBasisOfPBasis
+module
+
+public import Desingularization.PowerSeriesOrder.SubstCoeffBounds
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+public import Desingularization.LogResolution.ContractionFlows.UniversalPolydisc
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.LogResolution.OrthonormalFrames.SeparatingBasisOfPBasis
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

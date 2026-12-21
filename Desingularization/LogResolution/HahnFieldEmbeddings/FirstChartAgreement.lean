@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.SecondChartRestrictionOfNear
-import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraExtension
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.SecondChartRestrictionOfNear
+public import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraExtension
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

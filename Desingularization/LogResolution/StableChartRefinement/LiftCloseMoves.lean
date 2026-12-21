@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.BallConclusion
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.BallConclusion
+
+@[expose] public section
 
 section UnitMulLaurentMonomial
 

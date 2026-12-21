@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
-import Desingularization.LogResolution.IsometricExtensions.FiberFiniteOfSeparated
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
+public import Desingularization.LogResolution.IsometricExtensions.FiberFiniteOfSeparated
+
+@[expose] public section
+
 open scoped TensorProduct
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems Desingularization.LogResolution.ThickLocalUniformization
 

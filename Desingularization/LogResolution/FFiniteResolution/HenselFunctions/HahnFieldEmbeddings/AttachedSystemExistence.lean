@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.GradedPointClass
-import Desingularization.LogResolution.ThickLocalUniformization.CountableNearbyFiberDefs
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.GradedPointClass
+public import Desingularization.LogResolution.ThickLocalUniformization.CountableNearbyFiberDefs
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses

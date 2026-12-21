@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.ValuedFieldEmbedding
-import Desingularization.CompleteValuedFields.EvalTsum
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ValuedFieldEmbedding
+public import Desingularization.CompleteValuedFields.EvalTsum
+
+@[expose] public section
 
 section ClosureLocalization
 

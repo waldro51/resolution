@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesDefs
-import Desingularization.LogResolution.UniformizationStates.ClopenDiagonalNeighborhood
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesDefs
+public import Desingularization.LogResolution.UniformizationStates.ClopenDiagonalNeighborhood
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization

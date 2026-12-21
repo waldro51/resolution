@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.StableTranslationChartOfStabilization
-import Desingularization.LogResolution.StableChartRefinement.StableTranslationChart
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StableTranslationChartOfStabilization
+public import Desingularization.LogResolution.StableChartRefinement.StableTranslationChart
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.PushedBall

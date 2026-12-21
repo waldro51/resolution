@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
-import Desingularization.LogResolution.ValuationCharts.GaussVariables
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+public import Desingularization.LogResolution.ValuationCharts.GaussVariables
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CenterDescentAtGaussPoints
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.IdealNormsAtCenters
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CenterDescentAtGaussPoints
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.IdealNormsAtCenters
+
+@[expose] public section
+
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.GaussPointCenters
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras

@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.AlgHomExt
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.BotSubalgebraHom
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.MvRationalFunctionField
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.AlgHomExt
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.BotSubalgebraHom
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.MvRationalFunctionField
+
+@[expose] public section
 
 section RadicalInSingleton
 

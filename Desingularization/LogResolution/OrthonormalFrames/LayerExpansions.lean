@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.OrthonormalFrames.PBasisCoefficient
-import Desingularization.LogResolution.OrthonormalFrames.NormEvalLowerBound
-import Desingularization.LogResolution.OrthonormalFrames.ResidueClassPowers
-import Desingularization.LogResolution.OrthonormalFrames.MonicApproximateRoot
-import Desingularization.LogResolution.OrthonormalFrames.CompletedFirstVariablesField
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.PBasisCoefficient
+public import Desingularization.LogResolution.OrthonormalFrames.NormEvalLowerBound
+public import Desingularization.LogResolution.OrthonormalFrames.ResidueClassPowers
+public import Desingularization.LogResolution.OrthonormalFrames.MonicApproximateRoot
+public import Desingularization.LogResolution.OrthonormalFrames.CompletedFirstVariablesField
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

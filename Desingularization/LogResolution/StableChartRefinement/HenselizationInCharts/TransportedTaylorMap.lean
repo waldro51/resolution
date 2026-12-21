@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ExpansionCoefficientMembership
-import Desingularization.LogResolution.ThickLocalUniformization.PSpansWithinLocalization
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.GaussTuples
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ExpansionCoefficientMembership
+public import Desingularization.LogResolution.ThickLocalUniformization.PSpansWithinLocalization
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.GaussTuples
+
+@[expose] public section
 
 section PBasisSpanning
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ScaledParameters
-import Desingularization.LogResolution.StableChartRefinement.ThetaExtensionCompatibility
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ScaledParameters
+public import Desingularization.LogResolution.StableChartRefinement.ThetaExtensionCompatibility
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

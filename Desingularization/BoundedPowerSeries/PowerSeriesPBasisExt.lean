@@ -1,5 +1,9 @@
-import Desingularization.BoundedPowerSeries.NewtonInverse
-import Desingularization.BoundedPowerSeries.SplitExponent
+module
+
+public import Desingularization.BoundedPowerSeries.NewtonInverse
+public import Desingularization.BoundedPowerSeries.SplitExponent
+
+@[expose] public section
 
 open MvPowerSeries
 universe u

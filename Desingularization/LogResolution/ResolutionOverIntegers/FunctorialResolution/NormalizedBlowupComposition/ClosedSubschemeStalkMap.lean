@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.ResolutionOverIntegers.ExistenceOfResolution
-import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.TowerOfBlowups
-import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.FlatBaseChange
+module
+
+public import Desingularization.LogResolution.ResolutionOverIntegers.ExistenceOfResolution
+public import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.TowerOfBlowups
+public import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.FlatBaseChange
+
+@[expose] public section
 
 section StalkIdeal
 

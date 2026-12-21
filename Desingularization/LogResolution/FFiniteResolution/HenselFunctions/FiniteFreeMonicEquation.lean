@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CompletionExtension
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CharpolyRingHom
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CompletionExtension
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CharpolyRingHom
+
+@[expose] public section
+
 open Polynomial TensorProduct AdicCompletion
 
 universe u

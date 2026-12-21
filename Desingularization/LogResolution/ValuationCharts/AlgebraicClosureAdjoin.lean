@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ValuationCharts.GaussVariables
+module
+
+public import Desingularization.LogResolution.ValuationCharts.GaussVariables
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

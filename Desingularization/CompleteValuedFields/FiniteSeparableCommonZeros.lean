@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.PolynomialApprox
+module
+
+public import Desingularization.CompleteValuedFields.PolynomialApprox
+
+@[expose] public section
 
 section CoeffBoundFiniteDimensional
 

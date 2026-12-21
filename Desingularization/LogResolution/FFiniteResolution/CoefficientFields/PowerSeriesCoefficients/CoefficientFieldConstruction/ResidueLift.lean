@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.CoefficientFieldConstruction.PrimeFieldSubalgebra
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.CoefficientFieldConstruction.PrimeFieldSubalgebra
+
+@[expose] public section
+
 open scoped NNReal
 open Filter Topology
 

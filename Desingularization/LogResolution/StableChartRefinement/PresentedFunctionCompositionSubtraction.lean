@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartPointTower
-import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartPointTower
+public import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 universe u

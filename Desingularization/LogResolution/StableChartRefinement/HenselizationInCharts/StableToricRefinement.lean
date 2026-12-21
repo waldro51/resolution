@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ToricMonomialization
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
-import Desingularization.LogResolution.ThickLocalUniformization.TwistTaylorSeries
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ToricMonomialization
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
+public import Desingularization.LogResolution.ThickLocalUniformization.TwistTaylorSeries
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

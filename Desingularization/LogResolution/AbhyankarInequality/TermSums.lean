@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
+
+@[expose] public section
 
 section LeadingTerms
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LogDerivativeMatrix
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LogDerivativeMatrix
+
+@[expose] public section
+
 open IntermediateField Matrix
 open scoped NNReal
 universe u

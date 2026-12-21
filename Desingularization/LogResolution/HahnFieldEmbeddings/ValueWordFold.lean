@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.MovesOnPointsOver
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.MovesOnPointsOver
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.AdditiveWords.TransformedEmbedding

@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
-import Desingularization.OrthogonalPBasis.CoeffNormBound
-import Desingularization.LogResolution.OrthonormalPBasis.OrthonormalPBasisResidue
-import Desingularization.OrthogonalPBasis.IsometricPBasisMap
-import Desingularization.LogResolution.OrthonormalPBasis.TaylorMapCoefficients
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
+public import Desingularization.OrthogonalPBasis.CoeffNormBound
+public import Desingularization.LogResolution.OrthonormalPBasis.OrthonormalPBasisResidue
+public import Desingularization.OrthogonalPBasis.IsometricPBasisMap
+public import Desingularization.LogResolution.OrthonormalPBasis.TaylorMapCoefficients
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
 
 universe u

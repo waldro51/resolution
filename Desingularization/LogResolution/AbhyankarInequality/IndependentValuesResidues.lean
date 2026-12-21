@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
+
+@[expose] public section
+
 open scoped NNReal
 open MvPolynomial
 

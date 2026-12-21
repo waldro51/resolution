@@ -1,4 +1,8 @@
-import Desingularization.ReductionOrder.PowApproxByPullback
+module
+
+public import Desingularization.ReductionOrder.PowApproxByPullback
+
+@[expose] public section
 
 section LowCoeffsNormLtOne
 

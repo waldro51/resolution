@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.GroundPolynomialNear
-import Desingularization.LogResolution.StableChartRefinement.SecondChartRingHom
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GroundPolynomialNear
+public import Desingularization.LogResolution.StableChartRefinement.SecondChartRingHom
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

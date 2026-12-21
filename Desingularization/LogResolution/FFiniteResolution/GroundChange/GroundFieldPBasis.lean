@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
-import Desingularization.WeightedSupNorm.NewtonIteration
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.ClosureOfImmediateSeparable
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+public import Desingularization.WeightedSupNorm.NewtonIteration
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.ClosureOfImmediateSeparable
+
+@[expose] public section
+
 open scoped NNReal
 open Polynomial
 

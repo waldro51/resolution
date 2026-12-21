@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinationSubfield
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRangeFinrank
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeAdjoinTranscendental
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinationSubfield
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRangeFinrank
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeAdjoinTranscendental
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.PBasisDegree.PDegree
 
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness IntermediateField

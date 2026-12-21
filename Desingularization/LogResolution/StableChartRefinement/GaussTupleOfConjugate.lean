@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.LevelSetOfChartBall
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.LevelSetOfChartBall
+
+@[expose] public section
 
 section CoefficientBoundsOnClosure
 

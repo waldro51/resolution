@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.BaseToAllEvaluation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.BaseToAllEvaluation
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

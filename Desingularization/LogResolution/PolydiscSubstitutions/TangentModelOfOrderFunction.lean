@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.LineThroughOrigin
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
-import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.LineThroughOrigin
+public import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+public import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

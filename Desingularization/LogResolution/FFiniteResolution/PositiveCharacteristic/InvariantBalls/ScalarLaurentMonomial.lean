@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ScaleVars
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.GoodLocus.HasseOperatorsRegularChart
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ScaleVars
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.GoodLocus.HasseOperatorsRegularChart
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.ScaledDirectionTransfers

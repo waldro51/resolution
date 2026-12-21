@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
+module
+
+public import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
+
+@[expose] public section
 
 universe u v
 namespace Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm

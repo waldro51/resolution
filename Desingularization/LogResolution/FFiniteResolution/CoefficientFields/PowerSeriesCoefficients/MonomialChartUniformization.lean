@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.RegularLocalCharts
-import Desingularization.LogResolution.MonomialFactorization.MonomialFactorization
-import Desingularization.LocalUniformization.ResolutionBasic
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.RegularLocalCharts
+public import Desingularization.LogResolution.MonomialFactorization.MonomialFactorization
+public import Desingularization.LocalUniformization.ResolutionBasic
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 
 universe u

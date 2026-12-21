@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AbhyankarInequality.ResidueMap
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.ResidueMap
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

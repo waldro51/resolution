@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationGap
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalPBasisCoordinates
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.WeightedTateMembership
-import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesApprox
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationGap
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalPBasisCoordinates
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.WeightedTateMembership
+public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesApprox
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

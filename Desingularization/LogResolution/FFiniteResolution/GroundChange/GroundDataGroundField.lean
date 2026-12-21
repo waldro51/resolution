@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.PolynomialPBasisAction
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisRingEquiv
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.PolynomialPBasisAction
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisRingEquiv
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange

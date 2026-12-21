@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
+
+@[expose] public section
 
 section AevalNormBounds
 

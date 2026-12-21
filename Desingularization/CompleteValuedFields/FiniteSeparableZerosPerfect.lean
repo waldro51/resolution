@@ -1,5 +1,10 @@
-import Desingularization.CompleteValuedFields.OrthoPBasisSeparableAdjoin
-import Desingularization.CompleteValuedFields.FiniteSeparableCommonZeros
+module
+
+public import Desingularization.CompleteValuedFields.OrthoPBasisSeparableAdjoin
+public import Desingularization.CompleteValuedFields.FiniteSeparableCommonZeros
+
+@[expose] public section
+
 universe u
 namespace Desingularization.NonarchimedeanAnalysis
 

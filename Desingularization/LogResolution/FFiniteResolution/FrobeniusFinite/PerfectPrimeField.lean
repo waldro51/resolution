@@ -1,4 +1,8 @@
-import Desingularization.LocalUniformization.PerfectBaseField
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+
+@[expose] public section
 
 namespace Desingularization.LogResolution.FFiniteRings.FFiniteFrobeniusFinite
 

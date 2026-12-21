@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
-import Desingularization.LogResolution.IsometricExtensions.RestrictedSeriesTranslation
-import Desingularization.CompleteValuedFields.TranslateSubst
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
+public import Desingularization.LogResolution.IsometricExtensions.RestrictedSeriesTranslation
+public import Desingularization.CompleteValuedFields.TranslateSubst
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames MvPowerSeries Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

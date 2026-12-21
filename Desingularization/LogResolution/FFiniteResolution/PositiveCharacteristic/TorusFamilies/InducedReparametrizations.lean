@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.BotSubalgebraHom
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.InducedSeriesMaps
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.BotSubalgebraHom
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.InducedSeriesMaps
+
+@[expose] public section
 
 section InducedAlgebraMaps
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
-import Desingularization.LogResolution.UniformizationStates.TateSubmoduleGenerators
-import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesUniformBound
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
+public import Desingularization.LogResolution.UniformizationStates.TateSubmoduleGenerators
+public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesUniformBound
+
+@[expose] public section
+
 open MvPowerSeries Filter
 open scoped Topology
 

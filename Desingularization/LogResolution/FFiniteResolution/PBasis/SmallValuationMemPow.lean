@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.SmallValuationOfResidueLift
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisFractionRing
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.SmallValuationOfResidueLift
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisFractionRing
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.FrobeniusImageNormBound
-import Desingularization.LogResolution.PurelyInseparableApproximation.FrobeniusSpanOfPBasis
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FrobeniusImageNormBound
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FrobeniusSpanOfPBasis
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.DeckTransformations
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.DeckTransformations.FrobeniusSpan

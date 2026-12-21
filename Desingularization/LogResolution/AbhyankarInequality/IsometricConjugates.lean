@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugatesIntegral
-import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugatesComplete
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugatesIntegral
+public import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugatesComplete
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

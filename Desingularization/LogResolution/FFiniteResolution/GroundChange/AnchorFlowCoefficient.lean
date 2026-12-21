@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorFlowBounds
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorFlowBounds
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

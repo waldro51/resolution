@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ContractionFlows.PolynomialSubstitutionRadius
+module
+
+public import Desingularization.LogResolution.ContractionFlows.PolynomialSubstitutionRadius
+
+@[expose] public section
 
 section SeriesRescaling
 

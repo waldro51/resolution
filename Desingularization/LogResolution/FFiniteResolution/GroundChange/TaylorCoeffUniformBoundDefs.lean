@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
+
+@[expose] public section
+
 open scoped NNReal TensorProduct
 open MvPowerSeries
 

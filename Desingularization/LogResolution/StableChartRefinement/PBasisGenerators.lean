@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
-import Desingularization.LogResolution.StableChartRefinement.ApproximateRoots
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
+public import Desingularization.LogResolution.StableChartRefinement.ApproximateRoots
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 universe u

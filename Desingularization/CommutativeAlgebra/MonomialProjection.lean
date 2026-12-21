@@ -1,4 +1,8 @@
-import Desingularization.CommutativeAlgebra.ProdOneAddXZPow
+module
+
+public import Desingularization.CommutativeAlgebra.ProdOneAddXZPow
+
+@[expose] public section
 
 section LogHasseDeriv
 

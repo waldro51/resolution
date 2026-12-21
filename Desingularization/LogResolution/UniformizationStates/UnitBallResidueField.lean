@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.IntegralCoordinateDegreeBound
+module
+
+public import Desingularization.LogResolution.UniformizationStates.IntegralCoordinateDegreeBound
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

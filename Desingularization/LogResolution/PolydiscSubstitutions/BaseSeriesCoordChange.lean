@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.TaylorEmbeddedCoords
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.TaylorEmbeddedCoords
+
+@[expose] public section
 
 section FlowDisplacement
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.ValuedPBasisFrames
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ValuedPBasisFrames
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

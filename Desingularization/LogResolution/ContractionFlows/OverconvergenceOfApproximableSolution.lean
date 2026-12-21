@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.RootFactorization
-import Desingularization.LogResolution.ContractionFlows.PolynomialTruncation
-import Desingularization.LogResolution.ContractionFlows.ResidueClassDecomposition
+module
+
+public import Desingularization.LogResolution.ContractionFlows.RootFactorization
+public import Desingularization.LogResolution.ContractionFlows.PolynomialTruncation
+public import Desingularization.LogResolution.ContractionFlows.ResidueClassDecomposition
+
+@[expose] public section
 
 section TargetPolynomial
 

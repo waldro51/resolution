@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.PolydiscPowerApproximation
-import Desingularization.LogResolution.ContractionFlows.CoefficientMap
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.LogResolution.ContractionFlows.PolydiscPowerApproximation
+public import Desingularization.LogResolution.ContractionFlows.CoefficientMap
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
 
 section BoundedSubstitutionSum
 

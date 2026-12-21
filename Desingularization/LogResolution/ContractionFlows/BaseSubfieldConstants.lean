@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ScaledSystem
 

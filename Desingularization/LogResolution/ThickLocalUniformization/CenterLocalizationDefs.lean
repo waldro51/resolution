@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ThickLocalUniformization.GaussTupleDefs
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.GaussTupleDefs
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

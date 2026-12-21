@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ContractionFlows.ArtinSchreierUniversal
-import Desingularization.LogResolution.ContractionFlows.ClosedUnitBallSeries
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ArtinSchreierUniversal
+public import Desingularization.LogResolution.ContractionFlows.ClosedUnitBallSeries
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels

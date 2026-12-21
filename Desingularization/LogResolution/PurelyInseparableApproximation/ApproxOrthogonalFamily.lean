@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.FrobeniusSpanningNormBound
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FrobeniusSpanningNormBound
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.DeckTransformations.FrobeniusSpan
 

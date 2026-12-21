@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
-import Desingularization.CompleteValuedFields.DenseRangeAlgClosed
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+public import Desingularization.CompleteValuedFields.DenseRangeAlgClosed
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

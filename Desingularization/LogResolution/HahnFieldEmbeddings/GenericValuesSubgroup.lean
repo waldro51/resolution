@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.GenericWordSubgroup
-import Desingularization.LogResolution.HahnFieldEmbeddings.WordAtBasePoint
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GenericWordSubgroup
+public import Desingularization.LogResolution.HahnFieldEmbeddings.WordAtBasePoint
+
+@[expose] public section
 
 section FiberConjugation
 

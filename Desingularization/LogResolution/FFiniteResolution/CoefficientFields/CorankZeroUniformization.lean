@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ValuedFieldDefs
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ValuedFieldDefs
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 
 universe u

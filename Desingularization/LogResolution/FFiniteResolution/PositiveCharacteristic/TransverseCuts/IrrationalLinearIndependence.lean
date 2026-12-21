@@ -1,4 +1,9 @@
-import Desingularization.Imports.ValuedFields
+module
+
+public import Desingularization.Imports.ValuedFields
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts
 theorem linearIndependent_neg_one_of_irrational {x : ℝ} (hx : Irrational x) : LinearIndependent ℚ ![(-1 : ℝ), x] := by
   rw [LinearIndependent.pair_iff]

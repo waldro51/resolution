@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AbhyankarInequality.ResidueImage
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.ResidueImage
+
+@[expose] public section
 
 section IndependentValuesApproximation
 

@@ -1,6 +1,11 @@
-import Desingularization.ReductionOrder.TaylorExpansion
-import Desingularization.CompleteValuedFields.WeightedCoeffBound
-import Desingularization.LogResolution.IsometricExtensions.TaylorCoefficientBounds
+module
+
+public import Desingularization.ReductionOrder.TaylorExpansion
+public import Desingularization.CompleteValuedFields.WeightedCoeffBound
+public import Desingularization.LogResolution.IsometricExtensions.TaylorCoefficientBounds
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ScaledSystem
 open MvPowerSeries

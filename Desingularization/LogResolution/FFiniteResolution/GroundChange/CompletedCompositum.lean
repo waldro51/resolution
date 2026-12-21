@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorData
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
-import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorData
+public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
+public import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
+
+@[expose] public section
+
 open scoped NNReal Cardinal
 open MvPowerSeries
 

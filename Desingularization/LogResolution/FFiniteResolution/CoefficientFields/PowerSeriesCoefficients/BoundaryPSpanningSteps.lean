@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.BoundaryPSpanning
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.InvariantTransfer
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.BoundaryPSpanning
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.InvariantTransfer
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open Polynomial
 

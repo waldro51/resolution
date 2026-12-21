@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AbhyankarInequality.RootCoefficientBounds
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.RootCoefficientBounds
+
+@[expose] public section
 
 section PowerApproximation
 

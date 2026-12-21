@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ThickLocalUniformization.BallLiftDefs
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.BallLiftDefs
+
+@[expose] public section
 
 section AdaptedCoordinateDefs
 

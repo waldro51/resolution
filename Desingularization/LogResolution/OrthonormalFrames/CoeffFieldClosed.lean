@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.RestrictTaylorCompletion
-import Desingularization.LogResolution.OrthonormalFrames.MinpolyCoeffTateAlgebraIsometry
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.RestrictTaylorCompletion
+public import Desingularization.LogResolution.OrthonormalFrames.MinpolyCoeffTateAlgebraIsometry
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
 
 section MinpolyCoeffTateAlgebra
 

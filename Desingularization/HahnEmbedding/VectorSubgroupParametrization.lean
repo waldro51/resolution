@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.IdentityComponent
-import Desingularization.HahnEmbedding.AdditiveCharacter
+module
+
+public import Desingularization.HahnEmbedding.IdentityComponent
+public import Desingularization.HahnEmbedding.AdditiveCharacter
+
+@[expose] public section
 
 section CharacterRelations
 

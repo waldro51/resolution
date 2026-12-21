@@ -1,6 +1,18 @@
-import Mathlib.Analysis.Normed.Group.Ultra
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Algebra.Polynomial.AlgebraMap
+module
+
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Module.Torsion.Field
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.List.Enum
+public import Mathlib.Topology.WithTopology
+
+@[expose] public section
 
 namespace Desingularization.UltrametricEstimates
 namespace PolynomialNormBounds

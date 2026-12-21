@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.WoundCompleteTargetsWindow
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundTies
-import Desingularization.LogResolution.OrthonormalFrames.TaylorCoeffField
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.WoundCompleteTargetsWindow
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundTies
+public import Desingularization.LogResolution.OrthonormalFrames.TaylorCoeffField
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundFrameCorrespondence
 

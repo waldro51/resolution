@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegree
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ExpansionVariables
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegree
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ExpansionVariables
+
+@[expose] public section
 
 section BallReparametrization
 

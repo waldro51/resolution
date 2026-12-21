@@ -1,6 +1,10 @@
-import Desingularization.Imports.LocalRings
-import Desingularization.HahnEmbedding.ExtensionToClosure
-import Desingularization.LogResolution.HahnFieldEmbeddings.SystemOfFamilies
+module
+
+public import Desingularization.Imports.LocalRings
+public import Desingularization.HahnEmbedding.ExtensionToClosure
+public import Desingularization.LogResolution.HahnFieldEmbeddings.SystemOfFamilies
+
+@[expose] public section
 
 section CoefficientSubring
 

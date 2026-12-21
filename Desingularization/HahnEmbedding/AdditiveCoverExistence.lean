@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.CharacterDegreeCondition
-import Desingularization.HahnEmbedding.LinearizedPolynomial
+module
+
+public import Desingularization.HahnEmbedding.CharacterDegreeCondition
+public import Desingularization.HahnEmbedding.LinearizedPolynomial
+
+@[expose] public section
 
 section SpecializationInjectivity
 

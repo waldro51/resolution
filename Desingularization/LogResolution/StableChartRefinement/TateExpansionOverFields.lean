@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
-import Desingularization.LogResolution.StableChartRefinement.HenselianRestrictedPowerSeries
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
+public import Desingularization.LogResolution.StableChartRefinement.HenselianRestrictedPowerSeries
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 open scoped NNReal
 universe u

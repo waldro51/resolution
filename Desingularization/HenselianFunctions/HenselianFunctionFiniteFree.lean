@@ -1,5 +1,10 @@
-import Desingularization.HenselianFunctions.WeilRestrictionGenericPoint
-import Desingularization.HenselianFunctions.CharpolyRootValuation
+module
+
+public import Desingularization.HenselianFunctions.WeilRestrictionGenericPoint
+public import Desingularization.HenselianFunctions.CharpolyRootValuation
+
+@[expose] public section
+
 open MvPolynomial
 open scoped TensorProduct
 universe u

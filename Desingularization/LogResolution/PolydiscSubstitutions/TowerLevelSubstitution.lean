@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.QuotientPolydiscSubstitution
-import Desingularization.SeparableResidueExtensions.SeparableRootTower
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.QuotientPolydiscSubstitution
+public import Desingularization.SeparableResidueExtensions.SeparableRootTower
+
+@[expose] public section
 
 section PullbackImage
 

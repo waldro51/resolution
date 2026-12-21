@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
-import Desingularization.CompleteValuedFields.TruncBoxSeries
-import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCoeffBounds
+module
+
+public import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
+public import Desingularization.CompleteValuedFields.TruncBoxSeries
+public import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCoeffBounds
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames MvPowerSeries
 
 universe u

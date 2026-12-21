@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.Overconvergence
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.Overconvergence
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 

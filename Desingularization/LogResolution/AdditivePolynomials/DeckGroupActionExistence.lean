@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.AdditivePolynomials.DeckGroupCorrespondence
-import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DeckGroupCorrespondence
+public import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+public import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

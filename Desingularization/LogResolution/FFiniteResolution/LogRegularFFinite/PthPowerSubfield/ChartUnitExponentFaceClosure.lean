@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.FreeCoordinatesOfMonomialRadical
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.PowerDivisibilityMembership
-import Desingularization.LogResolution.TorusFamilies.SeminormLocalization
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.FreeCoordinatesOfMonomialRadical
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.PowerDivisibilityMembership
+public import Desingularization.LogResolution.TorusFamilies.SeminormLocalization
+
+@[expose] public section
+
 open scoped BigOperators
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite

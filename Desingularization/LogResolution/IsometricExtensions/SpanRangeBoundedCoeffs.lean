@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
-import Desingularization.CompleteValuedFields.SupNormMul
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
+public import Desingularization.CompleteValuedFields.SupNormMul
+
+@[expose] public section
 
 section CoeffNormBound
 

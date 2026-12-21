@@ -1,9 +1,14 @@
-import Desingularization.LogResolution.ContractionFlows.EvalTsumDifferenceBound
-import Desingularization.LogResolution.ContractionFlows.OverconvergenceCriteria
-import Desingularization.LogResolution.ContractionFlows.ConstantCoeffDominanceMap
-import Desingularization.LogResolution.IsometricExtensions.SeriesComposition
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
-import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+module
+
+public import Desingularization.LogResolution.ContractionFlows.EvalTsumDifferenceBound
+public import Desingularization.LogResolution.ContractionFlows.OverconvergenceCriteria
+public import Desingularization.LogResolution.ContractionFlows.ConstantCoeffDominanceMap
+public import Desingularization.LogResolution.IsometricExtensions.SeriesComposition
+public import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+public import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

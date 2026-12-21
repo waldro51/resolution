@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.TaylorChartData
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.TaylorChartData
+
+@[expose] public section
 
 section ApproxConstantLift
 

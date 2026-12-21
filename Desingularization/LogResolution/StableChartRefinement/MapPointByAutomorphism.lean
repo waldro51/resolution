@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
-import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+public import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

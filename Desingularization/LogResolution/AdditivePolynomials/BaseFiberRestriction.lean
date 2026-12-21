@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.MonomialSubstitutionOrder
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.MonomialSubstitutionOrder
+
+@[expose] public section
 
 section CombinationSubring
 

@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.FamilyOfDynamics
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleSwap
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FamilyOfDynamics
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleSwap
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleAppend
+
+@[expose] public section
 
 section AdjoinedGaussField
 

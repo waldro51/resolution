@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.AdditivePolynomials.FiberEvaluation
-import Desingularization.LogResolution.AdditivePolynomials.FiberRestrictionOfBaseSeries
-import Desingularization.LogResolution.ContractionFlows.BoundedCoefficientSubstitution
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.FiberEvaluation
+public import Desingularization.LogResolution.AdditivePolynomials.FiberRestrictionOfBaseSeries
+public import Desingularization.LogResolution.ContractionFlows.BoundedCoefficientSubstitution
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

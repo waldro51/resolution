@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.BoundedTowerExpansion
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+module
+
+public import Desingularization.LogResolution.UniformizationStates.BoundedTowerExpansion
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

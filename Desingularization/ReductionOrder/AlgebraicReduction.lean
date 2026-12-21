@@ -1,5 +1,9 @@
-import Desingularization.ReductionOrder.UnitBallReduction
-import Desingularization.ReductionOrder.AlgebraicIndependentAlgHom
+module
+
+public import Desingularization.ReductionOrder.UnitBallReduction
+public import Desingularization.ReductionOrder.AlgebraicIndependentAlgHom
+
+@[expose] public section
 
 section AlgebraicIndependentReduction
 

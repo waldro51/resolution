@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ThetaPushNearPushedPoint
-import Desingularization.LogResolution.StableChartRefinement.PolynomialValues
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ThetaPushNearPushedPoint
+public import Desingularization.LogResolution.StableChartRefinement.PolynomialValues
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Set
 open scoped NNReal
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraAdjoin
-import Desingularization.LogResolution.StableChartRefinement.VariableMovesOnBallPoints
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraAdjoin
+public import Desingularization.LogResolution.StableChartRefinement.VariableMovesOnBallPoints
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

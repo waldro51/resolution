@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedChartConditions
-import Desingularization.LogResolution.StableChartRefinement.ProductChartHenselization
-import Desingularization.LogResolution.StableChartRefinement.ProductChartExistence
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedChartConditions
+public import Desingularization.LogResolution.StableChartRefinement.ProductChartHenselization
+public import Desingularization.LogResolution.StableChartRefinement.ProductChartExistence
+
+@[expose] public section
 
 section PushDownRatRankLe
 

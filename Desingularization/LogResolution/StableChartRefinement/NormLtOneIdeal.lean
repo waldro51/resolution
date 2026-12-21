@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
-import Desingularization.HenselianFunctions.HenselianFunctionAxioms
-import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
-import Desingularization.LogResolution.ValuationCharts.NewtonIteration
-import Desingularization.LogResolution.ValuationCharts.GaussTuples
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+public import Desingularization.HenselianFunctions.HenselianFunctionAxioms
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
+public import Desingularization.LogResolution.ValuationCharts.NewtonIteration
+public import Desingularization.LogResolution.ValuationCharts.GaussTuples
+
+@[expose] public section
+
 open Polynomial
 open scoped NNReal
 universe u

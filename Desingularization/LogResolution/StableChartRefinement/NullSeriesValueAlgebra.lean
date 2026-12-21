@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.NullSeriesValue
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.NullSeriesValue
+
+@[expose] public section
+
 open Filter Topology Finset
 open scoped NNReal
 universe u

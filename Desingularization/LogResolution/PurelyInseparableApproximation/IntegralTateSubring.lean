@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.IsometricInvariantApproximation
-import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluationMultiplicative
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.IsometricInvariantApproximation
+public import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluationMultiplicative
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction
 
 universe u

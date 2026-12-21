@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.FormalFlow
-import Desingularization.LogResolution.StableChartRefinement.DominantMonomialDecomposition
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.FormalFlow
+public import Desingularization.LogResolution.StableChartRefinement.DominantMonomialDecomposition
+
+@[expose] public section
+
 open IntermediateField Matrix
 open scoped NNReal
 universe u

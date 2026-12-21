@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaDefs
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaDefs
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

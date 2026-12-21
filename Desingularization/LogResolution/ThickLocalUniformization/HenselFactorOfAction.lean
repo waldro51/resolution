@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.ActionFactorization
-import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusPresentation
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PresentationExtension
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.ActionFactorization
+public import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusPresentation
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PresentationExtension
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 

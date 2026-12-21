@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.SeparatingBasisTaylorChart
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.UniformizationStates.SeparatingBasisTaylorChart
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
 
 section VirtualCoordinateEvaluation
 

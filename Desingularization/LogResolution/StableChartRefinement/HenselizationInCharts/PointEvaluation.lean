@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.AdjoinImageGenerators
-import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AdjoinImageGenerators
+public import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

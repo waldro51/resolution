@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.UnitMonomialExponent
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.UnitMonomialExponent
+
+@[expose] public section
 
 section MonomialDenominators
 

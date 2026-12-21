@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PushedValuations.OneUnits
+module
+
+public import Desingularization.LogResolution.PushedValuations.OneUnits
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.ChartProperties
-import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
+module
+
+public import Desingularization.LogResolution.ValuationCharts.ChartProperties
+public import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePIndependence
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePIndependence
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange
+
+@[expose] public section
+
 open scoped NNReal
 
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange.CenterLocalizationPBasis

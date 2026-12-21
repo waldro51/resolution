@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.FrobeniusRootSubstitution
-import Desingularization.LogResolution.ContractionFlows.FlatQuotientConditions
+module
+
+public import Desingularization.LogResolution.ContractionFlows.FrobeniusRootSubstitution
+public import Desingularization.LogResolution.ContractionFlows.FlatQuotientConditions
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

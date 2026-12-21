@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.AdaptedMonomialBasis
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.AdaptedMonomialBasis
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

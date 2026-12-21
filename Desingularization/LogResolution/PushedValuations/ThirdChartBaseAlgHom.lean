@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PushedValuations.TorusStableChart
-import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
+module
+
+public import Desingularization.LogResolution.PushedValuations.TorusStableChart
+public import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

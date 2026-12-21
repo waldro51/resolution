@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.SubstitutionSeriesResidue
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.SubstitutionSeriesResidue
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.DeckTransformations.ShiftedMonomials
 
 lemma exists_mul_mem_of_mem_subfieldClosure {F : Type*} [Field F] (S : Subring F) {ι : Type*} (s : Finset ι) (w : ι → F)

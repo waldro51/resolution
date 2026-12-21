@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.TorusActionDisc
-import Desingularization.LogResolution.StableChartRefinement.VariablesInHenselization
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TorusActionDisc
+public import Desingularization.LogResolution.StableChartRefinement.VariablesInHenselization
+
+@[expose] public section
 
 section IdentityPoint
 

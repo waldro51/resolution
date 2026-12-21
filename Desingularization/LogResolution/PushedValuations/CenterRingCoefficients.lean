@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.PushedValuations.FlowTranslateTransfer
-import Desingularization.LogResolution.StableChartRefinement.EqualizerSubalgebra
-import Desingularization.LogResolution.StableChartRefinement.MonomialUnitBall
-import Desingularization.LogResolution.StableChartRefinement.ClosedUnitBallSubring
-import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+module
+
+public import Desingularization.LogResolution.PushedValuations.FlowTranslateTransfer
+public import Desingularization.LogResolution.StableChartRefinement.EqualizerSubalgebra
+public import Desingularization.LogResolution.StableChartRefinement.MonomialUnitBall
+public import Desingularization.LogResolution.StableChartRefinement.ClosedUnitBallSubring
+public import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

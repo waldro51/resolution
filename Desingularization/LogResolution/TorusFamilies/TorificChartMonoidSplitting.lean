@@ -1,5 +1,9 @@
-import Desingularization.CommutativeAlgebra.Saturation
-import Desingularization.LogResolution.TorusFamilies.TorificCharts
+module
+
+public import Desingularization.CommutativeAlgebra.Saturation
+public import Desingularization.LogResolution.TorusFamilies.TorificCharts
+
+@[expose] public section
 
 section WeightZeroClosure
 

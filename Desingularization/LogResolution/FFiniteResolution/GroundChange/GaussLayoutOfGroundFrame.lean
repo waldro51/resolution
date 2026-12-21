@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussSectionOfResidueIndependence
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussSectionOfResidueIndependence
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.TaylorEvaluationNonvanishing
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.TaylorEvaluationNonvanishing
+
+@[expose] public section
 
 section IntegralityOfFiberPoints
 

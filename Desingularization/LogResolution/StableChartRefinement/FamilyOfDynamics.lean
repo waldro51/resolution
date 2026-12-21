@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.AutomorphismEqualizerSubalgebra
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AutomorphismEqualizerSubalgebra
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

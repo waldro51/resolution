@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.CenterLocalizationAlgHom
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CenterLocalizationAlgHom
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

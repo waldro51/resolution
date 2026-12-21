@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
-import Desingularization.CompleteValuedFields.FormalPartialDeriv
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
+public import Desingularization.CompleteValuedFields.FormalPartialDeriv
+
+@[expose] public section
 
 section ShiftedPart
 

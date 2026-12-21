@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.PrimeTateSpan
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.PrimeTateSpan
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.DeckTransformations.PthPowers
 

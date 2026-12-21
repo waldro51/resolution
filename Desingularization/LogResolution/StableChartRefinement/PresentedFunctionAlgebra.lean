@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctions
-import Desingularization.HenselianFunctions.HenselianFunctionAxioms
-import Desingularization.LogResolution.ThickLocalUniformization.PresentedFunctionComposition
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctions
+public import Desingularization.HenselianFunctions.HenselianFunctionAxioms
+public import Desingularization.LogResolution.ThickLocalUniformization.PresentedFunctionComposition
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 open scoped NNReal
 universe u

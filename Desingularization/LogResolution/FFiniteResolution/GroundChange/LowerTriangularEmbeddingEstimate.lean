@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationGap
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationGap
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

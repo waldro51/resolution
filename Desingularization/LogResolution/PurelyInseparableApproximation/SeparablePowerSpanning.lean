@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.LinearCombinationNorm
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.LinearCombinationNorm
+
+@[expose] public section
 
 section ClosureApproximation
 

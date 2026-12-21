@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.AtlasOfCharts
-import Desingularization.LogResolution.ValuationCharts.ChartProperties
-import Desingularization.LogResolution.ValuationCharts.Monomials
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AtlasOfCharts
+public import Desingularization.LogResolution.ValuationCharts.ChartProperties
+public import Desingularization.LogResolution.ValuationCharts.Monomials
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

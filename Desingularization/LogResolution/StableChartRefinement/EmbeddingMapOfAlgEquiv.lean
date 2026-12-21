@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.PointCompAutomorphismExtension
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PointCompAutomorphismExtension
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
+
+@[expose] public section
 
 section HenselizationOverGaussTuple
 

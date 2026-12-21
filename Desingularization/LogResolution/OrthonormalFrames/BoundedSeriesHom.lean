@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalFrames.SeriesEvaluationSubring
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.SeriesEvaluationSubring
+
+@[expose] public section
 
 section PointLift
 

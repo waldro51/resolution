@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.BalancedWord
-import Desingularization.LogResolution.HahnFieldEmbeddings.WordSetup
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.BalancedWord
+public import Desingularization.LogResolution.HahnFieldEmbeddings.WordSetup
+
+@[expose] public section
+
 open Set MvPolynomial
 open scoped NNReal
 

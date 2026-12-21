@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisComponents
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisComponents
+
+@[expose] public section
+
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents
 
 universe u

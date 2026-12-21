@@ -1,5 +1,10 @@
-import Desingularization.NoetherNormalization.BasisDegreeBoundCharP
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
+module
+
+public import Desingularization.NoetherNormalization.BasisDegreeBoundCharP
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
+
+@[expose] public section
+
 open Polynomial
 
 universe u

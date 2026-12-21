@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
-import Desingularization.HahnEmbedding.LeadingTermGraph
-import Desingularization.LogResolution.PurelyInseparableApproximation.TotalDegreeTruncation
-import Desingularization.LogResolution.AdditivePolynomials.BaseFiberDecomposition
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+public import Desingularization.HahnEmbedding.LeadingTermGraph
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TotalDegreeTruncation
+public import Desingularization.LogResolution.AdditivePolynomials.BaseFiberDecomposition
+
+@[expose] public section
 
 section UltrametricNormEstimates
 

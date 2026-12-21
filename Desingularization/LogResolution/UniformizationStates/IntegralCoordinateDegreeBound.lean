@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
+module
+
+public import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

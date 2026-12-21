@@ -1,4 +1,9 @@
-import Desingularization.HenselianFunctions.BoxMonomials
+module
+
+public import Desingularization.HenselianFunctions.BoxMonomials
+
+@[expose] public section
+
 open MvPolynomial
 universe u
 namespace Desingularization.HenselianFunctions

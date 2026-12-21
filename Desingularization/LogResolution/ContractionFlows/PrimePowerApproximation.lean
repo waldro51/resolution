@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
-import Desingularization.LogResolution.ContractionFlows.PthPowerSubalgebra
+module
+
+public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+public import Desingularization.LogResolution.ContractionFlows.PthPowerSubalgebra
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 

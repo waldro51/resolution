@@ -1,5 +1,10 @@
-import Desingularization.CompleteValuedFields.RestrictedSumRepresentation
-import Desingularization.LogResolution.UniformizationStates.ArcSetting
+module
+
+public import Desingularization.CompleteValuedFields.RestrictedSumRepresentation
+public import Desingularization.LogResolution.UniformizationStates.ArcSetting
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

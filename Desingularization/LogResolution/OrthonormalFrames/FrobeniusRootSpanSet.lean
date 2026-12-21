@@ -1,9 +1,13 @@
-import Desingularization.LogResolution.OrthonormalFrames.FrobeniusRoot
-import Desingularization.LogResolution.ContractionFlows.FiberSystemOfTangentModel
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorCenterData
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
-import Desingularization.LogResolution.OrthonormalFrames.CardLtResidueField
-import Desingularization.LogResolution.ContractionFlows.RelativePBasisSeparability
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.FrobeniusRoot
+public import Desingularization.LogResolution.ContractionFlows.FiberSystemOfTangentModel
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorCenterData
+public import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+public import Desingularization.LogResolution.OrthonormalFrames.CardLtResidueField
+public import Desingularization.LogResolution.ContractionFlows.RelativePBasisSeparability
+
+@[expose] public section
 
 section NoBaseVariables
 

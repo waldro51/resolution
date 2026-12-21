@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.BoundedCoefficients
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.BoundedCoefficients
+
+@[expose] public section
 
 section SeriesEvaluation
 

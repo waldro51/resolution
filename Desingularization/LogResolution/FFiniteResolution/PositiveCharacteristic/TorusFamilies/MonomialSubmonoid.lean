@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.KernelVectorUnits
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.KernelVectorUnits
+
+@[expose] public section
 
 section ResidueImageLocalization
 

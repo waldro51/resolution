@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.VisibleFlows
+module
+
+public import Desingularization.LogResolution.ContractionFlows.VisibleFlows
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

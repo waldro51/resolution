@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.TangentModelOfVisible
-import Desingularization.LogResolution.PolydiscSubstitutions.PolyActionOfNotVisible
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.TangentModelOfVisible
+public import Desingularization.LogResolution.PolydiscSubstitutions.PolyActionOfNotVisible
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

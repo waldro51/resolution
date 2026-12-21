@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.LaurentMonomialValuation
-import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.LaurentMonomialValuation
+public import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
-import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalFormCoefficients
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalFormCoefficients
+
+@[expose] public section
+
 open IsLocalRing MvPowerSeries
 universe u
 

@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.OrthonormalFrames.LiftedTaylorHom
-import Desingularization.LogResolution.OrthonormalFrames.CoeffNormBoundFirstVars
-import Desingularization.PowerSeriesOrder.TranscendenceDegreeBound
-import Desingularization.LogResolution.IsometricExtensions.NormResidue
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.LiftedTaylorHom
+public import Desingularization.LogResolution.OrthonormalFrames.CoeffNormBoundFirstVars
+public import Desingularization.PowerSeriesOrder.TranscendenceDegreeBound
+public import Desingularization.LogResolution.IsometricExtensions.NormResidue
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

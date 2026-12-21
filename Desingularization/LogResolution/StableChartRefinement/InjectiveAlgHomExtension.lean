@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
+
+@[expose] public section
+
 open IntermediateField
 universe u
 namespace Desingularization.LogResolution.PushedBall.PushedFamilies

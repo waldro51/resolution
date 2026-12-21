@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFinite
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFinite
+
+@[expose] public section
 
 namespace Desingularization.LogResolution
 

@@ -1,5 +1,10 @@
-import Desingularization.ReductionOrder.CoeffsMem
-import Desingularization.ReductionOrder.SumExponentTaylor
+module
+
+public import Desingularization.ReductionOrder.CoeffsMem
+public import Desingularization.ReductionOrder.SumExponentTaylor
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

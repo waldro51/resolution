@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.SncWhereRadiusIsUnit
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.SncWhereRadiusIsUnit
+
+@[expose] public section
 
 section LogRegularCharts
 

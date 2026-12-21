@@ -1,9 +1,14 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
-import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleIsometryExtension
-import Desingularization.LogResolution.StableChartRefinement.CoordinateTuple
-import Desingularization.LogResolution.StableChartRefinement.AdmissiblePoints
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinNorms
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
+public import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleIsometryExtension
+public import Desingularization.LogResolution.StableChartRefinement.CoordinateTuple
+public import Desingularization.LogResolution.StableChartRefinement.AdmissiblePoints
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinNorms
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

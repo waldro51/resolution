@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.GaussAlgHom
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.GaussAlgHom
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Set Filter Topology
 
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.PolynomialPullback
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PolynomialPullback
+
+@[expose] public section
 
 section LevelZeroMaps
 

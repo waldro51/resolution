@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.RestrictedSystems
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.RestrictedSystems
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization.KoszulTateAlgebra
 open MvPolynomial
 

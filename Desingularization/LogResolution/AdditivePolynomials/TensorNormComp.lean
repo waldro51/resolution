@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.DeckFiniteness
-import Desingularization.LogResolution.AdditivePolynomials.LinearApproximation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DeckFiniteness
+public import Desingularization.LogResolution.AdditivePolynomials.LinearApproximation
+
+@[expose] public section
 
 section ModelCast
 

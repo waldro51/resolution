@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.DeckGroupAction
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DeckGroupAction
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

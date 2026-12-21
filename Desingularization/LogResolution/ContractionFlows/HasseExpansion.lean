@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
-import Desingularization.ReductionOrder.TaylorExpansion
-import Desingularization.LogResolution.IsometricExtensions.DerivativeDefect
-import Desingularization.LogResolution.ContractionFlows.ConstantNormEvaluation
+module
+
+public import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
+public import Desingularization.ReductionOrder.TaylorExpansion
+public import Desingularization.LogResolution.IsometricExtensions.DerivativeDefect
+public import Desingularization.LogResolution.ContractionFlows.ConstantNormEvaluation
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.HasseExpansion

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
-import Desingularization.LogResolution.ValuationCharts.EvalAt
-import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
+public import Desingularization.LogResolution.ValuationCharts.EvalAt
+public import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 universe u

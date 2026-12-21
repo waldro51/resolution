@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.IsometricAutomorphisms
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.IsometricAutomorphisms
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

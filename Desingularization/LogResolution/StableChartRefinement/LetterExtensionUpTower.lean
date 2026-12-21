@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ResidueMap
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.DoubleCoeffBounds
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ResidueMap
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.DoubleCoeffBounds
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 universe u

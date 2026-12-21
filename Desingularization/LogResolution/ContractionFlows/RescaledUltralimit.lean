@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.OverconvergenceCriteria
-import Desingularization.CompleteValuedFields.EvalTsum
+module
+
+public import Desingularization.LogResolution.ContractionFlows.OverconvergenceCriteria
+public import Desingularization.CompleteValuedFields.EvalTsum
+
+@[expose] public section
 
 section EvalTsumTailBound
 

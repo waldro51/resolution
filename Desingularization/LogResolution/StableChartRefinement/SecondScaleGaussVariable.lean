@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.SpecializationCharts
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfVariables
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.SpecializationCharts
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleOfVariables
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.AffineModelSupAdjoin
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AffineModelSupAdjoin
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

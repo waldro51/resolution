@@ -1,6 +1,10 @@
-import Desingularization.PowerSeriesOrder.SpansOverPthPowers
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.HahnEmbedding.LeadingTermGraph
+module
+
+public import Desingularization.PowerSeriesOrder.SpansOverPthPowers
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.HahnEmbedding.LeadingTermGraph
+
+@[expose] public section
 
 section IsometricTranslate
 

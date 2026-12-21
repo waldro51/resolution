@@ -1,6 +1,10 @@
-import Desingularization.BoundedPowerSeries.MonomialEvaluation
-import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
-import Desingularization.BoundedPowerSeries.IntegralSubstInverse
+module
+
+public import Desingularization.BoundedPowerSeries.MonomialEvaluation
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
+public import Desingularization.BoundedPowerSeries.IntegralSubstInverse
+
+@[expose] public section
 
 section ExtendBaseByZero
 

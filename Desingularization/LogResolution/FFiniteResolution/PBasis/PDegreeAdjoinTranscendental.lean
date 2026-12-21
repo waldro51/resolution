@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisAdjoinVariable
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisReindex
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisAdjoinVariable
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisReindex
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.PBasisDegree.PDegree
 
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.ContractingPolydiscSubstitution
-import Desingularization.LogResolution.ContractionFlows.SmallResidueFieldRange
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ContractingPolydiscSubstitution
+public import Desingularization.LogResolution.ContractionFlows.SmallResidueFieldRange
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

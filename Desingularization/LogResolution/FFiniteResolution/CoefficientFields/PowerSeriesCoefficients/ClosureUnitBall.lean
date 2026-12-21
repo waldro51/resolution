@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ResidueFieldLift
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ResidueSubfieldOfValuation
-import Desingularization.LogResolution.AbhyankarInequality.FrobeniusPowComap
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ResidueFieldLift
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ResidueSubfieldOfValuation
+public import Desingularization.LogResolution.AbhyankarInequality.FrobeniusPowComap
+
+@[expose] public section
+
 open scoped NNReal
 open MvPolynomial
 

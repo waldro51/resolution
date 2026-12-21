@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.BaseSeriesCoordinateChange
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.ContractionFlows.BaseSeriesCoordinateChange
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open MvPowerSeries
 open scoped NNReal
 

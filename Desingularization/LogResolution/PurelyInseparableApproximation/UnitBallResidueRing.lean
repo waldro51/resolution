@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.SubstitutionSeriesResidue
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.SubstitutionSeriesResidue
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

@@ -1,4 +1,9 @@
-import Desingularization.CompleteValuedFields.PolydiscAutomorphism
+module
+
+public import Desingularization.CompleteValuedFields.PolydiscAutomorphism
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

@@ -1,4 +1,9 @@
-import Desingularization.Imports.Algebra
+module
+
+public import Desingularization.Imports.Algebra
+
+@[expose] public section
+
 namespace Desingularization
 class PerfectBaseField (k : Type*) [Field k] : Prop where
   perfect : PerfectField k

@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.CommutatorShape
-import Desingularization.HahnEmbedding.AbsorbingWord
+module
+
+public import Desingularization.HahnEmbedding.CommutatorShape
+public import Desingularization.HahnEmbedding.AbsorbingWord
+
+@[expose] public section
 
 open Set
 

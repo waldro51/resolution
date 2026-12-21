@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnected
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnected
+
+@[expose] public section
+
 open scoped NNReal TensorProduct
 
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.RelativeAlgebraicClosureTower
+module
+
+public import Desingularization.LogResolution.UniformizationStates.RelativeAlgebraicClosureTower
+
+@[expose] public section
 
 section RelativeAlgebraicClosureAlgebraic
 

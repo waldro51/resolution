@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.GaussExtensionTube
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.GaussExtensionTube
+
+@[expose] public section
 
 section SpanInImage
 

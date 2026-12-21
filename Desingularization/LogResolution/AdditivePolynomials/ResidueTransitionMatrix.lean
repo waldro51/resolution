@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.BoundedSubalgebraResidue
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BoundedSubalgebraResidue
+
+@[expose] public section
 
 section CoordinateMonomial
 

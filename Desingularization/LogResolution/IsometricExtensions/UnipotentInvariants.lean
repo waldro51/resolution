@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.Coaction
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.Coaction
+
+@[expose] public section
 
 section CoactionBinomial
 

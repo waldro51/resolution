@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StableConvergentModels
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StableConvergentModels
+
+@[expose] public section
+
 open scoped Cardinal
 
 universe u

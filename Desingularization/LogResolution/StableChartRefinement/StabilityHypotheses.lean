@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.TorusActionEqualizer
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TorusActionEqualizer
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

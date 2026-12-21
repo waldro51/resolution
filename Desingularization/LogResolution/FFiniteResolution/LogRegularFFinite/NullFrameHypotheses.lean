@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.WallRelativeEquivalence
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullCover
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.WallRelativeEquivalence
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullCover
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

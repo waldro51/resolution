@@ -1,4 +1,8 @@
-import Desingularization.WeightedSupNorm.NewtonIteration
+module
+
+public import Desingularization.WeightedSupNorm.NewtonIteration
+
+@[expose] public section
 
 open Polynomial Filter Topology
 

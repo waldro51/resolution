@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ThickLocalUniformization.Chart
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.Chart
+
+@[expose] public section
 
 section EtaleChartDefs
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.PointClassDefinitionField
-import Desingularization.LogResolution.AdjoinedVariables.ResidueRationalFunctions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.PointClassDefinitionField
+public import Desingularization.LogResolution.AdjoinedVariables.ResidueRationalFunctions
+
+@[expose] public section
+
 open Set Polynomial
 open scoped NNReal
 

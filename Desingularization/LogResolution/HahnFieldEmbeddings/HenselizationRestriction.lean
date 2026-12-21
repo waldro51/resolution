@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.SimpleRootPresentation
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.SimpleRootPresentation
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationOver
+public import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+
+@[expose] public section
+
 open Polynomial IntermediateField
 open scoped NNReal
 

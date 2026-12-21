@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.BaseMapBaseChange
+module
+
+public import Desingularization.LogResolution.ContractionFlows.BaseMapBaseChange
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.FiberSystems
 
 universe u

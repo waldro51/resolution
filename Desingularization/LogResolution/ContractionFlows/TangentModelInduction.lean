@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
-import Desingularization.LogResolution.ContractionFlows.FinitePBasisDimension
-import Desingularization.LogResolution.ContractionFlows.BaseVariableInclusion
-import Desingularization.LogResolution.ContractionFlows.DescentAlongSubstitution
-import Desingularization.LogResolution.IsometricExtensions.FormalInverseSubst
+module
+
+public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+public import Desingularization.LogResolution.ContractionFlows.FinitePBasisDimension
+public import Desingularization.LogResolution.ContractionFlows.BaseVariableInclusion
+public import Desingularization.LogResolution.ContractionFlows.DescentAlongSubstitution
+public import Desingularization.LogResolution.IsometricExtensions.FormalInverseSubst
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

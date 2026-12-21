@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.MonomialBasisChange
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.MonomialBasisChange
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 namespace Desingularization.LogResolution.AdditiveWords.MonomialChartExtension

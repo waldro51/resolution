@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalFrames.BoundedSeriesCompletion
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.BoundedSeriesCompletion
+
+@[expose] public section
 
 section PBasisDigitExpansion
 

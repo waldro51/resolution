@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.IndependentSpanningFamily
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.IndependentSpanningFamily
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.DeckTransformations.FrobeniusSpan
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm

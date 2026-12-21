@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.OrthonormalFamily
+module
+
+public import Desingularization.LogResolution.UniformizationStates.OrthonormalFamily
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

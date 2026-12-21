@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.CompletionEmbedding
+module
+
+public import Desingularization.LogResolution.UniformizationStates.CompletionEmbedding
+
+@[expose] public section
+
 open scoped NNReal
 open Filter Topology
 

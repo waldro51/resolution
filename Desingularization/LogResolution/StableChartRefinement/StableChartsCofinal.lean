@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.Henselization.HenselizationOverGround
+module
+
+public import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.Henselization.HenselizationOverGround
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 universe u

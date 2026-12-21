@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.NewtonIteration
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.NewtonIteration
+
+@[expose] public section
 
 section RationalFunctionValues
 

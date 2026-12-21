@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
-import Desingularization.LogResolution.IsometricExtensions.PowOrthonormalBoxBasis
-import Desingularization.CompleteValuedFields.IntegralSeries
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
+public import Desingularization.LogResolution.IsometricExtensions.PowOrthonormalBoxBasis
+public import Desingularization.CompleteValuedFields.IntegralSeries
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalTaylorExpansion
-import Desingularization.CompleteValuedFields.BoundedCoeffs
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalTaylorExpansion
+public import Desingularization.CompleteValuedFields.BoundedCoeffs
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

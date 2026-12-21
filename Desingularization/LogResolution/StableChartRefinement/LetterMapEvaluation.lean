@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.LetterIndices
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.LetterIndices
+
+@[expose] public section
+
 open MvPolynomial IntermediateField
 open scoped NNReal
 universe u

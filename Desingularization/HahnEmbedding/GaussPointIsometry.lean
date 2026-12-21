@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.GaussFamily
-import Desingularization.HahnEmbedding.MovingCoefficients
+module
+
+public import Desingularization.HahnEmbedding.GaussFamily
+public import Desingularization.HahnEmbedding.MovingCoefficients
+
+@[expose] public section
 
 open Set
 

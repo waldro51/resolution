@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
-import Desingularization.LogResolution.StableChartRefinement.TestPoints
-import Desingularization.LogResolution.StableChartRefinement.IsometricGaussPoints
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionCompositionSubtraction
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
+public import Desingularization.LogResolution.StableChartRefinement.TestPoints
+public import Desingularization.LogResolution.StableChartRefinement.IsometricGaussPoints
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionCompositionSubtraction
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

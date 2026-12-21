@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.ExtendByZero
-import Desingularization.LogResolution.AdditivePolynomials.PerfectSubfieldLift
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ExtendByZero
+public import Desingularization.LogResolution.AdditivePolynomials.PerfectSubfieldLift
+
+@[expose] public section
 
 section IsometricTaylorEvaluation
 

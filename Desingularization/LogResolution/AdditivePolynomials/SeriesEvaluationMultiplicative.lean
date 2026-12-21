@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeries
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeries
+
+@[expose] public section
 
 section SeriesSubstitution
 

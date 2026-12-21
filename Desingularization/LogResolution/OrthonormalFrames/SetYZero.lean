@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.EvalSeriesVia
-import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralityConductor
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.EvalSeriesVia
+public import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralityConductor
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

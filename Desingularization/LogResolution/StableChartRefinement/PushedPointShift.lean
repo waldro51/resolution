@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedPoint
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedPoint
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Set
 open scoped NNReal
 universe u

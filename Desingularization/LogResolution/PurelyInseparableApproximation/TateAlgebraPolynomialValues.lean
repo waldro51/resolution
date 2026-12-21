@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
-import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
-import Desingularization.CompleteValuedFields.RingOfIntegersResidue
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
+public import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
+public import Desingularization.CompleteValuedFields.RingOfIntegersResidue
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

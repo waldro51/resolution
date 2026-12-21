@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.ParametrizedPointMap
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ExtensionWithPointLetters
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.ParametrizedPointMap
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.ExtensionWithPointLetters
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.ThickLocalUniformization.TaylorPullback
 universe u
 

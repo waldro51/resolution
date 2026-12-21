@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
 
 section LinearPartSubstitution
 

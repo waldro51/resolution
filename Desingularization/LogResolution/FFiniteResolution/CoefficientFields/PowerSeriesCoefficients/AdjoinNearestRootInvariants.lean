@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RecenteringStepConstruction
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.GaussNormOfRoots
-import Desingularization.LogResolution.AbhyankarInequality.ResidueImage
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RecenteringStepConstruction
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.GaussNormOfRoots
+public import Desingularization.LogResolution.AbhyankarInequality.ResidueImage
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open Polynomial
 

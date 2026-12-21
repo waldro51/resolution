@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.BaseSeriesAtStart
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.BaseSeriesAtStart
+
+@[expose] public section
 
 section PerfectSubfieldPowers
 

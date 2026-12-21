@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.LogChartAlgebra.UnitJacobianParameters
-import Desingularization.LogResolution.LogChartAlgebra.DerivationsOfUnits
-import Desingularization.CommutativeAlgebra.MonomialRowMatrix
+module
+
+public import Desingularization.LogResolution.LogChartAlgebra.UnitJacobianParameters
+public import Desingularization.LogResolution.LogChartAlgebra.DerivationsOfUnits
+public import Desingularization.CommutativeAlgebra.MonomialRowMatrix
+
+@[expose] public section
+
 open MvPowerSeries
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.BirationalAlgebra Desingularization.CommutativeAlgebraAndCones
 namespace Desingularization.LogResolution.BirationalAlgebra.LogCharts.GoodLogCharts

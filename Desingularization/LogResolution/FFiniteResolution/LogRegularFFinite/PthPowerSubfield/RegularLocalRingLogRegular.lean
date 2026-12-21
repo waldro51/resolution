@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.RegularPointGood

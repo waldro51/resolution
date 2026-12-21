@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.EvaluationOnCoordinateRing
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.EvaluationOnCoordinateRing
+
+@[expose] public section
 
 section Specialization
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.FiberSystemTransport
-import Desingularization.LogResolution.ContractionFlows.FinitePBasisDimension
+module
+
+public import Desingularization.LogResolution.ContractionFlows.FiberSystemTransport
+public import Desingularization.LogResolution.ContractionFlows.FinitePBasisDimension
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems IntermediateField
 
 universe u

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
-import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
+public import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.VisibleFlows
-import Desingularization.CompleteValuedFields.FormalPartialDerivComp
+module
+
+public import Desingularization.LogResolution.ContractionFlows.VisibleFlows
+public import Desingularization.CompleteValuedFields.FormalPartialDerivComp
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

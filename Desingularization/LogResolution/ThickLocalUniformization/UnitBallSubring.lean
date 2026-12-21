@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.BallLiftDefs
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
-import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.BallLiftDefs
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.DualDerivations

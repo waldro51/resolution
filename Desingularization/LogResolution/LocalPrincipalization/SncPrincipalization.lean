@@ -1,5 +1,10 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.PresentationChains.LogBlowupProperties
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.LogResolution.PresentationChains.LogBlowupProperties
+
+@[expose] public section
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.Patching.ResolutionConditions
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels

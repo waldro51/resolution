@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.CodimensionBound
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.CodimensionBound
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

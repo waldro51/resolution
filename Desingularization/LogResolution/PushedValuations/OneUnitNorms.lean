@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.MonomialUnitBall
-import Desingularization.LogResolution.PushedValuations.AlmostInvariantElements
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.MonomialUnitBall
+public import Desingularization.LogResolution.PushedValuations.AlmostInvariantElements
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

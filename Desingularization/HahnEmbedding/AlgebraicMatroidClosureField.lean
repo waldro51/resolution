@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
-import Desingularization.HahnEmbedding.LinearIndepWithCoeffsIn
+module
+
+public import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
+public import Desingularization.HahnEmbedding.LinearIndepWithCoeffsIn
+
+@[expose] public section
 
 open Algebra Set Pointwise
 

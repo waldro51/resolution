@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.NormIntegralElements
+module
+
+public import Desingularization.CompleteValuedFields.NormIntegralElements
+
+@[expose] public section
 
 section RestrictedSeriesEval
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.ValueWordFold
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ValueWordFold
+
+@[expose] public section
+
 open Set
 open scoped NNReal
 

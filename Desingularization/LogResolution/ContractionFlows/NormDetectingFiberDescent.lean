@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ContractionFlows.FiberSystemOfTangentModel
+module
+
+public import Desingularization.LogResolution.ContractionFlows.FiberSystemOfTangentModel
+
+@[expose] public section
 
 section IntegralSpanCoeffBound
 

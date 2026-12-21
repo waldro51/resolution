@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ContractionFlows.DerivationOn
-import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisDerivationDeterminant
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+module
+
+public import Desingularization.LogResolution.ContractionFlows.DerivationOn
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisDerivationDeterminant
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+
+@[expose] public section
+
 open Polynomial IntermediateField Matrix
 
 universe u

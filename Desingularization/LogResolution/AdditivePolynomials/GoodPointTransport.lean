@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.BestApproximation
-import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BestApproximation
+public import Desingularization.LogResolution.AdditivePolynomials.SeriesEvaluation
+
+@[expose] public section
 
 section BoundedSeriesEvaluation
 

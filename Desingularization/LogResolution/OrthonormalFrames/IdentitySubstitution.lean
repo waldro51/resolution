@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
-import Desingularization.CompleteValuedFields.EvalTsum
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+public import Desingularization.CompleteValuedFields.EvalTsum
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

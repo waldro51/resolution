@@ -1,4 +1,9 @@
-import Desingularization.ResolutionByOneBlowup.ResolutionByOneBlowup
+module
+
+public import Desingularization.ResolutionByOneBlowup.ResolutionByOneBlowup
+
+@[expose] public section
+
 open AlgebraicGeometry CategoryTheory TensorProduct
 
 universe u

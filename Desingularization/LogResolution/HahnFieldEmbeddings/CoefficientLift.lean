@@ -1,5 +1,10 @@
-import Desingularization.HahnEmbedding.NormalizedCharacterSystem
-import Desingularization.LogResolution.HahnFieldEmbeddings.ResidueFieldOfAdjoin
+module
+
+public import Desingularization.HahnEmbedding.NormalizedCharacterSystem
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ResidueFieldOfAdjoin
+
+@[expose] public section
+
 open Set IntermediateField Polynomial
 open scoped NNReal
 

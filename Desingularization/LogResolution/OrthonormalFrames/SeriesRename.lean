@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.AutomorphismFixingOrigin
-import Desingularization.LogResolution.AdditivePolynomials.BaseFiberDecomposition
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.AutomorphismFixingOrigin
+public import Desingularization.LogResolution.AdditivePolynomials.BaseFiberDecomposition
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 

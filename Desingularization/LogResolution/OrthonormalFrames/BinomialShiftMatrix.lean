@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+
+@[expose] public section
+
 open Finset Matrix
 
 universe u

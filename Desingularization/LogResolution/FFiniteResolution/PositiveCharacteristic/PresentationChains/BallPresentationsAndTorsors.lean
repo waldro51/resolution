@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PresentationChains.ToricResolutionHypotheses
-import Desingularization.LocalUniformization.ResolutionAndUniformization
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PresentationChains.ToricResolutionHypotheses
+public import Desingularization.LocalUniformization.ResolutionAndUniformization
+
+@[expose] public section
+
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
 universe u

@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.AdditivePolynomials.ValuedFieldEmbedding
-import Desingularization.LogResolution.AdditivePolynomials.WeightEchelonBasisExistence
-import Desingularization.CompleteValuedFields.GaussField
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ValuedFieldEmbedding
+public import Desingularization.LogResolution.AdditivePolynomials.WeightEchelonBasisExistence
+public import Desingularization.CompleteValuedFields.GaussField
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

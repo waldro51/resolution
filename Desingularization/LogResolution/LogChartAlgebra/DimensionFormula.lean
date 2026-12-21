@@ -1,6 +1,10 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.CommutativeAlgebra.KrullDimMvPolynomial
-import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.CommutativeAlgebra.KrullDimMvPolynomial
+public import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+
+@[expose] public section
 
 namespace Desingularization.LogResolution.BirationalAlgebra.LogCharts
 

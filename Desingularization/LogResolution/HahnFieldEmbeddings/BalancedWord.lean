@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.AdditivePointMap
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.AdditivePointMap
+
+@[expose] public section
+
 open Set
 open scoped NNReal
 

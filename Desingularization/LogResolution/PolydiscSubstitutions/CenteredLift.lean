@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
-import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
-import Desingularization.LogResolution.PolydiscSubstitutions.CoeffFieldEmbeddingSeries
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+public import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+public import Desingularization.LogResolution.PolydiscSubstitutions.CoeffFieldEmbeddingSeries
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

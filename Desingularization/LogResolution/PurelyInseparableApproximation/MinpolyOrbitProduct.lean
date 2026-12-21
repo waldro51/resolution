@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.IsometricFixingEquiv
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.IsometricFixingEquiv
+
+@[expose] public section
 
 section MinpolyMap
 

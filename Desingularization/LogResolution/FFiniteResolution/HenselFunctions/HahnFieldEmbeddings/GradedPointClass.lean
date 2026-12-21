@@ -1,4 +1,9 @@
-import Desingularization.HahnEmbedding.ResidueAutomorphism
+module
+
+public import Desingularization.HahnEmbedding.ResidueAutomorphism
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses

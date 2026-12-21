@@ -1,5 +1,10 @@
-import Desingularization.Imports.Algebra
-import Mathlib.RingTheory.Kaehler.Basic
+module
+
+public import Desingularization.Imports.Algebra
+public import Mathlib.RingTheory.Kaehler.Basic
+
+@[expose] public section
+
 open IsLocalRing TensorProduct KaehlerDifferential Module
 
 universe u

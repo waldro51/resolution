@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

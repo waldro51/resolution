@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.FlowFamilyExistence
-import Desingularization.LocalUniformization.ResolutionBasic
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FlowFamilyExistence
+public import Desingularization.LocalUniformization.ResolutionBasic
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

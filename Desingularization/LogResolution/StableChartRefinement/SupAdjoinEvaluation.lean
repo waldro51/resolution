@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleAlgHomExtension
-import Desingularization.LogResolution.StableChartRefinement.PushedEmbedding
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleAlgHomExtension
+public import Desingularization.LogResolution.StableChartRefinement.PushedEmbedding
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

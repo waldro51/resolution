@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.DerivationAlong
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.DerivationAlong
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
 
 section PthRootSeriesExpansion
 

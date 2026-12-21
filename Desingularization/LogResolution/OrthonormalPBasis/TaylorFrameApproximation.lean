@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.OrthonormalPBasis.UnipotentCoordinateTower
-import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
-import Desingularization.CompleteValuedFields.AmalgamationDefs
-import Desingularization.LogResolution.UniformizationStates.ClopenDiagonalNeighborhood
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.UnipotentCoordinateTower
+public import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
+public import Desingularization.CompleteValuedFields.AmalgamationDefs
+public import Desingularization.LogResolution.UniformizationStates.ClopenDiagonalNeighborhood
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
 
 universe u

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.BigFieldGaussExtension
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeTranscendenceDegree
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisOfFields
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.BigFieldGaussExtension
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeTranscendenceDegree
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisOfFields
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.IndicatorExponent

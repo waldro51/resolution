@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.CoordinateLineSubstitution
-import Desingularization.CompleteValuedFields.SubstApproxCoeffBound
+module
+
+public import Desingularization.LogResolution.ContractionFlows.CoordinateLineSubstitution
+public import Desingularization.CompleteValuedFields.SubstApproxCoeffBound
+
+@[expose] public section
 
 section ScaledTaylorSystem
 

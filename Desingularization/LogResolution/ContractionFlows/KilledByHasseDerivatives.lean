@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+module
+
+public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+
+@[expose] public section
 
 section HasseDerivAlong
 

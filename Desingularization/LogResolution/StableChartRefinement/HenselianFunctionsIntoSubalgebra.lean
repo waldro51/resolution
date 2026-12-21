@@ -1,9 +1,14 @@
-import Desingularization.LogResolution.StableChartRefinement.ShiftedDynamics
-import Desingularization.LogResolution.StableChartRefinement.FinerChartLift
-import Desingularization.LogResolution.StableChartRefinement.UniformNormBound
-import Desingularization.LogResolution.StableChartRefinement.ScaledParameterNorms
-import Desingularization.LogResolution.StableChartRefinement.EvalThroughSecondChart
-import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ShiftedDynamics
+public import Desingularization.LogResolution.StableChartRefinement.FinerChartLift
+public import Desingularization.LogResolution.StableChartRefinement.UniformNormBound
+public import Desingularization.LogResolution.StableChartRefinement.ScaledParameterNorms
+public import Desingularization.LogResolution.StableChartRefinement.EvalThroughSecondChart
+public import Desingularization.LogResolution.AdjoinedVariables.GaussVariablesRatios
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

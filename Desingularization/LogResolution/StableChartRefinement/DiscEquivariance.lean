@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleExtensionBounds
-import Desingularization.LogResolution.StableChartRefinement.MapPointByAutomorphism
-import Desingularization.LogResolution.StableChartRefinement.FamilyOfDynamics
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleExtensionBounds
+public import Desingularization.LogResolution.StableChartRefinement.MapPointByAutomorphism
+public import Desingularization.LogResolution.StableChartRefinement.FamilyOfDynamics
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.CoeffSlice
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.CoeffSlice
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

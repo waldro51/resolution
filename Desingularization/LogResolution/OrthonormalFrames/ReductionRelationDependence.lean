@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.ResidueClassesConstant
-import Desingularization.LogResolution.OrthonormalFrames.CoeffFieldClosed
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.ResidueClassesConstant
+public import Desingularization.LogResolution.OrthonormalFrames.CoeffFieldClosed
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

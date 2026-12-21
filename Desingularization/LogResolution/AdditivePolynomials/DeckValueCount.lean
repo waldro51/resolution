@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.DisplacementValue
-import Desingularization.LogResolution.AdditivePolynomials.EmbeddedResidueFieldCardinality
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DisplacementValue
+public import Desingularization.LogResolution.AdditivePolynomials.EmbeddedResidueFieldCardinality
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.DeckTransformations
 
 universe u

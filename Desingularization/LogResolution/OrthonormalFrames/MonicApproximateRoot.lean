@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.UltrametricPolynomialEstimates
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.UltrametricPolynomialEstimates
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

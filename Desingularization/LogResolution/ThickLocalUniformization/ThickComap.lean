@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ThickLocalUniformization.BoundedMultipliers
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.BoundedMultipliers
+
+@[expose] public section
+
 open scoped NNReal
 universe u v
 namespace Desingularization.LogResolution.ThickLocalUniformization

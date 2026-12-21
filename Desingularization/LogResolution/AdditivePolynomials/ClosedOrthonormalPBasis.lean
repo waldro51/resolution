@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.BlockNormMap
-import Desingularization.LogResolution.AdditivePolynomials.SeparabilityOfEvaluation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BlockNormMap
+public import Desingularization.LogResolution.AdditivePolynomials.SeparabilityOfEvaluation
+
+@[expose] public section
 
 section NormedSubfield
 

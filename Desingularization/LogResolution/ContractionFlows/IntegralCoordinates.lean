@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ContractionFlows.IntegersSeriesInclusion
-import Desingularization.LogResolution.ContractionFlows.CoeffNormLeOneSubst
-import Desingularization.LogResolution.ContractionFlows.IterateEqZeroExpansion
+module
+
+public import Desingularization.LogResolution.ContractionFlows.IntegersSeriesInclusion
+public import Desingularization.LogResolution.ContractionFlows.CoeffNormLeOneSubst
+public import Desingularization.LogResolution.ContractionFlows.IterateEqZeroExpansion
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems
 
 universe u

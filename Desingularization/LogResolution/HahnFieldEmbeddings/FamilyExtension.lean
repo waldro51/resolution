@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.FamilyExtensionToAdjoin
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.FamilyExtensionToAdjoin
+
+@[expose] public section
 
 section TorusActionAdjoin
 

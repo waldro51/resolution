@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTuple
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationCharts
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTuple
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ProductCharts
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationCharts
+
+@[expose] public section
 
 section LaurentMonomialProducts
 

@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.PushedValuations.PushedParameterConditions
-import Desingularization.LogResolution.StableChartRefinement.IsometricExtension
-import Desingularization.LogResolution.StableChartRefinement.FlowFamilyConstruction
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.GaussTupleAppend
+module
+
+public import Desingularization.LogResolution.PushedValuations.PushedParameterConditions
+public import Desingularization.LogResolution.StableChartRefinement.IsometricExtension
+public import Desingularization.LogResolution.StableChartRefinement.FlowFamilyConstruction
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.GaussTupleAppend
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

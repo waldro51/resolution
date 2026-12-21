@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendAlongGauss
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendAlongGauss
+
+@[expose] public section
 
 section ExtendAlongGaussEvaluation
 

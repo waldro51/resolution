@@ -1,8 +1,13 @@
-import Desingularization.SeparableResidueExtensions.SumRepresentationInClosure
-import Desingularization.LogResolution.PolydiscSubstitutions.OrthogonalBasisOfBaseImage
-import Desingularization.LogResolution.PolydiscSubstitutions.CompletedFieldPowers
-import Desingularization.LogResolution.PolydiscSubstitutions.TranscendentalResidue
-import Desingularization.SeparableResidueExtensions.SubfieldCoefficientLift
+module
+
+public import Desingularization.SeparableResidueExtensions.SumRepresentationInClosure
+public import Desingularization.LogResolution.PolydiscSubstitutions.OrthogonalBasisOfBaseImage
+public import Desingularization.LogResolution.PolydiscSubstitutions.CompletedFieldPowers
+public import Desingularization.LogResolution.PolydiscSubstitutions.TranscendentalResidue
+public import Desingularization.SeparableResidueExtensions.SubfieldCoefficientLift
+
+@[expose] public section
+
 open scoped NNReal
 open Polynomial
 

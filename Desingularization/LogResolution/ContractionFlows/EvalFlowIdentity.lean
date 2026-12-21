@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.OverconvergenceCriteria
-import Desingularization.LogResolution.PurelyInseparableApproximation.TotalDegreeTruncation
+module
+
+public import Desingularization.LogResolution.ContractionFlows.OverconvergenceCriteria
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TotalDegreeTruncation
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows

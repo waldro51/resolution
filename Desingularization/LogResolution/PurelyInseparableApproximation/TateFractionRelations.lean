@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateAlgebraPolynomialValues
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateAlgebraPolynomialValues
+
+@[expose] public section
 
 section IntegralEvaluation
 

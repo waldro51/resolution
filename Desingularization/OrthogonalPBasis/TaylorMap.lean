@@ -1,4 +1,8 @@
-import Desingularization.OrthogonalPBasis.PthPowerExpansion
+module
+
+public import Desingularization.OrthogonalPBasis.PthPowerExpansion
+
+@[expose] public section
 
 section TruncatedTaylorMap
 

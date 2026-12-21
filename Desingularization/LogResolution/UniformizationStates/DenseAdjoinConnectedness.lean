@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.TranscendentalConnectedness
-import Desingularization.LogResolution.UniformizationStates.DenseSubfieldConnectedness
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TranscendentalConnectedness
+public import Desingularization.LogResolution.UniformizationStates.DenseSubfieldConnectedness
+
+@[expose] public section
+
 open Polynomial
 open scoped TensorProduct
 

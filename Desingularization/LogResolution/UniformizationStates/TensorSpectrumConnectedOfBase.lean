@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.SphericallyCompleteBase
+module
+
+public import Desingularization.LogResolution.UniformizationStates.SphericallyCompleteBase
+
+@[expose] public section
 
 section RelativeAlgebraicClosureConnectedness
 

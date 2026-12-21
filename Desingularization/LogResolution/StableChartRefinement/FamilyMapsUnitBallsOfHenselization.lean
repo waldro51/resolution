@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.PointsNearExtend
-import Desingularization.LogResolution.StableChartRefinement.PointExtensionNear
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PointsNearExtend
+public import Desingularization.LogResolution.StableChartRefinement.PointExtensionNear
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

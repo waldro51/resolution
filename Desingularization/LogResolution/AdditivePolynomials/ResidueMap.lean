@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.OpenUnitBallIdeal
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.OpenUnitBallIdeal
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.ResidueActionPolynomial
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition

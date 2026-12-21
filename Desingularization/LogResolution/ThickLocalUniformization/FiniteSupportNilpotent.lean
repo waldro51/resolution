@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.FlatSupportBound
-import Desingularization.LogResolution.HahnFieldEmbeddings.FixingPairSubgroup
-import Desingularization.HahnEmbedding.SolvablePrimePowerExponent
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.FlatSupportBound
+public import Desingularization.LogResolution.HahnFieldEmbeddings.FixingPairSubgroup
+public import Desingularization.HahnEmbedding.SolvablePrimePowerExponent
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.ThickLocalUniformization

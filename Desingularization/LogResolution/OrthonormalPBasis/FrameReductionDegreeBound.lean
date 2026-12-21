@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalPBasis.FrameReductionLift
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.FrameReductionLift
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPolynomial
 

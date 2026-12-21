@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.LogChartAlgebra.DvdMonomial
-import Desingularization.LogResolution.LogChartAlgebra.TaylorSpanSingleton
-import Desingularization.LogResolution.PresentationChains.BallPresentationsTorification
+module
+
+public import Desingularization.LogResolution.LogChartAlgebra.DvdMonomial
+public import Desingularization.LogResolution.LogChartAlgebra.TaylorSpanSingleton
+public import Desingularization.LogResolution.PresentationChains.BallPresentationsTorification
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.BirationalAlgebra.LogCharts

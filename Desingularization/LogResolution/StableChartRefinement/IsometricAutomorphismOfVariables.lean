@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.StableChartRefinement.StabilityCongruence
-import Desingularization.LogResolution.StableChartRefinement.ExtendedPointFieldRange
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleCriteria
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+public import Desingularization.LogResolution.StableChartRefinement.StabilityCongruence
+public import Desingularization.LogResolution.StableChartRefinement.ExtendedPointFieldRange
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleCriteria
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

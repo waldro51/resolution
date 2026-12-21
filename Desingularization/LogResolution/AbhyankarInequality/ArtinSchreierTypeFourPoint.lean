@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
-import Desingularization.LogResolution.AbhyankarInequality.HenselizationField
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
+public import Desingularization.LogResolution.AbhyankarInequality.HenselizationField
+
+@[expose] public section
 
 section ValuationSumEstimates
 

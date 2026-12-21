@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.AdditivePolynomials.ReductionTriviality
-import Desingularization.LogResolution.AdditivePolynomials.NearIdentityCombination
-import Desingularization.LogResolution.AdditivePolynomials.DeckActionSetup
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ReductionTriviality
+public import Desingularization.LogResolution.AdditivePolynomials.NearIdentityCombination
+public import Desingularization.LogResolution.AdditivePolynomials.DeckActionSetup
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Cardinal
 
 universe u

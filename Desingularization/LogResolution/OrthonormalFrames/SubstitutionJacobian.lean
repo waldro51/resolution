@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.FlagTaylorSeriesMap
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.FlagTaylorSeriesMap
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

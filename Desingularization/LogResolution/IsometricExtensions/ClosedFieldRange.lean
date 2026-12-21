@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.BoundedSeriesEmbedding
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.BoundedSeriesEmbedding
+
+@[expose] public section
 
 section PowerApproximation
 

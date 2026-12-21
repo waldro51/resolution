@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.OrthonormalFrames.SubstitutionJacobian
-import Desingularization.LogResolution.IsometricExtensions.SeparatingBasisOfPowMem
-import Desingularization.LogResolution.PurelyInseparableApproximation.FrobeniusPowerCoeff
-import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityIsometry
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.SubstitutionJacobian
+public import Desingularization.LogResolution.IsometricExtensions.SeparatingBasisOfPowMem
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FrobeniusPowerCoeff
+public import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityIsometry
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

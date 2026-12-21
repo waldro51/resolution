@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
+module
+
+public import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.BirationalAlgebra
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels
 universe u

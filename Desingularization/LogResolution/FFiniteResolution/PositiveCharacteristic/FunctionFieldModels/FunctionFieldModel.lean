@@ -1,6 +1,11 @@
-import Desingularization.Imports.Schemes
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.ModelGluingConditions
-import Desingularization.LocalUniformization.ResolutionAndUniformization
+module
+
+public import Desingularization.Imports.Schemes
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.ModelGluingConditions
+public import Desingularization.LocalUniformization.ResolutionAndUniformization
+
+@[expose] public section
+
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels

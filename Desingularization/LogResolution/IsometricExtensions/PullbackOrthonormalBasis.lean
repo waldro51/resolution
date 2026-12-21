@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.CoeffCloseIntegralCoeffs
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.CoeffCloseIntegralCoeffs
+
+@[expose] public section
 
 section ArtinSchreierResidueComponent
 

@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.GaussPointIsometry
-import Desingularization.HahnEmbedding.CoefficientTwist
+module
+
+public import Desingularization.HahnEmbedding.GaussPointIsometry
+public import Desingularization.HahnEmbedding.CoefficientTwist
+
+@[expose] public section
 
 open Set
 

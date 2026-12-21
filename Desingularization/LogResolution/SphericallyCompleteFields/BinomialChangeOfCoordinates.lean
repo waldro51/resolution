@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.ConvergentArcs
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ConvergentArcs
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AdditivePolynomials.BinomialCoordinateChange
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis

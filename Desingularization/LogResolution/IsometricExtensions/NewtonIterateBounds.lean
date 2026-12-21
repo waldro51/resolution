@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.WeightedCoeffBound
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.WeightedCoeffBound
+
+@[expose] public section
 
 section NewtonIterate
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.TorusFamilies.PowerGradedCharts
+module
+
+public import Desingularization.LogResolution.TorusFamilies.PowerGradedCharts
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.Torification.LaurentEvaluation
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels LaurentPolynomial
 universe u

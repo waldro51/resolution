@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.MultiplicativeUltrametricSeminorm
+module
+
+public import Desingularization.LogResolution.UniformizationStates.MultiplicativeUltrametricSeminorm
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.AlgClosedValuedFields.TowerConnectedness
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis

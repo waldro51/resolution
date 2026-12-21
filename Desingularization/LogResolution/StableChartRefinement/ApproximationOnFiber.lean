@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.RestrictedPowerSeriesGaussNorm
-import Desingularization.HenselianFunctions.OverconvergentEvaluation
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.RestrictedPowerSeriesGaussNorm
+public import Desingularization.HenselianFunctions.OverconvergentEvaluation
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+
+@[expose] public section
+
 open MvPolynomial Filter Topology
 open scoped NNReal
 universe u

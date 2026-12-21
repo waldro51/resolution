@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.NewtonIterateBounds
-import Desingularization.CompleteValuedFields.EvalTsum
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.NewtonIterateBounds
+public import Desingularization.CompleteValuedFields.EvalTsum
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.DerivationKernel
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DerivationKernel
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
 
 section PowerSeriesRestriction
 

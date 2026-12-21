@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.LiftedPointChartGenerators
-import Desingularization.LogResolution.StableChartRefinement.InvariantHenselizationExistence
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LiftedPointChartGenerators
+public import Desingularization.LogResolution.StableChartRefinement.InvariantHenselizationExistence
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

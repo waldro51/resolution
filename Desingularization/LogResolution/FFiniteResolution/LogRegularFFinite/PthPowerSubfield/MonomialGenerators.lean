@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.LogChartRing
+
+@[expose] public section
 
 section PBasisConstantCoeff
 

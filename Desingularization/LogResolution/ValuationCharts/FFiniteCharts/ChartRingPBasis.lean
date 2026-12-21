@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldCharts
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisFractionRing
-import Desingularization.LogResolution.FFiniteResolution.PBasis.SmallValuationOfResidueLift
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldCharts
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisFractionRing
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.SmallValuationOfResidueLift
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

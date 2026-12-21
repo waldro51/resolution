@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.EventuallyOnCharts
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.EventuallyOnCharts
+
+@[expose] public section
 
 section NearAutomorphisms
 

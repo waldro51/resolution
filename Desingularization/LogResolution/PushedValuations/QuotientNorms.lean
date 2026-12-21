@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PushedValuations.OneUnitNorms
-import Desingularization.LogResolution.PushedValuations.FlowTranslateTransfer
+module
+
+public import Desingularization.LogResolution.PushedValuations.OneUnitNorms
+public import Desingularization.LogResolution.PushedValuations.FlowTranslateTransfer
+
+@[expose] public section
 
 section ExtendedPoint
 

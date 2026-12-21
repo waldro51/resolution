@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ResidueIntegrality
-import Desingularization.LogResolution.ThickLocalUniformization.PBasisAppend
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ResidueIntegrality
+public import Desingularization.LogResolution.ThickLocalUniformization.PBasisAppend
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

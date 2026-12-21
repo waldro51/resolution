@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisPowSpan
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisPowSpan
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

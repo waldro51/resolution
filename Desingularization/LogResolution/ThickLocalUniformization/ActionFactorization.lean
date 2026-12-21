@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.UltrametricBoundFamily
-import Desingularization.LogResolution.ThickLocalUniformization.HenselFactorOfActionDefs
-import Desingularization.LogResolution.ThickLocalUniformization.SimpleZeroTruncation
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.UltrametricBoundFamily
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselFactorOfActionDefs
+public import Desingularization.LogResolution.ThickLocalUniformization.SimpleZeroTruncation
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
+
+@[expose] public section
 
 section GaussBound
 

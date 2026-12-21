@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
-import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+public import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.ResiduePIndependence
 
 open IsLocalRing

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.FiberSupNorm
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.FiberSupNorm
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

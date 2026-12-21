@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalFormCoefficients
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalFormCoefficients
+
+@[expose] public section
+
 open IsLocalRing MvPolynomial
 
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.WeaklyRegularSequence

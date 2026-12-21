@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+module
+
+public import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.BirationalAlgebra.LogCharts

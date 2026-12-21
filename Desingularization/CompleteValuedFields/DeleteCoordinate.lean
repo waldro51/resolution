@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.AdditiveCurveInClosure
+module
+
+public import Desingularization.CompleteValuedFields.AdditiveCurveInClosure
+
+@[expose] public section
 
 namespace Desingularization.NonarchimedeanAnalysis.AdditiveCurves
 open Polynomial

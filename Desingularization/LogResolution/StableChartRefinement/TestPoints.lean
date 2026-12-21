@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselianMaps
-import Desingularization.LogResolution.StableChartRefinement.GroundFieldInChartRing
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselianMaps
+public import Desingularization.LogResolution.StableChartRefinement.GroundFieldInChartRing
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 universe u

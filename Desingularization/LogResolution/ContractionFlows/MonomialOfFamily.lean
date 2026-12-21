@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.OverconvergentFlowOfUnitArc
-import Desingularization.CompleteValuedFields.EvalTsum
+module
+
+public import Desingularization.LogResolution.ContractionFlows.OverconvergentFlowOfUnitArc
+public import Desingularization.CompleteValuedFields.EvalTsum
+
+@[expose] public section
 
 section WeightedCoeffBound
 

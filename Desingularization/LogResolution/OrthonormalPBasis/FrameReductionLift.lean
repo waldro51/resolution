@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalPBasis.ScaledUltralimit
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.ScaledUltralimit
+
+@[expose] public section
 
 section AlmostOrthonormalPBasis
 

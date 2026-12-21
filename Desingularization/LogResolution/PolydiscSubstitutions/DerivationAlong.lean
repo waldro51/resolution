@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.FormalInverseSubst
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FormalInverseSubst
+
+@[expose] public section
+
 open MvPowerSeries
 
 namespace Desingularization.LogResolution.ArtinSchreierFlows.BaseCoordinateDerivation

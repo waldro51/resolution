@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.PushforwardHypotheses
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushforwardHypotheses
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

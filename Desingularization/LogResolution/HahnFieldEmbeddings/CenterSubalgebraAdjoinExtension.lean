@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.LocalSubalgebraPrinciples
-import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependenceOfGaussTuple
-import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleCriteria
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LocalSubalgebraPrinciples
+public import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependenceOfGaussTuple
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleCriteria
+
+@[expose] public section
 
 section EvalAlongAlgHom
 

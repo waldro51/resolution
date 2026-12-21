@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldCharts
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldCharts
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,7 +1,12 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.PresentationChains.BallPresentationsTorification
-import Desingularization.LogResolution.LocalPrincipalization.StandingHypotheses
-import Desingularization.CubePatching.PointwiseModelSystem
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.LogResolution.PresentationChains.BallPresentationsTorification
+public import Desingularization.LogResolution.LocalPrincipalization.StandingHypotheses
+public import Desingularization.CubePatching.PointwiseModelSystem
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FrameTowers

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalPBasis.GenericUnitriangular
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.GenericUnitriangular
+
+@[expose] public section
+
 open MvPolynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
 
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ThickLocalUniformization.SimpleZeroTruncation
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.SimpleZeroTruncation
+
+@[expose] public section
 
 section SharpClosureValueFromFiniteSet
 

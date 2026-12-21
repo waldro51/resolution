@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.ApproxOrthogonalFamily
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.ApproxOrthogonalFamily
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.DeckTransformations.FrobeniusSpan
 

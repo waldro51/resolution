@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.SameChartBall
-import Desingularization.LogResolution.StableChartRefinement.GenericDynamics
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.SameChartBall
+public import Desingularization.LogResolution.StableChartRefinement.GenericDynamics
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
+
+@[expose] public section
 
 section NonzeroMinor
 

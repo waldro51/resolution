@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
-import Desingularization.LogResolution.IsometricExtensions.ProjectiveTensorNormMultiplicative
-import Desingularization.LogResolution.IsometricExtensions.RealHahnSeriesField
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+public import Desingularization.LogResolution.IsometricExtensions.ProjectiveTensorNormMultiplicative
+public import Desingularization.LogResolution.IsometricExtensions.RealHahnSeriesField
+
+@[expose] public section
+
 open scoped NNReal TensorProduct Cardinal
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.FiberSystems.ProjectiveTensorNorm
 

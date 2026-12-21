@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartAtlas
-import Desingularization.HenselianFunctions.OverconvergentEvaluation
-import Desingularization.LogResolution.StableChartRefinement.PBasisGenerators
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartAtlas
+public import Desingularization.HenselianFunctions.OverconvergentEvaluation
+public import Desingularization.LogResolution.StableChartRefinement.PBasisGenerators
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.ClosureAdjoinRangeMap
-import Desingularization.CompleteValuedFields.AmalgamationDefs
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ClosureAdjoinRangeMap
+public import Desingularization.CompleteValuedFields.AmalgamationDefs
+
+@[expose] public section
+
 open Polynomial IntermediateField
 
 universe u

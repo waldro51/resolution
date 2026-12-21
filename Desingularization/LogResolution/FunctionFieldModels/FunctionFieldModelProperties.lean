@@ -1,6 +1,10 @@
-import Desingularization.Imports.Schemes
-import Desingularization.LogResolution.LocalPrincipalization.SncPrincipalization
-import Desingularization.LocalUniformization.ResolutionAndUniformization
+module
+
+public import Desingularization.Imports.Schemes
+public import Desingularization.LogResolution.LocalPrincipalization.SncPrincipalization
+public import Desingularization.LocalUniformization.ResolutionAndUniformization
+
+@[expose] public section
 
 section FunctionFieldModels
 

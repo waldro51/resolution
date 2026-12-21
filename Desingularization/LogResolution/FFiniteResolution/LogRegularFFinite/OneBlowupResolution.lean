@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.ResolutionByOneBlowupDefinitions
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.ResolutionByOneBlowupDefinitions
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+
+@[expose] public section
+
 open AlgebraicGeometry CategoryTheory Desingularization.SingleBlowup.BlowupResolutions
 
 universe u

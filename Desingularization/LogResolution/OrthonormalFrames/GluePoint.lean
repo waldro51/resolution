@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.SubstMapFiberNorms
-import Desingularization.LogResolution.IsometricExtensions.BaseVerticalExponents
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.SubstMapFiberNorms
+public import Desingularization.LogResolution.IsometricExtensions.BaseVerticalExponents
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

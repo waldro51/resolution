@@ -1,5 +1,10 @@
-import Desingularization.CompleteValuedFields.IntegralSeries
-import Desingularization.LogResolution.IsometricExtensions.NormResidueField
+module
+
+public import Desingularization.CompleteValuedFields.IntegralSeries
+public import Desingularization.LogResolution.IsometricExtensions.NormResidueField
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.Polydisc MvPowerSeries Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

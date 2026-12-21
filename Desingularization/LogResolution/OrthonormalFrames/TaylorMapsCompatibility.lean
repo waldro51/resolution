@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.PerfectSubfieldCoefficients
-import Desingularization.LogResolution.AdditivePolynomials.TaylorProperties
-import Desingularization.LogResolution.AdditivePolynomials.BaseInclusion
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.PerfectSubfieldCoefficients
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorProperties
+public import Desingularization.LogResolution.AdditivePolynomials.BaseInclusion
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.PrimeCoordinateIdeal
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.PrimeCoordinateIdeal
+
+@[expose] public section
+
 open IsLocalRing Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
 universe u
 

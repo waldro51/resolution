@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.AdditivePolynomials.DeckTransformationExtension
-import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DeckTransformationExtension
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.FiberAtZero

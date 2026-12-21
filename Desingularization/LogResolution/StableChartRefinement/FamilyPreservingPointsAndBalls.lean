@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.FamilyOfDynamics
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FamilyOfDynamics
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

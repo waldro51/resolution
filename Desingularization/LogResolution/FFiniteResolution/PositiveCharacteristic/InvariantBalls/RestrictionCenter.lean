@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.RestrictVars
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.RestrictPoint
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.RestrictVars
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.RestrictPoint
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.VariableRestriction

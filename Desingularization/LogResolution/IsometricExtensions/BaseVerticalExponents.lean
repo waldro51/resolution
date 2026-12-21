@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.HomogeneousPolydiscTangent
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.HomogeneousPolydiscTangent
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.FiberSystems.GenericTaylorMap

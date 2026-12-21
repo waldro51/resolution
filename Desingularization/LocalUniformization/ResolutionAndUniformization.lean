@@ -1,5 +1,9 @@
-import Desingularization.Imports.ValuedFields
-import Desingularization.LocalUniformization.PerfectBaseField
+module
+
+public import Desingularization.Imports.ValuedFields
+public import Desingularization.LocalUniformization.PerfectBaseField
+
+@[expose] public section
 
 open IntermediateField
 open scoped NNReal

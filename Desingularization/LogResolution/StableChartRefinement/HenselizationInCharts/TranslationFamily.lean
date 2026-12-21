@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldCharts
-import Desingularization.LogResolution.ThickLocalUniformization.HenselFactorOfActionDefs
-import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
-import Desingularization.HahnEmbedding.GradedTrivialAutomorphisms
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldCharts
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselFactorOfActionDefs
+public import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+public import Desingularization.HahnEmbedding.GradedTrivialAutomorphisms
+
+@[expose] public section
+
 open IntermediateField Cardinal
 open scoped NNReal
 universe u

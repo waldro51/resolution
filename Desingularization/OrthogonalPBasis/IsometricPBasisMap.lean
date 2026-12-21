@@ -1,4 +1,8 @@
-import Desingularization.OrthogonalPBasis.OrthogonalPowExpansion
+module
+
+public import Desingularization.OrthogonalPBasis.OrthogonalPowExpansion
+
+@[expose] public section
 
 section PthRootNorm
 

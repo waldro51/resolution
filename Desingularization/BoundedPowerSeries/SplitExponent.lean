@@ -1,4 +1,8 @@
-import Desingularization.BoundedPowerSeries.UncurryPowerSeries
+module
+
+public import Desingularization.BoundedPowerSeries.UncurryPowerSeries
+
+@[expose] public section
 
 open MvPowerSeries
 universe u

@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.PullbackIdentityPrinciple
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HahnSeriesTranslationFamily
-import Desingularization.LogResolution.StableChartRefinement.GaussBaseField
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.GaussTuple
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.PullbackIdentityPrinciple
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HahnSeriesTranslationFamily
+public import Desingularization.LogResolution.StableChartRefinement.GaussBaseField
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.GaussTuple
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

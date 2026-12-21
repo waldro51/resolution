@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.PBasisTwistedDerivation
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.PBasisTwistedDerivation
+
+@[expose] public section
 
 section FiberSystemRestriction
 

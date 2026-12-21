@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.CoefficientsInSubring
-import Desingularization.LogResolution.AdditivePolynomials.GenericIsometry
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.CoefficientsInSubring
+public import Desingularization.LogResolution.AdditivePolynomials.GenericIsometry
+
+@[expose] public section
 
 section FrameActionReduction
 

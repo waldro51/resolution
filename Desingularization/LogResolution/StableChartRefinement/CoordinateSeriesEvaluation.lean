@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.ClosedUnitBallSubring
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ClosedUnitBallSubring
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

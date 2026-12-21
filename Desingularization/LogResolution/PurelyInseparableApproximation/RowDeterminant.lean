@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.FrobeniusPowerCoeff
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FrobeniusPowerCoeff
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.DeckTransformations.FrobeniusSpan
 

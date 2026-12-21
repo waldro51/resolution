@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.PBasisResidueExpansion
-import Desingularization.LogResolution.PurelyInseparableApproximation.UnitBallResidueRing
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.ReductionRelation
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisPowSpan
-import Desingularization.LogResolution.FFiniteResolution.PBasis.NormalizedGroundChange
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.PBasisResidueExpansion
+public import Desingularization.LogResolution.PurelyInseparableApproximation.UnitBallResidueRing
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.ReductionRelation
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisPowSpan
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.NormalizedGroundChange
+
+@[expose] public section
 
 section PBasisDescentData
 

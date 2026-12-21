@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.IntegralCommonDenominator
-import Desingularization.CompleteValuedFields.InvertFirstVar
+module
+
+public import Desingularization.LogResolution.UniformizationStates.IntegralCommonDenominator
+public import Desingularization.CompleteValuedFields.InvertFirstVar
+
+@[expose] public section
+
 open MvPolynomial Module
 
 universe u

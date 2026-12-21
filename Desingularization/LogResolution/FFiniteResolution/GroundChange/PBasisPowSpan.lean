@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis

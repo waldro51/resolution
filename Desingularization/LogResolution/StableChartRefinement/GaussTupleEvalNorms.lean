@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.CompatibleAutomorphism
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CompatibleAutomorphism
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

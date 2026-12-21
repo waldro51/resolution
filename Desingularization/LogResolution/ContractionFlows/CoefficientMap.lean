@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.MonomialSubstitution
-import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralityConductor
+module
+
+public import Desingularization.LogResolution.ContractionFlows.MonomialSubstitution
+public import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralityConductor
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

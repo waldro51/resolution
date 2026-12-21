@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalPBasis.PowAdditivityDefect
-import Desingularization.LogResolution.OrthonormalPBasis.AnisotropicKernel
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.PowAdditivityDefect
+public import Desingularization.LogResolution.OrthonormalPBasis.AnisotropicKernel
+
+@[expose] public section
 
 section SubLeadingAdditivityDefect
 

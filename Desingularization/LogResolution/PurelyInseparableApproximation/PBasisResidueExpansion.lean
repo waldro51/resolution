@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorRestrictionEssFiniteType
-import Desingularization.LogResolution.PurelyInseparableApproximation.PowCharExpansion
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorRestrictionEssFiniteType
+public import Desingularization.LogResolution.PurelyInseparableApproximation.PowCharExpansion
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

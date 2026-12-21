@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
+module
+
+public import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
+
+@[expose] public section
 
 section CoeffsNormBounded
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.PresentedFunctionComap
-import Desingularization.LogResolution.HahnFieldEmbeddings.AdmissibleValueSubringInverse
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.PresentedFunctionComap
+public import Desingularization.LogResolution.HahnFieldEmbeddings.AdmissibleValueSubringInverse
+
+@[expose] public section
+
 open MvPolynomial
 open scoped NNReal
 

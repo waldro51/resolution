@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.PIndependentCardinality
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.PIndependentCardinality
+
+@[expose] public section
 
 section ResidueLiftTranscendence
 

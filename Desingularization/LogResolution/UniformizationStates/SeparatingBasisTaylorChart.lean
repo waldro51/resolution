@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.TaylorChart
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TaylorChart
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+
+@[expose] public section
+
 open scoped NNReal
 open IntermediateField
 universe u

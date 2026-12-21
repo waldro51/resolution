@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralTateSubring
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralTateSubring
+
+@[expose] public section
+
 open MvPolynomial IntermediateField
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebra
-import Desingularization.LogResolution.ThickLocalUniformization.SharpClosureSubfield
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebra
+public import Desingularization.LogResolution.ThickLocalUniformization.SharpClosureSubfield
+
+@[expose] public section
+
 open IntermediateField
 universe u
 namespace Desingularization.LogResolution.PushedBall

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.SeriesRename
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.SeriesRename
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.DeckTransformations.ArtinSchreierCoordinates
 

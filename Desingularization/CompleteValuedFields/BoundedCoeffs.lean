@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.GaussField
+module
+
+public import Desingularization.CompleteValuedFields.GaussField
+
+@[expose] public section
 
 open scoped NNReal
 open MvPowerSeries

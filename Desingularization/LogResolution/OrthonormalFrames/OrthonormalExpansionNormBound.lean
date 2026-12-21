@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.SmoothModelHullComparison
-import Desingularization.LogResolution.UniformizationStates.BestApproximation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.SmoothModelHullComparison
+public import Desingularization.LogResolution.UniformizationStates.BestApproximation
+
+@[expose] public section
 
 section OrthonormalOver
 

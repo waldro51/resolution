@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.TaylorPointComposition
-import Desingularization.LogResolution.OrthonormalFrames.SeriesRename
-import Desingularization.LogResolution.OrthonormalFrames.BaseToAllEvaluation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TaylorPointComposition
+public import Desingularization.LogResolution.OrthonormalFrames.SeriesRename
+public import Desingularization.LogResolution.OrthonormalFrames.BaseToAllEvaluation
+
+@[expose] public section
 
 section TowerEvaluation
 

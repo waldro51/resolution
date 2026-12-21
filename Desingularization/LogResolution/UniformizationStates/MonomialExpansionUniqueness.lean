@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.TaylorMap
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TaylorMap
+
+@[expose] public section
 
 section CoeffBoundedPowerProducts
 

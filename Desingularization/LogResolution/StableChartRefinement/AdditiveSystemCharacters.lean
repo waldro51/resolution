@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleAffineShift
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleAffineShift
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

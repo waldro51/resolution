@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.ScaledVariablesJacobian
-import Desingularization.LogResolution.AdditivePolynomials.EvaluationRingHom
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.ScaledVariablesJacobian
+public import Desingularization.LogResolution.AdditivePolynomials.EvaluationRingHom
+
+@[expose] public section
 
 section ShiftSubstitution
 

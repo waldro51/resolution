@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries Filter Topology
 

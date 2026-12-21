@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.ConjugateOfIdentity
-import Desingularization.LogResolution.StableChartRefinement.LaurentMonomialNorm
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ConjugateOfIdentity
+public import Desingularization.LogResolution.StableChartRefinement.LaurentMonomialNorm
+
+@[expose] public section
 
 section UnitBallRelation
 

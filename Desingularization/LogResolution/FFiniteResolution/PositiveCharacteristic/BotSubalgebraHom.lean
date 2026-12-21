@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PrimeSubfield
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PrimeSubfield
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree
 
 variable {k : Type*} [Field k]

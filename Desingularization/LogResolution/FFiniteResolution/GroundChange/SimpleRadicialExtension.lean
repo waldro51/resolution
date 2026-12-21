@@ -1,10 +1,15 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.ContractionFlows.RadicalFieldExtension
-import Desingularization.LogResolution.ContractionFlows.RadicialSubst
-import Desingularization.LogResolution.ContractionFlows.SubstLift
-import Desingularization.LogResolution.ContractionFlows.BinomialSubstExpansion
-import Desingularization.LogResolution.ContractionFlows.PBasisUpdate
-import Desingularization.LogResolution.ContractionFlows.FinitePBasisDimension
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.LogResolution.ContractionFlows.RadicalFieldExtension
+public import Desingularization.LogResolution.ContractionFlows.RadicialSubst
+public import Desingularization.LogResolution.ContractionFlows.SubstLift
+public import Desingularization.LogResolution.ContractionFlows.BinomialSubstExpansion
+public import Desingularization.LogResolution.ContractionFlows.PBasisUpdate
+public import Desingularization.LogResolution.ContractionFlows.FinitePBasisDimension
+
+@[expose] public section
+
 open MvPowerSeries Matrix IntermediateField
 
 universe u

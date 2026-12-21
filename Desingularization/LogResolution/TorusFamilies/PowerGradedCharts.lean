@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.LocalizedFrames.LogBlowupWallIdeals
-import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+module
+
+public import Desingularization.LogResolution.LocalizedFrames.LogBlowupWallIdeals
+public import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+
+@[expose] public section
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.Torification
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.BirationalAlgebra Desingularization.LogResolution.Patching.ResolutionConditions Desingularization.LogResolution.FrameTowers

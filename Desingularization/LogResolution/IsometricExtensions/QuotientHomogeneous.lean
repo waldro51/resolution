@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.AdmissibleSubstAtZero
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.AdmissibleSubstAtZero
+
+@[expose] public section
 
 section HomogeneityOfQuotientPolydisc
 

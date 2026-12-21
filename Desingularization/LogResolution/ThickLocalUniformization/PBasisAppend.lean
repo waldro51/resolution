@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.GaussTupleDefs
-import Desingularization.LogResolution.ThickLocalUniformization.ThickComap
-import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalizationPSpan
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisComponents
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.GaussTupleDefs
+public import Desingularization.LogResolution.ThickLocalUniformization.ThickComap
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalizationPSpan
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisComponents
+
+@[expose] public section
 
 section GaussTupleValuation
 

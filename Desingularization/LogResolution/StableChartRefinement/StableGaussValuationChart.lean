@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.GaussExtensionOfAdjoinTuple
-import Desingularization.LogResolution.ThickLocalUniformization.TwistTaylorSeries
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GaussExtensionOfAdjoinTuple
+public import Desingularization.LogResolution.ThickLocalUniformization.TwistTaylorSeries
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

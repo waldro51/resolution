@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.FiberSystem
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
+
 open Polynomial
 
 namespace Desingularization.LogResolution.FiberSystems.MaximalIsometricGraph

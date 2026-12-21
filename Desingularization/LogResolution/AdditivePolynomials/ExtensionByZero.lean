@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.UniformizationStates.OrthoPBasis
-import Desingularization.LogResolution.AdditivePolynomials.SupportedBelow
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.LogResolution.UniformizationStates.OrthoPBasis
+public import Desingularization.LogResolution.AdditivePolynomials.SupportedBelow
+
+@[expose] public section
+
 open MvPowerSeries
 open scoped NNReal
 universe u

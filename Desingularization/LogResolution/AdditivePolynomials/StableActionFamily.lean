@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.ResidueAutomorphism
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ResidueAutomorphism
+
+@[expose] public section
 
 section ConstantCoefficientCompatibility
 

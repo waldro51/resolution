@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.ExpansionData
-import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ExpansionData
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.DeckTransformations
 

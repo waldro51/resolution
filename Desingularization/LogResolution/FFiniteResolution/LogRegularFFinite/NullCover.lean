@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullPresentation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullPresentation
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

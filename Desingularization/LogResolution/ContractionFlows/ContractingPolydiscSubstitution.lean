@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.ConstantCoeffDominanceMap
+module
+
+public import Desingularization.LogResolution.ContractionFlows.ConstantCoeffDominanceMap
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

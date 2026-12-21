@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.RelativeIndependence
+module
+
+public import Desingularization.HahnEmbedding.RelativeIndependence
+
+@[expose] public section
 
 open Set Pointwise
 

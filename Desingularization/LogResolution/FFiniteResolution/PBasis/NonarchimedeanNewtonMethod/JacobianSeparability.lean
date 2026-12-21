@@ -1,4 +1,9 @@
-import Desingularization.Imports.LocalRings
+module
+
+public import Desingularization.Imports.LocalRings
+
+@[expose] public section
+
 open MvPolynomial
 
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableApproximation

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.TwistTaylorSeries
-import Desingularization.LogResolution.ThickLocalUniformization.SharpClosurePBasisDefs
-import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusPresentation
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.TwistTaylorSeries
+public import Desingularization.LogResolution.ThickLocalUniformization.SharpClosurePBasisDefs
+public import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusPresentation
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

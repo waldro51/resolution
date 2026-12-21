@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.SumMonomialMulPow
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.SumMonomialMulPow
+public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

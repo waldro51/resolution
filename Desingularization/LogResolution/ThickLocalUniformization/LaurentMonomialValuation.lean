@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationDefs
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationDefs
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

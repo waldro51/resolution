@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ContractionFlows.IntegralCoordinatesExistence
-import Desingularization.LogResolution.ContractionFlows.KernelCoordinates
-import Desingularization.LogResolution.ContractionFlows.MinCoordOrder
+module
+
+public import Desingularization.LogResolution.ContractionFlows.IntegralCoordinatesExistence
+public import Desingularization.LogResolution.ContractionFlows.KernelCoordinates
+public import Desingularization.LogResolution.ContractionFlows.MinCoordOrder
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems
 
 universe u

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalPBasis.UnipotentCoordinateTower
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.UnipotentCoordinateTower
+
+@[expose] public section
+
 open Finset MvPolynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
 
 universe u

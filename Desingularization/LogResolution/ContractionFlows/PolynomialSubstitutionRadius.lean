@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ContractionFlows.InfiniteZeroSet
+module
+
+public import Desingularization.LogResolution.ContractionFlows.InfiniteZeroSet
+
+@[expose] public section
 
 section BoundedDegreePolynomial
 

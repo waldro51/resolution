@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.CompleteValuedFields.UltrametricSeminorm
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.CompleteValuedFields.UltrametricSeminorm
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

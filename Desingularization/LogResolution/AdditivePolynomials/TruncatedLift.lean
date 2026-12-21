@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.SubstitutionCoefficientUniformBound
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.SubstitutionCoefficientUniformBound
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

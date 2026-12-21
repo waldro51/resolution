@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
-import Desingularization.Ultralimits.UltralimitField
-import Desingularization.Ultralimits.DeterminantNearOne
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
+public import Desingularization.Ultralimits.UltralimitField
+public import Desingularization.Ultralimits.DeterminantNearOne
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.FiberSystems
 

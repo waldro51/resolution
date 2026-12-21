@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.MoveSystem
-import Desingularization.HahnEmbedding.WordGroupGeneric
+module
+
+public import Desingularization.HahnEmbedding.MoveSystem
+public import Desingularization.HahnEmbedding.WordGroupGeneric
+
+@[expose] public section
 
 open Set
 

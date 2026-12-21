@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.IntegralSeries
-import Desingularization.LogResolution.AdditivePolynomials.BoundedCoefficients
-import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.IntegralSeries
+public import Desingularization.LogResolution.AdditivePolynomials.BoundedCoefficients
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
+
+@[expose] public section
 
 section TaylorCompletion
 

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.VariableSubsetPowExpansion
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.VariableSubsetPowExpansion
+
+@[expose] public section
 
 section FormalPartialDerivative
 

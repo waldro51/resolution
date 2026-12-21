@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.CompletionPBasis
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.CompletionPBasis
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

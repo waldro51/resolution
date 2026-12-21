@@ -1,5 +1,9 @@
-import Desingularization.HahnEmbedding.LeadingCoefficientDeterminant
-import Desingularization.HahnEmbedding.ClosureMembership
+module
+
+public import Desingularization.HahnEmbedding.LeadingCoefficientDeterminant
+public import Desingularization.HahnEmbedding.ClosureMembership
+
+@[expose] public section
 
 section GenericTuple
 

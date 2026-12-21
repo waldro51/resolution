@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.ThetaPushDefs
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ThetaPushDefs
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

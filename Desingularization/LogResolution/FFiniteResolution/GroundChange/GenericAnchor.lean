@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
-import Desingularization.LogResolution.ContractionFlows.VisibleFlows
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
+public import Desingularization.LogResolution.ContractionFlows.VisibleFlows
+
+@[expose] public section
+
 open scoped NNReal TensorProduct
 open MvPowerSeries
 

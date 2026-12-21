@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.NormPreservingFamilies
-import Desingularization.LogResolution.HahnFieldEmbeddings.GivenByPresentedFunction
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.NormPreservingFamilies
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GivenByPresentedFunction
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

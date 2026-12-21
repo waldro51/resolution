@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.DerivationTransport
-import Desingularization.LogResolution.StableChartRefinement.PBasisOfGaussTuple
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DerivationTransport
+public import Desingularization.LogResolution.StableChartRefinement.PBasisOfGaussTuple
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

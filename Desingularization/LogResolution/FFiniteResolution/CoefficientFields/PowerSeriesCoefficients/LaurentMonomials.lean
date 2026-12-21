@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
-import Desingularization.CommutativeAlgebra.KrullDimMvPolynomial
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationCharts
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.CorankZeroUniformization
+module
+
+public import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
+public import Desingularization.CommutativeAlgebra.KrullDimMvPolynomial
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationCharts
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.CorankZeroUniformization
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 

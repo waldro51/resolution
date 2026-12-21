@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.SeparableApproximationOfClosure
-import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.SeparablePrimitiveElement
-import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusPresentation
-import Desingularization.LogResolution.FFiniteResolution.PBasis.GroundFieldChangeReductions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.SeparableApproximationOfClosure
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.SeparablePrimitiveElement
+public import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusPresentation
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.GroundFieldChangeReductions
+
+@[expose] public section
+
 open scoped NNReal
 open MvPolynomial
 

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AbhyankarInequality.KrasnerLemma
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.KrasnerLemma
+
+@[expose] public section
 
 section HenselRoot
 

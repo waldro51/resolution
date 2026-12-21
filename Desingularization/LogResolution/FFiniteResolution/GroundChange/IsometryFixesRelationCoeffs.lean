@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.IsometricExtensions.UniversalIsometricExtension
-import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaloisIsometricExtension
-import Desingularization.LogResolution.IsometricExtensions.FiberFinitenessAndFlatDescent
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalPBasisCoordinates
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.UniversalIsometricExtension
+public import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaloisIsometricExtension
+public import Desingularization.LogResolution.IsometricExtensions.FiberFinitenessAndFlatDescent
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalPBasisCoordinates
+
+@[expose] public section
+
 open scoped NNReal Cardinal
 open MvPowerSeries
 

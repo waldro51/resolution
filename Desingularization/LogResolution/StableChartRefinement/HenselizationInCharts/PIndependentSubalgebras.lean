@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ThickLocalUniformization.CenterLocalization
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.CenterLocalization
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 

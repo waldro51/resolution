@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
-import Desingularization.LogResolution.LocalPrincipalization.NormalizedBlowupOfVariety
+module
+
+public import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
+public import Desingularization.LogResolution.LocalPrincipalization.NormalizedBlowupOfVariety
+
+@[expose] public section
 
 section AwaySubrings
 

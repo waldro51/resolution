@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.ExtendedCoordChange
-import Desingularization.LogResolution.IsometricExtensions.PolydiscAutomorphismAdmissible
-import Desingularization.LogResolution.IsometricExtensions.FreeAutGroupOfFinite
-import Desingularization.LogResolution.IsometricExtensions.SeriesCoefficientMap
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.ExtendedCoordChange
+public import Desingularization.LogResolution.IsometricExtensions.PolydiscAutomorphismAdmissible
+public import Desingularization.LogResolution.IsometricExtensions.FreeAutGroupOfFinite
+public import Desingularization.LogResolution.IsometricExtensions.SeriesCoefficientMap
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

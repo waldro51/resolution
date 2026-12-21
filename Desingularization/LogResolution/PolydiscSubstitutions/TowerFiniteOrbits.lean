@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.PullbackImageComparison
-import Desingularization.LogResolution.ContractionFlows.TowerFiniteOrbits
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.PullbackImageComparison
+public import Desingularization.LogResolution.ContractionFlows.TowerFiniteOrbits
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.FiberSystems
 
 universe u

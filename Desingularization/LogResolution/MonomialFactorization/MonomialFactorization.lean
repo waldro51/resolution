@@ -1,4 +1,8 @@
-import Desingularization.RegularLocalRing.RegularLocalRingQuotient
+module
+
+public import Desingularization.RegularLocalRing.RegularLocalRingQuotient
+
+@[expose] public section
 
 namespace Desingularization.LogResolution.RegularSystemMonomials
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.MonomialNormComparison
-import Desingularization.LogResolution.StableChartRefinement.LiftCloseMoves
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.MonomialNormComparison
+public import Desingularization.LogResolution.StableChartRefinement.LiftCloseMoves
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

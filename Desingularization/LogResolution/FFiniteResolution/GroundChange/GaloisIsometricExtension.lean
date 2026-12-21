@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairsOfRestrictedPairs
-import Desingularization.LogResolution.IsometricExtensions.NormAlgHom
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FormallySmoothOfPBasis
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairsOfRestrictedPairs
+public import Desingularization.LogResolution.IsometricExtensions.NormAlgHom
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FormallySmoothOfPBasis
+
+@[expose] public section
+
 open scoped NNReal Cardinal
 open Polynomial
 

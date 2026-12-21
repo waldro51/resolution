@@ -1,5 +1,10 @@
-import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
-import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.StrictNormalCrossingsSpreading.FreeOfProjectiveDimension
+module
+
+public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
+public import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.StrictNormalCrossingsSpreading.FreeOfProjectiveDimension
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.FactorialityOfRegularLocalRings.AuslanderBuchsbaumFactoriality.RegularityOfFiniteProjectiveDimension
 
 universe u

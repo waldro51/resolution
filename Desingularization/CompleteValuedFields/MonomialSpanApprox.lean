@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.BoxPresentation
+module
+
+public import Desingularization.CompleteValuedFields.BoxPresentation
+
+@[expose] public section
 
 section TruncTensorSeminorm
 

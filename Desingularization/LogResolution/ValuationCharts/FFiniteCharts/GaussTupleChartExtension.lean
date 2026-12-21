@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.GaussTuples
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.GaussTuples
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

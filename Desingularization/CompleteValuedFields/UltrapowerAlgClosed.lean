@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.NormedUltrapower
-import Desingularization.CompleteValuedFields.MaximalImmediateExtension
+module
+
+public import Desingularization.CompleteValuedFields.NormedUltrapower
+public import Desingularization.CompleteValuedFields.MaximalImmediateExtension
+
+@[expose] public section
 
 section UltrapowerNestedBalls
 

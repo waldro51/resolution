@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.EssentiallyFiniteTypeCenter
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.EssentiallyFiniteTypeCenter
+
+@[expose] public section
 
 section LocalMonomialization
 

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.ClosedApproxSpectrum
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ClosedApproxSpectrum
+
+@[expose] public section
 
 section DenseRangeConnectedness
 

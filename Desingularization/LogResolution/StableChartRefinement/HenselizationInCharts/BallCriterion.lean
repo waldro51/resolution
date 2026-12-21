@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ToricRefinementScaledCoefficients
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialProperties
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LogJacobianPerfectField
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ToricRefinementScaledCoefficients
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialProperties
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LogJacobianPerfectField
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

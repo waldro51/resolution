@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.PushedValuations.FieldOfPoint
-import Desingularization.LogResolution.StableChartRefinement.GaussTuplePermutation
-import Desingularization.LogResolution.StableChartRefinement.NearExtensionPolydisc
+module
+
+public import Desingularization.LogResolution.PushedValuations.FieldOfPoint
+public import Desingularization.LogResolution.StableChartRefinement.GaussTuplePermutation
+public import Desingularization.LogResolution.StableChartRefinement.NearExtensionPolydisc
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

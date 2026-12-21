@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateAlgebraPolynomialValues
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateAlgebraPolynomialValues
+
+@[expose] public section
+
 open scoped NNReal Topology
 open MvPowerSeries Filter
 

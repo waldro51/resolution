@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AbhyankarInequality.IntegralSeparableSup
+module
+
+public import Desingularization.LogResolution.AbhyankarInequality.IntegralSeparableSup
+
+@[expose] public section
 
 section DerivativeOneRoots
 

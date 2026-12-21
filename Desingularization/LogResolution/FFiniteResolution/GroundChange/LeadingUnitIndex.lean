@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FlowParameterNorm
-import Desingularization.LogResolution.ContractionFlows.TaylorSubstitution
-import Desingularization.LogResolution.ContractionFlows.OrthonormalPBasisMap
-import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FlowParameterNorm
+public import Desingularization.LogResolution.ContractionFlows.TaylorSubstitution
+public import Desingularization.LogResolution.ContractionFlows.OrthonormalPBasisMap
+public import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

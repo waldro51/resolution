@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

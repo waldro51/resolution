@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.UniformizationStates.AdditiveCurveInZariskiClosure
-import Desingularization.CompleteValuedFields.ShearDegreeReduction
-import Desingularization.CompleteValuedFields.DeleteCoordinate
+module
+
+public import Desingularization.LogResolution.UniformizationStates.AdditiveCurveInZariskiClosure
+public import Desingularization.CompleteValuedFields.ShearDegreeReduction
+public import Desingularization.CompleteValuedFields.DeleteCoordinate
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.AlgClosedValuedFields.AdditiveCurves

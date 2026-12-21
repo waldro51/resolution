@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.FamilyMapsUnitBalls
-import Desingularization.LogResolution.StableChartRefinement.FamilyOfDynamicsOfSolvable
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FamilyMapsUnitBalls
+public import Desingularization.LogResolution.StableChartRefinement.FamilyOfDynamicsOfSolvable
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

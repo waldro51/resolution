@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalPBasis.UnitBallPoints
-import Desingularization.LogResolution.OrthonormalPBasis.AnisotropicPrincipalPartNorm
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.UnitBallPoints
+public import Desingularization.LogResolution.OrthonormalPBasis.AnisotropicPrincipalPartNorm
+
+@[expose] public section
+
 open Finset MvPolynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
 
 universe u

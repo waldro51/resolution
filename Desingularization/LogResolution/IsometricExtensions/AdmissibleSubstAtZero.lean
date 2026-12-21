@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.MonomialExpansion
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.MonomialExpansion
+
+@[expose] public section
 
 section CoeffClose
 

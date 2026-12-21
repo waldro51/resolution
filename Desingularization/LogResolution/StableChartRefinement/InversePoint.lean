@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ThirdChartCenterRing
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ThirdChartCenterRing
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

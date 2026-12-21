@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.SpanRangeBoundedCoeffs
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.SpanRangeBoundedCoeffs
+
+@[expose] public section
 
 section CoefficientMinors
 

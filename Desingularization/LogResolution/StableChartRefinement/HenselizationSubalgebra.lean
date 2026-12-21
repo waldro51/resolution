@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.MovedGround
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionAlgebra
-import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationCenterSubring
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.MovedGround
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionAlgebra
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationCenterSubring
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 universe u

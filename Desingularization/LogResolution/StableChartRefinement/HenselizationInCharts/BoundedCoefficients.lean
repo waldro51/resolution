@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.IsometricAutomorphisms
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.IsometricAutomorphisms
+
+@[expose] public section
 
 section InvariantRadii
 

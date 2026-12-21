@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartPointTower
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.FormalFlow
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartPointTower
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.FormalFlow
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

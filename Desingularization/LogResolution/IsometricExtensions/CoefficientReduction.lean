@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
 
 section SpanAction
 

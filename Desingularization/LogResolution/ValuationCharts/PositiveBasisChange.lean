@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.LocalMonomialization.ChartHenselizationProperties
+module
+
+public import Desingularization.LogResolution.LocalMonomialization.ChartHenselizationProperties
+
+@[expose] public section
+
 open Finset
 
 namespace Desingularization.LogResolution.LocalUniformizationCharts

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.MonomialIdeal
-import Desingularization.LogResolution.ThickLocalUniformization.UnitBallSubring
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.MonomialIdeal
+public import Desingularization.LogResolution.ThickLocalUniformization.UnitBallSubring
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.MonomialBoundsOnBall

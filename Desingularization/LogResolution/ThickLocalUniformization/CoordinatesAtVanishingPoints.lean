@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.PSpansWithinLocalization
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.PMonomialResidueBasis
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.PthPowerSubfield
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.PSpansWithinLocalization
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.PMonomialResidueBasis
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.PthPowerSubfield
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

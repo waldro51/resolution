@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.FamilyOnHenselization
-import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
-import Desingularization.HahnEmbedding.GenericOverArithmetic
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.FamilyOnHenselization
+public import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
+public import Desingularization.HahnEmbedding.GenericOverArithmetic
+
+@[expose] public section
+
 open Set IntermediateField
 open scoped NNReal
 

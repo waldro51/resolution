@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.LinearIndependentConst
-import Desingularization.LogResolution.PolydiscSubstitutions.FlowStartHull
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.LinearIndependentConst
+public import Desingularization.LogResolution.PolydiscSubstitutions.FlowStartHull
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

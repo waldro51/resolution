@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.FractionFieldValuation
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FractionFieldValuation
+
+@[expose] public section
 
 section GaussNorm
 

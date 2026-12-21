@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.EtalePresentation
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.EtalePresentation
+
+@[expose] public section
 
 section PPowerSubalgebra
 

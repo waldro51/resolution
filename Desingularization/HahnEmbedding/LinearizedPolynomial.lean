@@ -1,4 +1,9 @@
-import Desingularization.HahnEmbedding.GenericAdditiveFamily
+module
+
+public import Desingularization.HahnEmbedding.GenericAdditiveFamily
+
+@[expose] public section
+
 open Set Polynomial
 
 namespace Desingularization.AbsorbingWords

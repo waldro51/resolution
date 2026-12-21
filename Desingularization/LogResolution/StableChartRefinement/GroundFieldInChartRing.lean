@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartAtlas
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartAtlas
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall.InverseLettersLiftToTower

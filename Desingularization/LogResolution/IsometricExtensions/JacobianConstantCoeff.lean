@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.IsometricExtensions.BaseVerticalExponents
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.BaseVerticalExponents
+
+@[expose] public section
 
 section RenameBaseExponent
 

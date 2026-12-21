@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFinite
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFinite
+
+@[expose] public section
+
 open scoped Pointwise
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.IterateFrobeniusFinite
 universe u

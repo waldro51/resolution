@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.SubstitutionSystem
-import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.SubstitutionSystem
+public import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.FiberSystems.VirtualCoordinateFiberSystem Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinates
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.AmbientFrame
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinates
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.AmbientFrame
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundFrameCorrespondence
 

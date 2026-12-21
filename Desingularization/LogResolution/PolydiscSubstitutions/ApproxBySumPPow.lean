@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.BaseSeriesCoordinateChange
+module
+
+public import Desingularization.LogResolution.ContractionFlows.BaseSeriesCoordinateChange
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

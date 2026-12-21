@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.UnipotentInvariants
-import Desingularization.LogResolution.UniformizationStates.WeightedCoeffSize
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.UnipotentInvariants
+public import Desingularization.LogResolution.UniformizationStates.WeightedCoeffSize
+
+@[expose] public section
 
 section MonicInvariantDegree
 

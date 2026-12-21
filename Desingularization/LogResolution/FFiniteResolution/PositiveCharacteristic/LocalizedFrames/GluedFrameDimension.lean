@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.PullbackRationalIdeal
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.PullbackRationalIdeal
+
+@[expose] public section
+
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Submodule
 open Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables (Variable)
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.TubeGluing

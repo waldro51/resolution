@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.ThetaPushNearPointHahn
-import Desingularization.LogResolution.StableChartRefinement.AdditiveThetaPush
-import Desingularization.LogResolution.StableChartRefinement.GaussCloseTransitionOfUniformNearness
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ThetaPushNearPointHahn
+public import Desingularization.LogResolution.StableChartRefinement.AdditiveThetaPush
+public import Desingularization.LogResolution.StableChartRefinement.GaussCloseTransitionOfUniformNearness
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

@@ -1,5 +1,10 @@
-import Desingularization.BoundedPowerSeries.NewtonInverse
-import Desingularization.CompleteValuedFields.RingOfIntegersResidue
+module
+
+public import Desingularization.BoundedPowerSeries.NewtonInverse
+public import Desingularization.CompleteValuedFields.RingOfIntegersResidue
+
+@[expose] public section
+
 open MvPowerSeries
 open Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.PulledPointFunctionInverse
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.PulledPointFunctionInverse
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

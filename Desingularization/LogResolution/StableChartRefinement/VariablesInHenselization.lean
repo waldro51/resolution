@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.LocalHenselization
-import Desingularization.LogResolution.StableChartRefinement.StableToricRefinementOfNormBound
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.LocalHenselization
+public import Desingularization.LogResolution.StableChartRefinement.StableToricRefinementOfNormBound
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

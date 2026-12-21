@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.GroundFieldChangeReductions
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisRingEquiv
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.GroundFieldChangeReductions
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisRingEquiv
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 
 namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange

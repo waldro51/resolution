@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.TateAlgebra
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateAlgebraPolynomialValues
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.TateAlgebra
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateAlgebraPolynomialValues
+
+@[expose] public section
 
 section TateAlgebraEval
 

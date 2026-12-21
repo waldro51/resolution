@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.PushedValuations.PushedValuationTower
-import Desingularization.LogResolution.AdjoinedVariables.LetterPairsAndTowers
+module
+
+public import Desingularization.LogResolution.PushedValuations.PushedValuationTower
+public import Desingularization.LogResolution.AdjoinedVariables.LetterPairsAndTowers
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

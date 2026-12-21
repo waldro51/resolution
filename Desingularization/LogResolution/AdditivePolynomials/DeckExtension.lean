@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.CombinationSupNormMap
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.CombinationSupNormMap
+
+@[expose] public section
 
 section BoundedBaseSeries
 

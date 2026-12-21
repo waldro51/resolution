@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.HullSupNorm
-import Desingularization.HahnEmbedding.ResidueAutomorphism
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.HullSupNorm
+public import Desingularization.HahnEmbedding.ResidueAutomorphism
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

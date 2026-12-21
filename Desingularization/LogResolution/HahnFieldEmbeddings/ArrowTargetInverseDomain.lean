@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraAdjoin
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinNorms
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.CenterLocalization
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraAdjoin
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinNorms
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.CenterLocalization
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

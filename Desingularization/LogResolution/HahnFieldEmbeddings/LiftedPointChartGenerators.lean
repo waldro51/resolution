@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.LiftedPointCenterRing
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LiftedPointCenterRing
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

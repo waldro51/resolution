@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselianFunctionsMapBall
-import Desingularization.LogResolution.StableChartRefinement.HenselianFunctionsIntoSubalgebra
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselianFunctionsMapBall
+public import Desingularization.LogResolution.StableChartRefinement.HenselianFunctionsIntoSubalgebra
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

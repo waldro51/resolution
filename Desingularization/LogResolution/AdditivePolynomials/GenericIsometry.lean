@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.SupNormPreservation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.SupNormPreservation
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.AnalyticFrames.ContractiveFiniteSums Cardinal
 
 universe u

@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
-import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
-import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleCenterRing
-import Desingularization.LogResolution.StableChartRefinement.AppendExponents
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
+public import Desingularization.LogResolution.StableChartRefinement.AdjoinTupleCenterRing
+public import Desingularization.LogResolution.StableChartRefinement.AppendExponents
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

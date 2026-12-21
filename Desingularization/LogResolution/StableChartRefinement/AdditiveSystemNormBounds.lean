@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartTower
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartTower
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall

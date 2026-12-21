@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.AdditivePolynomials.ClosedOrthonormalPBasis
-import Desingularization.BoundedPowerSeries.PowerSeriesPBasisExt
-import Desingularization.BoundedPowerSeries.EvalTsumAdd
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ClosedOrthonormalPBasis
+public import Desingularization.BoundedPowerSeries.PowerSeriesPBasisExt
+public import Desingularization.BoundedPowerSeries.EvalTsumAdd
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.DeckExistence

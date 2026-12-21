@@ -1,6 +1,10 @@
-import Desingularization.Imports.Schemes
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
-import Desingularization.LocalUniformization.ResolutionAndUniformization
+module
+
+public import Desingularization.Imports.Schemes
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+public import Desingularization.LocalUniformization.ResolutionAndUniformization
+
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory Topology TopologicalSpace
 

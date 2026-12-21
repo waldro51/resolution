@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.Reduction
-import Desingularization.LogResolution.OrthonormalFrames.InSpanOfImage
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.Reduction
+public import Desingularization.LogResolution.OrthonormalFrames.InSpanOfImage
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

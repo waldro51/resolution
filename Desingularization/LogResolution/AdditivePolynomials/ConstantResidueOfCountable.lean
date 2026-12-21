@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.AffinoidGenerationOfDecomposition
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.AffinoidGenerationOfDecomposition
+
+@[expose] public section
 
 section IntegralReduction
 

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.PullbackIdentityPrinciple
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.PullbackIdentityPrinciple
+
+@[expose] public section
 
 section CenterSubalgebraAdjoin
 

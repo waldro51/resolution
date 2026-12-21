@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.LocalSubalgebraPrinciples
-import Desingularization.LogResolution.ValuationCharts.GaussTuples
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebra
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LocalSubalgebraPrinciples
+public import Desingularization.LogResolution.ValuationCharts.GaussTuples
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebra
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

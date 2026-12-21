@@ -1,4 +1,8 @@
-import Desingularization.BoundedPowerSeries.BoundedSeriesSupNorm
+module
+
+public import Desingularization.BoundedPowerSeries.BoundedSeriesSupNorm
+
+@[expose] public section
 
 section OrthonormalPBasisExt
 

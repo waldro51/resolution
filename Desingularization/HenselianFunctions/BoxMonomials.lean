@@ -1,4 +1,9 @@
-import Desingularization.Imports.Algebra
+module
+
+public import Desingularization.Imports.Algebra
+
+@[expose] public section
+
 open MvPolynomial
 universe u
 namespace Desingularization.HenselianFunctions

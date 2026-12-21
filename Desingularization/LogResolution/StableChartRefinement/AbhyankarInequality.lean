@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.ValuationCharts.LogValues
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.EssentiallyFiniteTypeCenter
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+public import Desingularization.LogResolution.ValuationCharts.LogValues
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.EssentiallyFiniteTypeCenter
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecProperties
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PresentationChains.BallPresentationsAndTorsors
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecProperties
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PresentationChains.BallPresentationsAndTorsors
+
+@[expose] public section
+
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies

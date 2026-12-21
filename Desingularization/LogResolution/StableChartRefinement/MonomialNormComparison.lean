@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.BallConclusionOfChart
-import Desingularization.LogResolution.StableChartRefinement.UnitBallInclusion
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.BallConclusionOfChart
+public import Desingularization.LogResolution.StableChartRefinement.UnitBallInclusion
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

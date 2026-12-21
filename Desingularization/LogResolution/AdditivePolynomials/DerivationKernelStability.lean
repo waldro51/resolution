@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.FlowAffinoid
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.FlowAffinoid
+
+@[expose] public section
 
 section HasseTaylorSubring
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.StableIsometricExtension
-import Desingularization.LogResolution.StableChartRefinement.MapPointByAutomorphism
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StableIsometricExtension
+public import Desingularization.LogResolution.StableChartRefinement.MapPointByAutomorphism
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.TaylorAutomorphismDeterminant
-import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierSubstTower
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.TaylorAutomorphismDeterminant
+public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierSubstTower
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

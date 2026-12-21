@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.HullExpansion
-import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCombinationPBasis
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.HullExpansion
+public import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCombinationPBasis
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u

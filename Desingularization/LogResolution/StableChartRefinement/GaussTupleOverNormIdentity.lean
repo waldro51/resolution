@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.DominantConstantTerm
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DominantConstantTerm
+
+@[expose] public section
 
 section AevalCons
 

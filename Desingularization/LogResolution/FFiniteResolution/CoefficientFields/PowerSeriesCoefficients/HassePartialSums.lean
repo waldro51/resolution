@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChainToZeroPotential
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.StableDiscs
-import Desingularization.LogResolution.AbhyankarInequality.ClosureField
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChainToZeroPotential
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.StableDiscs
+public import Desingularization.LogResolution.AbhyankarInequality.ClosureField
+
+@[expose] public section
+
 open scoped NNReal
 open Polynomial
 

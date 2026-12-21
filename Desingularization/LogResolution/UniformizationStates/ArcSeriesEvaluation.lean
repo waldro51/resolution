@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.WeightedCoeffDecay
-import Desingularization.LogResolution.UniformizationStates.PBasisStabilization
+module
+
+public import Desingularization.LogResolution.UniformizationStates.WeightedCoeffDecay
+public import Desingularization.LogResolution.UniformizationStates.PBasisStabilization
+
+@[expose] public section
 
 section PBasisWeightedCoeffDecay
 

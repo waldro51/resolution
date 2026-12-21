@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
-import Desingularization.HahnEmbedding.TensorProductDomain
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
+public import Desingularization.HahnEmbedding.TensorProductDomain
+
+@[expose] public section
 
 section LinearDisjointTensorInclusion
 

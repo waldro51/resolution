@@ -1,4 +1,9 @@
-import Desingularization.OrthogonalPBasis.BoundedSeriesFractionField
+module
+
+public import Desingularization.OrthogonalPBasis.BoundedSeriesFractionField
+
+@[expose] public section
+
 open scoped Topology
 open Filter
 

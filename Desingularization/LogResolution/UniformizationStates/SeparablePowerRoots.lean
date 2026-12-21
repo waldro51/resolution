@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.TypeFourConnectedness
-import Desingularization.LogResolution.UniformizationStates.PurelyInseparableConnectedness
+module
+
+public import Desingularization.LogResolution.UniformizationStates.TypeFourConnectedness
+public import Desingularization.LogResolution.UniformizationStates.PurelyInseparableConnectedness
+
+@[expose] public section
+
 open Polynomial IntermediateField
 open scoped NNReal
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
-import Desingularization.LogResolution.StableChartRefinement.TwistIsometry
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
+public import Desingularization.LogResolution.StableChartRefinement.TwistIsometry
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

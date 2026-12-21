@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalPBasis.SectionMatrix
+module
+
+public import Desingularization.LogResolution.OrthonormalPBasis.SectionMatrix
+
+@[expose] public section
 
 section MultiplicativityDefect
 

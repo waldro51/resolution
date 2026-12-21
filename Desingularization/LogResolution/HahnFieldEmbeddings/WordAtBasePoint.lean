@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.FiberGroupAction
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.FiberGroupAction
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.AdditiveWords.FiberGroupWords

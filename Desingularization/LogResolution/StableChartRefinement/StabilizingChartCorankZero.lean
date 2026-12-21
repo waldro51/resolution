@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.CorankZeroToricRefinement
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationCharts
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CorankZeroToricRefinement
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationCharts
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.PushedBall
 variable (k Ω : Type u) [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]

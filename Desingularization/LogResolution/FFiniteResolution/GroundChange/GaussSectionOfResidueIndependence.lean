@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthoPBasisSeparableExtension
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthoPBasisSeparableExtension
+
+@[expose] public section
+
 universe u
 
 private lemma Desingularization.LogResolution.norm_mul_norm_sum_le_sq_mul_norm_sum {P : Type u} [NormedField P] [IsUltrametricDist P] (K' : Subfield P) {m : ℕ}

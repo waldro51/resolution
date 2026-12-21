@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.SeparableDiagonalLocus
-import Desingularization.CompleteValuedFields.DenseRangeAlgClosed
+module
+
+public import Desingularization.LogResolution.UniformizationStates.SeparableDiagonalLocus
+public import Desingularization.CompleteValuedFields.DenseRangeAlgClosed
+
+@[expose] public section
+
 open scoped TensorProduct
 
 universe u

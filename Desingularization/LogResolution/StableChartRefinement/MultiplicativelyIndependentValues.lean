@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
-import Desingularization.LogResolution.AbhyankarInequality.HenselizationAndAbhyankar
-import Desingularization.LogResolution.StableChartRefinement.AbhyankarInequality
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
+public import Desingularization.LogResolution.AbhyankarInequality.HenselizationAndAbhyankar
+public import Desingularization.LogResolution.StableChartRefinement.AbhyankarInequality
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

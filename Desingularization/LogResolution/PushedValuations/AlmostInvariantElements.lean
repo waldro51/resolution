@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.PushedValuations.PushedParameterConditions
-import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
-import Desingularization.LogResolution.StableChartRefinement.InvariantRadius
-import Desingularization.LogResolution.StableChartRefinement.CenterLocalizationAlgHom
+module
+
+public import Desingularization.LogResolution.PushedValuations.PushedParameterConditions
+public import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
+public import Desingularization.LogResolution.StableChartRefinement.InvariantRadius
+public import Desingularization.LogResolution.StableChartRefinement.CenterLocalizationAlgHom
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

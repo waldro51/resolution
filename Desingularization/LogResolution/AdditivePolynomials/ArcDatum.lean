@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.PointAtPower
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.PointAtPower
+
+@[expose] public section
 
 section EvaluationContinuity
 

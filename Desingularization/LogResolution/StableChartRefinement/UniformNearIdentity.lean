@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.StableChartRefinement.InvariantHenselization
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+public import Desingularization.LogResolution.StableChartRefinement.InvariantHenselization
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

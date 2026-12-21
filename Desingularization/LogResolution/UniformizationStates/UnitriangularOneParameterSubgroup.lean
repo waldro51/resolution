@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.CommutingUnitriangularMatrices
-import Desingularization.LogResolution.UniformizationStates.AdditiveCurveInZariskiClosure
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.CommutingUnitriangularMatrices
+public import Desingularization.LogResolution.UniformizationStates.AdditiveCurveInZariskiClosure
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

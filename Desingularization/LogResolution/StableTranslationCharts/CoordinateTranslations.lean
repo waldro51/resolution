@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
-import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+public import Desingularization.LogResolution.ValuationCharts.TrivialValuationExtension
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.PushedBall
 namespace LaurentMonomial

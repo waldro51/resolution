@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.RadicialAlgHomExtension
-import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
-import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.RadicialAlgHomExtension
+public import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
+public import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.DeckTransformations

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.LogChartAlgebra.LocalSubrings
-import Desingularization.LogResolution.LogChartAlgebra.AffineChartBasics
+module
+
+public import Desingularization.LogResolution.LogChartAlgebra.LocalSubrings
+public import Desingularization.LogResolution.LogChartAlgebra.AffineChartBasics
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.BirationalAlgebra
 universe u
 

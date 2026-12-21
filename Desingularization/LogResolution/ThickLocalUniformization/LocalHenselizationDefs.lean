@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ThickLocalUniformization.SharpClosureValueDefs
-import Desingularization.LogResolution.ThickLocalUniformization.ThickPBasisRing
-import Desingularization.LogResolution.ThickLocalUniformization.RepresentingSubringDefs
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.SharpClosureValueDefs
+public import Desingularization.LogResolution.ThickLocalUniformization.ThickPBasisRing
+public import Desingularization.LogResolution.ThickLocalUniformization.RepresentingSubringDefs
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.VariablesInHenselization
-import Desingularization.HenselianFunctions.TranslationDisc
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.VariablesInHenselization
+public import Desingularization.HenselianFunctions.TranslationDisc
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

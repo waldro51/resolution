@@ -1,5 +1,10 @@
-import Desingularization.CompleteValuedFields.CoeffEqOnBox
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
+module
+
+public import Desingularization.CompleteValuedFields.CoeffEqOnBox
+public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.DeckTransformations.FrobeniusSpan
 open MvPowerSeries

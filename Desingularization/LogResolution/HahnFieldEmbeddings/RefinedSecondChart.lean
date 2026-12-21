@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.MonomialChartExtensionExists
-import Desingularization.LogResolution.StableChartRefinement.RefinedSecondChart
-import Desingularization.LogResolution.StableChartRefinement.SecondScaleGaussVariable
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.MonomialChartExtensionExists
+public import Desingularization.LogResolution.StableChartRefinement.RefinedSecondChart
+public import Desingularization.LogResolution.StableChartRefinement.SecondScaleGaussVariable
+
+@[expose] public section
+
 open Set IntermediateField
 open scoped NNReal
 

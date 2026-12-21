@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.DerivationAlong
-import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
-import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.DerivationAlong
+public import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
+public import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+
+@[expose] public section
 
 section BaseCoordDerivative
 

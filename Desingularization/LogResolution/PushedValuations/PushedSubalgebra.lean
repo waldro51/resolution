@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PushedValuations.AlmostInvariantElements
+module
+
+public import Desingularization.LogResolution.PushedValuations.AlmostInvariantElements
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

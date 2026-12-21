@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.QuotientRelationFlatness
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.QuotientRelationFlatness
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.BotSubalgebraHom
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.TriangularSystem
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.BotSubalgebraHom
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.TriangularSystem
+
+@[expose] public section
+
 open MvPowerSeries MvPowerSeries.WithPiTopology Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.InverseSubstitution
 

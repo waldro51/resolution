@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.AlgebraicAdjoinIndependence
-import Desingularization.LogResolution.IsometricExtensions.RestrictedSeriesTranslation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.AlgebraicAdjoinIndependence
+public import Desingularization.LogResolution.IsometricExtensions.RestrictedSeriesTranslation
+
+@[expose] public section
 
 section LiftToUnitBall
 

@@ -1,4 +1,8 @@
-import Desingularization.Imports.ValuedFields
+module
+
+public import Desingularization.Imports.ValuedFields
+
+@[expose] public section
 
 section CoeffwiseCloseness
 

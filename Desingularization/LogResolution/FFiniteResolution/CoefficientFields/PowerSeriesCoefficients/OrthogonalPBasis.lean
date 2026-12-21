@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.FrobeniusApproximation
-import Desingularization.LogResolution.UniformizationStates.DistanceViaDerivation
-import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusEvaluation
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.FrobeniusApproximation
+public import Desingularization.LogResolution.UniformizationStates.DistanceViaDerivation
+public import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusEvaluation
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

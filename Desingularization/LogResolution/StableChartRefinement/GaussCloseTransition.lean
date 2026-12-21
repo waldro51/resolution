@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.AdmissiblePoints
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AdmissiblePoints
+
+@[expose] public section
 
 section BasePoint
 

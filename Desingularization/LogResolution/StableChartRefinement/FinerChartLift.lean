@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.CenterRingHenselization
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.CenterRingHenselization
+
+@[expose] public section
+
 open IntermediateField MvPolynomial Filter Topology
 open scoped NNReal
 universe u

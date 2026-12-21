@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.LetterMoveRestriction
-import Desingularization.LogResolution.StableChartRefinement.NearnessInHenselization
-import Desingularization.LogResolution.StableChartRefinement.DenseValueGroup
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.LetterMoveRestriction
+public import Desingularization.LogResolution.StableChartRefinement.NearnessInHenselization
+public import Desingularization.LogResolution.StableChartRefinement.DenseValueGroup
+
+@[expose] public section
 
 section ExtensionOfClosePoints
 

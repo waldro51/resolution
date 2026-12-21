@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.CoefficientAutomorphism
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.CoefficientAutomorphism
+
+@[expose] public section
 
 section ClosureExtension
 

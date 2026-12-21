@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.DerivationOn
-import Desingularization.LogResolution.IsometricExtensions.PolydiscSeriesTranslation
+module
+
+public import Desingularization.LogResolution.ContractionFlows.DerivationOn
+public import Desingularization.LogResolution.IsometricExtensions.PolydiscSeriesTranslation
+
+@[expose] public section
 
 section DeterminantNormBounds
 

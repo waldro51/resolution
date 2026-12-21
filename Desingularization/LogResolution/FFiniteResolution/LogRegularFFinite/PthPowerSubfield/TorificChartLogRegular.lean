@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.CharacterAdjunction
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.PDegreeOfTranscendental
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.CharacterAdjunction
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.PDegreeOfTranscendental
+
+@[expose] public section
+
 open scoped BigOperators Pointwise
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.TorificChartCharacters

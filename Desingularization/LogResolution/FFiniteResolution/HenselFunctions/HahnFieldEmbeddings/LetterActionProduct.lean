@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.PolynomialNormEstimates
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.PolynomialNormEstimates
+
+@[expose] public section
 
 section GroundClassLetters
 

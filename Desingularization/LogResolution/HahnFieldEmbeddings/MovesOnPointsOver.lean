@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.IsometricAutomorphismMoves
-import Desingularization.LogResolution.HahnFieldEmbeddings.GenericTupleTranslation
-import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.IsometricAutomorphismMoves
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GenericTupleTranslation
+public import Desingularization.LogResolution.StableChartRefinement.ChartAtlasPoints
+
+@[expose] public section
+
 open Set IntermediateField
 open scoped NNReal
 

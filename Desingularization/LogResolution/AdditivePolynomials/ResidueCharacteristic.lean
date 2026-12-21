@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.PBasisCombination
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.PBasisCombination
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
 
 section IntegralCoefficients
 

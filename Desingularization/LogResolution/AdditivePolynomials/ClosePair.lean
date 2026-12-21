@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.DeckTransformationExtension
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DeckTransformationExtension
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.FrobeniusDecomposition

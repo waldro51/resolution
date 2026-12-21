@@ -1,5 +1,9 @@
-import Desingularization.Imports.ValuedFields
-import Desingularization.CompleteValuedFields.CoeffEqOnBox
+module
+
+public import Desingularization.Imports.ValuedFields
+public import Desingularization.CompleteValuedFields.CoeffEqOnBox
+
+@[expose] public section
 
 universe u
 namespace Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm

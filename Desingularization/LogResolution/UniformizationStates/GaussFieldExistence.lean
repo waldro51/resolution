@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.CompletionPBasisSum
-import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+module
+
+public import Desingularization.CompleteValuedFields.CompletionPBasisSum
+public import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+
+@[expose] public section
 
 section PolydiscGaussField
 

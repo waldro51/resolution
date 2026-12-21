@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.TorificChartLogRegular
-import Desingularization.LogResolution.TorusFamilies.TorificationLatticeSplitting
-import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxiomsOfCharts
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.TorificChartLogRegular
+public import Desingularization.LogResolution.TorusFamilies.TorificationLatticeSplitting
+public import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxiomsOfCharts
+
+@[expose] public section
+
 open scoped BigOperators Pointwise
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.TorificChartCharacters

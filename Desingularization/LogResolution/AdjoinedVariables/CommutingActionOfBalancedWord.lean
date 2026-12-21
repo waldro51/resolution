@@ -1,9 +1,14 @@
-import Desingularization.LogResolution.AdjoinedVariables.AdditiveCoverValueWord
-import Desingularization.LogResolution.AdjoinedVariables.WordProduct
-import Desingularization.LogResolution.AdjoinedVariables.CommutingAdditiveActions
-import Desingularization.LogResolution.HahnFieldEmbeddings.BalancedWords
-import Desingularization.HahnEmbedding.AdditiveCoverExistence
-import Desingularization.HahnEmbedding.CoverGraphZeroLocus
+module
+
+public import Desingularization.LogResolution.AdjoinedVariables.AdditiveCoverValueWord
+public import Desingularization.LogResolution.AdjoinedVariables.WordProduct
+public import Desingularization.LogResolution.AdjoinedVariables.CommutingAdditiveActions
+public import Desingularization.LogResolution.HahnFieldEmbeddings.BalancedWords
+public import Desingularization.HahnEmbedding.AdditiveCoverExistence
+public import Desingularization.HahnEmbedding.CoverGraphZeroLocus
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.AdditiveActions

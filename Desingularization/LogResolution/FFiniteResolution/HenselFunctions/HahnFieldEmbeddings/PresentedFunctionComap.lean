@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesBasic
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesBasic
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionIdentityPrinciple
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.TorusInvariantField
-import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TorusInvariantField
+public import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 universe u

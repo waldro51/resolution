@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.DynamicsLevelSets
-import Desingularization.LogResolution.ValuationCharts.Monomials
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DynamicsLevelSets
+public import Desingularization.LogResolution.ValuationCharts.Monomials
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

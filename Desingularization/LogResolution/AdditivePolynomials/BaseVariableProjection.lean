@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.BlockJacobian
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.BlockJacobian
+
+@[expose] public section
 
 section TangentComparison
 

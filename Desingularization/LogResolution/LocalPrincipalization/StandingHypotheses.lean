@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.LocalPrincipalization.SncPrincipalization
+module
+
+public import Desingularization.LogResolution.LocalPrincipalization.SncPrincipalization
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.Patching.ResolutionConditions
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels
 universe u

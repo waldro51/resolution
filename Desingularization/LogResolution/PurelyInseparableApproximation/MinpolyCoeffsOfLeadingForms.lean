@@ -1,5 +1,9 @@
-import Desingularization.Imports.LocalRings
-import Desingularization.LogResolution.PurelyInseparableApproximation.TateFractionRelations
+module
+
+public import Desingularization.Imports.LocalRings
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateFractionRelations
+
+@[expose] public section
 
 section MinpolyTateFractionField
 

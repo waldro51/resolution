@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.AdjoinTuple
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.AdjoinTuple
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

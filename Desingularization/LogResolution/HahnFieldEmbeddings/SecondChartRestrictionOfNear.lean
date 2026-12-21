@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.LetterMoveSecondPointMap
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LetterMoveSecondPointMap
+
+@[expose] public section
 
 section NearExtensionOfGaussTuple
 

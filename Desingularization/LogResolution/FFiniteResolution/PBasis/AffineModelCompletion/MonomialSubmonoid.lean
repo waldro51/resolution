@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.PBasisSpanAdjoin
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.LaurentMonomialUnits
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.PBasisSpanAdjoin
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.LaurentMonomialUnits
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open IsLocalRing
 

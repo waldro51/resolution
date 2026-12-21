@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.DerivationKernel
-import Desingularization.LogResolution.AdditivePolynomials.PowerCombinationApproximation
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DerivationKernel
+public import Desingularization.LogResolution.AdditivePolynomials.PowerCombinationApproximation
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
 
 section BinomialPrimePower
 

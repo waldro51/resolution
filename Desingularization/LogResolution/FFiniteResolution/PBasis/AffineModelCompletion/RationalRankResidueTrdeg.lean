@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CompletionChartPropositions
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.AlgebraicIndependentSubalgebra
-import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
-import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisMonomial
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CompletionChartPropositions
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.AlgebraicIndependentSubalgebra
+public import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
+public import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisMonomial
+
+@[expose] public section
+
 open scoped NNReal
 open IntermediateField
 

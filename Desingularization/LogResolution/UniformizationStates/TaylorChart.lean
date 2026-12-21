@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.RescaledTaylor
-import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
+module
+
+public import Desingularization.LogResolution.UniformizationStates.RescaledTaylor
+public import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
+
+@[expose] public section
+
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.AlgClosedValuedFields.TaylorCharts

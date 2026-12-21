@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalTaylorExpansion
-import Desingularization.LogResolution.AdditivePolynomials.SupportedBelow
-import Desingularization.PowerSeriesOrder.OrthonormalSpan
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalTaylorExpansion
+public import Desingularization.LogResolution.AdditivePolynomials.SupportedBelow
+public import Desingularization.PowerSeriesOrder.OrthonormalSpan
+
+@[expose] public section
 
 section FiberSeriesHasseDerivative
 

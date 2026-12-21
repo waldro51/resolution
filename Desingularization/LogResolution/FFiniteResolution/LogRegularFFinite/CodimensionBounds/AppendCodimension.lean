@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.CodimensionBound
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.DegreeZeroPart
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.RenameEquivAppend
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CompositionExpansionCoefficients
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.CodimensionBound
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.DegreeZeroPart
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.RenameEquivAppend
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CompositionExpansionCoefficients
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

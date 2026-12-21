@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.HahnSeriesAutomorphismConditions
+module
+
+public import Desingularization.HahnEmbedding.HahnSeriesAutomorphismConditions
+
+@[expose] public section
 
 section HahnSeriesSphericallyComplete
 

@@ -1,6 +1,11 @@
-import Desingularization.CompleteValuedFields.SeriesPBasisSum
-import Desingularization.CompleteValuedFields.MonomialEvalDigits
-import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCoeffBounds
+module
+
+public import Desingularization.CompleteValuedFields.SeriesPBasisSum
+public import Desingularization.CompleteValuedFields.MonomialEvalDigits
+public import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCoeffBounds
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

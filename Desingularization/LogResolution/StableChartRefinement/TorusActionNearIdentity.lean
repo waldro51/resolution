@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.TorusActionHenselizedChart
-import Desingularization.LogResolution.StableChartRefinement.GaussTuplePermutation
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TorusActionHenselizedChart
+public import Desingularization.LogResolution.StableChartRefinement.GaussTuplePermutation
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.NormResidueField
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.NormResidueField
+
+@[expose] public section
+
 open scoped NNReal
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 

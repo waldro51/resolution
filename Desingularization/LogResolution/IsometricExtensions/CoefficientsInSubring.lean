@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.GaussPointOrthonormalPBasis
-import Desingularization.LogResolution.IsometricExtensions.CoeffCloseIntegralCoeffs
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.GaussPointOrthonormalPBasis
+public import Desingularization.LogResolution.IsometricExtensions.CoeffCloseIntegralCoeffs
+
+@[expose] public section
 
 section InverseScaledSubstitution
 

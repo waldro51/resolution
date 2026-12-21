@@ -1,5 +1,9 @@
-import Desingularization.NoetherNormalization.TraceDegreeBound
-import Desingularization.CompleteValuedFields.DenominatorTotalDegree
+module
+
+public import Desingularization.NoetherNormalization.TraceDegreeBound
+public import Desingularization.CompleteValuedFields.DenominatorTotalDegree
+
+@[expose] public section
 
 open Polynomial
 

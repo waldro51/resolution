@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.TorusFamilies.LaurentEval
+module
+
+public import Desingularization.LogResolution.TorusFamilies.LaurentEval
+
+@[expose] public section
 
 section LaurentEvalCoefficients
 

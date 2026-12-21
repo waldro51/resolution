@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.PolydiscAutomorphism
-import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesApprox
-import Desingularization.CompleteValuedFields.PolynomialApprox
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.PolydiscAutomorphism
+public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesApprox
+public import Desingularization.CompleteValuedFields.PolynomialApprox
+
+@[expose] public section
 
 section FiniteCombination
 

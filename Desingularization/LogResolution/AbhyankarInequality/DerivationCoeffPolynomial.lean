@@ -1,5 +1,10 @@
-import Desingularization.Imports.LocalRings
-import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
+module
+
+public import Desingularization.Imports.LocalRings
+public import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

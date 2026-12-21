@@ -1,4 +1,8 @@
-import Desingularization.WeightedSupNorm.ClosedSubfieldAdjoin
+module
+
+public import Desingularization.WeightedSupNorm.ClosedSubfieldAdjoin
+
+@[expose] public section
 
 section PolynomialNormBounds
 

@@ -1,6 +1,11 @@
-import Desingularization.LocalUniformization.PerfectBaseField
-import Desingularization.LogResolution.UniformizationStates.TensorSpectrumLift
-import Desingularization.LogResolution.UniformizationStates.ClopenDiagonalNeighborhood
+module
+
+public import Desingularization.LocalUniformization.PerfectBaseField
+public import Desingularization.LogResolution.UniformizationStates.TensorSpectrumLift
+public import Desingularization.LogResolution.UniformizationStates.ClopenDiagonalNeighborhood
+
+@[expose] public section
+
 open scoped TensorProduct
 
 universe u

@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.ClosedUnitBallHenselization
-import Desingularization.LogResolution.StableChartRefinement.PushedPoint
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.StableChartRefinement.MovedGround.MovedGround
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ClosedUnitBallHenselization
+public import Desingularization.LogResolution.StableChartRefinement.PushedPoint
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+public import Desingularization.LogResolution.StableChartRefinement.MovedGround.MovedGround
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 universe u
 namespace Desingularization.LogResolution.PushedBall.PushedHenselization.ThetaPushHenselization

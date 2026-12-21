@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.SpectralValuationCompletion
-import Desingularization.LogResolution.ThickLocalUniformization.TransportAlongRingEquiv
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.SpectralValuationCompletion
+public import Desingularization.LogResolution.ThickLocalUniformization.TransportAlongRingEquiv
+
+@[expose] public section
+
 open scoped NNReal
 open IsLocalRing
 

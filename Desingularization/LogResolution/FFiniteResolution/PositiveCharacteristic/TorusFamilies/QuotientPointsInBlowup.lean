@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.NormalizedUnitAdjunction
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.NormalizedUnitAdjunction
+
+@[expose] public section
 
 section AffineChartsOfUnitAdjunction
 

@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
-import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
-import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
+public import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
+public import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc
 

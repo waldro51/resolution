@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.TestPoints
-import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionOverconvergence
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TestPoints
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionOverconvergence
+
+@[expose] public section
 
 section UnitDescent
 

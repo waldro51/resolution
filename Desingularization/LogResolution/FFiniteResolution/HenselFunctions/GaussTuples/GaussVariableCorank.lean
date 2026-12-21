@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
-import Desingularization.LogResolution.ValuationCharts.GaussVariables
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GroundFieldCorank
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+public import Desingularization.LogResolution.ValuationCharts.GaussVariables
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.TranslationCoeffUniqueness
-import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TranslationCoeffUniqueness
+public import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

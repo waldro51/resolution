@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.SphericallyCompleteFields.WoundnessUnderMap
-import Desingularization.LogResolution.SphericallyCompleteFields.WoundnessUnderFrameChange
+module
+
+public import Desingularization.LogResolution.SphericallyCompleteFields.WoundnessUnderMap
+public import Desingularization.LogResolution.SphericallyCompleteFields.WoundnessUnderFrameChange
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
 
 universe u

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.JacobianDerivationsOfMonomialization
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.JacobianDerivationsOfMonomialization
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

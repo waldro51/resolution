@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.CountableConjugateExpansions
-import Desingularization.CompleteValuedFields.FiniteSeparableZerosPerfect
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.CountableConjugateExpansions
+public import Desingularization.CompleteValuedFields.FiniteSeparableZerosPerfect
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

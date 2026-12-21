@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.UnitBall
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.UnitBall
+
+@[expose] public section
 
 section ScaledCoefficients
 

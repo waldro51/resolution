@@ -1,4 +1,8 @@
-import Desingularization.HahnEmbedding.VectorSubgroupParametrization
+module
+
+public import Desingularization.HahnEmbedding.VectorSubgroupParametrization
+
+@[expose] public section
 
 section TwistedCombination
 

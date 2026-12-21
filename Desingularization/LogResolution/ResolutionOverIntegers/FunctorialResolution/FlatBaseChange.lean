@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.ResolutionOverIntegers.ExistenceOfResolution
-import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.TowerOfBlowups
-import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionOverPerfectFields.Basic
+module
+
+public import Desingularization.LogResolution.ResolutionOverIntegers.ExistenceOfResolution
+public import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.TowerOfBlowups
+public import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionOverPerfectFields.Basic
+
+@[expose] public section
+
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing TensorProduct
 
 universe u

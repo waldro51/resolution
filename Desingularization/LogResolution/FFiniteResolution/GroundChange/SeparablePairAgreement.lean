@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameDatum
-import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameDatum
+public import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameApproximation
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

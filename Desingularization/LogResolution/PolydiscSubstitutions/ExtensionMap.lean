@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.BoundedSeriesIsometryMap
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.BoundedSeriesIsometryMap
+
+@[expose] public section
 
 section BoundedSeriesPushPull
 

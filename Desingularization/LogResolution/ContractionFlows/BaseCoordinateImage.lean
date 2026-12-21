@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
-import Desingularization.LogResolution.ContractionFlows.PIndependentExpansion
+module
+
+public import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
+public import Desingularization.LogResolution.ContractionFlows.PIndependentExpansion
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.HasseExpansion

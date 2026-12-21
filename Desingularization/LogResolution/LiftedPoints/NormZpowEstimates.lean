@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.GeneratorAgreement
-import Desingularization.LogResolution.HahnFieldEmbeddings.MapAdjoinPoint
-import Desingularization.LogResolution.HahnFieldEmbeddings.SecondChartRestrictionOfNear
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GeneratorAgreement
+public import Desingularization.LogResolution.HahnFieldEmbeddings.MapAdjoinPoint
+public import Desingularization.LogResolution.HahnFieldEmbeddings.SecondChartRestrictionOfNear
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.RestrictToFiber
-import Desingularization.LogResolution.UniformizationStates.BestApproximation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.RestrictToFiber
+public import Desingularization.LogResolution.UniformizationStates.BestApproximation
+
+@[expose] public section
 
 section SphericallyCompleteOrthogonalBasis
 

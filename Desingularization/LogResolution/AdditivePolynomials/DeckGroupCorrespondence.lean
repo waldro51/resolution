@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.TaylorEvaluation
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.TaylorEvaluation
+
+@[expose] public section
 
 section DeckTaylorExpansion
 

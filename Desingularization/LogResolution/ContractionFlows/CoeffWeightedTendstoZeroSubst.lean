@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.TaylorShiftSubstitution
-import Desingularization.LogResolution.ContractionFlows.SubstCoeffEstimates
+module
+
+public import Desingularization.LogResolution.ContractionFlows.TaylorShiftSubstitution
+public import Desingularization.LogResolution.ContractionFlows.SubstCoeffEstimates
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.ArtinSchreierLevels

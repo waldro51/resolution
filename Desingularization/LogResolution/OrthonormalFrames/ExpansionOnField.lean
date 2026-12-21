@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.ModelCoordinates
-import Desingularization.LogResolution.OrthonormalFrames.PointEmbeddingRangeCard
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.ModelCoordinates
+public import Desingularization.LogResolution.OrthonormalFrames.PointEmbeddingRangeCard
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

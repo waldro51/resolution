@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.AdditivePolynomials.ValuedFieldEmbedding
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ValuedFieldEmbedding
+
+@[expose] public section
 
 section RestrictedSeriesBound
 

@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.NormOnCenterRing
-import Desingularization.LogResolution.StableChartRefinement.FourthChartAdmissibility
-import Desingularization.LogResolution.StableChartRefinement.FourthChartPoint
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.NormOnCenterRing
+public import Desingularization.LogResolution.StableChartRefinement.FourthChartAdmissibility
+public import Desingularization.LogResolution.StableChartRefinement.FourthChartPoint
+
+@[expose] public section
 
 section CoordinateMoveCenteredPoints
 

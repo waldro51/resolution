@@ -1,4 +1,8 @@
-import Desingularization.BoundedPowerSeries.PowSpanFiltration
+module
+
+public import Desingularization.BoundedPowerSeries.PowSpanFiltration
+
+@[expose] public section
 
 section LinearIndependentModOn
 

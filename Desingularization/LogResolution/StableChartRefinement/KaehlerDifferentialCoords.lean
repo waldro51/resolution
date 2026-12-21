@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.DerivationExtensionClosure
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.DerivationExtensionClosure
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

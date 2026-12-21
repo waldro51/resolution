@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ThickLocalUniformization.HenselRepresentatives
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.HenselRepresentatives
+
+@[expose] public section
+
 open IsLocalRing MvPolynomial
 
 universe u

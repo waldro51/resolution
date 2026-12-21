@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.PBasisDegree.PDegree
 
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Finset

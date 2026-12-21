@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorCenterData
-import Desingularization.CompleteValuedFields.PolydiscAutomorphism
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorCenterData
+public import Desingularization.CompleteValuedFields.PolydiscAutomorphism
+
+@[expose] public section
 
 section TaylorShift
 

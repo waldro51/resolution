@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.ApproximateRingHom
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.ApproximateRingHom
+
+@[expose] public section
 
 section CloseLiftOfGroundField
 

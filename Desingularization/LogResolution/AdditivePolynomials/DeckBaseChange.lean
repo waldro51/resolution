@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.TensorNormComp
-import Desingularization.LogResolution.AdditivePolynomials.RescaleMap
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.TensorNormComp
+public import Desingularization.LogResolution.AdditivePolynomials.RescaleMap
+
+@[expose] public section
 
 section DeckTransformationMap
 

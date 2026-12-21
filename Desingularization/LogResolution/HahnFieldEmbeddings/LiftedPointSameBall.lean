@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.GenericSpecialization
-import Desingularization.LogResolution.HahnFieldEmbeddings.CenterRingHomAgreement
-import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraNearExtension
-import Desingularization.LogResolution.HahnFieldEmbeddings.PresentedValue
-import Desingularization.LogResolution.StableChartRefinement.HenselianFunctionsMapBall
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GenericSpecialization
+public import Desingularization.LogResolution.HahnFieldEmbeddings.CenterRingHomAgreement
+public import Desingularization.LogResolution.HahnFieldEmbeddings.CenterSubalgebraNearExtension
+public import Desingularization.LogResolution.HahnFieldEmbeddings.PresentedValue
+public import Desingularization.LogResolution.StableChartRefinement.HenselianFunctionsMapBall
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

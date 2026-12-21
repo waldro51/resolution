@@ -1,5 +1,9 @@
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+module
+
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+
+@[expose] public section
 
 section SpecializeCoordinate
 

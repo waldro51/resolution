@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinates
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinates
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 universe u

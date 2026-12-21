@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.AdditivePolynomials.DeckConjugationInverse
-import Desingularization.LogResolution.AdditivePolynomials.DisplacementEstimate
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.DeckConjugationInverse
+public import Desingularization.LogResolution.AdditivePolynomials.DisplacementEstimate
+
+@[expose] public section
+
 open MvPowerSeries
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames.PointwiseOrthonormalFrame

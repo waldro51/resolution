@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.IteratedFrobeniusInverse
+module
+
+public import Desingularization.LogResolution.ContractionFlows.IteratedFrobeniusInverse
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

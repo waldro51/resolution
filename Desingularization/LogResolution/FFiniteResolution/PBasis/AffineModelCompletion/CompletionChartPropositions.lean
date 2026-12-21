@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.AffineModel
-import Desingularization.LogResolution.FFiniteResolution.PBasis.GroundFieldChangeReductions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.AffineModel
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.GroundFieldChangeReductions
+
+@[expose] public section
+
 open scoped NNReal IntermediateField
 open IsLocalRing
 

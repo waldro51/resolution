@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.LiftedPointSameBall
-import Desingularization.LogResolution.HahnFieldEmbeddings.CenteredPointTranslate
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.CenterLocalization
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.LiftedPointSameBall
+public import Desingularization.LogResolution.HahnFieldEmbeddings.CenteredPointTranslate
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.CenterLocalization
+
+@[expose] public section
+
 open IntermediateField MvPolynomial
 open scoped NNReal
 universe u

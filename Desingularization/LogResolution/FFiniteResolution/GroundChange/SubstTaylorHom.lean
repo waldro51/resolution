@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
-import Desingularization.LogResolution.SphericallyCompleteFields.EvalNormEstimates
-import Desingularization.LogResolution.SphericallyCompleteFields.IntegralSeriesReduction
-import Desingularization.LogResolution.AdditivePolynomials.SphericallyCompleteEmbedding
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
+public import Desingularization.LogResolution.SphericallyCompleteFields.EvalNormEstimates
+public import Desingularization.LogResolution.SphericallyCompleteFields.IntegralSeriesReduction
+public import Desingularization.LogResolution.AdditivePolynomials.SphericallyCompleteEmbedding
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries
 

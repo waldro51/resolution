@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.FamilyTransportAlongEq
-import Desingularization.LogResolution.StableChartRefinement.StabilizingChartCorankInduction
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FamilyTransportAlongEq
+public import Desingularization.LogResolution.StableChartRefinement.StabilizingChartCorankInduction
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

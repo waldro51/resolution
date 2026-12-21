@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.PointClassDefinitionField
-import Desingularization.LogResolution.AdjoinedVariables.ValueWordFold
-import Desingularization.LogResolution.HahnFieldEmbeddings.WordActionFold
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.PointClassDefinitionField
+public import Desingularization.LogResolution.AdjoinedVariables.ValueWordFold
+public import Desingularization.LogResolution.HahnFieldEmbeddings.WordActionFold
+
+@[expose] public section
+
 open Set
 open scoped NNReal
 

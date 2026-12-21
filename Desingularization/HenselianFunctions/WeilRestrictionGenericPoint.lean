@@ -1,4 +1,8 @@
-import Desingularization.HenselianFunctions.HenselianFunctionAxioms
+module
+
+public import Desingularization.HenselianFunctions.HenselianFunctionAxioms
+
+@[expose] public section
 
 section RestrictScalarsMatrix
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorTwist
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorTwist
+
+@[expose] public section
+
 open Filter Topology
 
 universe u

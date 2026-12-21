@@ -1,4 +1,9 @@
-import Desingularization.BoundedPowerSeries.IntegralSubstInverse
+module
+
+public import Desingularization.BoundedPowerSeries.IntegralSubstInverse
+
+@[expose] public section
+
 open MvPowerSeries Filter Topology
 open Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 

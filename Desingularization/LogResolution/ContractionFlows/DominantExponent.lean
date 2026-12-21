@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.ContractionFlows.CoeffWeightedTendstoZero
+module
+
+public import Desingularization.LogResolution.ContractionFlows.CoeffWeightedTendstoZero
+
+@[expose] public section
 
 section FrobeniusPowSubChain
 

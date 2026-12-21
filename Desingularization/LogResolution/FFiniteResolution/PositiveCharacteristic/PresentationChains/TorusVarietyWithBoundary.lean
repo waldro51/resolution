@@ -1,6 +1,11 @@
-import Desingularization.Imports.ValuedFields
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PrimeSubfield
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+module
+
+public import Desingularization.Imports.ValuedFields
+public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PrimeSubfield
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+
+@[expose] public section
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
 universe u

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianValues
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianValues
+
+@[expose] public section
+
 open Set MvPolynomial
 open scoped NNReal
 

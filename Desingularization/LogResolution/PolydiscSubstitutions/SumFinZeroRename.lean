@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.PolydiscSubstitutions.NegatedVariableSubst
+module
+
+public import Desingularization.LogResolution.PolydiscSubstitutions.NegatedVariableSubst
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

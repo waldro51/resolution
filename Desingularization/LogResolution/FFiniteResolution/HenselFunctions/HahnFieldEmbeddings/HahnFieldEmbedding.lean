@@ -1,5 +1,10 @@
-import Desingularization.HahnEmbedding.RealHahnSeries
-import Desingularization.LogResolution.ThickLocalUniformization.IsometricExtension
+module
+
+public import Desingularization.HahnEmbedding.RealHahnSeries
+public import Desingularization.LogResolution.ThickLocalUniformization.IsometricExtension
+
+@[expose] public section
+
 open Set Cardinal
 open scoped NNReal
 

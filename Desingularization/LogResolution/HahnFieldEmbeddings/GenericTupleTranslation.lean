@@ -1,5 +1,10 @@
-import Desingularization.HahnEmbedding.AdditiveMoves
-import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianPresentation
+module
+
+public import Desingularization.HahnEmbedding.AdditiveMoves
+public import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianPresentation
+
+@[expose] public section
+
 open Set
 
 namespace Desingularization.LogResolution.AdditiveWords.GenericTupleMoves

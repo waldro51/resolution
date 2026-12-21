@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.EvalTsum
+module
+
+public import Desingularization.CompleteValuedFields.EvalTsum
+
+@[expose] public section
 
 section CoeffBoundedPow
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.IsometricExtensions.VirtualCoordinatesJacobian
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FormallySmoothOfPBasis
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.VirtualCoordinatesJacobian
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FormallySmoothOfPBasis
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

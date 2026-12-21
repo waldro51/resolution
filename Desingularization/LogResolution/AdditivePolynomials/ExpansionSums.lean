@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.AdditivePolynomials.ExpansionData
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.ExpansionData
+
+@[expose] public section
+
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Cardinal
 
 universe u

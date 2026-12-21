@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.IsometricGraph
-import Desingularization.HahnEmbedding.LeadingTermGraph
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.IsometricGraph
+public import Desingularization.HahnEmbedding.LeadingTermGraph
+
+@[expose] public section
 
 section NormOfRoots
 

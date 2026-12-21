@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.CountableNearbyFiberDefs
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.CountableNearbyFiberDefs
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

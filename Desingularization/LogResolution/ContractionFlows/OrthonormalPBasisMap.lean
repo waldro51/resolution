@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.ContractionFlows.BoundedFractionField
-import Desingularization.CompleteValuedFields.AmalgamationDefs
+module
+
+public import Desingularization.LogResolution.ContractionFlows.BoundedFractionField
+public import Desingularization.CompleteValuedFields.AmalgamationDefs
+
+@[expose] public section
 
 section BoundedSeriesFieldAmalgamation
 

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.MonomialExpansionUniqueness
-import Desingularization.LogResolution.AbhyankarInequality.RootDistanceEstimates
+module
+
+public import Desingularization.LogResolution.UniformizationStates.MonomialExpansionUniqueness
+public import Desingularization.LogResolution.AbhyankarInequality.RootDistanceEstimates
+
+@[expose] public section
 
 section ValuationDistanceBounds
 

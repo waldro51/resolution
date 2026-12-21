@@ -1,4 +1,8 @@
-import Desingularization.CompleteValuedFields.WeightedCoeffBound
+module
+
+public import Desingularization.CompleteValuedFields.WeightedCoeffBound
+
+@[expose] public section
 
 open scoped NNReal
 universe u

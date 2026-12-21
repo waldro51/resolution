@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.AdditivePolynomials.SmallDisplacementSameBlock
-import Desingularization.LogResolution.AdditivePolynomials.TangentModelTriangularAutomorphism
-import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
-import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+module
+
+public import Desingularization.LogResolution.AdditivePolynomials.SmallDisplacementSameBlock
+public import Desingularization.LogResolution.AdditivePolynomials.TangentModelTriangularAutomorphism
+public import Desingularization.LogResolution.SphericallyCompleteFields.ResidueFieldCardinality
+public import Desingularization.LogResolution.OrthonormalFrames.PFiniteValuedFrame
+
+@[expose] public section
 
 section DescentLevelSameBlock
 

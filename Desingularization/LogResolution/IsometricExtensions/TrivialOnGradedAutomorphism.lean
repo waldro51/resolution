@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.SphericallyCompleteOrthonormalFamily
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.SphericallyCompleteOrthonormalFamily
+
+@[expose] public section
+
 open scoped NNReal
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 

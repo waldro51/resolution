@@ -1,5 +1,10 @@
-import Desingularization.MaximalIdealGenerators.TranscendentalPowersIndependent
-import Desingularization.LogResolution.TorusFamilies.PowerGradedCharts
+module
+
+public import Desingularization.MaximalIdealGenerators.TranscendentalPowersIndependent
+public import Desingularization.LogResolution.TorusFamilies.PowerGradedCharts
+
+@[expose] public section
+
 open scoped BigOperators
 namespace Desingularization.LogResolution.Torification.WeightGrading
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels

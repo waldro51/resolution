@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.PolynomialActions
-import Desingularization.CompleteValuedFields.FormalPartialDeriv
+module
+
+public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+public import Desingularization.CompleteValuedFields.FormalPartialDeriv
+
+@[expose] public section
+
 universe u
 namespace Desingularization.LogResolution.ArtinSchreierFlows.HasseExpansion
 open MvPowerSeries

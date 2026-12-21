@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.MapPointByAutomorphism
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.MapPointByAutomorphism
+
+@[expose] public section
 
 section MapPointByAutomorphismDisc
 

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleCorank
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

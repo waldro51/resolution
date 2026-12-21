@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
+module
+
+public import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
+
+@[expose] public section
+
 open IntermediateField Polynomial
 open scoped NNReal
 

@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionOverPerfectFields.Basic
+module
+
+public import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionOverPerfectFields.Basic
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart
 
 open IsLocalRing

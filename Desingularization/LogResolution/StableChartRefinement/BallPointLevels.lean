@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.BallPointExtension
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.BallPointExtension
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

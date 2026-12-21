@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
-import Desingularization.LogResolution.LocalPrincipalization.NormalizedBlowupOfVariety
+module
+
+public import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
+public import Desingularization.LogResolution.LocalPrincipalization.NormalizedBlowupOfVariety
+
+@[expose] public section
+
 namespace Desingularization.LogResolution.BirationalAlgebra.LocalSubrings
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels Desingularization.LogResolution.Patching.ResolutionConditions Submodule
 universe u

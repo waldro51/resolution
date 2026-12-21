@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.CenterRingClosure
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.CenterRingClosure
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

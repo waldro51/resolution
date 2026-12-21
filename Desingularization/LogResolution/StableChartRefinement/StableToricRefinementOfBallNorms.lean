@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.StableToricRefinementOfProductChart
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
-import Desingularization.LogResolution.StableChartRefinement.GaussTuplePermutation
-import Desingularization.LogResolution.ValuationCharts.NewtonIteration
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StableToricRefinementOfProductChart
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+public import Desingularization.LogResolution.StableChartRefinement.GaussTuplePermutation
+public import Desingularization.LogResolution.ValuationCharts.NewtonIteration
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 

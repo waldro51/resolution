@@ -1,6 +1,11 @@
-import Desingularization.LogResolution.StableChartRefinement.ParameterFixingHahnSeries
-import Desingularization.LogResolution.StableChartRefinement.ImageGenerators
-import Desingularization.LogResolution.StableChartRefinement.MonomialSumAdjoinTuple
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ParameterFixingHahnSeries
+public import Desingularization.LogResolution.StableChartRefinement.ImageGenerators
+public import Desingularization.LogResolution.StableChartRefinement.MonomialSumAdjoinTuple
+
+@[expose] public section
+
 open Set MvPolynomial IntermediateField
 open scoped NNReal
 universe u

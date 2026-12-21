@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.ThickLocalUniformization.SharpClosureValueGaussTuple
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.SharpClosureValueGaussTuple
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
+
+@[expose] public section
+
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization

@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.UniformizationStates.ValuedPBasisFrames
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ThickFinitePBasis
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ValuedPBasisFrames
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ThickFinitePBasis
+
+@[expose] public section
+
 open scoped NNReal
 
 universe u

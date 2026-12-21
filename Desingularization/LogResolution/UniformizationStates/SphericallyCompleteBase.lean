@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.UniformizationStates.ImmediateIntermediateField
-import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+module
+
+public import Desingularization.LogResolution.UniformizationStates.ImmediateIntermediateField
+public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+
+@[expose] public section
 
 section UltrametricProductNorm
 

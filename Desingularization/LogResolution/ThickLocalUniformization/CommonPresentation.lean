@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.ThickLocalUniformization.PresentationExtension
+module
+
+public import Desingularization.LogResolution.ThickLocalUniformization.PresentationExtension
+
+@[expose] public section
+
 open MvPolynomial
 
 universe u

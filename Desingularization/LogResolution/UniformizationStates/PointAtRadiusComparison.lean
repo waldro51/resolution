@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.UniformizationStates.SimpleAdjoinConnectedness
-import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConditions
-import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
-import Desingularization.LogResolution.UniformizationStates.RelativeAlgebraicClosure
+module
+
+public import Desingularization.LogResolution.UniformizationStates.SimpleAdjoinConnectedness
+public import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConditions
+public import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+public import Desingularization.LogResolution.UniformizationStates.RelativeAlgebraicClosure
+
+@[expose] public section
+
 open Polynomial
 open scoped TensorProduct
 

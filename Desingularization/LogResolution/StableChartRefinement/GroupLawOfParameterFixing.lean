@@ -1,8 +1,13 @@
-import Desingularization.LogResolution.StableChartRefinement.GroupLawOfMatchingPoints
-import Desingularization.LogResolution.StableChartRefinement.FamilyParamsGaussTuple
-import Desingularization.LogResolution.StableChartRefinement.NormLtOneIdeal
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleHeadTail
-import Desingularization.LogResolution.StableChartRefinement.LocalMonomialization
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.GroupLawOfMatchingPoints
+public import Desingularization.LogResolution.StableChartRefinement.FamilyParamsGaussTuple
+public import Desingularization.LogResolution.StableChartRefinement.NormLtOneIdeal
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleHeadTail
+public import Desingularization.LogResolution.StableChartRefinement.LocalMonomialization
+
+@[expose] public section
+
 open IntermediateField
 open scoped NNReal
 universe u

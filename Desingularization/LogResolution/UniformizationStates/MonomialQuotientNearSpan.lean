@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.UniformizationStates.BoundedDegreeQuotient
+module
+
+public import Desingularization.LogResolution.UniformizationStates.BoundedDegreeQuotient
+
+@[expose] public section
 
 section ResidueLinearIndependence
 

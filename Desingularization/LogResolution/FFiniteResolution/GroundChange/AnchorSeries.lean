@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameRelationSeries
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameRelationSeries
+
+@[expose] public section
+
 open MvPowerSeries
 
 universe u

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.TranscendenceDegreeAlgebraicIndependent
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.TranscendenceDegreeAlgebraicIndependent
+
+@[expose] public section
 
 section TorusPresentationLinearCoeff
 

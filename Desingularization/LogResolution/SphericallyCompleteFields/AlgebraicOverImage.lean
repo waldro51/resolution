@@ -1,5 +1,10 @@
-import Desingularization.LogResolution.SphericallyCompleteFields.NormBetweenRoots
-import Desingularization.LogResolution.SphericallyCompleteFields.LowerTriangularFrame
+module
+
+public import Desingularization.LogResolution.SphericallyCompleteFields.NormBetweenRoots
+public import Desingularization.LogResolution.SphericallyCompleteFields.LowerTriangularFrame
+
+@[expose] public section
+
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
 
 universe u

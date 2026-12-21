@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.CenterSubalgebra
-import Desingularization.LogResolution.ValuationCharts.PositiveLatticeBasis
-import Desingularization.LogResolution.ValuationCharts.PositiveBasisChange
+module
+
+public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.CenterSubalgebra
+public import Desingularization.LogResolution.ValuationCharts.PositiveLatticeBasis
+public import Desingularization.LogResolution.ValuationCharts.PositiveBasisChange
+
+@[expose] public section
 
 section ToricRefinement
 

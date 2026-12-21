@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.HahnFieldEmbeddings.FamilyOnHenselization
+module
+
+public import Desingularization.LogResolution.HahnFieldEmbeddings.FamilyOnHenselization
+
+@[expose] public section
+
 open Set IntermediateField
 open scoped NNReal
 
