@@ -1,4 +1,4 @@
-import Desingularization.AlgebraicIndependence.RegularLocalRingQuotient
+import Desingularization.RegularLocalRing.RegularLocalRingQuotient
 
 namespace Desingularization.LogResolution.RegularSystemMonomials
 universe u

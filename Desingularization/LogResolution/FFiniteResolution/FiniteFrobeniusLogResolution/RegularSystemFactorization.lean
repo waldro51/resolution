@@ -1,4 +1,4 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.RegularLocalRingQuotient
+import Desingularization.RegularLocalRing.RegularLocalRingQuotient
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.EmbeddedResolution
 universe u

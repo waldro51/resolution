@@ -1,12 +1,14 @@
 import Desingularization.Imports.Algebra
 
-namespace Desingularization.LocalCoordinates.RegularAndNormalCrossings.RegularLocalRing
+namespace Desingularization.RegularLocalRings.Normality
+
+namespace IsRegularLocalRing
 
 open IsLocalRing
 
 universe u
 
-private theorem spanFinrank_span_finset_le {R : Type*} [CommRing R] (s : Finset R) :
+theorem spanFinrank_span_finset_le {R : Type*} [CommRing R] (s : Finset R) :
     Submodule.spanFinrank (Ideal.span (s : Set R)) ≤ s.card := by
   have h2 : (Ideal.span (s : Set R)).FG := Submodule.fg_span s.finite_toSet
   have h1 : (Ideal.span (s : Set R)).spanRank ≤ Cardinal.mk ((s : Set R)) :=
@@ -16,7 +18,7 @@ private theorem spanFinrank_span_finset_le {R : Type*} [CommRing R] (s : Finset 
   rw [h3] at h1
   exact_mod_cast h1
 
-private theorem exists_repr_ne_zero {K V ι : Type*} [Field K] [AddCommGroup V] [Module K V]
+theorem exists_repr_ne_zero {K V ι : Type*} [Field K] [AddCommGroup V] [Module K V]
     (b : Module.Basis ι K V) {v : V} (hv : v ≠ 0) : ∃ j, b.repr v j ≠ 0 := by
   by_contra h
   push Not at h
@@ -27,7 +29,7 @@ private theorem exists_repr_ne_zero {K V ι : Type*} [Field K] [AddCommGroup V] 
   have h1 := congrArg (b.repr.symm) h0
   simpa using h1
 
-private theorem span_insert_image_erase_eq_top {K V : Type*} [Field K] [AddCommGroup V]
+theorem span_insert_image_erase_eq_top {K V : Type*} [Field K] [AddCommGroup V]
     [Module K V] {N : ℕ} (b : Module.Basis (Fin N) K V) (v : V) {j : Fin N}
     (hj : b.repr v j ≠ 0) :
     Submodule.span K (insert v (⇑b '' ↑(Finset.univ.erase j))) = ⊤ := by
@@ -53,7 +55,7 @@ private theorem span_insert_image_erase_eq_top {K V : Type*} [Field K] [AddCommG
     rwa [smul_smul, inv_mul_cancel₀ hj, one_smul] at h2
   · exact Submodule.subset_span (Set.mem_insert_of_mem _ ⟨i, by simp [hij], rfl⟩)
 
-private theorem isLocalRing_quotient_span_singleton {R : Type*} [CommRing R] [IsLocalRing R]
+theorem isLocalRing_quotient_span_singleton {R : Type*} [CommRing R] [IsLocalRing R]
     {x : R} (hx : x ∈ maximalIdeal R) : IsLocalRing (R ⧸ Ideal.span ({x} : Set R)) := by
   have hIle : Ideal.span ({x} : Set R) ≤ maximalIdeal R := by
     rw [Ideal.span_le, Set.singleton_subset_iff]
@@ -70,7 +72,7 @@ private theorem isLocalRing_quotient_span_singleton {R : Type*} [CommRing R] [Is
   have : Nontrivial (R ⧸ Ideal.span ({x} : Set R)) := ⟨⟨1, 0, hone⟩⟩
   exact IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
 
-private theorem spanFinrank_maximalIdeal_quotient_succ_le (R : Type*) [CommRing R] [IsLocalRing R]
+theorem spanFinrank_maximalIdeal_quotient_succ_le (R : Type*) [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] {x : R} (hx : x ∈ maximalIdeal R) (hx2 : x ∉ maximalIdeal R ^ 2)
     [IsLocalRing (R ⧸ Ideal.span ({x} : Set R))] :
     Submodule.spanFinrank (maximalIdeal (R ⧸ Ideal.span ({x} : Set R))) + 1 ≤
@@ -152,7 +154,7 @@ private theorem spanFinrank_maximalIdeal_quotient_succ_le (R : Type*) [CommRing 
     rw [Finset.card_erase_of_mem (Finset.mem_univ j), Finset.card_univ, Fintype.card_fin]
   omega
 
-private theorem eq_natCast_and_add_one_eq_of_le {a : WithBot ℕ∞} {d n : ℕ}
+theorem eq_natCast_and_add_one_eq_of_le {a : WithBot ℕ∞} {d n : ℕ}
     (h1 : ((n : ℕ) : WithBot ℕ∞) ≤ a + 1) (h2 : a ≤ ((d : ℕ) : WithBot ℕ∞)) (h3 : d + 1 ≤ n) :
     a = ((d : ℕ) : WithBot ℕ∞) ∧ a + 1 = ((n : ℕ) : WithBot ℕ∞) := by
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, a = ((m : ℕ) : WithBot ℕ∞) := by
@@ -177,7 +179,7 @@ private theorem eq_natCast_and_add_one_eq_of_le {a : WithBot ℕ∞} {d n : ℕ}
   · rw [hn]
     norm_cast
 
-private theorem spanFinrank_quotient_eq_and_ringKrullDim_add_one (R : Type*) [CommRing R]
+theorem spanFinrank_quotient_eq_and_ringKrullDim_add_one (R : Type*) [CommRing R]
     [IsRegularLocalRing R] {x : R} (hx : x ∈ maximalIdeal R)
     (hx2 : x ∉ maximalIdeal R ^ 2) [IsLocalRing (R ⧸ Ideal.span ({x} : Set R))] :
     ((Submodule.spanFinrank (maximalIdeal (R ⧸ Ideal.span ({x} : Set R))) : ℕ) : WithBot ℕ∞)
@@ -188,7 +190,7 @@ private theorem spanFinrank_quotient_eq_and_ringKrullDim_add_one (R : Type*) [Co
       = ringKrullDim R := by
     rw [← IsLocalRing.spanFinrank_maximalIdeal_eq_finrank_cotangentSpace]
     exact_mod_cast IsRegularLocalRing.spanFinrank_maximalIdeal
-  have hP2 : ringKrullDim (R ⧸ Ideal.span ({x} : Set R)) ≤
+  have hdimQuot : ringKrullDim (R ⧸ Ideal.span ({x} : Set R)) ≤
       ((Submodule.spanFinrank (maximalIdeal (R ⧸ Ideal.span ({x} : Set R))) : ℕ) :
         WithBot ℕ∞) := by
     exact_mod_cast ringKrullDim_le_spanFinrank_maximalIdeal (R ⧸ Ideal.span ({x} : Set R))
@@ -196,37 +198,37 @@ private theorem spanFinrank_quotient_eq_and_ringKrullDim_add_one (R : Type*) [Co
     refine le_trans ?_ (IsLocalRing.ringJacobson_eq_maximalIdeal R).ge
     rw [Ideal.span_le, Set.singleton_subset_iff]
     exact hx
-  have hP3 := ringKrullDim_le_ringKrullDim_quotient_add_spanFinrank
+  have hdimLe := ringKrullDim_le_ringKrullDim_quotient_add_spanFinrank
       (Ideal.span ({x} : Set R)) hIj
   have h1 : Submodule.spanFinrank (Ideal.span ({x} : Set R)) ≤ 1 := by
     have h := spanFinrank_span_finset_le ({x} : Finset R)
     simpa using h
   have hcast : ((Submodule.spanFinrank (Ideal.span ({x} : Set R)) : ℕ) : WithBot ℕ∞) ≤ 1 := by
     exact_mod_cast h1
-  have hP3' : ringKrullDim R ≤ ringKrullDim (R ⧸ Ideal.span ({x} : Set R)) + 1 :=
-    hP3.trans (add_le_add le_rfl hcast)
+  have hdimSucc : ringKrullDim R ≤ ringKrullDim (R ⧸ Ideal.span ({x} : Set R)) + 1 :=
+    hdimLe.trans (add_le_add le_rfl hcast)
   obtain ⟨hA, hB⟩ := eq_natCast_and_add_one_eq_of_le
     (d := Submodule.spanFinrank (maximalIdeal (R ⧸ Ideal.span ({x} : Set R))))
     (n := Module.finrank (ResidueField R) (CotangentSpace R))
-    (by rw [hRdim]; exact hP3') hP2 hdn
+    (by rw [hRdim]; exact hdimSucc) hdimQuot hdn
   refine ⟨hA.symm, ?_⟩
   rw [hB, hRdim]
 
-private theorem isPrime_of_mem_minimalPrimes {R : Type*} [CommRing R] {p : Ideal R}
+theorem isPrime_of_mem_minimalPrimes {R : Type*} [CommRing R] {p : Ideal R}
     (hp : p ∈ minimalPrimes R) : p.IsPrime := hp.1.1
 
-private theorem le_of_le_of_mem_minimalPrimes {R : Type*} [CommRing R] {p q : Ideal R}
+theorem le_of_le_of_mem_minimalPrimes {R : Type*} [CommRing R] {p q : Ideal R}
     (hp : p ∈ minimalPrimes R) (hq : q.IsPrime) (hle : q ≤ p) : p ≤ q :=
   hp.2 ⟨hq, bot_le⟩ hle
 
-private theorem isDomain_of_maximalIdeal_eq_bot (R : Type*) [CommRing R] [IsLocalRing R]
+theorem isDomain_of_maximalIdeal_eq_bot (R : Type*) [CommRing R] [IsLocalRing R]
     (h : maximalIdeal R = ⊥) : IsDomain R := by
   have hp : (maximalIdeal R).IsPrime := (maximalIdeal.isMaximal R).isPrime
   rw [h] at hp
   have := hp
   exact IsDomain.of_bot_isPrime R
 
-private theorem maximalIdeal_eq_bot_of_le_sq (R : Type*) [CommRing R] [IsLocalRing R]
+theorem maximalIdeal_eq_bot_of_le_sq (R : Type*) [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] (h : maximalIdeal R ≤ maximalIdeal R ^ 2) : maximalIdeal R = ⊥ := by
   refine Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (maximalIdeal R) (maximalIdeal R)
     (IsNoetherian.noetherian _) ?_ (IsLocalRing.maximalIdeal_le_jacobson ⊥)
@@ -234,7 +236,7 @@ private theorem maximalIdeal_eq_bot_of_le_sq (R : Type*) [CommRing R] [IsLocalRi
   rw [← pow_two]
   exact h
 
-private theorem exists_mem_maximalIdeal_notMem_sq_notMem_minimalPrimes (R : Type*) [CommRing R]
+theorem exists_mem_maximalIdeal_notMem_sq_notMem_minimalPrimes (R : Type*) [CommRing R]
     [IsLocalRing R] [IsNoetherianRing R] (hsq : ¬ maximalIdeal R ≤ maximalIdeal R ^ 2)
     (hmin : ¬ ∃ p ∈ minimalPrimes R, maximalIdeal R ≤ p) :
     ∃ x, x ∈ maximalIdeal R ∧ x ∉ maximalIdeal R ^ 2 ∧ ∀ p ∈ minimalPrimes R, x ∉ p := by
@@ -286,7 +288,7 @@ theorem ringKrullDim_quotient_span_singleton_add_one {R : Type*} [CommRing R]
   have := isLocalRing_quotient_span_singleton hx
   exact (spanFinrank_quotient_eq_and_ringKrullDim_add_one R hx hx2).2
 
-private theorem isDomain_of_forall_spanFinrank_lt (R : Type u) [CommRing R]
+theorem isDomain_of_forall_spanFinrank_lt (R : Type u) [CommRing R]
     [IsRegularLocalRing R]
     (IH : ∀ (S : Type u) [CommRing S] [IsRegularLocalRing S],
       Submodule.spanFinrank (maximalIdeal S) < Submodule.spanFinrank (maximalIdeal R) →
@@ -357,7 +359,7 @@ private theorem isDomain_of_forall_spanFinrank_lt (R : Type u) [CommRing R]
     have := hpp
     exact IsDomain.of_bot_isPrime R
 
-private theorem isDomain_of_spanFinrank_le :
+theorem isDomain_of_spanFinrank_le :
     ∀ (n : ℕ) (R : Type u) [CommRing R] [IsRegularLocalRing R],
       Submodule.spanFinrank (maximalIdeal R) ≤ n → IsDomain R := by
   intro n
@@ -401,4 +403,6 @@ theorem isPrime_span_singleton {R : Type*} [CommRing R] [IsRegularLocalRing R] {
   rw [← Ideal.Quotient.isDomain_iff_prime]
   exact isDomain _
 
-end Desingularization.LocalCoordinates.RegularAndNormalCrossings.RegularLocalRing
+end IsRegularLocalRing
+
+end Desingularization.RegularLocalRings.Normality

@@ -1,4 +1,4 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.RegularLocalRingQuotient
+import Desingularization.RegularLocalRing.RegularLocalRingQuotient
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.LogCoordinates
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegreeTrdegFormula
 open scoped BigOperators
@@ -158,7 +158,7 @@ theorem logCoord_prime {k : Type u} [Field k] [Desingularization.LogResolution.F
       rw [Submodule.map_span, Submodule.map_subtype_top, ← Set.range_comp]
       exact hspan
     · rw [Fintype.card_fin, hfr]
-  have hprime := RegularLocalQuotient.isPrime_span_singleton z hzm hli (Fin.castAdd C.c i)
+  have hprime := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isPrime_span_singleton z hzm hli (Fin.castAdd C.c i)
   rw [hzl] at hprime
   intro f hf g hg hfg
   have hx0 := C.x_ne i

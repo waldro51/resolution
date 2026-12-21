@@ -24,7 +24,7 @@ theorem isPoint_stalkSubalgebra_of_isRegularLocalRing {k K : Type u} [Field k] [
     obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hfr z
     exact ⟨a, hAR ha, b, hAR hb, hb0, rfl⟩
   haveI := Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.JacobianIffCutOut.isFractionRing_of_isFractionSubalgebra (M.stalkSubalgebra x) hfrR
-  haveI := Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels.IntegrallyClosedOfRegularModelPoint.isIntegrallyClosed_of_isRegularLocalRing (M.stalkSubalgebra x)
+  haveI := Desingularization.LogResolution.SchemeModels.IsIntegrallyClosedOfIsRegular.isIntegrallyClosed_of_isRegularLocalRing (M.stalkSubalgebra x)
   have hNR : IsNormal (M.stalkSubalgebra x) := fun z hz => by
     obtain ⟨r, rfl⟩ := IsIntegrallyClosed.isIntegral_iff.1 hz
     exact r.2
@@ -68,7 +68,7 @@ theorem radical_span_prod_eq_of_span_eq_maximalIdeal {A : Type u} [CommRing A] [
   have hzm : ∀ i, z i ∈ maximalIdeal A := fun i => hz ▸ Ideal.subset_span ⟨i, rfl⟩
   have hli := Desingularization.LogResolution.FFiniteRings.PDegree.EmbeddedResolution.linearIndependent_toCotangent_of_span_eq_maximalIdeal z hz hdim hzm
   have hpr : ∀ i, (Ideal.span ({z i} : Set A)).IsPrime :=
-    Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.RegularChartLogCoord.RegularLocalQuotient.isPrime_span_singleton z hzm hli
+    Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isPrime_span_singleton z hzm hli
   have key : ∀ T : Finset (Fin m), T ⊆ S → ∀ f : A, (∀ i ∈ T, f ∈ Ideal.span ({z i} : Set A)) →
       f ∈ Ideal.span {∏ i ∈ T, z i} := by
     intro T

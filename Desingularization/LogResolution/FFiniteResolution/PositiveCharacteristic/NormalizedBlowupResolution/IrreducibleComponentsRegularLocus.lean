@@ -8,7 +8,7 @@ variable {X : Scheme.{u}}
 
 theorem eq_of_mem_irreducibleComponents_of_isRegularLocalRing {C D : Set X} (hC : C ∈ irreducibleComponents X) (hD : D ∈ irreducibleComponents X)
     (x : X) (hxC : x ∈ C) (hxD : x ∈ D) (hr : IsRegularLocalRing (X.presheaf.stalk x)) : C = D := by
-  have : IsDomain (X.presheaf.stalk x) := Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels.IntegrallyClosedOfRegularModelPoint.IsRegularLocalRing.isDomain _
+  have : IsDomain (X.presheaf.stalk x) := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain _
   have hS : IsIrreducible {y : X | y ⤳ x} := by
     rw [← Scheme.range_fromSpecStalk, ← Set.image_univ]
     exact (IrreducibleSpace.isIrreducible_univ _).image _ (X.fromSpecStalk x).continuous.continuousOn

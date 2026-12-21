@@ -1,4 +1,4 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.RegularLocalRingQuotient
+import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
 
 section SpanCardinalityBounds
 
@@ -148,7 +148,7 @@ theorem isPrime_span_image (hspan : Ideal.span (Set.range z) = maximalIdeal R) (
     IsRegularLocalRing.of_spanFinrank_maximalIdeal_le (R ⧸ I) (by
       rw [hm]
       exact_mod_cast (show (maximalIdeal (R ⧸ I)).spanFinrank ≤ m by omega))
-  haveI := Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels.IntegrallyClosedOfRegularModelPoint.IsRegularLocalRing.isDomain (R ⧸ I)
+  haveI := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain (R ⧸ I)
   exact (Ideal.Quotient.isDomain_iff_prime I).1 this
 
 theorem height_span_image_eq_card (hspan : Ideal.span (Set.range z) = maximalIdeal R) (hdim : ringKrullDim R = n)

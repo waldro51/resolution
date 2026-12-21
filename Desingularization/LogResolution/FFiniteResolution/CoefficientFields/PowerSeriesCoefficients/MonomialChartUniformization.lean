@@ -86,10 +86,10 @@ theorem IsRegularChartData.coord_ne_zero (h : IsRegularChartData v R x) (i : Fin
 theorem IsRegularChartData.isDomain_and_coord_span_isPrime (h : IsRegularChartData v R x) : IsDomain R ∧ IsNoetherianRing R ∧ (∀ i, x i ≠ 0) ∧ (∀ i, ¬ IsUnit (x i)) ∧
     ∀ i, (Ideal.span ({x i} : Set R)).IsPrime := by
   obtain ⟨⟨c, y, hreg, -, -, -, -, hz, hdim⟩, hI⟩ := h
-  have hD : IsDomain R := Desingularization.LocalCoordinates.RegularAndNormalCrossings.RegularLocalRing.isDomain R
+  have hD : IsDomain R := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain R
   have hzm : ∀ j, Fin.append x y j ∈ IsLocalRing.maximalIdeal R := fun j => hz ▸ Ideal.subset_span ⟨j, rfl⟩
   have hli := Desingularization.LogResolution.RegularSystemMonomials.linearIndependent_toCotangent_of_span_eq_maximalIdeal (Fin.append x y) hz (by rw [hdim]) hzm
-  have hpr := Desingularization.LocalCoordinates.RegularAndNormalCrossings.RegularLocalRing.isPrime_span_singleton (Fin.append x y) hzm hli
+  have hpr := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isPrime_span_singleton (Fin.append x y) hzm hli
   refine ⟨hD, inferInstance, fun i h0 => hI.1 i (by simp [h0]), fun i => ?_, fun i => ?_⟩
   · have := hzm (Fin.castAdd c i)
     rw [Fin.append_left] at this
