@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.StalkEquivSubalgebra
+public import Mathlib.AlgebraicGeometry.Normalization
 
 @[expose] public section
 

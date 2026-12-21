@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.FFiniteResolution.CoefficientField
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisComponents
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
 public import Desingularization.LogResolution.AdditivePolynomials.AdditivePowerSeries
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 @[expose] public section
 

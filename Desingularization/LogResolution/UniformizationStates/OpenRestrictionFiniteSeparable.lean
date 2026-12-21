@@ -3,6 +3,8 @@ module
 public import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConditions
 public import Desingularization.LogResolution.UniformizationStates.TensorSpectrumConnectedTower
 public import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+public import Mathlib.FieldTheory.PrimitiveElement
+public import Mathlib.LinearAlgebra.Vandermonde
 
 @[expose] public section
 

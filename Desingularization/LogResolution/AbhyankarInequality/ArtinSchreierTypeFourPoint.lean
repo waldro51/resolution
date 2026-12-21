@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
 public import Desingularization.LogResolution.AbhyankarInequality.HenselizationField
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
 

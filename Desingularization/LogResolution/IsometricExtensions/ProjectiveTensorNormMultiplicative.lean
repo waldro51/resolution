@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.ProjectiveTensorNorm
+public import Mathlib.Analysis.Normed.Field.WithAbs
+public import Mathlib.RingTheory.Valuation.ExtendToLocalization
 
 @[expose] public section
 

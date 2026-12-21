@@ -1,7 +1,7 @@
 module
 
-public import Desingularization.Imports.LocalRings
 public import Desingularization.CompleteValuedFields.NormIntegralElements
+public import Mathlib.RingTheory.Etale.Field
 
 @[expose] public section
 

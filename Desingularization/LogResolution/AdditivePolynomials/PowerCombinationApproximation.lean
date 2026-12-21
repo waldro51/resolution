@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.AdditivePolynomials.ValuedFieldEmbedding
 public import Desingularization.CompleteValuedFields.EvalTsum
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

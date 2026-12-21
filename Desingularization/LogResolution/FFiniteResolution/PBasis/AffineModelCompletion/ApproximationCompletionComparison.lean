@@ -6,6 +6,7 @@ public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineMod
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.SquareApproximation
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.MultiplicativelyIndependentValues
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.RationalRankResidueTrdeg
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

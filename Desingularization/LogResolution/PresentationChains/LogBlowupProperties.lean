@@ -1,7 +1,8 @@
 module
 
-public import Desingularization.Imports.LocalRings
 public import Desingularization.NormalizedBlowupModels.ToricLogRegularity
+public import Mathlib.RingTheory.MvPowerSeries.Substitution
+public import Mathlib.RingTheory.RingHom.Etale
 
 @[expose] public section
 

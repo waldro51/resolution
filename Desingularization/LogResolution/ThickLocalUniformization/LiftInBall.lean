@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.ThickLocalUniformization.UnitBallSubring
+public import Mathlib.Analysis.Normed.MulAction
+public import Mathlib.Topology.MetricSpace.Contracting
 
 @[expose] public section
 

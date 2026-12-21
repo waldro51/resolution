@@ -104,7 +104,8 @@ theorem exists_isFiberSystem_restrictToFiber [CharP k p] (hVC : Desingularizatio
     refine ⟨r, h, a, ha, ?_⟩
     have := hasOrderAtLeast_killCompl e hord
     have hx : (X (v : Fin n) : MvPowerSeries (Fin n) P) = X (e v) := rfl
-    rwa [map_sub, map_sum, hx, killCompl_X] at this
+    rw [map_sub, map_sum, hx, killCompl_X] at this
+    simpa only [map_smul, hΨ] using this
 
 end
 

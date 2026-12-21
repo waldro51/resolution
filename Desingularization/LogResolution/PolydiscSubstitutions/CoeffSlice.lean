@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
 public import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCoeffBounds
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicLimitsInMaximalIdealPowers
+import Mathlib.Algebra.Group.Subgroup.Finsupp
 open scoped NNReal
 
 universe u

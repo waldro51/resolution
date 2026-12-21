@@ -1,6 +1,8 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.RingTheory.LocalRing.Basic
+public import Mathlib.RingTheory.Polynomial.ScaleRoots
 
 @[expose] public section
 

@@ -7,6 +7,8 @@ public import Desingularization.LogResolution.FFiniteResolution.CoefficientField
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.StableDiscs
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StepListRecords
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ClosedBallIdeal
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.CharP.IntermediateField
 
 @[expose] public section
 

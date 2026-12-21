@@ -2,6 +2,7 @@ module
 
 public import Desingularization.CompleteValuedFields.WeightedCoeffBound
 public import Desingularization.LogResolution.UniformizationStates.TangentModels
+public import Mathlib.RingTheory.PowerSeries.Substitution
 
 @[expose] public section
 

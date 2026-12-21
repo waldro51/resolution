@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CompletionExtension
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CharpolyRingHom
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

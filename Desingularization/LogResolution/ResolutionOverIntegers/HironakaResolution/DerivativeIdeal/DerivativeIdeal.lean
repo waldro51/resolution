@@ -1,6 +1,7 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.RingTheory.Derivation.Basic
+public import Mathlib.RingTheory.Ideal.Span
 
 @[expose] public section
 

@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePIndependence
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.CharP.Algebra
 
 @[expose] public section
 

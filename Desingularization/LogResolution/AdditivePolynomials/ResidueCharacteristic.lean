@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.AdditivePolynomials.PBasisCombination
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

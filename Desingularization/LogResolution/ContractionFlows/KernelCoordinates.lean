@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ContractionFlows.IntegralCoordinates
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

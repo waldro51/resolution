@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.FrameReduction
+public import Mathlib.RingTheory.Invariant.Basic
 
 @[expose] public section
 

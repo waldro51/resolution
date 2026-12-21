@@ -1,6 +1,8 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.RingTheory.RegularLocalRing.Defs
 
 @[expose] public section
 

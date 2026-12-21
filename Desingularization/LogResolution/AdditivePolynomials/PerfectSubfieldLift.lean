@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.ValuedFieldEmbedding
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.RingTheory.PowerSeries.Inverse
 
 @[expose] public section
 

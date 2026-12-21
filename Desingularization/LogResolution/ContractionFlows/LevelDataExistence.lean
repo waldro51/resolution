@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ContractionFlows.TaylorMapHypotheses
 public import Desingularization.LogResolution.ContractionFlows.PowVarSubst
+public import Mathlib.Analysis.Normed.Ring.Ultra
 
 @[expose] public section
 

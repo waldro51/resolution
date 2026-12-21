@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+public import Mathlib.Data.Int.Interval
 
 @[expose] public section
 

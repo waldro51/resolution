@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.ApproximateRingHom
+public import Mathlib.Algebra.CharP.Quotient
+public import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section
 

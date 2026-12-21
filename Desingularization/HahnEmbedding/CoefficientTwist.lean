@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.HahnEmbedding.ResidueAutomorphism
+public import Mathlib.Algebra.Category.Grp.Injective
 
 @[expose] public section
 

@@ -2,6 +2,9 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.GroundFieldChangePropositions
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
+public import Mathlib.Algebra.CharP.Quotient
+public import Mathlib.Algebra.CharP.Subring
+public import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section
 

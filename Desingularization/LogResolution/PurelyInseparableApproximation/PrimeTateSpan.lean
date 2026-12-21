@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.SeparablePowerIndependence
 public import Desingularization.LogResolution.PurelyInseparableApproximation.NormOneTateRepresentation
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

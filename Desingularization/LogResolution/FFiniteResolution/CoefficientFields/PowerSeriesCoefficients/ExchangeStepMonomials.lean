@@ -1,9 +1,10 @@
 module
 
-public import Desingularization.Imports.LocalRings
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChainToZeroPotential
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionClosure
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.RingTheory.KrullDimension.Regular
 
 @[expose] public section
 

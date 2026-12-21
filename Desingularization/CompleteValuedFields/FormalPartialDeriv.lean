@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.CompleteValuedFields.TranslateSubst
+public import Mathlib.Analysis.Normed.Ring.Ultra
+public import Mathlib.RingTheory.MvPowerSeries.Derivative
 
 @[expose] public section
 

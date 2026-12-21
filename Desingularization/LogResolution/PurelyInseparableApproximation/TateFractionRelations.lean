@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.TateAlgebraPolynomialValues
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 @[expose] public section
 

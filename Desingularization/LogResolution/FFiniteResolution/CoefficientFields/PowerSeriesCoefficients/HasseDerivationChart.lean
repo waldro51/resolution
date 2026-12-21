@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+public import Mathlib.Algebra.TrivSqZeroExt.Basic
 
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
+public import Mathlib.RingTheory.MvPowerSeries.Rename
+public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 
 @[expose] public section
 

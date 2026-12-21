@@ -9,6 +9,9 @@ public import Desingularization.LogResolution.FFiniteResolution.CoefficientField
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.FrobeniusApproximation
 public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PrimeSubfield
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+public import Mathlib.Algebra.CharP.Subring
+public import Mathlib.FieldTheory.FinTrdeg
+public import Mathlib.Tactic.Linarith.NNRealPreprocessor
 
 @[expose] public section
 

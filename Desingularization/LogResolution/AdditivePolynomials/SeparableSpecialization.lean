@@ -1,6 +1,11 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.WeightEchelonBasisExistence
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.FieldTheory.SeparablyGenerated
 
 @[expose] public section
 

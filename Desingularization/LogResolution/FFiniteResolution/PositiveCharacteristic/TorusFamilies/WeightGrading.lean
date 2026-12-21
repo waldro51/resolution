@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.PowerWeightGrading
+public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 
 @[expose] public section
 

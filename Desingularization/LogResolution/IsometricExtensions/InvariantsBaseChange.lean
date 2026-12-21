@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.IsometricExtensions.OrderAndAgreement
 public import Desingularization.LogResolution.IsometricExtensions.SeriesCoefficientMap
 public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierPolynomial
+public import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section
 

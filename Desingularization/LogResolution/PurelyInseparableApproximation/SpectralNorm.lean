@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
+public import Mathlib.Analysis.Normed.Ring.Ultra
+public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
+public import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section
 

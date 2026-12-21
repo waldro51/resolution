@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.ClosedFieldRange
+public import Mathlib.FieldTheory.Relrank
 
 @[expose] public section
 

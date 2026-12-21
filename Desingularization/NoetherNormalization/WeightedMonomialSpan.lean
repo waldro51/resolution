@@ -1,6 +1,8 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
 
 @[expose] public section
 

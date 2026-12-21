@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.BoundedPowerSeries.IntegralSubstInverse
+public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 
 @[expose] public section
 

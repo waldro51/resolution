@@ -1,6 +1,8 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.RingTheory.MvPowerSeries.Basic
 
 @[expose] public section
 

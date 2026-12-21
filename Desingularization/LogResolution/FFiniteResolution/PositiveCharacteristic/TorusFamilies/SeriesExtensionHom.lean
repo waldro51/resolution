@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.BotSubalgebraHom
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ExtOfPthPowerGenerators
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 
 @[expose] public section
 

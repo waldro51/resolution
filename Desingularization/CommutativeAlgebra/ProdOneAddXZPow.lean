@@ -1,6 +1,9 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 

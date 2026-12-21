@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.OrthonormalFrames.RestrictTaylorCompletion
 public import Desingularization.LogResolution.OrthonormalFrames.MinpolyCoeffTateAlgebraIsometry
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 
 @[expose] public section
 

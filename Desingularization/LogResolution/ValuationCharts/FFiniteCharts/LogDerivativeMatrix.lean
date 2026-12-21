@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldCharts
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

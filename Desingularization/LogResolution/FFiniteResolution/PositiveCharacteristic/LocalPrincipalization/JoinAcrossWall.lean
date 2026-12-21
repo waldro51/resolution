@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.ClosedIdealClass
+public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

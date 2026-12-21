@@ -1,6 +1,6 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 @[expose] public section
 

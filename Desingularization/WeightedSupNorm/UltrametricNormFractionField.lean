@@ -1,6 +1,8 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Data.Real.Basic
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 

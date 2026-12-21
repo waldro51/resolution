@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.WeierstrassDivision
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.Polynomial.RationalRoot
 
 @[expose] public section
 

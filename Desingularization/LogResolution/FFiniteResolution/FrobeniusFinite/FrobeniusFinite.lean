@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LocalUniformization.PerfectBaseField
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

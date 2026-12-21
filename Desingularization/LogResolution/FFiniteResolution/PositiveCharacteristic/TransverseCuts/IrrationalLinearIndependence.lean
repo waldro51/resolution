@@ -1,6 +1,6 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.NumberTheory.Real.Irrational
 
 @[expose] public section
 

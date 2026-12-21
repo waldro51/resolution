@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.WeightedSupNorm.ClosedSubfieldAdjoin
+public import Mathlib.Analysis.Normed.Field.Ultra
 
 @[expose] public section
 

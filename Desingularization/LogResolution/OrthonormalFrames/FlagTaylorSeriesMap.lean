@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.OrthonormalFrames.PowerDecomposition
+public import Mathlib.Analysis.Normed.Field.Ultra
 
 @[expose] public section
 

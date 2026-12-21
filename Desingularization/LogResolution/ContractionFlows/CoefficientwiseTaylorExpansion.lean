@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ContractionFlows.CoordinateLineSubstitution
+public import Mathlib.RingTheory.MvPowerSeries.Equiv
 
 @[expose] public section
 

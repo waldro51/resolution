@@ -2,6 +2,7 @@ module
 
 public import Desingularization.ReductionOrder.QuotientBasisCoordinates
 public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+public import Mathlib.RingTheory.PowerSeries.Inverse
 
 @[expose] public section
 

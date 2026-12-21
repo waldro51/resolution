@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.StableChartRefinement.Henselizatio
 public import Desingularization.LogResolution.ThickLocalUniformization.HenselFactorOfAction
 public import Desingularization.LogResolution.ThickLocalUniformization.SharpClosurePBasis
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+public import Mathlib.Algebra.MvPolynomial.Cardinal
 
 @[expose] public section
 

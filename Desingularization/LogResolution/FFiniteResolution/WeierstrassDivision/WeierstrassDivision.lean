@@ -1,6 +1,10 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesProperties
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+public import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
+public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 
 @[expose] public section
 

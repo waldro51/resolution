@@ -1,6 +1,12 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.GroupTheory.GroupAction.FixingSubgroup
+public import Mathlib.GroupTheory.GroupAction.Support
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.Topology.MetricSpace.Ultra.Basic
 
 @[expose] public section
 

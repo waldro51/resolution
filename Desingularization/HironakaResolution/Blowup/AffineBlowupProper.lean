@@ -1,4 +1,5 @@
 import Desingularization.HironakaResolution.Blowup.AffineBlowup
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 
 open CategoryTheory AlgebraicGeometry
 

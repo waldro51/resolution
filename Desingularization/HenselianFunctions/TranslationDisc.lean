@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.HenselianFunctions.TranslationDynamics
+public import Mathlib.Tactic.Abel
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.CellDecomposition
+public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 
 @[expose] public section
 

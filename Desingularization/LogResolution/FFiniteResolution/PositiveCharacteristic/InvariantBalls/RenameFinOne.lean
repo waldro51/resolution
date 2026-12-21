@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.GaussExtensionDirections
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.FlattenSum
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

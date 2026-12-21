@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.HahnEmbedding.LinearDisjointClosure
+public import Mathlib.RingTheory.LinearDisjoint
 
 @[expose] public section
 

@@ -1,9 +1,7 @@
 module
 
-public import Mathlib.RingTheory.LocalProperties.ProjectiveDimension
-public import Mathlib.RingTheory.Regular.ProjectiveDimension
-public import Desingularization.Imports.LocalRings
 public import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
+public import Mathlib.RingTheory.Regular.ProjectiveDimension
 
 @[expose] public section
 

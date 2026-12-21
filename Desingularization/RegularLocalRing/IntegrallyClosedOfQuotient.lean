@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
+public import Mathlib.RingTheory.FractionalIdeal.Operations
+public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 
 @[expose] public section
 

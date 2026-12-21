@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.NoetherNormalization.IntegralElements
+public import Mathlib.RingTheory.NoetherNormalization
 
 @[expose] public section
 

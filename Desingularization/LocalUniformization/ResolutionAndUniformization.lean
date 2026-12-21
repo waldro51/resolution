@@ -1,7 +1,8 @@
 module
 
-public import Desingularization.Imports.ValuedFields
 public import Desingularization.LocalUniformization.PerfectBaseField
+public import Mathlib.Data.NNReal.Defs
+public import Mathlib.RingTheory.RegularLocalRing.Defs
 
 @[expose] public section
 

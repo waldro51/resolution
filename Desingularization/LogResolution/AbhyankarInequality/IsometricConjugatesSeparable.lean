@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.Data.NNReal.Basic
 
 @[expose] public section
 

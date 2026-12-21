@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.InvariantTransfer
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.StepCompletionInclusions
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HasseDerivationChart
+public import Mathlib.Algebra.CharP.Subring
 
 @[expose] public section
 

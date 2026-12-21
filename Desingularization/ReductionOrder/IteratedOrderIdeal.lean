@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.ReductionOrder.DivXOfFirstVar
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.RingTheory.MvPowerSeries.Derivative
 
 @[expose] public section
 

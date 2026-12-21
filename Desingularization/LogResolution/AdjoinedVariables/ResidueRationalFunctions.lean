@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.HahnFieldEmbeddings.WordExtension
 public import Desingularization.HahnEmbedding.ResidueAutomorphism
+public import Mathlib.FieldTheory.RatFunc.Basic
 
 @[expose] public section
 

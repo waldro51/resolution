@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.TorusFamilies.MaxHomogeneousSubideal
 public import Desingularization.LogResolution.TorusFamilies.LaurentMonomialUnits
+public import Mathlib.GroupTheory.Archimedean
 
 @[expose] public section
 

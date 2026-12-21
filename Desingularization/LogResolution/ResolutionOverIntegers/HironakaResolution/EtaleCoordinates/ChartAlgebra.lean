@@ -1,4 +1,5 @@
-import Desingularization.Imports.Schemes
+import Mathlib.AlgebraicGeometry.AffineSpace
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace
 

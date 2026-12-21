@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.UniformizationStates.ConvergentArcs
+public import Mathlib.RingTheory.MvPowerSeries.Equiv
 
 @[expose] public section
 
@@ -75,7 +76,7 @@ theorem coeff_taylorExpansion (φ : K →ₐ[k] PowerSeries P) (T : K →ₐ[k] 
     (swapVariablesRingHom (MvPowerSeries.map φ.toRingHom (T g)))) (d none) d.some
   rw [AlgEquiv.apply_symm_apply, optionElim_some_none] at h1
   rw [taylorExpansion, RingHom.comp_apply, RingHom.comp_apply, RingHom.comp_apply]
-  erw [← h1]
+  exact h1.symm
 
 end
 

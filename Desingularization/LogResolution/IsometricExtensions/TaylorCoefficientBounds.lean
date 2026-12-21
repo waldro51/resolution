@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.PowOrthonormalBoxBasis
+public import Mathlib.RingTheory.MvPowerSeries.Expand
 
 @[expose] public section
 

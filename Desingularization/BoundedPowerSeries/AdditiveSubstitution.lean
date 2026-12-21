@@ -1,6 +1,7 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.RingTheory.PowerSeries.Substitution
 
 @[expose] public section
 

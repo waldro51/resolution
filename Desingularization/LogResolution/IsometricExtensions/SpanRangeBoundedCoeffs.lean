@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
 public import Desingularization.CompleteValuedFields.SupNormMul
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
 @[expose] public section
 

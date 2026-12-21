@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.UniformizationStates.UncountableRe
 public import Desingularization.LogResolution.UniformizationStates.ArcsOfLargeResidueField
 public import Desingularization.LogResolution.UniformizationStates.FractionFieldAbsoluteValue
 public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+public import Mathlib.Algebra.MvPolynomial.Cardinal
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.IsometricExtensions.RelativelyAlgClosedClosure
 public import Desingularization.CompleteValuedFields.AmalgamationDefs
+public import Mathlib.FieldTheory.AlgebraicClosure
 
 @[expose] public section
 

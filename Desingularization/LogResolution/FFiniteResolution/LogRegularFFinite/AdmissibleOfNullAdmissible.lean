@@ -5,6 +5,7 @@ public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacte
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CoeffSeries
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.FlattenPowerSeries
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.LogSubmersiveExpansions
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ContractionFlows.KilledByHasseDerivatives
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
 
 @[expose] public section
 

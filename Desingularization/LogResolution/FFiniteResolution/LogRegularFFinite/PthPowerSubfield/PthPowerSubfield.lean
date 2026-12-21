@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
 
 @[expose] public section
 

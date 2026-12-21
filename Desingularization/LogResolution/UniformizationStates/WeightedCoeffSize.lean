@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.UniformizationStates.TaylorStarData
 public import Desingularization.CompleteValuedFields.WeightedCoeffNorm
+public import Mathlib.Data.Nat.Choose.Lucas
+public import Mathlib.Topology.Order.LiminfLimsup
 
 @[expose] public section
 

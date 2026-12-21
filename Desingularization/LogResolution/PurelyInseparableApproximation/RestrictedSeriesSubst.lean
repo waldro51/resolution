@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
 public import Desingularization.HahnEmbedding.LeadingTermGraph
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Mathlib.RingTheory.MvPowerSeries.Expand
 
 @[expose] public section
 

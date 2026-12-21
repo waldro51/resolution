@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ThickLocalUniformization.SpectralValuationCompletion
 public import Desingularization.LogResolution.ThickLocalUniformization.TransportAlongRingEquiv
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 @[expose] public section
 

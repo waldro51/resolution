@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

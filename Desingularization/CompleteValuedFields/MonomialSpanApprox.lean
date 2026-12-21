@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.CompleteValuedFields.BoxPresentation
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 @[expose] public section
 

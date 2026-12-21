@@ -1,6 +1,8 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.MvPolynomial.Degrees
+public import Mathlib.Data.Finsupp.Weight
+public import Mathlib.RingTheory.Finiteness.Defs
 
 @[expose] public section
 

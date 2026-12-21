@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.OrthogonalPBasis.OrthogonalPowExpansion
+public import Mathlib.Algebra.CharP.Algebra
 
 @[expose] public section
 

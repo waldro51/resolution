@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.CompleteValuedFields.WeightedCoeffBound
+public import Mathlib.RingTheory.Valuation.Basic
 
 @[expose] public section
 

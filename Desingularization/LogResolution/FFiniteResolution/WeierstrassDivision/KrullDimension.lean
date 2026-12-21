@@ -1,6 +1,11 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesProperties
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.Ideal.HasGoingUp
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+public import Mathlib.RingTheory.MvPowerSeries.Rename
+public import Mathlib.Topology.MetricSpace.Ultra.Basic
 
 @[expose] public section
 

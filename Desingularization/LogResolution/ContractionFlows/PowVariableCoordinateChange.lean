@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.UniformizationStates.TangentModels
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Mathlib.RingTheory.MvPowerSeries.Expand
 
 @[expose] public section
 

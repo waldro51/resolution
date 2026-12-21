@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PresentationChains.TorusVarietyWithBoundary
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 @[expose] public section
 

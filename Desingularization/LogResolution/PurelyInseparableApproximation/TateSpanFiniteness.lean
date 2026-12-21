@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
 public import Desingularization.LogResolution.UniformizationStates.ArcSetting
+public import Mathlib.FieldTheory.LinearDisjoint
 
 @[expose] public section
 

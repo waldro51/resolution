@@ -1,6 +1,11 @@
 module
 
 public import Desingularization.LogResolution.UniformizationStates.TaylorStarData
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Linarith.NNRealPreprocessor
 
 @[expose] public section
 

@@ -1,6 +1,11 @@
 module
 
 public import Desingularization.LogResolution.UniformizationStates.TwistedDerivation
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.RingTheory.MvPowerSeries.Evaluation
+public import Mathlib.RingTheory.MvPowerSeries.LinearTopology
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecProperties
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.NormalizedBlowupVariety
+public import Mathlib.RingTheory.Localization.Submodule
 
 @[expose] public section
 

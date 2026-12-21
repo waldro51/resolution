@@ -1,6 +1,12 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Data.Finsupp.Weight
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.Localization.Integer
+public import Mathlib.RingTheory.MvPolynomial.Basic
 
 @[expose] public section
 

@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.BoxBoundary
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.LinearlyIndependentLogNorms
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.UniversallySeenFunctions
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.IsometricExtensions.HomogeneousPolydiscTangent
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

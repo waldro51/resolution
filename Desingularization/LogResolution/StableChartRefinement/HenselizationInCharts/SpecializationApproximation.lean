@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.EvaluationOnCoordinateRing
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import Mathlib.RingTheory.Algebraic.Basic
 
 @[expose] public section
 

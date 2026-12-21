@@ -1,6 +1,8 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.LinearAlgebra.Matrix.Defs
+public import Mathlib.RingTheory.MvPowerSeries.Substitution
 
 @[expose] public section
 

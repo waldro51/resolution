@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ChartsOfAffineModels
 public import Desingularization.LogResolution.AbhyankarInequality.IndependentValuesResidues
+public import Mathlib.FieldTheory.FinTrdeg
 
 @[expose] public section
 

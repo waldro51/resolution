@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ThickLocalUniformization.CountableNearbyFiberDefs
 public import Desingularization.HahnEmbedding.CoefficientsOutsideClosure
+public import Mathlib.Analysis.Real.Cardinality
 
 @[expose] public section
 

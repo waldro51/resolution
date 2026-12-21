@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ContractionFlows.CoeffWeightedTendstoZero
 public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
+public import Mathlib.RingTheory.PowerSeries.Substitution
 
 @[expose] public section
 

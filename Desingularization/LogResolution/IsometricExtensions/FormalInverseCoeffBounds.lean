@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 public import Desingularization.LogResolution.UniformizationStates.TwistedDerivation
+public import Mathlib.Analysis.Normed.Ring.Ultra
 
 @[expose] public section
 

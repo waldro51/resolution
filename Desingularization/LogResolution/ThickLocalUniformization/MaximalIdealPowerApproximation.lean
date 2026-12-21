@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.ThickLocalUniformization.SeriesSolutionsOfEquations
+public import Mathlib.RingTheory.AdicCompletion.LocalRing
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
 
 @[expose] public section
 

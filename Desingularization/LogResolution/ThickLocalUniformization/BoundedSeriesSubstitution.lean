@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ThickLocalUniformization.BoundedCoeffSeries
 public import Desingularization.LogResolution.ThickLocalUniformization.CoeffsToSumMap
+public import Mathlib.Analysis.SpecificLimits.Basic
 
 @[expose] public section
 

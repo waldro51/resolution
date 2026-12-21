@@ -1,6 +1,7 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 
 @[expose] public section
 

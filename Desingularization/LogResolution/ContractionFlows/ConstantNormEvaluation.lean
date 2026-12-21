@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ContractionFlows.VisibleFlows
 public import Desingularization.CompleteValuedFields.FormalPartialDerivComp
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

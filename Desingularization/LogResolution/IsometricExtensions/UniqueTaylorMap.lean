@@ -1,7 +1,7 @@
 module
 
-public import Desingularization.Imports.LocalRings
 public import Desingularization.LogResolution.IsometricExtensions.TaylorMapCharacterization
+public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 
 @[expose] public section
 

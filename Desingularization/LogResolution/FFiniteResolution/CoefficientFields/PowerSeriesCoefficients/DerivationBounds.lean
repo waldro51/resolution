@@ -4,6 +4,8 @@ public import Desingularization.LogResolution.FFiniteResolution.CoefficientField
 public import Desingularization.LogResolution.AbhyankarInequality.ValuationCompletionEmbedding
 public import Desingularization.LogResolution.PurelyInseparableApproximation.SpectralNorm
 public import Desingularization.LogResolution.ValuationCharts.NewtonIteration
+public import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.Analysis.Normed.Module.Completion
 
 @[expose] public section
 

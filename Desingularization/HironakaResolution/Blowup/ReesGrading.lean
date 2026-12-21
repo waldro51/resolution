@@ -1,4 +1,5 @@
-import Desingularization.Imports.Algebra
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
+import Mathlib.RingTheory.ReesAlgebra
 
 open Polynomial
 

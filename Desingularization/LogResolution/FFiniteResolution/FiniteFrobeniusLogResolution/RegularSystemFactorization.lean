@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.RegularLocalRing.RegularLocalRingQuotient
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.LinearSubstitution
+public import Mathlib.Algebra.CharP.IntermediateField
+public import Mathlib.FieldTheory.Galois.Infinite
 
 @[expose] public section
 

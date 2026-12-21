@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+public import Mathlib.LinearAlgebra.FreeModule.PID
 
 @[expose] public section
 

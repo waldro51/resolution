@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
+public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.NewtonIteration
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 @[expose] public section
 

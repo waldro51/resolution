@@ -1,6 +1,7 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.Ring.Rat
+public import Mathlib.GroupTheory.Index
 
 @[expose] public section
 

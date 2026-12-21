@@ -7,6 +7,8 @@ public import Desingularization.LogResolution.ValuationCharts.HenselizationInvar
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ValuationClosure
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
 public import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
+public import Mathlib.RingTheory.Polynomial.GaussNorm
+public import Mathlib.Tactic.Linarith.NNRealPreprocessor
 
 @[expose] public section
 

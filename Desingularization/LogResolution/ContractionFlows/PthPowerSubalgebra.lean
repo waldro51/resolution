@@ -1,8 +1,9 @@
 module
 
-public import Desingularization.Imports.LocalRings
 public import Desingularization.LogResolution.IsometricExtensions.FiberSystem
 public import Desingularization.LogResolution.ContractionFlows.PBasisExpansion
+public import Mathlib.Algebra.Polynomial.Derivation
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 @[expose] public section
 

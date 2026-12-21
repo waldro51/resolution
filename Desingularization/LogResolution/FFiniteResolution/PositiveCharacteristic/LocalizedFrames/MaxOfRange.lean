@@ -1,6 +1,8 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 @[expose] public section
 

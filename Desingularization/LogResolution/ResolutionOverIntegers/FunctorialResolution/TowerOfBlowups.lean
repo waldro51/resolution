@@ -1,6 +1,7 @@
 module
 
-public import Desingularization.Imports.Schemes
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 
 @[expose] public section
 

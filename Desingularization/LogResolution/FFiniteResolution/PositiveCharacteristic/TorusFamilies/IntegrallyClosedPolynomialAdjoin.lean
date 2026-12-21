@@ -1,6 +1,10 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CubeConditions
+public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
+public import Mathlib.Data.Finsupp.MonomialOrder
+public import Mathlib.RingTheory.MvPolynomial
+public import Mathlib.RingTheory.Polynomial.IsIntegral
 
 @[expose] public section
 

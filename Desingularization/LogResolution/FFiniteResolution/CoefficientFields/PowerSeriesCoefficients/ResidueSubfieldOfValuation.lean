@@ -3,6 +3,8 @@ module
 public import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ThickGroundChange
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.RingTheory.Valuation.ValuationSubring
 
 @[expose] public section
 

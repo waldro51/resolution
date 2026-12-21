@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StableConvergentModels
 public import Desingularization.LogResolution.UniformizationStates.ResidueLiftRingHom
+public import Mathlib.Algebra.Field.ULift
 
 @[expose] public section
 

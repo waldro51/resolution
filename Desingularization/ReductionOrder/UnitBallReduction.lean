@@ -1,6 +1,7 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.Topology.Algebra.Valued.NormedValued
 
 @[expose] public section
 

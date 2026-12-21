@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.SeparableResidueExtensions.NormedFieldResidue
+public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 
 @[expose] public section
 

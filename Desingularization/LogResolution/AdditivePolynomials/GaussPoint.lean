@@ -2,6 +2,8 @@ module
 
 public import Desingularization.BoundedPowerSeries.ImagesClosure
 public import Desingularization.LogResolution.AdditivePolynomials.InfiniteDeckTowerCurve
+public import Mathlib.Algebra.FreeAlgebra.Cardinality
+public import Mathlib.RingTheory.Algebraic.Cardinality
 
 @[expose] public section
 

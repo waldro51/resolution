@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.SphericallyCompleteOrthonormalFamily
+public import Mathlib.Data.Finsupp.Encodable
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerMap
+public import Mathlib.Data.Set.Card.Arithmetic
 
 @[expose] public section
 

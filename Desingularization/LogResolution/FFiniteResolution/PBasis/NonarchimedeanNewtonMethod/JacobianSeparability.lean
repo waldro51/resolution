@@ -1,6 +1,6 @@
 module
 
-public import Desingularization.Imports.LocalRings
+public import Mathlib.RingTheory.Unramified.Field
 
 @[expose] public section
 

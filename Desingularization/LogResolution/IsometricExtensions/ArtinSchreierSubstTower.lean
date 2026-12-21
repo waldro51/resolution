@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
 public import Desingularization.CompleteValuedFields.IntegralSeries
+public import Mathlib.FieldTheory.Relrank
 
 @[expose] public section
 

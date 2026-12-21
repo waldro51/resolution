@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.LocalPrincipalization.StandingHypotheses
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 
 @[expose] public section
 

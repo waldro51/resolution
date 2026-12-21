@@ -1,6 +1,10 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.PIndependentFamily
+public import Mathlib.Algebra.CharP.Quotient
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.Nakayama
 
 @[expose] public section
 

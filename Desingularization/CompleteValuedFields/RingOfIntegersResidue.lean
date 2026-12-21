@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.CompleteValuedFields.FormalPartialDerivComp
+public import Mathlib.Algebra.MvPolynomial.Funext
 
 @[expose] public section
 

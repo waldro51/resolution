@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.FFiniteResolution.GroundChange.Flo
 public import Desingularization.LogResolution.ContractionFlows.TaylorSubstitution
 public import Desingularization.LogResolution.ContractionFlows.OrthonormalPBasisMap
 public import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
+public import Mathlib.Data.Finsupp.MonomialOrder.DegLex
 
 @[expose] public section
 

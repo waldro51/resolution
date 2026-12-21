@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.LogChartAlgebra.LogCharts
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.HironakaResolution.Schemes.AffineOpens
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 
 @[expose] public section
 

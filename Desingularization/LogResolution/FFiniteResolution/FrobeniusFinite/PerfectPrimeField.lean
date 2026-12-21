@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.LocalUniformization.PerfectBaseField
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.Algebra.Field.ULift
+public import Mathlib.FieldTheory.PrimeField
 
 @[expose] public section
 

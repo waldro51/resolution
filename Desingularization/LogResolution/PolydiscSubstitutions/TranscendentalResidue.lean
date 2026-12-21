@@ -2,6 +2,7 @@ module
 
 public import Desingularization.SeparableResidueExtensions.ResidueSubfield
 public import Desingularization.LogResolution.PurelyInseparableApproximation.GroundFieldApproximation
+public import Mathlib.RingTheory.Algebraic.Cardinality
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ValuationCharts.NewtonPolynomial
 public import Desingularization.LogResolution.AbhyankarInequality.HenselizationField
+public import Mathlib.RingTheory.Valuation.Integral
 
 @[expose] public section
 

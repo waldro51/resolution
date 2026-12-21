@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.Topology.UniformSpace.Real
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.CompleteValuedFields.TruncBoxSeries
+public import Mathlib.Algebra.CharP.Algebra
 
 @[expose] public section
 

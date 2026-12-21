@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinations
+public import Mathlib.FieldTheory.KummerPolynomial
+public import Mathlib.FieldTheory.Relrank
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 @[expose] public section
 

@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.RestrictedSystems
+public import Mathlib.RingTheory.MvPolynomial.Ideal
+public import Mathlib.RingTheory.MvPowerSeries.Restricted
+public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 
 @[expose] public section
 

@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalFormCoefficients
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+public import Mathlib.RingTheory.MvPowerSeries.Substitution
 
 @[expose] public section
 

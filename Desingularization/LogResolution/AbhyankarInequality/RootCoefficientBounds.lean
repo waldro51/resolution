@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
+public import Mathlib.Data.NNReal.Basic
 
 @[expose] public section
 

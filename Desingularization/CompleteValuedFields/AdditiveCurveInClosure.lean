@@ -1,6 +1,10 @@
 module
 
 public import Desingularization.BoundedPowerSeries.ChooseModPrime
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 

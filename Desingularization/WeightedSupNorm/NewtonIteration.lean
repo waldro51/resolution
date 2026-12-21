@@ -1,6 +1,10 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Algebra.Polynomial.Identities
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.RingTheory.Polynomial.Subring
+public import Mathlib.Topology.Algebra.Polynomial
 
 @[expose] public section
 

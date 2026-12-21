@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.PolynomialPBasisAction
 public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisRingEquiv
+public import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section
 

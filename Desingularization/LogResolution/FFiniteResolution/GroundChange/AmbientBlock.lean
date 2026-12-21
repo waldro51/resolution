@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameDatum
+public import Mathlib.Algebra.CharP.IntermediateField
+public import Mathlib.Algebra.Field.ULift
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

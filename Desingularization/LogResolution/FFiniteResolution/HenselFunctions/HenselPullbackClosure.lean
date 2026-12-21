@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorTwist
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitFunctionClosure
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.DegenerateTaylorDatum
+public import Mathlib.Algebra.MvPolynomial.Monad
 
 @[expose] public section
 

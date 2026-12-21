@@ -1,8 +1,13 @@
 module
 
-public import Desingularization.Imports.ValuedFields
-public import Desingularization.Imports.LocalRings
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Data.NNReal.Defs
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.Smooth.Basic
 
 @[expose] public section
 

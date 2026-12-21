@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.OrthonormalPBasis.UnipotentCoordinateTower
+public import Mathlib.RingTheory.MvPolynomial.Expand
 
 @[expose] public section
 

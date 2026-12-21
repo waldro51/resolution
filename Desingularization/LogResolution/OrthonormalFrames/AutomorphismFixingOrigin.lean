@@ -2,6 +2,7 @@ module
 
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
 public import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+public import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section
 

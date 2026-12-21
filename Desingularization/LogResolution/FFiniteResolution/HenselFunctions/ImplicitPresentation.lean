@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Defs
+public import Mathlib.Topology.MetricSpace.Ultra.Basic
 
 @[expose] public section
 

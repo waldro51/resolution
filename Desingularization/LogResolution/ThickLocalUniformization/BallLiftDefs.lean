@@ -1,7 +1,10 @@
 module
 
-public import Desingularization.Imports.ValuedFields
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.RingTheory.Derivation.Basic
+public import Mathlib.Topology.MetricSpace.Ultra.Basic
 
 @[expose] public section
 

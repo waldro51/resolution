@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.BoundedPowerSeries.UncurryPowerSeries
+public import Mathlib.RingTheory.MvPowerSeries.Substitution
 
 @[expose] public section
 

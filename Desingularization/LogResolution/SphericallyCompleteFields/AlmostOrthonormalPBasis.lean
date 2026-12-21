@@ -4,6 +4,7 @@ public import Desingularization.WeightedSupNorm.UltrametricNormFractionField
 public import Desingularization.WeightedSupNorm.PthRootDecomposition
 public import Desingularization.WeightedSupNorm.BinomialMatrix
 public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
 public import Desingularization.HahnEmbedding.TensorProductDomain
+public import Mathlib.FieldTheory.PurelyInseparable.Tower
 
 @[expose] public section
 

@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.ContractionFlows.VisibleFlows
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Mathlib.Analysis.Normed.Field.WithAbs
+public import Mathlib.RingTheory.Valuation.ExtendToLocalization
 
 @[expose] public section
 

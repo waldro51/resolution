@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.UniformizationStates.ClosedApproxSpectrum
+public import Mathlib.FieldTheory.AlgebraicClosure
 
 @[expose] public section
 

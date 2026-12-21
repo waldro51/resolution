@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinationSubfield
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRangeFinrank
+public import Mathlib.Algebra.CharP.Algebra
 
 @[expose] public section
 

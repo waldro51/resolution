@@ -6,6 +6,7 @@ public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacte
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecPropertiesHold
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.LogChartRingConditions
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 @[expose] public section
 

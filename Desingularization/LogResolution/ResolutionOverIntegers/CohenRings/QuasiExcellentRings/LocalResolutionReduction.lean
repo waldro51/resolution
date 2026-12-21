@@ -1,4 +1,5 @@
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.QuasiExcellentRings.QuasiExcellentResolution
+import Mathlib.RingTheory.AdicCompletion.LocalRing
 open AlgebraicGeometry CategoryTheory IsLocalRing
 
 universe u

@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.RingTheory.MvPowerSeries.Order
 
 @[expose] public section
 

@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.ReductionOrder.PowerSeriesOrder
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Data.Nat.Prime.Factorial
+public import Mathlib.RingTheory.MvPowerSeries.Derivative
 
 @[expose] public section
 

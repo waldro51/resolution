@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationDefs
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisFractionRing
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.SmallValuationOfResidueLift
+public import Mathlib.Algebra.CharP.IntermediateField
 
 @[expose] public section
 

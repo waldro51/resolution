@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ExtendedTaylorMap
+public import Mathlib.RingTheory.MvPowerSeries.Equiv
 
 @[expose] public section
 

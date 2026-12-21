@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
+public import Mathlib.Data.Finsupp.MonomialOrder.DegLex
+public import Mathlib.Data.Finsupp.PWO
+public import Mathlib.Data.Multiset.DershowitzManna
 
 @[expose] public section
 

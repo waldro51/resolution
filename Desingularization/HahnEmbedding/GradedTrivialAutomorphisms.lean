@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
+public import Mathlib.Analysis.Normed.Group.Ultra
 
 @[expose] public section
 

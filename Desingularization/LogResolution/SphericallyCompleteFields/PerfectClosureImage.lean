@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.OrthonormalPBasis.TaylorFrameAppro
 public import Desingularization.LogResolution.AbhyankarInequality.HenselizationBasicProperties
 public import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugates
 public import Desingularization.LogResolution.AbhyankarInequality.StableDiscs
+public import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section
 

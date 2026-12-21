@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.ThickLocalUniformization.BallLiftDefs
+public import Mathlib.Analysis.Real.Cardinality
+public import Mathlib.RingTheory.Filtration
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.RingTheory.Ideal.Cotangent
 
 @[expose] public section
 

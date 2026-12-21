@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.IsometricExtensions.HomogeneousFiberSystem
 public import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityIsometry
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

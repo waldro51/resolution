@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LocalUniformization.PerfectBaseField
 public import Desingularization.LogResolution.PurelyInseparableApproximation.RowDeterminant
+public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+public import Mathlib.FieldTheory.SeparablyGenerated
 
 @[expose] public section
 

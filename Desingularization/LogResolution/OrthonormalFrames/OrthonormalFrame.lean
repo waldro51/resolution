@@ -3,6 +3,7 @@ import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRa
 import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
 import Desingularization.LogResolution.OrthonormalFrames.GroundTaylorHom
 import Desingularization.HahnEmbedding.ResidueAutomorphism
+import Mathlib.Algebra.BigOperators.Field
 
 section GroundFrameFlagMatrix
 

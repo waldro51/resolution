@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.UniformizationStates.NormComparisonWindow
+public import Mathlib.FieldTheory.IsSepClosed
 
 @[expose] public section
 

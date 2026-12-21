@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ValuationCharts.ChartDefs
 public import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
+public import Mathlib.RingTheory.PowerSeries.Basic
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.LogChartAlgebra.LinearCoeffDerivation
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
 
 @[expose] public section
 

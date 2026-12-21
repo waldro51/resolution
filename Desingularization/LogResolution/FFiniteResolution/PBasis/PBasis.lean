@@ -1,6 +1,7 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.RingTheory.Finiteness.Defs
 
 @[expose] public section
 

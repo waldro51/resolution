@@ -5,6 +5,7 @@ public import Desingularization.LogResolution.ThickLocalUniformization.PSpansWit
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisFractionRing
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
 public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.PthPowerSubfield
+public import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section
 

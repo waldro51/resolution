@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ContractionFlows.OverconvergentFlowOfUnitArc
 public import Desingularization.CompleteValuedFields.EvalTsum
+public import Mathlib.RingTheory.PowerSeries.Restricted
 
 @[expose] public section
 

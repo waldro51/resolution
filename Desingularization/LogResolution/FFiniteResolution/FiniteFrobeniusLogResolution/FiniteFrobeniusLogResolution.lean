@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.SimpleNormalCrossings.StrictLogResolution
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
 @[expose] public section
 

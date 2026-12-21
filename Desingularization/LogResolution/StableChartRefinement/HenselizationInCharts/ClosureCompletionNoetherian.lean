@@ -1,7 +1,8 @@
 module
 
-public import Desingularization.Imports.LocalRings
 public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ClosureCompletion
+public import Mathlib.RingTheory.AdicCompletion.RingHom
+public import Mathlib.RingTheory.MvPowerSeries.Equiv
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.AdmissibleTupleGroup
+public import Mathlib.GroupTheory.IndexNormal
 
 @[expose] public section
 

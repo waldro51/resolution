@@ -1,7 +1,7 @@
 module
 
-public import Desingularization.Imports.LocalRings
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.LogCharts
+public import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
 
 @[expose] public section
 

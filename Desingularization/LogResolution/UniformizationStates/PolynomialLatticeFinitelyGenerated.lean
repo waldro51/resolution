@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.UniformizationStates.PolynomialLattice
 public import Desingularization.CompleteValuedFields.GradedGenerators
 public import Desingularization.CompleteValuedFields.DenominatorTotalDegree
+public import Mathlib.Algebra.CharP.Algebra
 
 @[expose] public section
 

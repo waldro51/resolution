@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesDefs
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 
 @[expose] public section
 

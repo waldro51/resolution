@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CubeChartConditions
+public import Mathlib.LinearAlgebra.FreeModule.PID
 
 @[expose] public section
 

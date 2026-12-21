@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.HenselianFunctions.BoxMonomials
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.Nullstellensatz
 
 @[expose] public section
 

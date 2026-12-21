@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecProperties
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PresentationChains.BallPresentationsAndTorsors
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
 
 @[expose] public section
 

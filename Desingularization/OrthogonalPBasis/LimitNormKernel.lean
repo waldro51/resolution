@@ -1,6 +1,8 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

@@ -3,6 +3,8 @@ module
 public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.RestrictedSystems
 public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.FullValueGroupHull
 public import Desingularization.LogResolution.UniformizationStates.MaximalImmediateExtension
+public import Mathlib.Analysis.Normed.Field.Dense
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 @[expose] public section
 

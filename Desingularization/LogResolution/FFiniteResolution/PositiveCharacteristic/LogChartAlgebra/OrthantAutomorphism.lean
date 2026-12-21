@@ -1,6 +1,7 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 @[expose] public section
 

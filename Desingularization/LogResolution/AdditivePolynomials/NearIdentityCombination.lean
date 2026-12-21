@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.TruncatedApproximation
+public import Mathlib.RingTheory.Nullstellensatz
 
 @[expose] public section
 

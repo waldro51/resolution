@@ -1,6 +1,10 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Data.NNReal.Basic
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.RingTheory.Valuation.Basic
 
 @[expose] public section
 

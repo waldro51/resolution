@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CompletionExtension
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorTwist
+public import Mathlib.RingTheory.AdicCompletion.LocalRing
 
 @[expose] public section
 

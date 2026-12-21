@@ -1,6 +1,10 @@
 module
 
 public import Desingularization.CompleteValuedFields.UnitBallConvex
+public import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Data.Finsupp.Encodable
+public import Mathlib.RingTheory.Valuation.ExtendToLocalization
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.UniformizationStates.BoundedUpToDegree
+public import Mathlib.RingTheory.MvPowerSeries.Equiv
 
 @[expose] public section
 
@@ -50,8 +51,7 @@ noncomputable def composedTaylorRingHom {n : ℕ} (θ : K →ₐ[k] PowerSeries 
 theorem coeff_composedTaylorRingHom {n : ℕ} (θ : K →ₐ[k] PowerSeries K) (T : K →ₐ[k] MvPowerSeries (Fin n) K) (g : K)
     (x : Option (Fin n) →₀ ℕ) :
     coeff x (composedTaylorRingHom θ T g) = coeff x.some (T (PowerSeries.coeff (x none) (θ g))) := by
-  simp only [composedTaylorRingHom, RingHom.comp_apply]
-  erw [coeff_optionEquivLeft_symm]
+  exact coeff_optionEquivLeft_symm (PowerSeries.map T.toRingHom (θ g)) x
 
 end
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 @[expose] public section
 

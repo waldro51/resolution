@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.ClosePair
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.RingTheory.MvPowerSeries.Expand
 
 @[expose] public section
 

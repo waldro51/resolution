@@ -1,9 +1,9 @@
 module
 
-public import Desingularization.Imports.Schemes
 public import Desingularization.LogResolution.TorusFamilies.TorificCharts
 public import Desingularization.LogResolution.TorusFamilies.ComapSpec
 public import Desingularization.LogResolution.TorusFamilies.GradingByPowers
+public import Mathlib.RingTheory.GradedAlgebra.Radical
 
 @[expose] public section
 

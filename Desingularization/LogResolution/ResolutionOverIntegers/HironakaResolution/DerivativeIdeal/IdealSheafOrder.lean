@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.DerivativeIdeal.IdealOrder
 public import Desingularization.HironakaResolution.Schemes.AffineOpens
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 
 @[expose] public section
 

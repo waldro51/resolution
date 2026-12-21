@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.CompleteValuedFields.SupNormMul
+public import Mathlib.RingTheory.MvPowerSeries.Expand
 
 @[expose] public section
 

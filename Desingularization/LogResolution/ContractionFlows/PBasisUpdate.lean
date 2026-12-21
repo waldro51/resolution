@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.ContractionFlows.DerivationOn
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisDerivationDeterminant
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+public import Mathlib.Algebra.Algebra.ZMod
 
 @[expose] public section
 

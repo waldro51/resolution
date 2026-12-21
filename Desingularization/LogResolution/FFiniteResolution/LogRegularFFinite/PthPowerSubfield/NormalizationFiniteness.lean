@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecProperties
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.IntegralPowerSpan
 public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.FrobeniusFiniteSpan
+public import Mathlib.RingTheory.NoetherNormalization
 
 @[expose] public section
 

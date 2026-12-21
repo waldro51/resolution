@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.CompleteValuedFields.NormIntegralElements
+public import Mathlib.Analysis.Normed.Ring.Ultra
+public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 
 @[expose] public section
 

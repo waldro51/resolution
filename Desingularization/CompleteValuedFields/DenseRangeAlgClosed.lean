@@ -1,22 +1,10 @@
 module
 
-public import Mathlib.Analysis.Normed.Field.Dense
-public import Mathlib.Algebra.FiniteSupport.Basic
-public import Mathlib.Algebra.Group.TypeTags.Pointwise
-public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
-public import Mathlib.Algebra.Order.Interval.Set.Group
-public import Mathlib.Algebra.Order.Monoid.Submonoid
-public import Mathlib.Algebra.Order.Ring.Interval
-public import Mathlib.Data.List.Enum
-public import Mathlib.GroupTheory.QuotientGroup.ModEq
-public import Mathlib.LinearAlgebra.Dual.Lemmas
-public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
-public import Mathlib.RingTheory.Finiteness.Lattice
-public import Mathlib.RingTheory.SimpleRing.Matrix
-public import Mathlib.SetTheory.Cardinal.Ordinal
-public import Mathlib.SetTheory.Ordinal.FundamentalSequence
-public import Mathlib.Topology.Order.AtTopBotIxx
-public import Mathlib.Topology.WithTopology
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Topology.MetricSpace.Ultra.Basic
 
 @[expose] public section
 

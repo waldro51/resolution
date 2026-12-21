@@ -1,8 +1,9 @@
 module
 
-public import Desingularization.Imports.ValuedFields
 public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.PrimeSubfield
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 
 @[expose] public section
 

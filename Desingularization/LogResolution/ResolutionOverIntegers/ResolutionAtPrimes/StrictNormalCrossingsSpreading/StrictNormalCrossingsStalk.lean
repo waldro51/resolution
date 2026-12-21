@@ -1,4 +1,5 @@
 import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.ResolutionAtPrimes
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 section LinearIndependentCotangent
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.OpenUnitBallIdeal
+public import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section
 

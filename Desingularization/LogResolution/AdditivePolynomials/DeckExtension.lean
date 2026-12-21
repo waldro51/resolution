@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.CombinationSupNormMap
+public import Mathlib.Topology.MetricSpace.Contracting
 
 @[expose] public section
 

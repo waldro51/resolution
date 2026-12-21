@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.UniformizationStates.AlgebraicOverZMod
 public import Desingularization.LogResolution.UniformizationStates.DenseAdjoinConnectedness
+public import Mathlib.Algebra.Algebra.ZMod
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.StrictNormalCrossingsSpreading.ResidueFieldRetract
 public import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.StrictNormalCrossingsSpreading.ResidueFieldProjectiveDimension
+public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 
 @[expose] public section
 

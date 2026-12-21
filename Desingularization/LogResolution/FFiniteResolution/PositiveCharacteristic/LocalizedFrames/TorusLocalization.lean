@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.FamilyHypotheses
+public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 
 @[expose] public section
 

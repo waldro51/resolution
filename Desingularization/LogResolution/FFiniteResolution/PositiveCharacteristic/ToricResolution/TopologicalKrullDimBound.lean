@@ -1,8 +1,10 @@
 module
 
-public import Desingularization.Imports.Schemes
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
 public import Desingularization.LocalUniformization.ResolutionAndUniformization
+public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
+public import Mathlib.RingTheory.KrullDimension.Polynomial
 
 @[expose] public section
 

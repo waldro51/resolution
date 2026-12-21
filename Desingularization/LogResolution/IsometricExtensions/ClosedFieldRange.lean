@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.BoundedSeriesEmbedding
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.ValuationSpaceTower
+public import Mathlib.Analysis.Normed.Order.Lattice
 
 @[expose] public section
 

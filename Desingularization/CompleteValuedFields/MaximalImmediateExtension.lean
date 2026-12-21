@@ -2,6 +2,7 @@ module
 
 public import Desingularization.CompleteValuedFields.NormEvalNearRoots
 public import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
+public import Mathlib.Analysis.Normed.Module.Basic
 
 @[expose] public section
 

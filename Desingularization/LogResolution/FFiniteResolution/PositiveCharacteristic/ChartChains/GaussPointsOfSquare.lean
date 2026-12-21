@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.GoodIdealOnSquareConditions
+public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 
 @[expose] public section
 

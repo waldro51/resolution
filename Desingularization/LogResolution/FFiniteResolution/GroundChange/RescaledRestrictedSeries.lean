@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
 public import Desingularization.LogResolution.PurelyInseparableApproximation.SeriesEvaluation
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

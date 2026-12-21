@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.ModelPointProperties
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.ValuationRingDomination
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.StalkSubalgebraRegularity
+public import Mathlib.RingTheory.Valuation.LocalSubring
 
 @[expose] public section
 

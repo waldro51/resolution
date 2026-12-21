@@ -1,6 +1,5 @@
 module
 
-public import Desingularization.Imports.LocalRings
 public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ClosureCompletion
 
 @[expose] public section

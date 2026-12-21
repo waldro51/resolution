@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.OrthonormalPBasis.CoeffPowRoot
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

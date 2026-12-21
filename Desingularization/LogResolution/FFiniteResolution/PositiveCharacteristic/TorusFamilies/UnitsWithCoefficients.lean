@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.LogBlowupTaylorProperties
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
 
 @[expose] public section
 

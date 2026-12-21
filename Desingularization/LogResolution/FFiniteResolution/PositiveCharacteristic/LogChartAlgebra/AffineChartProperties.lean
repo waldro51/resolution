@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.LocalSubalgebra
+public import Mathlib.RingTheory.Valuation.LocalSubring
 
 @[expose] public section
 

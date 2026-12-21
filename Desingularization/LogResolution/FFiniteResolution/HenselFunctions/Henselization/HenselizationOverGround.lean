@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ThickGround
+public import Mathlib.Topology.Algebra.Valued.NormedValued
 
 @[expose] public section
 

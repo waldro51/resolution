@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.UniformizationStates.SeparatingBasisTaylorChart
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Mathlib.Topology.MetricSpace.Contracting
 
 @[expose] public section
 

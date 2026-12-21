@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.StableChartRefinement.GenericSolutionPredicates
+public import Mathlib.Algebra.MvPolynomial.Expand
 
 @[expose] public section
 

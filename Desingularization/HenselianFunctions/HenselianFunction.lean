@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.HenselianFunctions.HenselSystemConditions
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Topology.MetricSpace.Ultra.Basic
 
 @[expose] public section
 

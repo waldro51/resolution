@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.UniformizationStates.ValuedPBasisFrames
+public import Mathlib.RingTheory.MvPowerSeries.Substitution
 
 @[expose] public section
 

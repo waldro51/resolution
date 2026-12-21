@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.PolydiscSubstitutions.ArtinSchreierCoeffBounds
 public import Desingularization.CompleteValuedFields.TranslateSubst
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

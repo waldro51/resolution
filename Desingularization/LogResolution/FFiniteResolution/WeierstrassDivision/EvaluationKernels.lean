@@ -1,6 +1,12 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesProperties
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+public import Mathlib.RingTheory.IntegralClosure.GoingDown
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

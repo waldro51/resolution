@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.AdditivePolynomials.ClosedOrthonormalPBasis
 public import Desingularization.BoundedPowerSeries.PowerSeriesPBasisExt
 public import Desingularization.BoundedPowerSeries.EvalTsumAdd
+public import Mathlib.Algebra.CharP.IntermediateField
 
 @[expose] public section
 

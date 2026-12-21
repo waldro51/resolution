@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalFormCoefficients
+public import Mathlib.Algebra.MvPolynomial.Division
 
 @[expose] public section
 

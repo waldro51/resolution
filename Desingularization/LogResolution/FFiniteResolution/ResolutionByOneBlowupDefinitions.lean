@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.ResolutionByOneBlowup.ResolutionByOneBlowup
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
 @[expose] public section
 

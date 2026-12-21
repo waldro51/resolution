@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.SpanRangeBoundedCoeffs
+public import Mathlib.RingTheory.MvPowerSeries.Expand
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

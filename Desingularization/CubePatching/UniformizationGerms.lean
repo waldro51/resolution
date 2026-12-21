@@ -1,6 +1,7 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.Separation.Hausdorff
 
 @[expose] public section
 

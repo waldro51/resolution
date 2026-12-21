@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.BoundedPowerSeries.InterFiltrationGenerators
+public import Mathlib.Algebra.CharP.Pi
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 @[expose] public section
 

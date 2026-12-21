@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.WeightedSupNorm.NewtonIteration
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 @[expose] public section
 

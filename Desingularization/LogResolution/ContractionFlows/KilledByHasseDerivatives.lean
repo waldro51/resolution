@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+public import Mathlib.Data.Nat.Prime.Factorial
+public import Mathlib.RingTheory.MvPowerSeries.Expand
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
 @[expose] public section
 

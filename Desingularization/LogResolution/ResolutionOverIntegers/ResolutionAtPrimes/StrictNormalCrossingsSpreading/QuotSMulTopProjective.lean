@@ -1,7 +1,7 @@
 module
 
-public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 public import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.StrictNormalCrossingsSpreading.FreeOfProjectiveDimension
+public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 
 @[expose] public section
 

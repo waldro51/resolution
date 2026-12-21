@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacte
 public import Desingularization.LogResolution.ValuationCharts.ResidueTranscendence
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ResiduePBasisLift
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PDegreeTrdegFormula
+public import Mathlib.Algebra.TrivSqZeroExt.Basic
 
 @[expose] public section
 

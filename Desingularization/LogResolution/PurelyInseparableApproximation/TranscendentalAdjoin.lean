@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
+public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 
 @[expose] public section
 

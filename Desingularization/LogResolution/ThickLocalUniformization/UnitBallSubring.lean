@@ -3,6 +3,9 @@ module
 public import Desingularization.LogResolution.ThickLocalUniformization.BallLiftDefs
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
+public import Mathlib.Algebra.CharP.Subring
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Analysis.SpecificLimits.Basic
 
 @[expose] public section
 

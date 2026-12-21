@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
+public import Mathlib.Algebra.Polynomial.Homogenize
 
 @[expose] public section
 

@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
 public import Desingularization.CompleteValuedFields.AdmissibleSubst
+public import Mathlib.Analysis.Normed.Ring.Ultra
+public import Mathlib.RingTheory.MvPowerSeries.Derivative
 
 @[expose] public section
 

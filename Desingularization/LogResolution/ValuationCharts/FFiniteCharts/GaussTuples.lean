@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ResidueIntegrality
 public import Desingularization.LogResolution.ThickLocalUniformization.PBasisAppend
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 @[expose] public section
 

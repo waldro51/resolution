@@ -2,6 +2,7 @@ module
 
 public import Desingularization.HahnEmbedding.GaussFamily
 public import Desingularization.HahnEmbedding.MovingCoefficients
+public import Mathlib.Topology.Algebra.UniformRing
 
 @[expose] public section
 

@@ -1,6 +1,10 @@
 module
 
 public import Desingularization.OrthogonalPBasis.ResidueClassPthRoot
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.Normed.Field.WithAbs
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+public import Mathlib.RingTheory.Valuation.ExtendToLocalization
 
 @[expose] public section
 

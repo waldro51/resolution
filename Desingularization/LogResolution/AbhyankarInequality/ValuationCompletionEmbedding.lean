@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.LogResolution.AbhyankarInequality.IsometricConjugatesSeparable
+public import Mathlib.Analysis.Normed.Field.WithAbs
+public import Mathlib.Analysis.Normed.Group.Completion
+public import Mathlib.Analysis.Normed.Group.Ultra
 
 @[expose] public section
 

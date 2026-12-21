@@ -2,6 +2,9 @@ module
 
 public import Desingularization.CompleteValuedFields.VanishesBelowDegree
 public import Desingularization.LogResolution.UniformizationStates.TangentModels
+public import Mathlib.Data.FunLike.Fintype
+public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
+public import Mathlib.RingTheory.MvPowerSeries.Expand
 
 @[expose] public section
 

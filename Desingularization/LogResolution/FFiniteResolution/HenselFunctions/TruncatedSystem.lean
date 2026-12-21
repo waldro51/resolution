@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
 public import Desingularization.LogResolution.ThickLocalUniformization.UniqueSolutions
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.OverconvergenceRescaling
+public import Mathlib.Algebra.MvPolynomial.Nilpotent
 
 @[expose] public section
 

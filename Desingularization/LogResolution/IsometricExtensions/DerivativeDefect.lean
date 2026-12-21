@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.LinearPartMatrix
+public import Mathlib.RingTheory.MvPowerSeries.Expand
 
 @[expose] public section
 

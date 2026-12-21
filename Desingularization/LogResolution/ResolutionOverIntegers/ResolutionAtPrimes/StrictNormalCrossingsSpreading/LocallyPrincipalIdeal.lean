@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.StrictNormalCrossingsSpreading.FiniteFreeResolution
+public import Mathlib.Algebra.Module.StablyFree.FreeOfInvertible
 
 @[expose] public section
 

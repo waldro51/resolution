@@ -1,8 +1,12 @@
 module
 
-public import Mathlib.Algebra.Module.StablyFree.FreeOfInvertible
-public import Mathlib.RingTheory.Regular.ProjectiveDimension
-public import Desingularization.Imports.LocalRings
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.Algebra.Module.StablyFree.Basic
+public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
+public import Mathlib.RingTheory.Finiteness.Prod
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.RingTheory.TensorProduct.Free
 
 @[expose] public section
 

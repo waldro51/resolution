@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.PIndependentExtension
+public import Mathlib.RingTheory.Valuation.ValuationSubring
 
 @[expose] public section
 

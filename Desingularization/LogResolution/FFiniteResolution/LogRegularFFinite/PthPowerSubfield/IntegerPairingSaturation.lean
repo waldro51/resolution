@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.CommutativeAlgebra.FarkasWeyl
+public import Mathlib.GroupTheory.Finiteness
 
 @[expose] public section
 

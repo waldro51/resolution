@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ThickLocalUniformization.BoundedMultipliers
+public import Mathlib.Algebra.MvPolynomial.PDeriv
 
 @[expose] public section
 

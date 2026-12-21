@@ -2,6 +2,7 @@ module
 
 public import Desingularization.HenselianFunctions.MonicPowersQuotientFree
 public import Desingularization.HenselianFunctions.DeterminantNormBound
+public import Mathlib.RingTheory.Nullstellensatz
 
 @[expose] public section
 

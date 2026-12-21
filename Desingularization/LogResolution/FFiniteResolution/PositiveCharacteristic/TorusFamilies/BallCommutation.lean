@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.PowerSeriesCoeffSpan
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

@@ -1,7 +1,8 @@
 module
 
-public import Desingularization.Imports.Schemes
 public import Desingularization.HironakaResolution.BlowupUniversalProperty
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.AlgebraicGeometry.Noetherian
 
 @[expose] public section
 

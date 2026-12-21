@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.CommonOpenOfLogBlowups
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 @[expose] public section
 

@@ -1,4 +1,12 @@
 import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesProperties
+import Mathlib.Analysis.Normed.Group.Ultra
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
+import Mathlib.RingTheory.Ideal.GoingUp
+import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+import Mathlib.RingTheory.MvPowerSeries.Rename
+import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization

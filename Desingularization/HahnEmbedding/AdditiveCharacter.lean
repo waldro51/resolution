@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.HahnEmbedding.AdditivePolynomialOre
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Data.Int.ConditionallyCompleteOrder
 
 @[expose] public section
 

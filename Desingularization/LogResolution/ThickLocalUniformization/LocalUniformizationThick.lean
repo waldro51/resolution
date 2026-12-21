@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.LocalMonomialization.ValuationCharts
+public import Mathlib.Algebra.CharP.Algebra
 
 @[expose] public section
 

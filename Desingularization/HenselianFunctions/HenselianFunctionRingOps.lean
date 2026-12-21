@@ -2,6 +2,8 @@ module
 
 public import Desingularization.HenselianFunctions.HenselianFunction
 public import Desingularization.HenselianFunctions.HenselLemmaForSystems
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Analysis.SpecificLimits.Basic
 
 @[expose] public section
 

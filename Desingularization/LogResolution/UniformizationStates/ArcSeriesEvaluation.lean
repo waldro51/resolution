@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.UniformizationStates.WeightedCoeffDecay
 public import Desingularization.LogResolution.UniformizationStates.PBasisStabilization
+public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 
 @[expose] public section
 

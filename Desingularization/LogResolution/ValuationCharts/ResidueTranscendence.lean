@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ValuationCharts.Monomials
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 @[expose] public section
 

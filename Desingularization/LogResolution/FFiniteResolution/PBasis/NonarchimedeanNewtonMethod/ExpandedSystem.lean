@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.NonarchimedeanNewtonMethod.ContractingMapIteration
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Data.NNReal.Basic
 
 @[expose] public section
 

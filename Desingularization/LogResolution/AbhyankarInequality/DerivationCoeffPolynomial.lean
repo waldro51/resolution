@@ -1,7 +1,8 @@
 module
 
-public import Desingularization.Imports.LocalRings
 public import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
+public import Mathlib.Data.NNReal.Basic
+public import Mathlib.RingTheory.Etale.Field
 
 @[expose] public section
 

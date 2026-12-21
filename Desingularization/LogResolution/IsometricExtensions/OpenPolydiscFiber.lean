@@ -2,6 +2,7 @@ module
 
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
 public import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
+public import Mathlib.Data.Set.Card.Arithmetic
 
 @[expose] public section
 

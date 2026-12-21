@@ -1,19 +1,6 @@
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
-public import Mathlib.Algebra.FiniteSupport.Basic
-public import Mathlib.Algebra.Group.TypeTags.Pointwise
-public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-public import Mathlib.Algebra.Order.Ring.Pow
-public import Mathlib.Algebra.Ring.Subring.Units
-public import Mathlib.Data.Fintype.Order
-public import Mathlib.Data.Int.LeastGreatest
-public import Mathlib.Data.List.Enum
-public import Mathlib.RingTheory.Finiteness.Lattice
-public import Mathlib.RingTheory.FreeCommRing
-public import Mathlib.SetTheory.Cardinal.Ordinal
-public import Mathlib.SetTheory.Ordinal.FundamentalSequence
-public import Mathlib.Topology.WithTopology
 
 @[expose] public section
 

@@ -3,6 +3,11 @@ module
 public import Desingularization.LogResolution.ThickLocalUniformization.PowerSeriesTailBound
 public import Desingularization.LogResolution.ThickLocalUniformization.FirstOrderExpansion
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
+public import Mathlib.Algebra.MvPolynomial.Monad
+public import Mathlib.Analysis.Normed.Field.Lemmas
+public import Mathlib.RingTheory.MvPolynomial
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Instances.Matrix
 
 @[expose] public section
 

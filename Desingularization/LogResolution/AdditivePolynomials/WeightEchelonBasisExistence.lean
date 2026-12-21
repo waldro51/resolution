@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
 public import Desingularization.LogResolution.UniformizationStates.ArcSetting
+public import Mathlib.FieldTheory.RatFunc.Basic
+public import Mathlib.RingTheory.MvPolynomial
 
 @[expose] public section
 

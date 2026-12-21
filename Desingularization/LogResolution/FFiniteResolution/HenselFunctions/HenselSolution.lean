@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorTwist
+public import Mathlib.Topology.MetricSpace.Contracting
 
 @[expose] public section
 

@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.StableChartRefinement.AtlasOfCharts
 public import Desingularization.LogResolution.ValuationCharts.ChartProperties
 public import Desingularization.LogResolution.ValuationCharts.Monomials
+public import Mathlib.RingTheory.Polynomial.IsIntegral
 
 @[expose] public section
 

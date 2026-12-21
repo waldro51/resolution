@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.ValuationRingDomination
+public import Mathlib.AlgebraicGeometry.ValuativeCriterion
 
 @[expose] public section
 

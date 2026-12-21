@@ -1,7 +1,10 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
+public import Mathlib.RingTheory.Localization.Ideal
+public import Mathlib.RingTheory.Noetherian.UniqueFactorizationDomain
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky
+public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 
 @[expose] public section
 

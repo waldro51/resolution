@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointTransfer
+public import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.Analysis.Normed.Module.Completion
 
 @[expose] public section
 

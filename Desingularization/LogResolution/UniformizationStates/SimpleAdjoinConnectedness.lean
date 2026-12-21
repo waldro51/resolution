@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.UniformizationStates.SeparablePowerRoots
 public import Desingularization.LogResolution.UniformizationStates.ClosedApproxSpectrum
 public import Desingularization.LogResolution.UniformizationStates.BijectiveBaseConnectedness
+public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 
 @[expose] public section
 

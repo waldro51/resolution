@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
+public import Mathlib.RingTheory.MvPolynomial.Groebner
 
 @[expose] public section
 

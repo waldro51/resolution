@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.UniformizationStates.SeparableDiagonalLocus
 public import Desingularization.CompleteValuedFields.DenseRangeAlgClosed
+public import Mathlib.FieldTheory.AlgebraicClosure
 
 @[expose] public section
 

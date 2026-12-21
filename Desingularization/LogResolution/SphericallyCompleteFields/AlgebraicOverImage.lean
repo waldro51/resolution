@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.SphericallyCompleteFields.NormBetweenRoots
 public import Desingularization.LogResolution.SphericallyCompleteFields.LowerTriangularFrame
+public import Mathlib.FieldTheory.RatFunc.Basic
 
 @[expose] public section
 

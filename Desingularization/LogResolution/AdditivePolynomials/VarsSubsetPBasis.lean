@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.AdditivePolynomials.UltrametricSet
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
 public import Desingularization.CompleteValuedFields.UltrametricSeminorm
 public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+public import Mathlib.RingTheory.MvPowerSeries.Expand
 
 @[expose] public section
 

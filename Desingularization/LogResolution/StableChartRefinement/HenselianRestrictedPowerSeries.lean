@@ -2,6 +2,9 @@ module
 
 public import Desingularization.LogResolution.StableChartRefinement.ClosedBallIdeal
 public import Desingularization.HenselianFunctions.HenselianFunctionRingOps
+public import Mathlib.Data.Finsupp.Interval
+public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
+public import Mathlib.Topology.Algebra.MvPolynomial
 
 @[expose] public section
 

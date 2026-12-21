@@ -2,6 +2,9 @@ module
 
 public import Desingularization.CompleteValuedFields.NormSpectralValue
 public import Desingularization.CompleteValuedFields.EvalTsum
+public import Mathlib.Analysis.Normed.Ring.Ultra
+public import Mathlib.RingTheory.MvPowerSeries.Derivative
+public import Mathlib.RingTheory.MvPowerSeries.Expand
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Nat.Choose.Lucas
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.NewtonIteration
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

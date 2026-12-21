@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.UniformizationStates.BoundedTowerExpansion
 public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 @[expose] public section
 

@@ -3,6 +3,7 @@ import Desingularization.HironakaResolution.Blowup.AffineBlowup
 import Desingularization.HironakaResolution.Blowup.BlowupExistence
 import Desingularization.HironakaResolution.Blowup.BlowupIntegral
 import Desingularization.HironakaResolution.Blowup.BlowupProper
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 universe u
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Desingularization.Blowup
 namespace Desingularization.LogResolution.ExistenceOfResolution.BlowupFlatBaseChange

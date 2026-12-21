@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

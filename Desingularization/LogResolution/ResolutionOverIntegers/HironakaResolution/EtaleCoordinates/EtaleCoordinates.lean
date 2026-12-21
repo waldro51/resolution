@@ -1,4 +1,5 @@
-import Desingularization.Imports.LocalRings
+import Mathlib.RingTheory.Etale.Kaehler
+import Mathlib.RingTheory.TensorProduct.Free
 namespace Desingularization.LogResolution.CharZeroEmbeddedResolution
 namespace EtaleCoordinates
 

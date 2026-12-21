@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.CommutativeAlgebra.ProdOneAddXZPow
+public import Mathlib.Data.Nat.Choose.Sum
 
 @[expose] public section
 

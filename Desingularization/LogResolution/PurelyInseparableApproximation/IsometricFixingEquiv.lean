@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.CoefficientAutomorphism
+public import Mathlib.Analysis.Normed.Field.Krasner
+public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 
 @[expose] public section
 

@@ -1,6 +1,9 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Jacobson.Ring
+public import Mathlib.RingTheory.TensorProduct.Free
 
 @[expose] public section
 

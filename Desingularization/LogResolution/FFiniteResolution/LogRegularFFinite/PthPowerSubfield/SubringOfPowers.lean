@@ -1,6 +1,10 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.RingTheory.Finiteness.Ideal
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.RingTheory.Nakayama
 
 @[expose] public section
 

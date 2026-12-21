@@ -1,6 +1,8 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.RingTheory.Ideal.BigOperators
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.Tactic.Ring
 
 @[expose] public section
 

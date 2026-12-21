@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.AbhyankarInequality.IndependentValuesResidues
+public import Mathlib.FieldTheory.FinTrdeg
 
 @[expose] public section
 

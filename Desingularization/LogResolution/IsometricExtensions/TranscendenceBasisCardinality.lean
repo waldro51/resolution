@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.NormResidue
+public import Mathlib.Algebra.FreeAlgebra.Cardinality
+public import Mathlib.RingTheory.Algebraic.Cardinality
 
 @[expose] public section
 

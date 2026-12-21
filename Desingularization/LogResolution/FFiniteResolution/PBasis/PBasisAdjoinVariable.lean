@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinations
+public import Mathlib.Algebra.Polynomial.Expand
 
 @[expose] public section
 

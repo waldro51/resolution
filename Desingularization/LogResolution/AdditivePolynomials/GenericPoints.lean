@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesEvaluation
+public import Mathlib.Algebra.AlgebraicCard
 
 @[expose] public section
 

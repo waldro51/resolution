@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
+public import Mathlib.RingTheory.AdicCompletion.LocalRing
 
 @[expose] public section
 

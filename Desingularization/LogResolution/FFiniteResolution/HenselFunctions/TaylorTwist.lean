@@ -2,6 +2,10 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorUniqueness
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+public import Mathlib.Data.Finsupp.Interval
+public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 
 @[expose] public section
 

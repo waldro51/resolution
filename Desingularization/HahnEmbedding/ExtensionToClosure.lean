@@ -1,6 +1,7 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Topology.Algebra.UniformRing
 
 @[expose] public section
 

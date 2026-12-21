@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.CompleteValuedFields.NormIntegralElements
+public import Mathlib.FieldTheory.IsAlgClosed.Classification
+public import Mathlib.FieldTheory.PrimitiveElement
+public import Mathlib.FieldTheory.SeparableClosure
 
 @[expose] public section
 

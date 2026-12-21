@@ -2,6 +2,8 @@ module
 
 public import Desingularization.CommutativeAlgebra.Saturation
 public import Desingularization.LogResolution.TorusFamilies.TorificCharts
+public import Mathlib.Algebra.Group.Submonoid.Finsupp
+public import Mathlib.LinearAlgebra.FreeModule.PID
 
 @[expose] public section
 

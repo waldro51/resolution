@@ -1,6 +1,10 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+public import Mathlib.Algebra.CharP.Frobenius
+public import Mathlib.Algebra.Field.Subfield.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 

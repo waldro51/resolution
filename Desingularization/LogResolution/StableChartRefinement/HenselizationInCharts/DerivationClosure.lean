@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.StableChartRefinement.Automorphism
 public import Desingularization.LogResolution.ThickLocalUniformization.ThickComap
 public import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusEvaluation
 public import Desingularization.LogResolution.ThickLocalUniformization.CompleteAlgClosedAmbient
+public import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section
 

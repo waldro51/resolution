@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
 public import Desingularization.Ultralimits.CoeffVanishingIdeal
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
 @[expose] public section
 

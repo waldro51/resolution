@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

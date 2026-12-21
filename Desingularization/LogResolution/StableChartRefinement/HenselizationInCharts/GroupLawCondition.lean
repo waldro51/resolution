@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.RegularLogChart
 public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.AdditiveLawExpansion
+public import Mathlib.RingTheory.MvPowerSeries.Equiv
 
 @[expose] public section
 

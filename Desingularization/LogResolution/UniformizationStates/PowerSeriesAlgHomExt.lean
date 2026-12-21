@@ -2,6 +2,7 @@ module
 
 public import Desingularization.CompleteValuedFields.MonomialSpanApprox
 public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+public import Mathlib.Algebra.CharP.Algebra
 
 @[expose] public section
 

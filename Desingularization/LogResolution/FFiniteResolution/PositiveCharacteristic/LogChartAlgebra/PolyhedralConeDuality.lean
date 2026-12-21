@@ -1,6 +1,10 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Algebra.Module.LinearMap.Defs
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.Algebra.Ring.Rat
+public import Mathlib.Data.Fintype.Basic
 
 @[expose] public section
 

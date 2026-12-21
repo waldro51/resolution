@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.OrthogonalPBasis.BoundedSeriesFractionField
+public import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.Analysis.Normed.Module.Completion
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PthPowerSubfield.LogMonomialNonunit
 public import Desingularization.LogResolution.LogChartAlgebra.UnitsWithCoeffsIn
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
 
 @[expose] public section
 

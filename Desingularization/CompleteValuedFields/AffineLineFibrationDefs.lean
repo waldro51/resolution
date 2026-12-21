@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
+public import Mathlib.RingTheory.Derivation.Basic
+public import Mathlib.RingTheory.MvPowerSeries.Substitution
 
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Data.Int.Interval
+public import Mathlib.RingTheory.Adjoin.FG
+public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

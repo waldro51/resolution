@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.UniformizationStates.TaylorMapOfPBasis
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinations
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 @[expose] public section
 

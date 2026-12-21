@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ConeFacesAndNormalFan
+public import Mathlib.Algebra.Group.Submonoid.Finsupp
+public import Mathlib.Data.Pi.Interval
 
 @[expose] public section
 

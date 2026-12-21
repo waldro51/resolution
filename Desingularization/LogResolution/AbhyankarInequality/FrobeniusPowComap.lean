@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.AbhyankarInequality.LocalMonomializationReductions
+public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 @[expose] public section
 

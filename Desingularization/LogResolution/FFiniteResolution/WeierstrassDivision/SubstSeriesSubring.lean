@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesProperties
+public import Mathlib.Analysis.Normed.Ring.Ultra
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 @[expose] public section
 

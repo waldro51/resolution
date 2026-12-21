@@ -4,6 +4,9 @@ public import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
 public import Desingularization.CommutativeAlgebra.KrullDimMvPolynomial
 public import Desingularization.LogResolution.ValuationCharts.TrivialValuationCharts
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.CorankZeroUniformization
+public import Mathlib.RingTheory.MvPolynomial
+public import Mathlib.RingTheory.MvPolynomial.Ideal
+public import Mathlib.RingTheory.RegularLocalRing.Polynomial
 
 @[expose] public section
 

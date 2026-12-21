@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 
 @[expose] public section
 

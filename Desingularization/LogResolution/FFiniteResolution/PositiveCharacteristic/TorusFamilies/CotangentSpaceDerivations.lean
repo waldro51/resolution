@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.DualNumberDerivations
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
+public import Mathlib.Algebra.CharP.Quotient
 
 @[expose] public section
 

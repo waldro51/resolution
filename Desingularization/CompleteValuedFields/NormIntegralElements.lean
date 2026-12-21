@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.CompleteValuedFields.SeparableZerosDefs
+public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
+public import Mathlib.FieldTheory.AlgebraicClosure
 
 @[expose] public section
 

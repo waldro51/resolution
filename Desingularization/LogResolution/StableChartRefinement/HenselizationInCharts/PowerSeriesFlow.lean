@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldCharts
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.Topology.Algebra.Valued.NormedValued
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CubeChartMonoid
+public import Mathlib.RingTheory.Polynomial.IsIntegral
 
 @[expose] public section
 

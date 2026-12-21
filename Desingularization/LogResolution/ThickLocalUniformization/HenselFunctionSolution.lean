@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselClosureProperties
+public import Mathlib.Algebra.DualNumber
 
 @[expose] public section
 

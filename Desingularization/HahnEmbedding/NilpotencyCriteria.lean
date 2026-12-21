@@ -1,6 +1,11 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+public import Mathlib.Algebra.Module.Submodule.Range
+public import Mathlib.GroupTheory.Solvable
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Mathlib.Tactic.Group
 
 @[expose] public section
 

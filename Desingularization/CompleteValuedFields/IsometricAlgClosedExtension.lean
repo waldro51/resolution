@@ -1,6 +1,10 @@
 module
 
 public import Desingularization.CompleteValuedFields.AmalgamationDefs
+public import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.Analysis.Normed.Field.WithAbs
+public import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 
 @[expose] public section
 

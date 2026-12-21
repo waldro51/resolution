@@ -1,4 +1,4 @@
-import Desingularization.Imports.LocalRings
+import Mathlib.RingTheory.Etale.Kaehler
 
 universe u v w x
 

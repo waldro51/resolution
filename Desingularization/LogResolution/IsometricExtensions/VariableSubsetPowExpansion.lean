@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.IsometricExtensions.GradedTrivialAutomorphism
 public import Desingularization.LogResolution.IsometricExtensions.ResidueFieldCardinalityBound
+public import Mathlib.RingTheory.MvPowerSeries.Expand
 
 @[expose] public section
 

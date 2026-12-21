@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LocalUniformization.ResolutionAndUniformization
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+public import Mathlib.RingTheory.Derivation.Basic
 
 @[expose] public section
 

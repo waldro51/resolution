@@ -6,6 +6,7 @@ public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLif
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeAdjoinTranscendental
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.BotSubalgebraHom
 public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.TaylorCoeffBound
+public import Mathlib.Data.Finsupp.MonomialOrder.DegLex
 
 @[expose] public section
 

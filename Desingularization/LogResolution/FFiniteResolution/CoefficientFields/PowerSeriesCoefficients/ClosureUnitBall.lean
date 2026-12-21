@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ResidueFieldLift
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ResidueSubfieldOfValuation
 public import Desingularization.LogResolution.AbhyankarInequality.FrobeniusPowComap
+public import Mathlib.Algebra.CharP.Subring
 
 @[expose] public section
 

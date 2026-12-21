@@ -1,6 +1,9 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Order.Lattice
 
 @[expose] public section
 

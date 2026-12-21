@@ -1,6 +1,11 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Algebra.TrivSqZeroExt.Basic
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Analysis.Normed.Ring.Ultra
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import Mathlib.RingTheory.Derivation.Basic
 
 @[expose] public section
 

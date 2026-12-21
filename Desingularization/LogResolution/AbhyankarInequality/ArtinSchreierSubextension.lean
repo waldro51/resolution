@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.AbhyankarInequality.RootCoefficientBounds
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
 @[expose] public section
 

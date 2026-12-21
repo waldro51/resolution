@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.CompleteValuedFields.BoundedCoeffs
+public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 
 @[expose] public section
 

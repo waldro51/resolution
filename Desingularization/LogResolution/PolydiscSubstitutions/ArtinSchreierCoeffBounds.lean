@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ContractionFlows.ArtinSchreierTowerOrbits
+public import Mathlib.RingTheory.MvPowerSeries.Expand
 
 @[expose] public section
 

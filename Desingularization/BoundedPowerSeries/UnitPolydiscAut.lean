@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.BoundedPowerSeries.IsometryMap
+public import Mathlib.Algebra.Group.MinimalAxioms
 
 @[expose] public section
 

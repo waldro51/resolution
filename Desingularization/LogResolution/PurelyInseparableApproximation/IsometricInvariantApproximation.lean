@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.SpectralNorm
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
 
 @[expose] public section
 

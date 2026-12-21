@@ -1,8 +1,6 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.LinearIndependenceOverPolynomials
-public import Mathlib.RingTheory.Unramified.Field
-public import Mathlib.RingTheory.Localization.InvSubmonoid
 
 @[expose] public section
 

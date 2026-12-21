@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Mathlib.Algebra.Group.MinimalAxioms
 
 @[expose] public section
 

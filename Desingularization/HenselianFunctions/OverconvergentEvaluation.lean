@@ -2,6 +2,8 @@ module
 
 public import Desingularization.HenselianFunctions.HenselianFunction
 public import Desingularization.HenselianFunctions.HenselOverconvergence
+public import Mathlib.Algebra.MvPolynomial.Nilpotent
+public import Mathlib.Analysis.Normed.Group.Ultra
 
 @[expose] public section
 

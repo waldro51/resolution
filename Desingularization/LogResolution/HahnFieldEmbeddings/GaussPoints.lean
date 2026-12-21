@@ -1,6 +1,5 @@
 module
 
-public import Desingularization.Imports.LocalRings
 public import Desingularization.HahnEmbedding.ExtensionToClosure
 public import Desingularization.LogResolution.HahnFieldEmbeddings.SystemOfFamilies
 

@@ -1,6 +1,11 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import Mathlib.RingTheory.Adjoin.FG
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.AdaptedMonomialBasis
 public import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+public import Mathlib.RingTheory.Valuation.ValuationSubring
 
 @[expose] public section
 

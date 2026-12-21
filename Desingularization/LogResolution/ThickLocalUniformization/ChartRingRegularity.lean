@@ -5,6 +5,7 @@ public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLif
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalFormCoefficients
 public import Desingularization.RegularLocalRing.IntegrallyClosedOfQuotient
 public import Desingularization.LogResolution.FunctionFieldModels.FunctionFieldModelProperties
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
 @[expose] public section
 

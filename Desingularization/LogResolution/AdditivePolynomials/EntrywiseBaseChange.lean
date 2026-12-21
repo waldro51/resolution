@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.CommutingUnitriangularMatrices
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section
 

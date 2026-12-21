@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.LocalMonomialization.LocalMonomialization
+public import Mathlib.Data.NNReal.Basic
 
 @[expose] public section
 

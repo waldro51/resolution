@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinations
+public import Mathlib.FieldTheory.Relrank
 
 @[expose] public section
 

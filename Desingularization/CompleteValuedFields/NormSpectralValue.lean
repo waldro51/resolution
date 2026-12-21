@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.CompleteValuedFields.MonomialEvalDigits
+public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.StableChartRefinement.DerivationExtensionFieldRange
 public import Desingularization.LogResolution.StableChartRefinement.InfLogJacobianNormBound
+public import Mathlib.Tactic.Linarith.NNRealPreprocessor
 
 @[expose] public section
 

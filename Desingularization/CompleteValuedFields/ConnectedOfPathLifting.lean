@@ -1,6 +1,6 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Analysis.Normed.Order.Lattice
 
 @[expose] public section
 

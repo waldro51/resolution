@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Mathlib.Algebra.CharP.Algebra
 
 @[expose] public section
 

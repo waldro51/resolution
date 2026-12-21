@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ValuedFieldDefs
+public import Mathlib.Algebra.CharP.IntermediateField
 public import Mathlib.RingTheory.Kaehler.Basic
 
 @[expose] public section

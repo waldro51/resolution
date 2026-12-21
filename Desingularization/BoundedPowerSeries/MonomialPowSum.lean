@@ -1,6 +1,8 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.Data.Nat.Choose.Lucas
+public import Mathlib.FieldTheory.Minpoly.Field
 
 @[expose] public section
 

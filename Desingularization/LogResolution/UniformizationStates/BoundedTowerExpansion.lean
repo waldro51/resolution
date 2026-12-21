@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.UniformizationStates.MonomialExpansionUniqueness
 public import Desingularization.LogResolution.AbhyankarInequality.RootDistanceEstimates
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Multiset
 
 @[expose] public section
 

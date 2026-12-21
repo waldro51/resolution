@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
+public import Mathlib.RingTheory.MvPowerSeries.Substitution
 
 @[expose] public section
 

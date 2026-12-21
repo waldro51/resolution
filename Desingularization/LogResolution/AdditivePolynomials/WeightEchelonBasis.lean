@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.WeightEchelonBasisExistence
+public import Mathlib.Data.Finset.Finsupp
 
 @[expose] public section
 

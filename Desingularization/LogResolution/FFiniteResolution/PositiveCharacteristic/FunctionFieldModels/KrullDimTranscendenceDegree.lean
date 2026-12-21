@@ -1,6 +1,10 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.Ideal.HasGoingUp
+public import Mathlib.RingTheory.KrullDimension.Field
+public import Mathlib.RingTheory.KrullDimension.Polynomial
+public import Mathlib.RingTheory.NoetherNormalization
 
 @[expose] public section
 

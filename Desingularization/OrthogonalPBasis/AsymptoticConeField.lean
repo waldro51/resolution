@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.OrthogonalPBasis.LimitNormKernel
+public import Mathlib.Analysis.Normed.Ring.WithAbs
 
 @[expose] public section
 

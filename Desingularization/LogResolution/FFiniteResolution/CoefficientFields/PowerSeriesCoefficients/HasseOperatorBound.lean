@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.FrobeniusApproximation
+public import Mathlib.Data.Finsupp.Interval
 
 @[expose] public section
 

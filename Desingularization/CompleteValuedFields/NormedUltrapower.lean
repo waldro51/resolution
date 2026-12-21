@@ -1,6 +1,10 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Analysis.Normed.Ring.WithAbs
+public import Mathlib.RingTheory.Ideal.Quotient.Basic
+public import Mathlib.RingTheory.Valuation.Basic
+public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

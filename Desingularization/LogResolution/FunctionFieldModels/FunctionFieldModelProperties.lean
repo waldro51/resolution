@@ -1,8 +1,9 @@
 module
 
-public import Desingularization.Imports.Schemes
 public import Desingularization.LogResolution.LocalPrincipalization.SncPrincipalization
 public import Desingularization.LocalUniformization.ResolutionAndUniformization
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 
 @[expose] public section
 

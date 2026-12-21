@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.FractionFieldValuation
+public import Mathlib.Data.Finsupp.MonomialOrder
 
 @[expose] public section
 

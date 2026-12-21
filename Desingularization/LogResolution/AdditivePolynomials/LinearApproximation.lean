@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.UltrametricSetting
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

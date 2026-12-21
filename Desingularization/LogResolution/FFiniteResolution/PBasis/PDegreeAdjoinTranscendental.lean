@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisAdjoinVariable
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisReindex
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 
 @[expose] public section
 

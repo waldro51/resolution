@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ApproximatingSubalgebra
 public import Desingularization.LogResolution.ThickLocalUniformization.MonomialDenominators
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 @[expose] public section
 

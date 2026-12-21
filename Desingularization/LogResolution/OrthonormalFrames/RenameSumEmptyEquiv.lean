@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorCenterData
 public import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictedSeriesSubst
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

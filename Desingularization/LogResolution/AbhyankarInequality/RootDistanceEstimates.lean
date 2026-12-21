@@ -1,6 +1,10 @@
 module
 
 public import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.Data.NNReal.Basic
+public import Mathlib.RingTheory.Polynomial.Vieta
+public import Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
 

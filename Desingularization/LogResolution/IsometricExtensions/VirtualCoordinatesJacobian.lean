@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.IsometricExtensions.SeparableLinearDerivation
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

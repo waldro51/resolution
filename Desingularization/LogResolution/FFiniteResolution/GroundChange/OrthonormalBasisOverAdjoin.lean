@@ -9,6 +9,7 @@ public import Desingularization.LogResolution.PurelyInseparableApproximation.Max
 public import Desingularization.LogResolution.UniformizationStates.DenseOrthonormalFamily
 public import Desingularization.LogResolution.UniformizationStates.CoordinateDegreeBound
 public import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 
 @[expose] public section
 

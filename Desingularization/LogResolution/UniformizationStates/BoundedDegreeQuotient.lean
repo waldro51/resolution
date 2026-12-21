@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.UniformizationStates.OrthonormalDenseBasis
 public import Desingularization.LogResolution.UniformizationStates.DistanceToSubfield
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

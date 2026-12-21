@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
+public import Mathlib.RingTheory.Valuation.Integers
 
 @[expose] public section
 

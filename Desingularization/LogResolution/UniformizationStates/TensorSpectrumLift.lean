@@ -4,6 +4,7 @@ public import Desingularization.CompleteValuedFields.NormedFieldRingHomNorm
 public import Desingularization.LogResolution.UniformizationStates.ClosureAlgebraicClosure
 public import Desingularization.CompleteValuedFields.PurelyInseparablePowers
 public import Desingularization.CompleteValuedFields.AmalgamationDefs
+public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 
 @[expose] public section
 

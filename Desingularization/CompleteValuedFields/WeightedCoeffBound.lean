@@ -1,7 +1,11 @@
 module
 
-public import Desingularization.Imports.ValuedFields
 public import Desingularization.CompleteValuedFields.CoeffEqOnBox
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
+public import Mathlib.RingTheory.FiniteType
+public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

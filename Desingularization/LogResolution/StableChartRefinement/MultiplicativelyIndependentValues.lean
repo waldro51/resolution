@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.StableChartRefinement.PushedBallLemmaSetup
 public import Desingularization.LogResolution.AbhyankarInequality.HenselizationAndAbhyankar
 public import Desingularization.LogResolution.StableChartRefinement.AbhyankarInequality
+public import Mathlib.Analysis.Real.Cardinality
 
 @[expose] public section
 

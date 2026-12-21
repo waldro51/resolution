@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
 public import Desingularization.Ultralimits.UltralimitField
 public import Desingularization.Ultralimits.DeterminantNearOne
+public import Mathlib.Analysis.Normed.Field.WithAbs
 
 @[expose] public section
 

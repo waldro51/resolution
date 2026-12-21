@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.LogChartAlgebra.LocalizationAxioms
 public import Desingularization.LogResolution.LocalPrincipalization.NormalizedBlowupOfVariety
+public import Mathlib.RingTheory.Valuation.LocalSubring
 
 @[expose] public section
 

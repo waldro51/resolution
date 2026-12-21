@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.FFiniteResolution.CoefficientField
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
 public import Desingularization.LogResolution.ThickLocalUniformization.SpectralValuationCompletion
+public import Mathlib.Data.Nat.Prime.Factorial
 
 @[expose] public section
 

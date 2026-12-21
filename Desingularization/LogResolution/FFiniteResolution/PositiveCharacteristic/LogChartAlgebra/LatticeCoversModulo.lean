@@ -1,6 +1,11 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.StarSubdivisionIndex
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

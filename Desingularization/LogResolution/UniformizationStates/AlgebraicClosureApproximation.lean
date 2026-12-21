@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.UniformizationStates.RadicalApproximation
 public import Desingularization.HahnEmbedding.MovingCoefficients
 public import Desingularization.HahnEmbedding.LeadingTermGraph
+public import Mathlib.FieldTheory.AlgebraicClosure
 
 @[expose] public section
 

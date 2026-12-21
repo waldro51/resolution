@@ -1,6 +1,8 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Data.NNReal.Basic
+public import Mathlib.RingTheory.Valuation.Basic
 
 @[expose] public section
 

@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.CoeffLinearExtension
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.AlgHomExt
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.BotSubalgebraHom
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

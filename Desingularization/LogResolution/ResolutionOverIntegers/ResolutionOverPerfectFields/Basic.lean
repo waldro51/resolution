@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.ResolutionOverIntegers.ExistenceOfResolution
 public import Desingularization.LogResolution.ResolutionOverIntegers.HironakaResolution.ResolutionOfSingularities
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 
 @[expose] public section
 

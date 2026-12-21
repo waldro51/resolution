@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.StrictNormalCrossingsSpreading.QuotSMulTopProjective
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 @[expose] public section
 

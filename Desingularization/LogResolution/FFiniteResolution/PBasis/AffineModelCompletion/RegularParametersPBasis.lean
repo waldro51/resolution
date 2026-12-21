@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CompletionChartPropositions
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.SmallValuationOfResidueLift
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 @[expose] public section
 

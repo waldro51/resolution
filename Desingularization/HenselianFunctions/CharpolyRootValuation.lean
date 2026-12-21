@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.HenselianFunctions.HenselSystemConditions
+public import Mathlib.Data.NNReal.Basic
+public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
+public import Mathlib.RingTheory.Polynomial.Vieta
 
 @[expose] public section
 

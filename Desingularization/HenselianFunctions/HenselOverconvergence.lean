@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.HenselianFunctions.MultivariateNewtonIteration
+public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
 

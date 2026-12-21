@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.GaussNormAndCarriers
+public import Mathlib.Data.Finsupp.MonomialOrder
 
 @[expose] public section
 

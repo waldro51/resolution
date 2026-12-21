@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationGap
 public import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+public import Mathlib.Analysis.Real.Cardinality
+public import Mathlib.Data.Finsupp.Encodable
 
 @[expose] public section
 

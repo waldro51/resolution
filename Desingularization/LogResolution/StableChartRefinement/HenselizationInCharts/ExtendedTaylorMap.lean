@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ExpansionCoefficients
+public import Mathlib.RingTheory.PowerSeries.Inverse
 
 @[expose] public section
 

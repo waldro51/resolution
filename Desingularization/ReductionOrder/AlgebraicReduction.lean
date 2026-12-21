@@ -2,6 +2,7 @@ module
 
 public import Desingularization.ReductionOrder.UnitBallReduction
 public import Desingularization.ReductionOrder.AlgebraicIndependentAlgHom
+public import Mathlib.RingTheory.MvPowerSeries.Substitution
 
 @[expose] public section
 

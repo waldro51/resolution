@@ -1,13 +1,9 @@
 module
 
-public import Mathlib.RingTheory.WittVector.Teichmuller
-public import Mathlib.RingTheory.WittVector.Complete
-public import Mathlib.RingTheory.MvPowerSeries.Substitution
-public import Mathlib.RingTheory.Valuation.Basic
-public import Mathlib.Data.NNReal.Basic
 public import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.CotangentIndependenceCriteria
 public import Desingularization.LogResolution.ResolutionOverIntegers.BlowupFlatBaseChange.RegularQuotientOfLinearIndependent
 public import Desingularization.RegularLocalRing.RegularLocalRingIsDomain
+public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 
 @[expose] public section
 

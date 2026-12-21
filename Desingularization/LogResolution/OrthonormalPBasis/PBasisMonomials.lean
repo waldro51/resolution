@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.OrthonormalPBasis.AnisotropicSystemBound
+public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 
 @[expose] public section
 

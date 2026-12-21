@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ContractionFlows.KilledByHasseDerivatives
 public import Desingularization.LogResolution.ContractionFlows.TotalOrderBound
+public import Mathlib.RingTheory.MvPowerSeries.Derivative
 
 @[expose] public section
 

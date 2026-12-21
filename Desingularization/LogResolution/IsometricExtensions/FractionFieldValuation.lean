@@ -2,6 +2,9 @@ module
 
 public import Desingularization.LogResolution.IsometricExtensions.GaussPointTowerLevels
 public import Desingularization.CompleteValuedFields.AmalgamationDefs
+public import Mathlib.Analysis.Normed.Field.WithAbs
+public import Mathlib.RingTheory.Valuation.ExtendToLocalization
+public import Mathlib.RingTheory.Valuation.Quotient
 
 @[expose] public section
 

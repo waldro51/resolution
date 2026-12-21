@@ -2,6 +2,9 @@ module
 
 public import Desingularization.Ultralimits.IntegralMatrix
 public import Desingularization.Ultralimits.OrthonormalExtension
+public import Mathlib.Analysis.Normed.MulAction
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+public import Mathlib.Topology.MetricSpace.Ultra.Pi
 
 @[expose] public section
 

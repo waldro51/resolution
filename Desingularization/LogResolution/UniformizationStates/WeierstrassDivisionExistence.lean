@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.UniformizationStates.TaylorStarData
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 @[expose] public section
 

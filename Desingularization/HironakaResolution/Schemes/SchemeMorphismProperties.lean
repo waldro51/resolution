@@ -1,4 +1,5 @@
-import Desingularization.Imports.Schemes
+import Mathlib.AlgebraicGeometry.Cover.Directed
+import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 
 universe u v
 

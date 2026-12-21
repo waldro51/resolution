@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
 public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierSubstitution
+public import Mathlib.FieldTheory.SeparableClosure
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.StableChartRefinement.HenselianIdentityPrinciple
 public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+public import Mathlib.Algebra.MvPolynomial.Funext
 
 @[expose] public section
 

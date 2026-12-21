@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.BoundedSubalgebraResidue
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

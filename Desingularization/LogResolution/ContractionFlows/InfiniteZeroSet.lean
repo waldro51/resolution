@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.ContractionFlows.StrictTruncation
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.RingTheory.PowerSeries.Trunc
 
 @[expose] public section
 

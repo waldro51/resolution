@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.PIndependentExtension
 public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+public import Mathlib.FieldTheory.Relrank
 
 @[expose] public section
 

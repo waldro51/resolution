@@ -5,6 +5,7 @@ public import Desingularization.LogResolution.UniformizationStates.DistanceViaDe
 public import Desingularization.LogResolution.ThickLocalUniformization.FrobeniusEvaluation
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 @[expose] public section
 

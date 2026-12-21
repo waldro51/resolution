@@ -1,7 +1,10 @@
 module
 
-public import Desingularization.Imports.ValuedFields
-public import Desingularization.Imports.LocalRings
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.RingTheory.AdicCompletion.Algebra
+public import Mathlib.RingTheory.MvPowerSeries.Basic
 
 @[expose] public section
 

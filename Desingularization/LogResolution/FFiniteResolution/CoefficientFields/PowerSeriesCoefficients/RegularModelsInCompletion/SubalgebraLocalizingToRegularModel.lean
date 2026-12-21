@@ -1,8 +1,8 @@
 module
 
-public import Desingularization.Imports.LocalRings
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.IntersectCompletion
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RegularModelsInCompletion.MonomialOfDvdProductPow
+public import Mathlib.Analysis.SpecificLimits.Basic
 
 @[expose] public section
 

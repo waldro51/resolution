@@ -4,6 +4,8 @@ public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.Adap
 public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.CofinalProductCharts
 public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialLogJacobian
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeTranscendenceDegree
+public import Mathlib.FieldTheory.AlgebraicClosure
+public import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Prime.Defs
+public import Mathlib.Data.Fintype.Basic
 
 @[expose] public section
 

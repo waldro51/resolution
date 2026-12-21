@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.OrthonormalFrames.BoundedSeriesCompletion
+public import Mathlib.RingTheory.MvPowerSeries.Expand
 
 @[expose] public section
 

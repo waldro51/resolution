@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
 @[expose] public section
 

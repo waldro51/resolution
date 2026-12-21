@@ -2,6 +2,7 @@ module
 
 public import Desingularization.CompleteValuedFields.IntegralBasisRepr
 public import Desingularization.LogResolution.UniformizationStates.PolynomialLatticeFinitelyGenerated
+public import Mathlib.FieldTheory.PurelyInseparable.Exponent
 
 @[expose] public section
 

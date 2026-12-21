@@ -2,6 +2,7 @@ module
 
 public import Desingularization.CompleteValuedFields.DividedDifference
 public import Desingularization.CompleteValuedFields.SeparableZerosDefs
+public import Mathlib.Analysis.Normed.Field.Ultra
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecProperties
+public import Mathlib.Algebra.DirectSum.Internal
 
 @[expose] public section
 

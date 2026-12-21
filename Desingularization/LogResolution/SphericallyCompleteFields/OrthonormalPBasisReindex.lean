@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.SphericallyCompleteFields.NormedResidueField
 public import Desingularization.WeightedSupNorm.SpanPowersSeparable
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

@@ -3,6 +3,8 @@ module
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HasseOperatorBound
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
 
 @[expose] public section
 

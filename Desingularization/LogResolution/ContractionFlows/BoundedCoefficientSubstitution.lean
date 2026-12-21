@@ -4,6 +4,8 @@ public import Desingularization.LogResolution.ContractionFlows.RadicialFibration
 public import Desingularization.LogResolution.IsometricExtensions.FormalInverseCoeffBounds
 public import Desingularization.LogResolution.IsometricExtensions.PartialDerivativeCoeffBounds
 public import Desingularization.CompleteValuedFields.SubstAlgHom
+public import Mathlib.RingTheory.MvPowerSeries.Expand
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 @[expose] public section
 

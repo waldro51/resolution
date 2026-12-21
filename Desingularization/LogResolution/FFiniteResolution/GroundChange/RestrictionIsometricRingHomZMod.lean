@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.RestrictTaylor
 public import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+public import Mathlib.Algebra.Field.ULift
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

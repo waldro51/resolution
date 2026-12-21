@@ -2,6 +2,8 @@ module
 
 public import Desingularization.CompleteValuedFields.BoundedUltrametricSeminorm
 public import Desingularization.LogResolution.AbhyankarInequality.SpectralValuation
+public import Mathlib.RingTheory.Valuation.ExtendToLocalization
+public import Mathlib.RingTheory.Valuation.Quotient
 
 @[expose] public section
 

@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinat
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRangeFinrank
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeAdjoinTranscendental
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 @[expose] public section
 

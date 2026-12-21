@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.MultiplicativeWeight
+public import Mathlib.Data.Finsupp.MonomialOrder
 
 @[expose] public section
 

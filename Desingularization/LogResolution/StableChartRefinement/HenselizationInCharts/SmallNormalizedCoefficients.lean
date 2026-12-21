@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.MonomialNormalizedCoefficients
+public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
+public import Mathlib.RingTheory.Polynomial.GaussNorm
 
 @[expose] public section
 

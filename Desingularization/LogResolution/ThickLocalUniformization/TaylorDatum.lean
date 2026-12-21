@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.ThickLocalUniformization.BoundedSe
 public import Desingularization.LogResolution.ThickLocalUniformization.SharpClosurePBasis
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FFiniteCharPos
+public import Mathlib.FieldTheory.FinTrdeg
 
 @[expose] public section
 

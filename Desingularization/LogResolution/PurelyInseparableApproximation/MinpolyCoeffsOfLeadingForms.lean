@@ -1,7 +1,7 @@
 module
 
-public import Desingularization.Imports.LocalRings
 public import Desingularization.LogResolution.PurelyInseparableApproximation.TateFractionRelations
+public import Mathlib.RingTheory.Polynomial.IsIntegral
 
 @[expose] public section
 

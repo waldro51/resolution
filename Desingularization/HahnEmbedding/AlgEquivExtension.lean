@@ -1,6 +1,6 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.FieldTheory.IsAlgClosed.Classification
 
 @[expose] public section
 

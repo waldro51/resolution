@@ -1,6 +1,11 @@
 module
 
-public import Desingularization.Imports.ValuedFields
+public import Mathlib.Data.NNReal.Basic
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.RingTheory.Valuation.Basic
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Topology.Bornology.Real
+public import Mathlib.Topology.UniformSpace.Real
 
 @[expose] public section
 

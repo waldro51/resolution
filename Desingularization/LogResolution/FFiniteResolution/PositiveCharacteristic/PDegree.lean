@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecProperties
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+public import Mathlib.FieldTheory.FinTrdeg
 
 @[expose] public section
 

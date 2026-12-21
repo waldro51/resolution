@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
+public import Mathlib.FieldTheory.KummerPolynomial
 
 @[expose] public section
 

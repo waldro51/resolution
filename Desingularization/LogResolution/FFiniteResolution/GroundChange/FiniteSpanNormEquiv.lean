@@ -1,4 +1,6 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisMonomial
+import Mathlib.Analysis.Normed.Operator.NNNorm
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 open scoped NNReal Topology
 
 universe u

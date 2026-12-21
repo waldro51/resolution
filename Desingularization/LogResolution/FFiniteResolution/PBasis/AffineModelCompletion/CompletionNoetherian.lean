@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CompletionSetting
+public import Mathlib.RingTheory.AdicCompletion.RingHom
+public import Mathlib.RingTheory.MvPowerSeries.Equiv
 
 @[expose] public section
 

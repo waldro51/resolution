@@ -1,5 +1,5 @@
-import Desingularization.Imports.Schemes
 import Desingularization.HironakaResolution.Blowup.ReesGrading
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
 
 open CategoryTheory AlgebraicGeometry
 

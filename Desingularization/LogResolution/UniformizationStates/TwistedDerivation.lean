@@ -1,6 +1,10 @@
 module
 
 public import Desingularization.LogResolution.UniformizationStates.TaylorStarData
+public import Mathlib.Analysis.Real.Cardinality
+public import Mathlib.Data.Finsupp.Encodable
+public import Mathlib.RingTheory.MvPolynomial
+public import Mathlib.RingTheory.PowerSeries.Inverse
 
 @[expose] public section
 

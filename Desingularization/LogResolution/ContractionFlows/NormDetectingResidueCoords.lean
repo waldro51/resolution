@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ContractionFlows.VisibleFlows
 public import Desingularization.ReductionOrder.AlgebraicReduction
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
 @[expose] public section
 

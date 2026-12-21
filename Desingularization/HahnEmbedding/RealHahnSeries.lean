@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.HahnEmbedding.GradedTrivialAutomorphisms
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.RingTheory.HahnSeries.PowerSeries
+public import Mathlib.RingTheory.HahnSeries.Summable
 
 @[expose] public section
 

@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.GenericIntegralPoint
+public import Mathlib.Algebra.MvPolynomial.Cardinal
+public import Mathlib.Combinatorics.Nullstellensatz
+public import Mathlib.RingTheory.Algebraic.Cardinality
 
 @[expose] public section
 

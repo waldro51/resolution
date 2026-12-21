@@ -1,6 +1,9 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
+public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+public import Mathlib.RingTheory.OrderOfVanishing.Basic
+public import Mathlib.RingTheory.Valuation.LocalSubring
 
 @[expose] public section
 

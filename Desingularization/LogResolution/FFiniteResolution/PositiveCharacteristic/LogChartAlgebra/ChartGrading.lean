@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.IdealRadicalSpan
+public import Mathlib.RingTheory.GradedAlgebra.Radical
 
 @[expose] public section
 

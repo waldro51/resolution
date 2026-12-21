@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.CommutativeAlgebra.ProdOneAddXZPow
+public import Mathlib.Algebra.Group.Submonoid.Finsupp
+public import Mathlib.RingTheory.Filtration
 
 @[expose] public section
 

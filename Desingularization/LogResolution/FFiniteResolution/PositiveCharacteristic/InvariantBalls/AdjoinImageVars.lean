@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.NormalizationAndSpanIn
+public import Mathlib.RingTheory.Polynomial.IsIntegral
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.RootApproximation.GoodCharts
+public import Mathlib.FieldTheory.Galois.Basic
 
 @[expose] public section
 

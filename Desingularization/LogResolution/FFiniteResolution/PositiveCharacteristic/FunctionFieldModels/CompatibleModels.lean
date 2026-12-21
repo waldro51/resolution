@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.FunctionFieldModelProperties
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
 @[expose] public section
 

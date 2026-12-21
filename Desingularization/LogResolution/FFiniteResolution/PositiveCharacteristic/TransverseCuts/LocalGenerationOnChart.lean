@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ChartRegularityProperties
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

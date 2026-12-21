@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalPrincipalization.LocalResolutionHypotheses
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.StableChartRefinement.StableRefinements
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
 @[expose] public section
 

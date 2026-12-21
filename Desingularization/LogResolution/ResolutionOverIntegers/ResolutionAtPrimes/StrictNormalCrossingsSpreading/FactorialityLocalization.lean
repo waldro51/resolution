@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.StrictNormalCrossingsSpreading.FiniteFreeResolution
+public import Mathlib.RingTheory.RegularLocalRing.Defs
 
 @[expose] public section
 

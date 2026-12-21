@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.WeightEchelonBasisExistence
+public import Mathlib.Data.Nat.Prime.Factorial
+public import Mathlib.LinearAlgebra.Matrix.CharP
 
 @[expose] public section
 

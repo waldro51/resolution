@@ -3,6 +3,10 @@ module
 public import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
+public import Mathlib.Algebra.CharP.IntermediateField
+public import Mathlib.FieldTheory.FinTrdeg
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.Tactic.Linarith.NNRealPreprocessor
 
 @[expose] public section
 

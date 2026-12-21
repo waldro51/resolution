@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.AdditivePolynomials.FlowAffinoid
+public import Mathlib.Algebra.CharP.Subring
 
 @[expose] public section
 

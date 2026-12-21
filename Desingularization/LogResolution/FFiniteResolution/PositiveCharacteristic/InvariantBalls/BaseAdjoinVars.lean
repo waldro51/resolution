@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PGeneratingSets
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.LocalRingAtCenter
+public import Mathlib.RingTheory.Polynomial.IsIntegral
 
 @[expose] public section
 

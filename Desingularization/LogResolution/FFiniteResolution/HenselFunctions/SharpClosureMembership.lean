@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
+public import Mathlib.Analysis.Normed.Field.Lemmas
+public import Mathlib.Analysis.Normed.Field.Ultra
 
 @[expose] public section
 

@@ -1,6 +1,10 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.SharpPresentation
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.RingTheory.AdicCompletion.Completeness
 
 @[expose] public section
 

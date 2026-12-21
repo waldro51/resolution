@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.LocalMonomialization.LocalMonomialization
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.Topology.UniformSpace.Real
 
 @[expose] public section
 

@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.PolydiscSubstitutions.IterativeAt
 public import Desingularization.LogResolution.ContractionFlows.NormalFormPBasis
 public import Desingularization.CompleteValuedFields.BoundedCoeffs
+public import Mathlib.Analysis.Normed.Ring.Ultra
 
 @[expose] public section
 

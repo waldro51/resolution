@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.CompleteValuedFields.BoundedSeriesFractionField
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.RingTheory.MvPolynomial.Expand
 
 @[expose] public section
 

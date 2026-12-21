@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorTwist
+public import Mathlib.Analysis.Normed.Ring.Ultra
 
 @[expose] public section
 

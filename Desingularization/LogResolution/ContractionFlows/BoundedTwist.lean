@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.ContractionFlows.OrthonormalPBasisMap
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.RingTheory.PowerSeries.Trunc
 
 @[expose] public section
 

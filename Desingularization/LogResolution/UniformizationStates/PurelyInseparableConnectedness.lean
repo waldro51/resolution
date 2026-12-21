@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.UniformizationStates.DenseSubfieldConnectedness
+public import Mathlib.Algebra.CharP.Algebra
 
 @[expose] public section
 

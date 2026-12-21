@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.ValuationCharts.ChartProperties
 public import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.LinearAlgebra.FreeModule.PID
 
 @[expose] public section
 

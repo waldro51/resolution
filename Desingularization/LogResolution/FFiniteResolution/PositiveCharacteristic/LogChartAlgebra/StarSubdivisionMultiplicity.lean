@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.OrderAndMonomials
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.RelabelLattice
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

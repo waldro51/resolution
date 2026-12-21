@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LocalUniformization.ResolutionAndUniformization
+public import Mathlib.Data.NNReal.Basic
 
 @[expose] public section
 

@@ -3,6 +3,7 @@ module
 public import Desingularization.HahnEmbedding.AdditivePolynomialOre
 public import Desingularization.HahnEmbedding.AlgebraicMatroidClosureField
 public import Desingularization.HahnEmbedding.ConnectedSubgroupSup
+public import Mathlib.FieldTheory.Galois.Basic
 
 @[expose] public section
 

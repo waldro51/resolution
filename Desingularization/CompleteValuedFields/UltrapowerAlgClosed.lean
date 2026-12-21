@@ -2,6 +2,7 @@ module
 
 public import Desingularization.CompleteValuedFields.NormedUltrapower
 public import Desingularization.CompleteValuedFields.MaximalImmediateExtension
+public import Mathlib.Analysis.Normed.Field.WithAbs
 
 @[expose] public section
 

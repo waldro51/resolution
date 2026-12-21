@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.ApproxOrthogonalFamily
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

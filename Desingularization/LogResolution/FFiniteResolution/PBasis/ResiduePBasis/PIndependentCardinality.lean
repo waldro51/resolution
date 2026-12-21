@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.GroundFieldChangePropositions
+public import Mathlib.FieldTheory.FinTrdeg
 
 @[expose] public section
 

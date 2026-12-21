@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalTaylorExpansion
 public import Desingularization.CompleteValuedFields.BoundedCoeffs
+public import Mathlib.Analysis.Normed.Ring.Ultra
 
 @[expose] public section
 

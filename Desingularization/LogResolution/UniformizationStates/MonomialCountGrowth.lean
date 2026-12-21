@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.UniformizationStates.IntegralCoordinateDegreeBound
+public import Mathlib.Analysis.Normed.Field.Krasner
+public import Mathlib.FieldTheory.AlgebraicClosure
 
 @[expose] public section
 

@@ -2,6 +2,8 @@ module
 
 public import Desingularization.BoundedPowerSeries.NewtonInverse
 public import Desingularization.BoundedPowerSeries.SplitExponent
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.Algebra.CharP.Lemmas
 
 @[expose] public section
 

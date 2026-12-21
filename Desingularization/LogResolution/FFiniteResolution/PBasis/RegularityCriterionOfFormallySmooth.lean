@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.KaehlerBasisOfPBasis
 public import Desingularization.LogResolution.FunctionFieldModels.CotangentRank
 public import Desingularization.LogResolution.LogChartAlgebra.DimensionFormula
+public import Mathlib.Algebra.Algebra.ZMod
 
 @[expose] public section
 

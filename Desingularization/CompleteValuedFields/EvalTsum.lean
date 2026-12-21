@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.CompleteValuedFields.SupNormMul
+public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 
 @[expose] public section
 

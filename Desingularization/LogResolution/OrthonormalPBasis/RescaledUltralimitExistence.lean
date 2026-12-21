@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
 public import Desingularization.OrthogonalPBasis.AsymptoticConeField
+public import Mathlib.Analysis.Normed.Field.WithAbs
 
 @[expose] public section
 

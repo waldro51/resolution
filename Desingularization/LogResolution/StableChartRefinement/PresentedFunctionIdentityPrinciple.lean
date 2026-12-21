@@ -4,6 +4,8 @@ public import Desingularization.LogResolution.StableChartRefinement.PresentedFun
 public import Desingularization.HenselianFunctions.HenselianFunctionOverconvergence
 public import Desingularization.LogResolution.ThickLocalUniformization.LocalHenselizationCenterSubring
 public import Desingularization.LogResolution.ThickLocalUniformization.HenselFactorOfAction
+public import Mathlib.Algebra.CharP.Subring
+public import Mathlib.Algebra.Field.ULift
 
 @[expose] public section
 

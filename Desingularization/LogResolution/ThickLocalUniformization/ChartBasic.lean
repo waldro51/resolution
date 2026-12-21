@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ThickLocalUniformization.Chart
+public import Mathlib.Data.NNReal.Basic
 
 @[expose] public section
 

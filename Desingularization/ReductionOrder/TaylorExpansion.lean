@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.ReductionOrder.CurryPowerSeries
+public import Mathlib.RingTheory.MvPowerSeries.Substitution
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Desingularization.CompleteValuedFields.IntegralPerturbation
 public import Desingularization.LogResolution.IsometricExtensions.ArtinSchreierTowerFlattening
+public import Mathlib.Analysis.Normed.Field.Ultra
 
 @[expose] public section
 

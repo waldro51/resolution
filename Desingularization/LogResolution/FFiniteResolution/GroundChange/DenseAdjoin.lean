@@ -1,5 +1,7 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
 import Desingularization.WeightedSupNorm.NewtonIteration
+import Mathlib.FieldTheory.RatFunc.Basic
+import Mathlib.LinearAlgebra.FreeModule.PID
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.LinearSubstitutionUnitNorm
 open MvPolynomial Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames

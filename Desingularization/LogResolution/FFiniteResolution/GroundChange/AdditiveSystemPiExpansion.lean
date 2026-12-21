@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
+public import Mathlib.Data.Pi.Interval
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ThickLocalUniformization.NondegenerateZero
+public import Mathlib.Analysis.Normed.Field.Lemmas
 
 @[expose] public section
 

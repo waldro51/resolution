@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
+public import Mathlib.RingTheory.PowerSeries.Basic
 
 @[expose] public section
 

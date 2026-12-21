@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.Data.Finsupp.Interval
 
 @[expose] public section
 

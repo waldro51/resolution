@@ -1,6 +1,9 @@
 module
 
 public import Desingularization.LogResolution.ContractionFlows.CoeffWeightedTendstoZero
+public import Mathlib.Analysis.Normed.Ring.Ultra
+public import Mathlib.Data.Nat.Choose.Lucas
+public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 
 @[expose] public section
 

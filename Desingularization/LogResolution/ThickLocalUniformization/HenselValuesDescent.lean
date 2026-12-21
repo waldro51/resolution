@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.ThickLocalUniformization.HenselValuesExtendToSubrings
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.Topology.Algebra.Valued.NormedValued
 
 @[expose] public section
 

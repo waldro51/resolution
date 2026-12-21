@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.UniformizationStates.TaylorMap
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.RingTheory.MvPowerSeries.Expand
 
 @[expose] public section
 

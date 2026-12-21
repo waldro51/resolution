@@ -1,6 +1,8 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFinite
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.FieldTheory.PrimeField
 
 @[expose] public section
 

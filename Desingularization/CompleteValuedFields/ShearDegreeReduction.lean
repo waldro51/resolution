@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.CompleteValuedFields.AdditiveCurveInClosure
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 @[expose] public section
 

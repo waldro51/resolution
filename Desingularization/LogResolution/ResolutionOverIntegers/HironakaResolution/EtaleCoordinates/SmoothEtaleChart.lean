@@ -1,6 +1,7 @@
 module
 
-public import Desingularization.Imports.Schemes
+public import Mathlib.AlgebraicGeometry.AffineSpace
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
 @[expose] public section
 

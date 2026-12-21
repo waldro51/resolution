@@ -1,6 +1,7 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationGap
 import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
 import Desingularization.LogResolution.IsometricExtensions.NormResidueField
+import Mathlib.FieldTheory.RatFunc.Basic
 open scoped NNReal
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 open Desingularization.LogResolution.FiberSystems.ProjectiveTensorNorm (residue residue_eq_residue_valuationSubring residue_mul residue_pow residue_sum residue_add residue_sub residue_one residue_zero residue_eq_zero_iff

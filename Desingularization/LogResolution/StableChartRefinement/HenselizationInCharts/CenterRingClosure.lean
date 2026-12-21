@@ -7,6 +7,7 @@ public import Desingularization.LogResolution.StableChartRefinement.Henselizatio
 public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.PBasisMaps
 public import Desingularization.LogResolution.ThickLocalUniformization.SpectralValuationCompletion
 public import Desingularization.LogResolution.ThickLocalUniformization.MonomialNormsOnBall
+public import Mathlib.Algebra.Algebra.ZMod
 
 @[expose] public section
 

@@ -1,5 +1,6 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairsTrivialNorm
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.IsometricAutomorphismMoving
+import Mathlib.RingTheory.Polynomial.GaussNorm
 open Polynomial
 
 universe u

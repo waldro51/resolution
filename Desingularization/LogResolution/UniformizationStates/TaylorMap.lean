@@ -1,7 +1,8 @@
 module
 
-public import Desingularization.Imports.LocalRings
 public import Desingularization.LogResolution.UniformizationStates.PolynomialActions
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
 
 @[expose] public section
 

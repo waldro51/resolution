@@ -2,6 +2,7 @@ module
 
 public import Desingularization.BoundedPowerSeries.CoordinateFunctions
 public import Desingularization.LogResolution.UniformizationStates.ArcSetting
+public import Mathlib.RingTheory.PowerSeries.Trunc
 
 @[expose] public section
 

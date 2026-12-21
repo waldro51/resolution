@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+public import Mathlib.Analysis.Normed.Ring.Ultra
 
 @[expose] public section
 

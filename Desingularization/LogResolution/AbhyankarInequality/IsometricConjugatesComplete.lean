@@ -1,6 +1,10 @@
 module
 
 public import Desingularization.LogResolution.AbhyankarInequality.ValuationCompletionEmbedding
+public import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
+public import Mathlib.FieldTheory.SeparableClosure
 
 @[expose] public section
 

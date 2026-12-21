@@ -1,7 +1,7 @@
 module
 
-public import Desingularization.Imports.ValuedFields
-public import Desingularization.Imports.LocalRings
+public import Mathlib.RingTheory.Unramified.Finite
+public import Mathlib.Topology.MetricSpace.Contracting
 
 @[expose] public section
 

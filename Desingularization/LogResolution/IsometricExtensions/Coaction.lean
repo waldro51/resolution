@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.IsometricExtensions.HullOfGenerators
 public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 @[expose] public section
 

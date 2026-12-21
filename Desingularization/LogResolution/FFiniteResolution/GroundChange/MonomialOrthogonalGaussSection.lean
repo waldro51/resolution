@@ -1,6 +1,7 @@
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussSectionNormEstimates
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.PPowerSpan
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalPBasisCoordinates
+import Mathlib.LinearAlgebra.FreeModule.PID
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GaussSectionLogNorm

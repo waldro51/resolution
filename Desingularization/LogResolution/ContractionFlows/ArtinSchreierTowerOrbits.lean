@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ContractionFlows.VisibleFlows
+public import Mathlib.RingTheory.PowerSeries.Substitution
 
 @[expose] public section
 

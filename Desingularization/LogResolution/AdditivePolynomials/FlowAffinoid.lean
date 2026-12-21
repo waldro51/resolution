@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LogResolution.AdditivePolynomials.DerivationKernel
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.RingTheory.MvPowerSeries.Equiv
 
 @[expose] public section
 

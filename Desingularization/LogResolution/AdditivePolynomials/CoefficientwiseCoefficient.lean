@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.AdditivePolynomials.DerivationKernel
 public import Desingularization.LogResolution.AdditivePolynomials.PowerCombinationApproximation
 public import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
+public import Mathlib.Data.Nat.Choose.Lucas
 
 @[expose] public section
 

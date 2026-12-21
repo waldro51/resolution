@@ -2,6 +2,7 @@ module
 
 public import Desingularization.HenselianFunctions.HenselianFunction
 public import Desingularization.HenselianFunctions.HenselOverconvergence
+public import Mathlib.Topology.Algebra.Valued.NormedValued
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.CompleteValuedFields.SeriesPBasisSum
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

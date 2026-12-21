@@ -1,6 +1,9 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Group.Hom.End
+public import Mathlib.Data.Nat.Prime.Factorial
 
 @[expose] public section
 

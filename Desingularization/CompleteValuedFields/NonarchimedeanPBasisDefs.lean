@@ -2,6 +2,8 @@ module
 
 public import Desingularization.LocalUniformization.ResolutionAndUniformization
 public import Desingularization.HahnEmbedding.AlgebraicMatroidGeometry
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.Topology.Algebra.Valued.NormedValued
 
 @[expose] public section
 
