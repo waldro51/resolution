@@ -1,6 +1,11 @@
 module
 
-public import Desingularization.Imports.Algebra
+public import Mathlib.Algebra.CharP.Frobenius
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Data.Nat.Choose.Dvd
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.RingTheory.Derivation.Basic
+public import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 

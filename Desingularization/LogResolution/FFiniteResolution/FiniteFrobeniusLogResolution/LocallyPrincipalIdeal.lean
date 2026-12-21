@@ -1,6 +1,6 @@
 module
 
-public import Desingularization.Imports.Schemes
+public import Mathlib.AlgebraicGeometry.Noetherian
 
 @[expose] public section
 
