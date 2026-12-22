@@ -1,4 +1,8 @@
-import Desingularization.HironakaResolution.Blowup.AffineBlowupCartier
+module
+
+public import Desingularization.HironakaResolution.Blowup.AffineBlowupCartier
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite
 
@@ -538,3 +542,5 @@ theorem affineBlowup_hom_ext {R : Type u} [CommRing R] {I : Ideal R} {W : Scheme
     (hle w) (hnzd w)
 
 end Desingularization.Blowup
+
+end

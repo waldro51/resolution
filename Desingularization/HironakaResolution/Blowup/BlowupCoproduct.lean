@@ -1,5 +1,9 @@
-import Desingularization.HironakaResolution.Blowup.BlowupOpenCover
-import Desingularization.HironakaResolution.Schemes.SchemeCoproduct
+module
+
+public import Desingularization.HironakaResolution.Blowup.BlowupOpenCover
+public import Desingularization.HironakaResolution.Schemes.SchemeCoproduct
+
+@[expose] public section
 
 universe u
 
@@ -197,3 +201,5 @@ private theorem range_opens_ι {X : Scheme.{u}} (U : X.Opens) :
   simp
 
 end Desingularization.Blowup
+
+end

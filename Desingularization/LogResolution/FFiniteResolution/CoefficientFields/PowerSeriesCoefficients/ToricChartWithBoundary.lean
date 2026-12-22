@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ToricModification
-import Desingularization.LogResolution.ValuationCharts.CenterLocalization
-import Desingularization.LogResolution.ValuationCharts.ValuationHeight
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionEval
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ToricModification
+public import Desingularization.LogResolution.ValuationCharts.CenterLocalization
+public import Desingularization.LogResolution.ValuationCharts.ValuationHeight
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionEval
+
+@[expose] public section
 open scoped NNReal IntermediateField
 
 universe u
@@ -411,3 +415,5 @@ theorem exists_ringHom_valuation_sub_lt_one {Ω : Type u} [Field Ω] (w : Valuat
     rw [e]; exact lt_of_le_of_lt (w.map_add _ _) (max_lt (hf a) (hf b))
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.ToricCenterSubalgebra
+
+end

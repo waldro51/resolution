@@ -1,5 +1,9 @@
-import Desingularization.HironakaResolution.Schemes.IdealSheafData
-import Desingularization.HironakaResolution.BlowupUniversalProperty
+module
+
+public import Desingularization.HironakaResolution.Schemes.IdealSheafData
+public import Desingularization.HironakaResolution.BlowupUniversalProperty
+
+@[expose] public section
 
 universe u
 
@@ -133,3 +137,5 @@ theorem IsBlowupAlongIdealSheaf.iso_hom_comp {X X' X'' : Scheme.{u}} {π : X' �
       rw [← hme, Category.assoc, e.hom_inv_id, Category.comp_id]
 
 end Desingularization.Blowup
+
+end

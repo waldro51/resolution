@@ -1,5 +1,9 @@
-import Desingularization.HironakaResolution.Blowup.AffineBlowupUniversal
-import Desingularization.HironakaResolution.Schemes.SchemeMorphismProperties
+module
+
+public import Desingularization.HironakaResolution.Blowup.AffineBlowupUniversal
+public import Desingularization.HironakaResolution.Schemes.SchemeMorphismProperties
+
+@[expose] public section
 universe u
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
@@ -716,3 +720,5 @@ theorem blowup.isBlowupAlongIdealSheaf_proj {X : Scheme.{u}} (I : X.IdealSheafDa
   (exists_isBlowupAlongIdealSheaf X I).choose_spec.choose_spec
 
 end Desingularization.Blowup
+
+end

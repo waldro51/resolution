@@ -1,6 +1,10 @@
-import Desingularization.Statements
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.RegularLocalRingNormalCrossings
-import Desingularization.LocalEquations
+module
+
+public import Desingularization.Statements
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.RegularLocalRingNormalCrossings
+public import Desingularization.LocalEquations
+
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
 
@@ -121,3 +125,5 @@ theorem simple_iff_strict {X : Scheme.{u}} [IsLocallyNoetherian X] (B : Topologi
       exact H _ (Ideal.mem_span_singleton_self _) hu
 
 end Desingularization.StrictNormalCrossings
+
+end

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.KrasnerApproximationOfUnstableDiscs
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.KrasnerLemma
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.KrasnerApproximationOfUnstableDiscs
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.KrasnerLemma
+
+@[expose] public section
 open scoped NNReal
 open Polynomial
 
@@ -350,3 +354,5 @@ theorem zeros_isAlgebraic : ZerosAreAlgebraic.{u} := by
   exact isIntegral_closureSubfield_of_valuationHasSum_zero w hc l Ψ (fun j => ⟨hΨF j, hΨ1 j⟩) hne z hz h0
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

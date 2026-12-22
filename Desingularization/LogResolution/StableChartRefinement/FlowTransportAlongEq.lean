@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.FamilyTransportAlongEq
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FamilyTransportAlongEq
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -66,3 +70,5 @@ theorem expansion_inclusion_eq_C_of_isExtensionTo {L L' : IntermediateField k Ω
 
 end StabilizingChartTheoremCorankSucc
 end Desingularization.LogResolution.PushedBall
+
+end

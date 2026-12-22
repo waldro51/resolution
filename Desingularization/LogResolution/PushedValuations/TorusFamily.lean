@@ -1,10 +1,14 @@
-import Desingularization.LogResolution.PushedValuations.TorusStableChart
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.GaussTupleAppend
-import Desingularization.LogResolution.StableChartRefinement.HenselizationOverMap
-import Desingularization.LogResolution.StableChartRefinement.IsometricAutomorphismOfVariables
-import Desingularization.LogResolution.StableChartRefinement.ChartTransportAlongEq
-import Desingularization.LogResolution.StableChartRefinement.CastField
-import Desingularization.LogResolution.StableChartRefinement.DynamicsExistence
+module
+
+public import Desingularization.LogResolution.PushedValuations.TorusStableChart
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.GaussTupleAppend
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationOverMap
+public import Desingularization.LogResolution.StableChartRefinement.IsometricAutomorphismOfVariables
+public import Desingularization.LogResolution.StableChartRefinement.ChartTransportAlongEq
+public import Desingularization.LogResolution.StableChartRefinement.CastField
+public import Desingularization.LogResolution.StableChartRefinement.DynamicsExistence
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -91,3 +95,5 @@ noncomputable def torusFamily {L : IntermediateField k Ω} {m N : ℕ} {bv : Fin
 
 end TorusFamily
 end Desingularization.LogResolution.PushedBall.PushedRefinement
+
+end

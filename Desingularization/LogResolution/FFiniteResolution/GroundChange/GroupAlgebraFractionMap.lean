@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.WeightedFrameDistance
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussSectionOfResidueIndependence
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.WeightedFrameDistance
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussSectionOfResidueIndependence
+
+@[expose] public section
 universe u
 
 private theorem Desingularization.LogResolution.completeSpace_of_sphericallyComplete {F : Type*} [PseudoMetricSpace F] (h : Desingularization.AbsorbingWords.SphericallyComplete F) :
@@ -833,3 +837,5 @@ theorem existsTriangularApproxInClosureSup_of_residueValueBasis [CharP k p] (hCh
     hImm hNW hD hTriangularFrame hWoundTransfer hFrameReductionDiagonalMulEq
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.RankSuccResolutionOfTorusCoordinate
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ToricResolution.LogChartProperties
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.RankSuccResolutionOfTorusCoordinate
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ToricResolution.LogChartProperties
+
+@[expose] public section
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
@@ -17,3 +21,5 @@ theorem resolutionOfRankSuccResolution_of_relativeEquivalenceOfLocalizations (hA
     (spaceIsNormalizedBlowup k) (varietyProperties k) (strictlyStableIdealProperties k) hAl hNF hJJ hRL hNS hNB hNE
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
+
+end

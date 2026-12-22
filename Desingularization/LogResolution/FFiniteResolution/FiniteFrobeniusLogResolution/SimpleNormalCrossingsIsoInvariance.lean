@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.SimpleNormalCrossings.StrictLogResolution
+module
+
+public import Desingularization.LogResolution.SimpleNormalCrossings.StrictLogResolution
+
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory
 
@@ -69,3 +73,5 @@ theorem isSimpleNormalCrossingsAt_of_isIso_restrict {X W : Scheme.{u}} (Ï€ : W â
     exact isUnit_map_iff e' _
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
+
+end

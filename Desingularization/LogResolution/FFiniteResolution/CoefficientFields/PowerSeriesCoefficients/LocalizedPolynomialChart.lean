@@ -1,6 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ToricChartExistence
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExchangeFieldConditions
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ChartOfAdjoinWithInverse
+module
+
+public import Mathlib.RingTheory.Ideal.MonicSpan
+public import Mathlib.RingTheory.RegularLocalRing.Polynomial
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ToricChartExistence
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExchangeFieldConditions
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ChartOfAdjoinWithInverse
+
+@[expose] public section
 namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.SmallValueLocalization
 open Polynomial Ideal IsLocalRing
 
@@ -639,3 +645,5 @@ theorem thickUniformizationState_exists_monic_valuation_lt_one {Ω : Type u} [Fi
     (ExchangeFieldConditions.bddAbove_algebraicIndependentResidues_card σ.κ _ (GroundFieldChange.isRankOneFunctionFieldValuation_sup_adjoin w σ.κ σ.l σ.U σ.vff)) (by rw [σ.ddU, σ.dd]) T hTL hT1
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

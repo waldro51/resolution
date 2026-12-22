@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FormalFlows.ChartOfEq
-import Desingularization.LogResolution.PushedValuations.TightTranslation
+module
+
+public import Desingularization.LogResolution.FormalFlows.ChartOfEq
+public import Desingularization.LogResolution.PushedValuations.TightTranslation
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -24,3 +28,5 @@ theorem scaledCoeffs_chartOfEq_of_isExtensionTo {L F₁ : IntermediateField k Ω
 end ScaledCoefficients
 end PushedRefinement
 end Desingularization.LogResolution.PushedBall
+
+end

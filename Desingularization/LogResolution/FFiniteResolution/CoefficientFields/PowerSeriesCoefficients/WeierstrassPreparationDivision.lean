@@ -1,9 +1,13 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StepListRecords
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ClosedBallIdeal
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ChartRingEquiv
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HasseDerivationChart
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.KrasnerLemma
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.StepListRecords
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ClosedBallIdeal
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ChartRingEquiv
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HasseDerivationChart
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.KrasnerLemma
+
+@[expose] public section
 open scoped NNReal
 open Polynomial
 
@@ -907,3 +911,5 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 theorem weierstrass_frobenius_division (p : ℕ) [Fact p.Prime] : WeierstrassFrobeniusDivision.{u} p := weierstrassFrobeniusDivision_of_tateWeierstrassPreparation tate_weierstrass_preparation
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

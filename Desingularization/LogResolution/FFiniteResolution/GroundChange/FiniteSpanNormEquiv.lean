@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisMonomial
-import Mathlib.Analysis.Normed.Operator.NNNorm
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisMonomial
+public import Mathlib.Analysis.Normed.Operator.NNNorm
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+@[expose] public section
 open scoped NNReal Topology
 
 universe u
@@ -91,3 +95,5 @@ theorem finiteSpanNormEquivClosed : FiniteSpanNormEquivClosed.{u} := by
     exact Real.lt_toNNReal_iff_coe_lt.1 hy.2
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange
+
+end

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.TorusActionStability
-import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependentAppend
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.TorusActionStability
+public import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependentAppend
+
+@[expose] public section
 
 section AdjoinTupleAppend
 
@@ -282,3 +286,5 @@ end StabilizingChartTheoremCorankSucc
 end Desingularization.LogResolution.PushedBall
 
 end RadiusCapAppend
+
+end

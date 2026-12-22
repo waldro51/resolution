@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FiniteSpanNormEquiv
-import Desingularization.LogResolution.FFiniteResolution.PBasis.NormalizedGroundChange
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.SliceTheorem
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FiniteSpanNormEquiv
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.NormalizedGroundChange
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.SliceTheorem
+
+@[expose] public section
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange
@@ -16,3 +20,5 @@ theorem reduceTrdegOfPosCorank_of_polynomialFamilyExists (p : ℕ) [Fact p.Prime
     (terminalDatumYieldsRefinedSetting p) (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableDenseModel.monomialChartUniformization_descends_of_thickGroundChange p)
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange
+
+end

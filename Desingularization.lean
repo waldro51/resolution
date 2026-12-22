@@ -1,1 +1,3 @@
-import Desingularization.Main
+module
+
+public import Desingularization.Main

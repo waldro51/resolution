@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupResolutionConditions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupResolutionConditions
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
 universe u
@@ -23,3 +27,5 @@ def SplitOfEffectiveCartierPullback : Prop := ∀ (X : Scheme.{u}) [IsLocallyNoe
     (∀ i, q i ≤ ((V i).ι ≫ g).ker) ∧ ∀ i (V' : T.Opens), q i ≤ (V'.ι ≫ g).ker → V' ≤ V i
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
+
+end

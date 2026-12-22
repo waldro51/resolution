@@ -1,10 +1,14 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.ReducedLogResolution
-import Desingularization.LogResolution.FFiniteResolution.LocalUniformizationAllDegrees
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ToricRefinement
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FramesReturnOverFFiniteGround
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ValuationChartsOfStableTranslationChart
-import Desingularization.LogResolution.AdjoinedVariables.StableTranslationChartAllGrounds
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RegularChartInClosure
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.ReducedLogResolution
+public import Desingularization.LogResolution.FFiniteResolution.LocalUniformizationAllDegrees
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ToricRefinement
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FramesReturnOverFFiniteGround
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ValuationChartsOfStableTranslationChart
+public import Desingularization.LogResolution.AdjoinedVariables.StableTranslationChartAllGrounds
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RegularChartInClosure
+
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory
 
@@ -60,3 +64,5 @@ theorem logResolutionFFiniteField : LogResolutionFFiniteField.{u} := by
   · rw [idealAt_eq_map_germ J x U hxU, hJ, Ideal.map_span, Set.image_singleton]
 
 end Desingularization
+
+end

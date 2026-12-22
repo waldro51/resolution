@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.RankSuccResolutionOfNullCubeTube
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullCubeLocalization
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.RankSuccResolutionOfNullCubeTube
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullCubeLocalization
+
+@[expose] public section
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
@@ -14,3 +18,5 @@ theorem resolutionOfRankSuccResolution_of_jacobianIdealStrictlyStable (hNF : Nul
     (NullCubeLocalization.existsNullCubeLocalizationWithTube (generalProperties k) (familyProperties k) (orderCalculus k) (existsCubeOneVariable k) hSt hInv hLoc hMono hGD) hNF hJJ
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
+
+end

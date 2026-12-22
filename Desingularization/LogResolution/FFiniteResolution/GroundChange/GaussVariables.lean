@@ -1,9 +1,13 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
-import Desingularization.LogResolution.IsometricExtensions.TrivialOnGradedIsometry
-import Desingularization.LogResolution.IsometricExtensions.ReducedSpanFlag
-import Desingularization.LogResolution.IsometricExtensions.ExpansionAlgHom
-import Desingularization.LogResolution.IsometricExtensions.FiberSystemHomogeneity
-import Desingularization.LogResolution.IsometricExtensions.FiberSystemOfRelativePBasis
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
+public import Desingularization.LogResolution.IsometricExtensions.TrivialOnGradedIsometry
+public import Desingularization.LogResolution.IsometricExtensions.ReducedSpanFlag
+public import Desingularization.LogResolution.IsometricExtensions.ExpansionAlgHom
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystemHomogeneity
+public import Desingularization.LogResolution.IsometricExtensions.FiberSystemOfRelativePBasis
+
+@[expose] public section
 open scoped NNReal Cardinal
 open MvPowerSeries
 
@@ -1744,3 +1748,5 @@ theorem existsHullOfCoeffSubfield_of_gaussFieldExists {k : Type u} [Field k] {p 
 end
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end

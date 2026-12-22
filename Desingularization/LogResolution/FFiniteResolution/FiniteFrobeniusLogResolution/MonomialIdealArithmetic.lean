@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelProperties
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelProperties
+
+@[expose] public section
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
 namespace IdealOperations
@@ -254,3 +258,5 @@ theorem isLogRegular_congr {π π' : IdealSheaf k K} {R : Subalgebra k K} (h : �
 
 end IdealOperations
 end Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
+
+end

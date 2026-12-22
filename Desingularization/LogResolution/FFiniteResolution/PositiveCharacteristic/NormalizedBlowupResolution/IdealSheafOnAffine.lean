@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupResolutionConditions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupResolutionConditions
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
@@ -65,3 +69,5 @@ theorem idealOfSheafEqSpanSectionsOnAffine (k : Type u) [Field k] : IdealOfSheaf
     exact (SectionSubalgebras.mem_idealGenerators M I x _).2 ⟨U, hx, a, ha, SectionSubalgebras.stalkToField_germ M x _ hx a⟩
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
+
+end

@@ -1,4 +1,8 @@
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+module
+
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+
+@[expose] public section
 
 universe u
 
@@ -43,7 +47,7 @@ instance instIsClosedImmersionCoprodInr (X Y : Scheme.{u}) :
   exact ⟨(coprod.inr : Y ⟶ X ⨿ Y).isOpenEmbedding.toIsEmbedding,
     isClosed_range_coprod_inr X Y⟩
 
-private theorem isClosedEmbedding_coprod_inl_base (X Y : Scheme.{u}) :
+theorem isClosedEmbedding_coprod_inl_base (X Y : Scheme.{u}) :
     Topology.IsClosedEmbedding ⇑(coprod.inl : X ⟶ X ⨿ Y).base :=
   ⟨(coprod.inl : X ⟶ X ⨿ Y).isOpenEmbedding.toIsEmbedding, isClosed_range_coprod_inl X Y⟩
 
@@ -53,7 +57,7 @@ instance instQuasiCompactCoprodInl (X Y : Scheme.{u}) :
   intro U _ hU
   exact (isClosedEmbedding_coprod_inl_base X Y).isCompact_preimage hU
 
-private theorem isClosedEmbedding_coprod_inr_base (X Y : Scheme.{u}) :
+theorem isClosedEmbedding_coprod_inr_base (X Y : Scheme.{u}) :
     Topology.IsClosedEmbedding ⇑(coprod.inr : Y ⟶ X ⨿ Y).base :=
   ⟨(coprod.inr : Y ⟶ X ⨿ Y).isOpenEmbedding.toIsEmbedding, isClosed_range_coprod_inr X Y⟩
 
@@ -149,3 +153,5 @@ instance instQuasiCompactSigmaι (j : ι) : QuasiCompact (Sigma.ι X j) :=
 end
 
 end Desingularization.Blowup
+
+end

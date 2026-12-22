@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExchangeSeriesFactorization
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeierstrassPreparationDivision
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExchangeSeriesFactorization
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeierstrassPreparationDivision
+
+@[expose] public section
 open scoped NNReal
 open Polynomial
 
@@ -814,3 +818,5 @@ theorem hasseDerivation_apply_one_eq_zero_of_pos {S : CoordinateChart p w κ l} 
 end
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.CoeffBoundedSeries
+
+end

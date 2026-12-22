@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HasseTaylorExpansionOfFold
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HigherDerivationRingHom
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HasseTaylorExpansionOfFold
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HigherDerivationRingHom
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractions
+
+@[expose] public section
 open scoped NNReal IntermediateField
 universe u
 
@@ -180,3 +184,5 @@ theorem hasseTaylorExpansionOfFold : HasseTaylorExpansionOfFold.{u} p := by
 theorem chartRingsSubsetCompletionOfFold : ChartRingsSubsetCompletionOfFold.{u} p := chartRingsSubsetCompletionOfFold_of_hasseTaylor hasseTaylorExpansionOfFold
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.HasseTaylorExpansion
+
+end

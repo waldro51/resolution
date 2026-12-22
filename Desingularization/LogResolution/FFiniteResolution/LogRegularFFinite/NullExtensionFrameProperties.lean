@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FramesReturnOfLambdaHypotheses
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.CodimensionBounds.AppendCodimension
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.MulSumPowIdealCoherence
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FramesReturnOfLambdaHypotheses
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.CodimensionBounds.AppendCodimension
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.MulSumPowIdealCoherence
+
+@[expose] public section
 open MvPowerSeries
 
 universe u
@@ -208,3 +212,5 @@ theorem nullExtensionFrameProperties_of_cubeProperties (hCF : Desingularization.
       exact mul_mem_integralClosureIdeal_spanIn_singleton lam (hst' (r : C.K) r.2 d)
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
+
+end

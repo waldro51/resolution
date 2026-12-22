@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.RankSuccResolutionOfJacobianStability
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullFamilyPresentations
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FittingIdealPresentationIndependence
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.ValuationChartsOverFFinite
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.RankSuccResolutionOfJacobianStability
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullFamilyPresentations
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FittingIdealPresentationIndependence
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.ValuationChartsOverFFinite
+
+@[expose] public section
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
@@ -16,3 +20,5 @@ theorem framesReturnOverFFiniteGround_of_powUniformizerLeJacobianIdeal (hJJ : âˆ
     (FittingIdealLocalization.fittingIdealIndependentOfPresentation k) (hMono k) (hGD k)
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
+
+end

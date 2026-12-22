@@ -1,12 +1,16 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameValues
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussNormLowerBound
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.IsometricPairMovingGaussElement
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.LowerTriangularEmbeddingEstimate
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationCoeffTensor
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.WoundCompleteTargetsWindow
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.AdmissibleRadii
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidueFieldFiniteOverGauss
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.ClopenDiagonalNeighborhood
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameValues
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussNormLowerBound
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.IsometricPairMovingGaussElement
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.LowerTriangularEmbeddingEstimate
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationCoeffTensor
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.WoundCompleteTargetsWindow
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.AdmissibleRadii
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidueFieldFiniteOverGauss
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.ClopenDiagonalNeighborhood
+
+@[expose] public section
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
@@ -23,3 +27,5 @@ theorem notWoundOfRemovedPos_of_charP (k : Type u) [Field k] (p : ℕ) [Fact p.P
     (anchorsEqOfClosePIndepValues p) (orthonormalXZeroEqOneOfIsometry p)
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end

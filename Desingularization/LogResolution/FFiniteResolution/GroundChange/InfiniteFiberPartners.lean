@@ -1,9 +1,13 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FiniteFiberOfSeparated
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.IsometricAutomorphismMoving
-import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.ZeroLocusDimension
-import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
-import Desingularization.LogResolution.IsometricExtensions.UltrametricInverseFunction
-import Desingularization.LogResolution.UniformizationStates.GaussFieldExistence
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FiniteFiberOfSeparated
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.IsometricAutomorphismMoving
+public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.ZeroLocusDimension
+public import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+public import Desingularization.LogResolution.IsometricExtensions.UltrametricInverseFunction
+public import Desingularization.LogResolution.UniformizationStates.GaussFieldExistence
+
+@[expose] public section
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
 universe u
@@ -753,3 +757,5 @@ theorem infiniteFiberPartners (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] [C
   infiniteFiberPartners_of_existsIsometricAutMoving existsIsometricAutMoving k p
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end

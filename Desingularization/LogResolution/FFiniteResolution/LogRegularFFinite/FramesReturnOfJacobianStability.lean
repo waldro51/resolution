@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FramesReturnOfJacobianBound
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FittingIdealTorusInvariance
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.GoodDescendsAlongCube
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FramesReturnOfJacobianBound
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FittingIdealTorusInvariance
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.GoodDescendsAlongCube
+
+@[expose] public section
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
@@ -11,3 +15,5 @@ theorem framesReturnOverFFiniteGround_of_jacobianIdealStrictlyStable (hSt : ∀ 
     (fun k _ _ => GoodDescentAlongCube.goodDescendsAlongCube k)
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
+
+end

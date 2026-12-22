@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.DominatedByBlowupModel
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.PrincipalSpanInDomination
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.DominatedByBlowupModel
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.PrincipalSpanInDomination
+
+@[expose] public section
 
 section IdealGermsOfAffineOpen
 
@@ -366,3 +370,5 @@ theorem existsBlowupModel (k : Type u) [Field k] (hDU : ModelPointDominatedUniqu
 end Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
 
 end ExistenceOfBlowupModel
+
+end

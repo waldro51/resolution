@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthoPBasisSeparableExtension
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationGap
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.DenseAdjoin
-import Desingularization.LogResolution.OrthonormalFrames.BaseChangeSpanImage
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthoPBasisSeparableExtension
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationGap
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.DenseAdjoin
+public import Desingularization.LogResolution.OrthonormalFrames.BaseChangeSpanImage
+
+@[expose] public section
 open scoped NNReal
 open MvPowerSeries
 
@@ -852,3 +856,5 @@ theorem exists_lowerTriangular_isFrameDistLE_diagonal_mul (hUnitriangularApprox 
     exact isFrameDistLE_iff_weightedClose_one.2 h3
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.WeightedFrameDistance
+
+end

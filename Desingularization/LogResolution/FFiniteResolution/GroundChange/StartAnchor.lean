@@ -1,10 +1,14 @@
-import Desingularization.LogResolution.ContractionFlows.StartAnchor
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.LeafAnchor
-import Desingularization.LogResolution.OrthonormalFrames.GroundTaylorHom
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalityOfLinearDisjoint
-import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointsDetermined
-import Desingularization.LogResolution.PurelyInseparableApproximation.LinearDisjointFreeExtension
-import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+module
+
+public import Desingularization.LogResolution.ContractionFlows.StartAnchor
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.LeafAnchor
+public import Desingularization.LogResolution.OrthonormalFrames.GroundTaylorHom
+public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalityOfLinearDisjoint
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorPointsDetermined
+public import Desingularization.LogResolution.PurelyInseparableApproximation.LinearDisjointFreeExtension
+public import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+
+@[expose] public section
 open MvPowerSeries
 
 universe u
@@ -153,3 +157,5 @@ theorem startAnchorExists_of_flowMovesApproxHomBounded [CharP k p] (hA : FlowMov
     (Desingularization.LogResolution.DeckTransformations.taylorPointsDetermined_of_ringHomUniqueAndDisplaced Desingularization.LogResolution.FiberSystems.ringHomUniqueAndDisplaced) (Desingularization.LogResolution.DeckTransformations.restrictionIsometricRingHom_of_existsUniqueTaylorMap Desingularization.LogResolution.FiberSystems.existsUniqueTaylorMap))
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end

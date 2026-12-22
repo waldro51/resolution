@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.RefinedChartData
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.BoundaryPSpanning
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialPairs
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ToricModification
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.RefinedChartData
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.BoundaryPSpanning
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialPairs
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ToricModification
+
+@[expose] public section
 open scoped NNReal IntermediateField
 open Polynomial
 
@@ -35,3 +39,5 @@ def ExistsBoundaryPSpanningChartAtZeroPotential : Prop :=
         (∀ f : d0.R, (f : Ω) ∈ closureSubfield w (K : Set Ω)) ∧ IsBoundaryPSpanningRegularChart p w d0
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

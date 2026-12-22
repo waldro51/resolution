@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.DeckTransformPolynomialAction
-import Desingularization.LogResolution.AdditivePolynomials.ReductionSpan
-import Desingularization.LogResolution.AdditivePolynomials.CurveOfUnwoundFrame
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.DeckTransformPolynomialAction
+public import Desingularization.LogResolution.AdditivePolynomials.ReductionSpan
+public import Desingularization.LogResolution.AdditivePolynomials.CurveOfUnwoundFrame
+
+@[expose] public section
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AnalyticFrames Desingularization.PolydiscAutomorphisms Desingularization.LogResolution.AnalyticFrames.PolynomialActionCriteria
@@ -31,3 +35,5 @@ theorem polyActOfCountable_zmod (p : ℕ) [Fact p.Prime] : Desingularization.Log
   polyActOfCountable_zmod_of_boundedPointIsConjugateHullPoint p (boundedPointIsConjugateHullPoint_zmod p)
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances
+
+end

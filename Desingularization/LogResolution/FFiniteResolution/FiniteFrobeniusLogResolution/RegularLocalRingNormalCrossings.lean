@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelSncPoints
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ToricResolution
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.TranscendenceDegreeOfResidueField
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ZpowMonomials
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.RegularSystemFactorization
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelSncPoints
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.ToricResolution
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.TranscendenceDegreeOfResidueField
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ZpowMonomials
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.RegularSystemFactorization
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels.RegularLocalStalks
@@ -163,3 +167,5 @@ theorem map_germ_eq_span_singleton_of_radical_eq {X : Scheme.{u}} {V : X.Opens} 
   exact ⟨fun h => ⟨(hprime P h.2).1 h.1, h.2⟩, fun h => ⟨(hprime P h.2).2 h.1, h.2⟩⟩
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels.RegularLocalStalks
+
+end

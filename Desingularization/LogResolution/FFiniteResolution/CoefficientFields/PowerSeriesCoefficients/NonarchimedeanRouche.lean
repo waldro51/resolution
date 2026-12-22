@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RootCountInDisc
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeierstrassPreparationDivision
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RootCountInDisc
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeierstrassPreparationDivision
+
+@[expose] public section
 open scoped NNReal
 open Polynomial
 
@@ -528,3 +532,5 @@ theorem rootCountInDisc_eq {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (w : Valuat
   rw [← h1, ← card_roots_filter_taylor]
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.NonarchimedeanRouche
+
+end

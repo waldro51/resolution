@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ZeroBelowGaussNormCondition
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeierstrassPreparationDivision
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ZeroBelowGaussNormCondition
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeierstrassPreparationDivision
+
+@[expose] public section
 open scoped NNReal
 open Polynomial
 
@@ -176,3 +180,5 @@ theorem exists_zero_of_lt_gaussNorm : ExistsZeroOfLtGaussNorm.{u} := by
   exact mul_lt_of_lt_one_right hUpos hs
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

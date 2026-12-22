@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RegularModelsInCompletion.LocalizationRegularModelOfPExpansion
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionRegularity
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.PIndependentClosure
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RegularModelsInCompletion.LocalizationRegularModelOfPExpansion
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionRegularity
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.PIndependentClosure
+
+@[expose] public section
 open scoped NNReal
 
 universe u
@@ -20,3 +24,5 @@ theorem existsChartDenMonomialOfMultiplier_of_isCompleteValuation (p : ℕ) [Fac
   exact existsChartDenMonomialOfMultiplier_of_regularModelLocalization (p := p) (Ω := Ω) (w := w) hRegularModelLoc
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

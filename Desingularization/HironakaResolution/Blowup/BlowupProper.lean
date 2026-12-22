@@ -1,6 +1,10 @@
-import Desingularization.HironakaResolution.Blowup.AffineBlowupProper
-import Desingularization.HironakaResolution.Blowup.BlowupExistence
-import Desingularization.HironakaResolution.Blowup.BlowupProperties
+module
+
+public import Desingularization.HironakaResolution.Blowup.AffineBlowupProper
+public import Desingularization.HironakaResolution.Blowup.BlowupExistence
+public import Desingularization.HironakaResolution.Blowup.BlowupProperties
+
+@[expose] public section
 universe u
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
@@ -98,3 +102,5 @@ theorem isProper_of_isBlowupAlongIdealSheaf {X X' : Scheme.{u}}
   blowupIsProper X X' π I h
 
 end Desingularization.Blowup
+
+end

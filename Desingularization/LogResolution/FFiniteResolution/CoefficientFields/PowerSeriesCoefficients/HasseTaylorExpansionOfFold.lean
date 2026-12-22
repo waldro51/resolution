@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ChartRingsInCompletion
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.DominantCoefficientInCompletion
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ChartRingsInCompletion
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.DominantCoefficientInCompletion
+
+@[expose] public section
 open scoped NNReal IntermediateField
 open IsLocalRing
 
@@ -840,3 +844,5 @@ theorem hasseSumMemCompletionOfFold : HasseSumMemCompletionOfFold.{u} p := by
 theorem chartRingsSubsetCompletionOfFold_of_hasseTaylor (hT : HasseTaylorExpansionOfFold.{u} p) : ChartRingsSubsetCompletionOfFold.{u} p := chartRingsSubsetCompletionOfFold_of_hasseTaylor_of_sumMem hT hasseSumMemCompletionOfFold
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.HasseTaylorExpansion
+
+end

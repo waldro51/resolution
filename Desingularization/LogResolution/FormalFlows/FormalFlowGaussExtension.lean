@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.RadiusWitnesses
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.RadiusWitnesses
+
+@[expose] public section
 
 section FormalFlowCastChart
 
@@ -197,3 +201,5 @@ end PushedRefinement
 end Desingularization.LogResolution.PushedBall
 
 end FormalFlowGaussExtension
+
+end

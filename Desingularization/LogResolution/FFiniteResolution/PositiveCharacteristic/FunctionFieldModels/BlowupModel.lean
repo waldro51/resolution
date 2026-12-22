@@ -1,10 +1,14 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.IdealGermsAndPullback
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.StalkSubalgebraRegularity
-import Desingularization.HironakaResolution.BlowupUniversalProperty
-import Desingularization.HironakaResolution.Blowup.AffineBlowup
-import Desingularization.HironakaResolution.Blowup.BlowupExistence
-import Desingularization.HironakaResolution.Blowup.BlowupIntegral
-import Desingularization.HironakaResolution.Blowup.BlowupProper
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.IdealGermsAndPullback
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.StalkSubalgebraRegularity
+public import Desingularization.HironakaResolution.BlowupUniversalProperty
+public import Desingularization.HironakaResolution.Blowup.AffineBlowup
+public import Desingularization.HironakaResolution.Blowup.BlowupExistence
+public import Desingularization.HironakaResolution.Blowup.BlowupIntegral
+public import Desingularization.HironakaResolution.Blowup.BlowupProper
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
@@ -146,3 +150,5 @@ theorem isCompatible_blowupModel : IsCompatible M (blowupModel M f U hU) f := by
 end
 end BlowupModels
 end Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
+
+end

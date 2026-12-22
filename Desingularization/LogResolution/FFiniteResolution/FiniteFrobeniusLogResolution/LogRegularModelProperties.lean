@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelSncPoints
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelSncPoints
+
+@[expose] public section
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts Desingularization.LogResolution.FFiniteRings.PDegree.EmbeddedResolution
@@ -37,3 +41,5 @@ def LevelBlowupProperties : Prop := ∀ (K : Type u) [Field K] [Algebra k K] (X 
     (∀ R ∈ normalizedBlowup X l, IsPrincipalAt (addIdeal (powIdeal (pullback X σ) (2 * N)) (pullback X π)) R)
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
+
+end

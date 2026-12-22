@@ -1,4 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeightedBoundedSeries
+module
+
+public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeightedBoundedSeries
+
+@[expose] public section
 open scoped NNReal
 open PowerSeries
 
@@ -91,3 +96,5 @@ theorem existsExchangeSeriesFactorization : ExchangeSeries.ExistsExchangeSeriesF
 theorem reexpansionIndexEqDominantIndex : DominantIndex.ReexpansionIndexEqDominantIndex.{u} p := ExchangeSeries.reexpansionIndexEqDominantIndex_of_exchangeSeries existsExchangeSeriesFactorization
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.RootOfUnityAverage
+
+end

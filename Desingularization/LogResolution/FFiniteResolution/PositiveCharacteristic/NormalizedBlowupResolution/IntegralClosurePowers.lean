@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupResolutionConditions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupResolutionConditions
+
+@[expose] public section
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
 open scoped Pointwise
@@ -153,3 +157,5 @@ theorem powMulIntegralClosurePowEqSpanAt (k : Type u) [Field k] [Desingularizati
   exact IntegralClosurePowers.mulIdeal_powIdeal_integralClosureIdeal_eq_spanIn (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.subalgebraSpecProperties k) (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.integralClosureProperties k) hOA hR' hIdealEqSpan hJR
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
+
+end

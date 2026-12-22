@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ThickFoldBaseField
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeightedBoundedSeries
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ThickFoldBaseField
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeightedBoundedSeries
+
+@[expose] public section
 open scoped NNReal IntermediateField
 open PowerSeries
 universe u
@@ -240,3 +244,5 @@ theorem exists_completionRingHom_powerSeries_of_folded : ForallStateContextOfSub
     ch.ambientSubring (fun g hg => (hCh.2 hf S1p' hS1p).1 ⟨g, hg, rfl⟩) (RootOfUnityAverage.exists_pos_mem_span_valuation_lt_one_pow hprop' h0')
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.FoldPowerSeriesMap
+
+end

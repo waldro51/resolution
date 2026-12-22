@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.IteratedTaylorSeriesBounds
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.IteratedTaylorSeriesBounds
+
+@[expose] public section
 universe u
 
 open scoped NNReal
@@ -918,3 +922,5 @@ theorem ringHomDoubleSeriesBoundedAtLargerRadius : RingHomDoubleSeriesBoundedAtL
 theorem iteratedTaylorSeriesBoundedAtLargerRadius : IteratedTaylorSeriesBoundedAtLargerRadius p Ω w := iteratedTaylorSeriesBounded_of_ringHomDoubleSeriesBounded ringHomDoubleSeriesBoundedAtLargerRadius
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

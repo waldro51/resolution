@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HassePartialSums
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HassePartialSums
+
+@[expose] public section
 open scoped NNReal IntermediateField
 open Polynomial
 
@@ -182,3 +186,5 @@ theorem existsRecentreOrAdjoinData_of_distToAlgebraicNotAttained (hRho : DistToA
       exact (mul_eq_zero.1 hz').resolve_left hlam
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

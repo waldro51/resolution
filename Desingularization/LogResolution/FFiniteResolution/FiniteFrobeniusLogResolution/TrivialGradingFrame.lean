@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.PrincipalBoundaryVariety
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.RegularParametersOfSnc
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.IdealBoundedCharts
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.MulInverseIdeal
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.PrincipalBoundaryVariety
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.RegularParametersOfSnc
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.IdealBoundedCharts
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.MulInverseIdeal
+
+@[expose] public section
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.EmbeddedResolution
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts
@@ -58,3 +62,5 @@ theorem principalBoundaryVarietyIsFrame (k : Type u) [Field k] [Desingularizatio
     · simp [FunctionFieldModels.trivialChain] at hm
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.EmbeddedResolution
+
+end

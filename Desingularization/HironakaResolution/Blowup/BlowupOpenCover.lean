@@ -1,4 +1,8 @@
-import Desingularization.HironakaResolution.Blowup.BlowupBasic
+module
+
+public import Desingularization.HironakaResolution.Blowup.BlowupBasic
+
+@[expose] public section
 
 universe u v
 
@@ -269,3 +273,5 @@ theorem IsBlowupAlongIdealSheaf.of_comap_of_isOpenImmersion_cover {X X' : Scheme
     exact hg
 
 end Desingularization.Blowup
+
+end

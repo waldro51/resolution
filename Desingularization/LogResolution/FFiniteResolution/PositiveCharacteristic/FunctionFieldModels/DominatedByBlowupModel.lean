@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.MorphismFromSpecSubalgebra
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.MorphismFromSpecSubalgebra
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
@@ -89,3 +93,5 @@ theorem exists_dominates_blowupModel_of_map_eq_span_singleton (I : S.IdealSheafD
 end
 end BlowupModels
 end Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
+
+end

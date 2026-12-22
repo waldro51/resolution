@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldedJacobianMembership
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExchangeStepJacobianSet
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractions
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.BoundaryPSpanningStability
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldedJacobianMembership
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExchangeStepJacobianSet
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractions
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.BoundaryPSpanningStability
+
+@[expose] public section
 open scoped NNReal IntermediateField
 open Polynomial
 
@@ -433,3 +437,5 @@ theorem boundaryPSpanningStableUnderStepKind_isRamifiedStepFull :
   boundaryPSpanningStableUnderStepKind_isRamifiedStepFull_of_foldedNextCoord (p := p) (foldedNextCoordInInvariantSet p)
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

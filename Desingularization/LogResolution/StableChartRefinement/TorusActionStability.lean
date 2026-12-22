@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartTransportAlongEq
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartTransportAlongEq
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -26,3 +30,5 @@ theorem isStableAt_of_isTorusAction_of_exists (hTorStab : TorusStability k Ω) [
 
 end StabilizingChartTheoremCorankSucc
 end Desingularization.LogResolution.PushedBall
+
+end

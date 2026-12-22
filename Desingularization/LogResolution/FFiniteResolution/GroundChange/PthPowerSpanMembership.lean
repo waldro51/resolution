@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairsTrivialNorm
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameValues
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidueFieldFiniteOverGauss
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaloisIsometricExtension
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.BigFieldGaussExtension
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairsTrivialNorm
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameValues
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidueFieldFiniteOverGauss
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaloisIsometricExtension
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.BigFieldGaussExtension
+
+@[expose] public section
 open scoped NNReal
 open MvPowerSeries
 
@@ -467,3 +471,5 @@ theorem triviallyNormedHasOrthonormalPBasis [CharP k p] : TriviallyNormedHasOrth
 end
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end

@@ -1,5 +1,9 @@
-import Desingularization.HironakaResolution.Blowup.BlowupCoproduct
-import Desingularization.HironakaResolution.Blowup.BlowupProperties
+module
+
+public import Desingularization.HironakaResolution.Blowup.BlowupCoproduct
+public import Desingularization.HironakaResolution.Blowup.BlowupProperties
+
+@[expose] public section
 
 universe u
 
@@ -20,3 +24,5 @@ theorem blowupIsIsoOffCenter : BlowupIsIsoOffCenter.{u} := by
   exact h1.isIso_of_top
 
 end Desingularization.Blowup
+
+end

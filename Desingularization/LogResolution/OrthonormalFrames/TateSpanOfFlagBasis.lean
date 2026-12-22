@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.ResidueFieldFiniteOverGauss
-import Desingularization.LogResolution.OrthonormalFrames.ReductionRelationDependence
-import Desingularization.LogResolution.OrthonormalFrames.OrthogonalFamilySpan
-import Desingularization.LogResolution.OrthonormalFrames.OrthonormalBasisTransport
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.ResidueFieldFiniteOverGauss
+public import Desingularization.LogResolution.OrthonormalFrames.ReductionRelationDependence
+public import Desingularization.LogResolution.OrthonormalFrames.OrthogonalFamilySpan
+public import Desingularization.LogResolution.OrthonormalFrames.OrthonormalBasisTransport
+
+@[expose] public section
 open scoped NNReal Topology
 open MvPowerSeries Filter
 
@@ -101,3 +105,5 @@ theorem tateSpanOfFlagBasis_of_existsOrthonormalBasisOverAdjoin {k : Type u} [Fi
   · rw [hWx]; exact hdec
 
 end Desingularization.LogResolution.DeckTransformations
+
+end

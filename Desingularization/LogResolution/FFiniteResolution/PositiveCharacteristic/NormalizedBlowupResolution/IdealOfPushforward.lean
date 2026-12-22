@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupResolutionConditions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupResolutionConditions
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
@@ -69,3 +73,5 @@ theorem idealOfPushforwardEqSpanOnAffine_of_sectionsSpan (k : Type u) [Field k] 
     exact Submodule.subset_span he
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
+
+end

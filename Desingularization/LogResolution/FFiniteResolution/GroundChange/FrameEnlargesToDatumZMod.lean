@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.EnlargedGroundFrame
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameValuesZMod
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalFrameExtension
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.EnlargedGroundFrame
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameValuesZMod
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalFrameExtension
+
+@[expose] public section
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances
 
@@ -12,3 +16,5 @@ theorem frameEnlargesToDatum_zmod (p : ℕ) [Fact p.Prime] : ∀ κ, Desingulari
   frameEnlargesToDatum_zmod_of_existsEnlargedNormalFrame p (Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.existsEnlargedNormalFrame p)
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances
+
+end

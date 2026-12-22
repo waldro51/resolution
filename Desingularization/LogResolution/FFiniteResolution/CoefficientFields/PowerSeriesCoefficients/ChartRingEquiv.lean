@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartRingAdicTopology
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartRingAdicTopology
+
+@[expose] public section
 open scoped NNReal
 
 universe u
@@ -159,3 +163,5 @@ theorem chartRingLocalNoetherianAdicFiner : ChartRingLocalNoetherianAdicFiner.{u
   exact ⟨ε, hε, fun f hf => Ideal.pow_le_pow_right hk (h f hf)⟩
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

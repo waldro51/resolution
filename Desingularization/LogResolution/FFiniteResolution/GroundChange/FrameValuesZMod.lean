@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.OrthonormalFrames.FrameBasisEvaluation
-import Desingularization.LogResolution.OrthonormalFrames.GroundFrameOrthonormal
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.IsometricSeriesLift
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RestrictionIsometricRingHomZMod
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.FrameBasisEvaluation
+public import Desingularization.LogResolution.OrthonormalFrames.GroundFrameOrthonormal
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.IsometricSeriesLift
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RestrictionIsometricRingHomZMod
+
+@[expose] public section
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances
 
@@ -13,3 +17,5 @@ theorem frameValuesProperties_zmod (p : ℕ) [Fact p.Prime] : Desingularization.
     (Desingularization.LogResolution.DeckTransformations.FrameBasis.evalMap_setYZero_ringPBasisSeries F), h3, h4, h5, h6⟩
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances
+
+end

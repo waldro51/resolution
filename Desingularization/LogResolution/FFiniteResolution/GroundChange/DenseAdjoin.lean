@@ -1,7 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
-import Desingularization.WeightedSupNorm.NewtonIteration
-import Mathlib.FieldTheory.RatFunc.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
+module
+
+public import Mathlib.Algebra.Category.Grp.Injective
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
+public import Desingularization.WeightedSupNorm.NewtonIteration
+public import Mathlib.FieldTheory.RatFunc.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+
+@[expose] public section
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.LinearSubstitutionUnitNorm
 open MvPolynomial Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
@@ -1416,3 +1421,5 @@ theorem separableExtOfLaurentClosureIsLaurentOfNormSurjective (p : ℕ) [Fact p.
   · exact closure_minimal (fun z hz => hSK z hz) hK1c
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.LaurentLeadingTerm
+
+end

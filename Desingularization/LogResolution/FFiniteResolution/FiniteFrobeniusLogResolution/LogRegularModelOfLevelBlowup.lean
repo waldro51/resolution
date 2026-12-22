@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelProperties
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.NormalizedBlowupComp
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.PrincipalBoundaryNormalizedBlowup
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelProperties
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.NormalizedBlowupComp
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.PrincipalBoundaryNormalizedBlowup
+
+@[expose] public section
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts Desingularization.LogResolution.FFiniteRings.PDegree.EmbeddedResolution
@@ -32,3 +36,5 @@ theorem existsLogRegularModelContaining_of_levelBlowupProperties (k : Type u) [F
     exact hGI'
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
+
+end

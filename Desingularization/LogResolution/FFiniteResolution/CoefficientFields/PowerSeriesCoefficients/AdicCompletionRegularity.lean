@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionLimits
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CompletionNoetherian
-import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.PrimeRegularParameter
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionLimits
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CompletionNoetherian
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.PrimeRegularParameter
+
+@[expose] public section
 open IsLocalRing
 
 universe u
@@ -143,3 +147,5 @@ theorem adicCompletionNoetherianDimPrime : AdicCompletionNoetherianDimPrime.{u} 
   exact Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion.CompletionRegularity.prime_of_span_eq_maximalIdeal (ι ∘ v) hjz hd i
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

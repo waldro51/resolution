@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeTranscendenceDegree
-import Desingularization.LogResolution.IsometricExtensions.PBasisOfSubfield
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeTranscendenceDegree
+public import Desingularization.LogResolution.IsometricExtensions.PBasisOfSubfield
+
+@[expose] public section
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PIndependentExtension
@@ -134,3 +138,5 @@ theorem exists_field_isPBasis_sumElim_of_isPIndependent [FiniteDimensional (Desi
 end
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PIndependentExtension
+
+end

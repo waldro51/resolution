@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChainToZeroPotential
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ValuationSummation
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.PBasisOfAdicFiner
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.CenterLocalization
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChainToZeroPotential
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ValuationSummation
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.PBasisOfAdicFiner
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.CenterLocalization
+
+@[expose] public section
 open scoped NNReal IntermediateField
 open Polynomial
 
@@ -1093,3 +1097,5 @@ theorem maximalIdealGeneratedByCoords : MaximalIdealGeneratedByCoords.{u} p := b
     congr 1; ring
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ToricChartWithBoundary
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.InitialPowerInvariant
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ToricChartWithBoundary
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.InitialPowerInvariant
+
+@[expose] public section
 open scoped NNReal
 
 universe u
@@ -232,3 +236,5 @@ theorem residueTrdegFractionFieldLe_of_residueIndepCardBddAbove (hb : ResidueInd
 end
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

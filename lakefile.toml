@@ -13,5 +13,3 @@ rev = "6b934b0b2183659763bd0716608b0d4dd9a81cb4"
 [[lean_lib]]
 name = "Desingularization"
 roots = ["Desingularization"]
-# Some proof files still use Lean's traditional import visibility.
-allowNonModules = true

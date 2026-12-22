@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldCaseOfDominantCoefficient
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldCaseOfDominantCoefficient
+
+@[expose] public section
 open scoped NNReal IntermediateField
 open Polynomial
 
@@ -190,3 +194,5 @@ theorem foldCaseOfZetaExpansion : FoldCaseOfZetaExpansion.{u} p := by
 
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

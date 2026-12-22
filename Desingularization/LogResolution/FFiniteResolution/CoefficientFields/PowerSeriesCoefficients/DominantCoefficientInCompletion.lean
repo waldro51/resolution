@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.DominantCoefficient
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionRegularity
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExpansionInPowers
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.DominantCoefficient
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionRegularity
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExpansionInPowers
+
+@[expose] public section
 open scoped NNReal IntermediateField
 open IsLocalRing
 
@@ -221,3 +225,5 @@ theorem existsDominantCoeffInCompletion : ExistsDominantCoeffInCompletion.{u} p 
     ring
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

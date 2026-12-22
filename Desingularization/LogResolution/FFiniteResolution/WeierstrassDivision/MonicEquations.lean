@@ -1,12 +1,16 @@
-import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesProperties
-import Mathlib.Analysis.Normed.Group.Ultra
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
-import Mathlib.RingTheory.MvPowerSeries.Rename
-import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesProperties
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+public import Mathlib.RingTheory.MvPowerSeries.Rename
+public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
+
+@[expose] public section
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization
@@ -800,3 +804,5 @@ theorem hasDimOneLogRatioBoundedOfRingProperties_of_isCoefficientField {Ω : Typ
   exact le_of_mul_le_mul_left goal' hmm
 
 end Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization
+
+end

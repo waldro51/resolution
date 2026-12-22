@@ -1,6 +1,10 @@
-import Desingularization.StrictNormalCrossings
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.EffectiveCartierLocus
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LocallyPrincipalIdeal
+module
+
+public import Desingularization.StrictNormalCrossings
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.EffectiveCartierLocus
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LocallyPrincipalIdeal
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
@@ -174,3 +178,5 @@ theorem exists_regular_blowup_into_normalizedBlowup (k : Type u) [Field k] [Desi
     hf, hle, fun y hy => hsupp y hy, hnbl, BlowupModels.dominates_blowupModel_stalkSubalgebra M₀ _ U0 hU0, hGm'⟩
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
+
+end

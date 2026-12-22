@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelSncPoints
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelSncPoints
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
@@ -77,3 +81,5 @@ theorem isIso_restrict_effectiveCartierLocus {X W : Scheme.{u}} (π : W ⟶ X) (
   (h.restrict (effectiveCartierLocus a)).isIso_of_isLocallyGeneratedByNonZeroDivisor (isLocallyGeneratedByNonZeroDivisor_comap_effectiveCartierLocus a)
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
+
+end

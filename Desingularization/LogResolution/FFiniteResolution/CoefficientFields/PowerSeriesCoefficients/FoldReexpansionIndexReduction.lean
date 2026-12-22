@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.TaylorShiftStrassmannIndex
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RootOfUnityAverage
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.TaylorShiftStrassmannIndex
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RootOfUnityAverage
+
+@[expose] public section
 
 section ResidueSubfield
 
@@ -418,3 +422,5 @@ theorem reexpansionReductionOrderOfLink_true_of_foldReexpansionIndex (h : FoldRe
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.FoldReexpansionIndex
 
 end FoldReexpansionIndexReduction
+
+end

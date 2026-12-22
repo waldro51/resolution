@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.GroundEmbedding
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.GroundEmbedding
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -102,3 +106,5 @@ theorem torusStableOnRefinedChart_of_familiesExtend (k Ω : Type u) [Field k] [N
             rw [hagree _ (ChartCast.apply_mem_adjoinTuple _ u'' j3), hτu j3]
             simp only [Fin.natAdd_inj]
 end Desingularization.LogResolution.PushedBall.PushedRefinement
+
+end

@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.OrthonormalFrames.ResidueClassesConstant
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalBasisOverAdjoin
-import Desingularization.LogResolution.OrthonormalFrames.CompletedSeriesConstantSubfield
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.ResidueClassesConstant
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalBasisOverAdjoin
+public import Desingularization.LogResolution.OrthonormalFrames.CompletedSeriesConstantSubfield
+
+@[expose] public section
 open scoped NNReal Topology
 
 universe u
@@ -184,3 +188,5 @@ theorem exists_orthonormalBasis_of_existsOrthonormalBasisOverAdjoin [Fact p.Prim
 end
 
 end Desingularization.LogResolution.DeckTransformations.ReductionRelations
+
+end

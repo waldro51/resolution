@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PushedValuations.TorusFamily
+module
+
+public import Desingularization.LogResolution.PushedValuations.TorusFamily
+
+@[expose] public section
 
 section TorusActionHenselization
 
@@ -130,3 +134,5 @@ end TorusFamily
 end Desingularization.LogResolution.PushedBall.PushedRefinement
 
 end BaseFieldImage
+
+end

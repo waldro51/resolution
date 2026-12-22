@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.RankSuccResolutionOfLocalizations
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.RelativeEquivalenceOfLocalizations
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.UnitIdealDominatesOnNullFrame
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.BandExtension
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ToricResolution.StableIdealExtension
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.RankSuccResolutionOfLocalizations
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.RelativeEquivalenceOfLocalizations
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.UnitIdealDominatesOnNullFrame
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.BandExtension
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ToricResolution.StableIdealExtension
+
+@[expose] public section
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
@@ -18,3 +22,5 @@ theorem resolutionOfRankSuccResolution_of_existsNullCubeLocalizationWithTube (hA
     (Desingularization.LogResolution.FFiniteRings.PDegree.ReductionToToricResolution.stableIdealExtendsToCube k (generalProperties k) (familyProperties k) (orderCalculus k))
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
+
+end

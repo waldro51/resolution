@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FormalFlows.ChartOfEq
+module
+
+public import Desingularization.LogResolution.FormalFlows.ChartOfEq
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -64,3 +68,5 @@ theorem exists_reflTransGen_isToricRefinement_scaledCoeffsIntegral (hTo : Exists
 end ScaledCoefficients
 end PushedRefinement
 end Desingularization.LogResolution.PushedBall
+
+end

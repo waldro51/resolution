@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
-import Desingularization.LogResolution.SphericallyCompleteFields.FrameApproxOfPairInvariance
-import Desingularization.LogResolution.SphericallyCompleteFields.EmbeddingPairInvariance
-import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
+public import Desingularization.LogResolution.SphericallyCompleteFields.FrameApproxOfPairInvariance
+public import Desingularization.LogResolution.SphericallyCompleteFields.EmbeddingPairInvariance
+public import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+
+@[expose] public section
 universe u
 
 section
@@ -1212,3 +1216,5 @@ theorem unitriangularApproxOfPairWeightedBounds (hO : NormalizedPBasisOrthonorma
 
 end
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end

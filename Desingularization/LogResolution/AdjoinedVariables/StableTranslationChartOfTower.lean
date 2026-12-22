@@ -1,9 +1,13 @@
-import Desingularization.LogResolution.AdjoinedVariables.StabilizingChartHahnSeries
-import Desingularization.LogResolution.HahnFieldEmbeddings.ShiftedDynamicsInto
-import Desingularization.LogResolution.HahnFieldEmbeddings.AdmissibleLocalSubalgebra
-import Desingularization.LogResolution.HahnFieldEmbeddings.RingHomOfPresentedFunctions
-import Desingularization.LogResolution.HahnFieldEmbeddings.ArrowTargetInverseDomain
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.BallCondition
+module
+
+public import Desingularization.LogResolution.AdjoinedVariables.StabilizingChartHahnSeries
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ShiftedDynamicsInto
+public import Desingularization.LogResolution.HahnFieldEmbeddings.AdmissibleLocalSubalgebra
+public import Desingularization.LogResolution.HahnFieldEmbeddings.RingHomOfPresentedFunctions
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ArrowTargetInverseDomain
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.BallCondition
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -50,3 +54,5 @@ theorem existsStableTranslationChart_of_existsTowerWithRadiusBound (hTow : Exist
 
 end StabilizingChart
 end Desingularization.LogResolution.PushedBall
+
+end

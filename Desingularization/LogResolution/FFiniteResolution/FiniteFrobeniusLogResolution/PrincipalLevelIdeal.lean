@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.MonomialIdealArithmetic
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ToricResolution.LogChartProperties
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.TrivialGradingFrame
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.PrincipalBoundaryNormalizedBlowup
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.TransverseClosures
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.MonomialIdealArithmetic
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ToricResolution.LogChartProperties
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.TrivialGradingFrame
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.PrincipalBoundaryNormalizedBlowup
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.TransverseClosures
+
+@[expose] public section
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts Desingularization.LogResolution.FFiniteRings.PDegree.EmbeddedResolution
@@ -125,3 +129,5 @@ theorem logRegularModelOfPrincipalLevelIdeal_of_relRes (k : Type u) [Field k] [D
   exact ⟨I', hI'I, hI'Off, hgood, hkeep⟩
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
+
+end

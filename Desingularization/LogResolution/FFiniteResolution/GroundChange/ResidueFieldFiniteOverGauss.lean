@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.PBasis.NormalizedGroundChange
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisPowSpan
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.ReductionRelation
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidualIndependence
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalBasisOverAdjoin
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.NormalizedGroundChange
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisPowSpan
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.ReductionRelation
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidualIndependence
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalBasisOverAdjoin
+
+@[expose] public section
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
@@ -15,3 +19,5 @@ theorem isPBasisOfOrthonormal : IsPBasisOfOrthonormal.{u} p := isPBasisOfOrthono
 theorem existsOrthonormalBasisOverAdjoin : ExistsOrthonormalBasisOverAdjoin.{u} p := existsOrthonormalBasisOverAdjoin_of_existsSeparableDenseModel (existsRingPBasisGenerators p) (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableDenseModel.existsSeparableDenseModel_normed p)
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end

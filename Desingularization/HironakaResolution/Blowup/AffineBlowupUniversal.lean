@@ -1,8 +1,12 @@
-import Desingularization.HironakaResolution.Blowup.AffineBlowup
-import Desingularization.HironakaResolution.Blowup.AffineBlowupCartier
-import Desingularization.HironakaResolution.Blowup.AffineBlowupUniversalLift
-import Desingularization.HironakaResolution.Blowup.BlowupOpenCover
-import Desingularization.HironakaResolution.Blowup.AffineBlowupChartPreimages
+module
+
+public import Desingularization.HironakaResolution.Blowup.AffineBlowup
+public import Desingularization.HironakaResolution.Blowup.AffineBlowupCartier
+public import Desingularization.HironakaResolution.Blowup.AffineBlowupUniversalLift
+public import Desingularization.HironakaResolution.Blowup.BlowupOpenCover
+public import Desingularization.HironakaResolution.Blowup.AffineBlowupChartPreimages
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 
@@ -201,3 +205,5 @@ theorem isBlowupAlongIdealSheaf_affineBlowup_toSpec {R : Type u} [CommRing R] (I
   exact hg
 
 end Desingularization.Blowup
+
+end

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FormalFlows.FormalFlowGaussExtension
+module
+
+public import Desingularization.LogResolution.FormalFlows.FormalFlowGaussExtension
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -160,3 +164,5 @@ theorem exists_formalFlow_extension_liftsMoves [Desingularization.LogResolution.
     hmono₁ hα₁ hβ₁ R₀ hC₂R₀ hmono₂ hR₀zf hball A' hExt' hSg' hSgR₀ zR hzR
 
 end Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.GaussTupleMonomialization
+
+end

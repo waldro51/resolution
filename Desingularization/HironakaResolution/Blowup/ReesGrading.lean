@@ -1,5 +1,9 @@
-import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
-import Mathlib.RingTheory.ReesAlgebra
+module
+
+public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
+public import Mathlib.RingTheory.ReesAlgebra
+
+@[expose] public section
 
 open Polynomial
 
@@ -7,10 +11,10 @@ namespace Desingularization.Blowup
 
 variable {R : Type*} [CommRing R]
 
-private theorem mem_pow_one (I : Ideal R) {a : R} (ha : a ∈ I) : a ∈ I ^ 1 := by
+theorem mem_pow_one (I : Ideal R) {a : R} (ha : a ∈ I) : a ∈ I ^ 1 := by
   rwa [pow_one]
 
-private theorem mem_pow_zero (I : Ideal R) (r : R) : r ∈ I ^ 0 := by
+theorem mem_pow_zero (I : Ideal R) (r : R) : r ∈ I ^ 0 := by
   rw [pow_zero, Ideal.one_eq_top]
   exact Submodule.mem_top
 
@@ -88,10 +92,10 @@ theorem reesGrading_iSupIndep (I : Ideal R) : iSupIndep (reesGrading I) := by
     · simpa using hcoeff i hi
   exact Subtype.ext (by simpa using hp0)
 
-private theorem coeff_mem_pow (I : Ideal R) (p : ↥(reesAlgebra I)) (i : ℕ) :
+theorem coeff_mem_pow (I : Ideal R) (p : ↥(reesAlgebra I)) (i : ℕ) :
     ((p : R[X])).coeff i ∈ I ^ i := p.2 i
 
-private theorem monomial_mem_reesGrading (I : Ideal R) {n : ℕ} {r : R} (hr : r ∈ I ^ n) :
+theorem monomial_mem_reesGrading (I : Ideal R) {n : ℕ} {r : R} (hr : r ∈ I ^ n) :
     (⟨Polynomial.monomial n r, reesAlgebra.monomial_mem.mpr hr⟩ : ↥(reesAlgebra I))
       ∈ reesGrading I n := by
   refine (mem_reesGrading_iff_coeff I n _).2 fun i hi => ?_
@@ -114,16 +118,16 @@ theorem reesGrading_isInternal (I : Ideal R) : DirectSum.IsInternal (reesGrading
   exact (DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top (reesGrading I)).2
     ⟨reesGrading_iSupIndep I, reesGrading_iSup_eq_top I⟩
 
-private noncomputable def directSumReesGradingEquiv (I : Ideal R) :
+noncomputable def directSumReesGradingEquiv (I : Ideal R) :
     DirectSum ℕ (fun n => ↥(reesGrading I n)) ≃ ↥(reesAlgebra I) :=
   Equiv.ofBijective (DirectSum.coeAddMonoidHom (reesGrading I)) (reesGrading_isInternal I)
 
-private theorem leftInverse_coeAddMonoidHom_reesGrading (I : Ideal R) :
+theorem leftInverse_coeAddMonoidHom_reesGrading (I : Ideal R) :
     Function.LeftInverse (DirectSum.coeAddMonoidHom (reesGrading I))
       ⇑(directSumReesGradingEquiv I).symm :=
   fun x => (directSumReesGradingEquiv I).apply_symm_apply x
 
-private theorem rightInverse_coeAddMonoidHom_reesGrading (I : Ideal R) :
+theorem rightInverse_coeAddMonoidHom_reesGrading (I : Ideal R) :
     Function.RightInverse (DirectSum.coeAddMonoidHom (reesGrading I))
       ⇑(directSumReesGradingEquiv I).symm :=
   fun x => (directSumReesGradingEquiv I).symm_apply_apply x
@@ -166,26 +170,26 @@ noncomputable def reesGenerator (I : Ideal R) (a : ↥I) : ↥(reesAlgebra I) :=
 theorem reesGenerator_mem_reesGrading (I : Ideal R) (a : ↥I) : reesGenerator I a ∈ reesGrading I 1 :=
   reesDegreeOneMonomial_mem_reesGrading I a.2
 
-private noncomputable def reesMonomialOfCoeff (I : Ideal R) (p : ↥(reesAlgebra I)) (i : ℕ) :
+noncomputable def reesMonomialOfCoeff (I : Ideal R) (p : ↥(reesAlgebra I)) (i : ℕ) :
     ↥(reesAlgebra I) :=
   reesMonomial I i ((p : R[X]).coeff i) (coeff_mem_pow I p i)
 
-private theorem reesComponent_coe (I : Ideal R) (p : ↥(reesAlgebra I)) (i : ℕ) :
+theorem reesComponent_coe (I : Ideal R) (p : ↥(reesAlgebra I)) (i : ℕ) :
     ((reesMonomialOfCoeff I p i : ↥(reesAlgebra I)) : R[X])
       = Polynomial.monomial i ((p : R[X]).coeff i) := rfl
 
-private theorem reesComponent_mem_reesGrading (I : Ideal R) (p : ↥(reesAlgebra I)) (i : ℕ) :
+theorem reesComponent_mem_reesGrading (I : Ideal R) (p : ↥(reesAlgebra I)) (i : ℕ) :
     reesMonomialOfCoeff I p i ∈ reesGrading I i := by
   refine (mem_reesGrading_iff_coeff I i _).2 fun j hj => ?_
   rw [reesComponent_coe, Polynomial.coeff_monomial, Finsupp.single_eq_of_ne hj]
 
-private theorem eq_sum_reesComponent (I : Ideal R) (p : ↥(reesAlgebra I)) :
+theorem eq_sum_reesComponent (I : Ideal R) (p : ↥(reesAlgebra I)) :
     p = ∑ i ∈ (p : R[X]).support, reesMonomialOfCoeff I p i := by
   have hval : ∀ x y : ↥(reesAlgebra I),
       (reesAlgebra I).val x = (reesAlgebra I).val y → x = y := fun _ _ h => Subtype.ext h
   exact hval _ _ (by rw [map_sum]; exact Polynomial.as_sum_support _)
 
-private theorem mem_span_reesGenerator_of_eq_monomial_succ (I : Ideal R) :
+theorem mem_span_reesGenerator_of_eq_monomial_succ (I : Ideal R) :
     ∀ (n : ℕ) (r : R), r ∈ I ^ (n + 1) →
       ∀ x : ↥(reesAlgebra I), (x : R[X]) = Polynomial.monomial (n + 1) r →
         x ∈ Ideal.span (Set.range (reesGenerator I)) := by
@@ -278,24 +282,24 @@ noncomputable def reesDegreeZeroMonomial (I : Ideal R) (r : R) : ↥(reesGrading
   ⟨reesMonomial I 0 r (mem_pow_zero I r),
     reesMonomial_mem_reesGrading I (mem_pow_zero I r)⟩
 
-private theorem reesDegreeZeroMonomial_one (I : Ideal R) : reesDegreeZeroMonomial I 1 = 1 := by
+theorem reesDegreeZeroMonomial_one (I : Ideal R) : reesDegreeZeroMonomial I 1 = 1 := by
   refine Subtype.ext (Subtype.ext ?_)
   show (Polynomial.monomial 0 (1 : R) : R[X]) = _
   exact Polynomial.monomial_zero_one
 
-private theorem reesDegreeZeroMonomial_mul (I : Ideal R) (r s : R) :
+theorem reesDegreeZeroMonomial_mul (I : Ideal R) (r s : R) :
     reesDegreeZeroMonomial I (r * s) = reesDegreeZeroMonomial I r * reesDegreeZeroMonomial I s := by
   refine Subtype.ext (Subtype.ext ?_)
   show (Polynomial.monomial 0 (r * s) : R[X])
       = (Polynomial.monomial 0 r : R[X]) * (Polynomial.monomial 0 s : R[X])
   exact (Polynomial.monomial_mul_monomial 0 0 r s).symm
 
-private theorem reesDegreeZeroMonomial_zero (I : Ideal R) : reesDegreeZeroMonomial I 0 = 0 := by
+theorem reesDegreeZeroMonomial_zero (I : Ideal R) : reesDegreeZeroMonomial I 0 = 0 := by
   refine Subtype.ext (Subtype.ext ?_)
   show (Polynomial.monomial 0 (0 : R) : R[X]) = 0
   rw [map_zero]
 
-private theorem reesDegreeZeroMonomial_add (I : Ideal R) (r s : R) :
+theorem reesDegreeZeroMonomial_add (I : Ideal R) (r s : R) :
     reesDegreeZeroMonomial I (r + s) = reesDegreeZeroMonomial I r + reesDegreeZeroMonomial I s := by
   refine Subtype.ext (Subtype.ext ?_)
   show (Polynomial.monomial 0 (r + s) : R[X])
@@ -352,3 +356,5 @@ theorem reesDegreeZeroEquiv_coe_coe (I : Ideal R) (r : R) :
   simp only [reesDegreeZeroEquiv_apply, reesDegreeZeroRingHom_coe_coe]
 
 end Desingularization.Blowup
+
+end

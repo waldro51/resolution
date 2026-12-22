@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussSectionNormEstimates
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PPowerSpan
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalPBasisCoordinates
-import Mathlib.LinearAlgebra.FreeModule.PID
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussSectionNormEstimates
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PPowerSpan
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalPBasisCoordinates
+public import Mathlib.LinearAlgebra.FreeModule.PID
+
+@[expose] public section
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GaussSectionLogNorm
@@ -533,3 +537,5 @@ theorem residueAlgIndependentNormalizedGenerators [CharP k p] : ResidueAlgIndepe
 end
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end

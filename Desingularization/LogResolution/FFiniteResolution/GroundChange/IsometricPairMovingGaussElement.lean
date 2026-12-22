@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationGap
-import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
-import Desingularization.LogResolution.IsometricExtensions.NormResidueField
-import Mathlib.FieldTheory.RatFunc.Basic
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationGap
+public import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
+public import Desingularization.LogResolution.IsometricExtensions.NormResidueField
+public import Mathlib.FieldTheory.RatFunc.Basic
+
+@[expose] public section
 open scoped NNReal
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 open Desingularization.LogResolution.FiberSystems.ProjectiveTensorNorm (residue residue_eq_residue_valuationSubring residue_mul residue_pow residue_sum residue_add residue_sub residue_one residue_zero residue_eq_zero_iff
@@ -330,3 +334,5 @@ theorem existsIsometricPairMovingGaussElement : ExistsIsometricPairMovingGaussEl
     rw [hX, map_add, add_sub_cancel_left, hf₂, hcn]
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end

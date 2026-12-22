@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.GaussTupleAdjoin
-import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.GaussTupleAdjoin
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInProductCharts
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -227,3 +231,5 @@ theorem existsLevelAtPushedValuation_of_existsTransportedFormalFlow (h1 : Exists
       exact hτ f₁ f' hf₁ hτ₁
 
 end Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.GaussTupleMonomialization
+
+end

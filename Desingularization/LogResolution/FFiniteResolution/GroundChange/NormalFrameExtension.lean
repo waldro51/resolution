@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.EnlargedNormalFrame
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundTies
-import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrame
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.EnlargedNormalFrame
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundTies
+public import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrame
+
+@[expose] public section
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundFrameCorrespondence
 
@@ -20,3 +24,5 @@ theorem existsNormalFrameExtension_of_existsEnlargedNormalFrame (p : ℕ) (h : A
     hτ, hψ, hQ, hv⟩
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundFrameCorrespondence
+
+end

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.PushedValuations.BaseFieldImage
+module
+
+public import Desingularization.LogResolution.PushedValuations.BaseFieldImage
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -33,3 +37,5 @@ theorem isSmallFiniteTypeOverGround_baseFieldImage (hB : IsLargeHahnField k Ω) 
   exact hGK.fieldRange hB.triv _ (fun c hc => norm_embedding_ground_le_one Y hGK c hc)
 
 end Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.GaussTupleMonomialization
+
+end

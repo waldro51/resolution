@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.LinkedStepRecords
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.CoefficientBoundedSeries
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.LinkedStepRecords
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.CoefficientBoundedSeries
+
+@[expose] public section
 open scoped NNReal IntermediateField
 universe u
 
@@ -253,3 +257,5 @@ theorem reexpansionReductionOrderOfLink_false : ReexpansionReductionOrderOfLink.
   rwa [map_mul, map_pow, hζ, one_pow, mul_one] at h2
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.ValuationSums
+
+end

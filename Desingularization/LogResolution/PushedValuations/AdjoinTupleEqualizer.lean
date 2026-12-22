@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.PushedValuations.AffineModelExtension
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleAppend
-import Desingularization.LogResolution.ValuationCharts.HenselizationInvariance
+module
+
+public import Desingularization.LogResolution.PushedValuations.AffineModelExtension
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleAppend
+public import Desingularization.LogResolution.ValuationCharts.HenselizationInvariance
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -106,3 +110,5 @@ theorem sup_adjoin_gaussVariable_le_sup (Y : PushedValuationWithFamilies X) (M :
 
 end GaussGroundField
 end Desingularization.LogResolution.PushedBall.PushedRefinement
+
+end

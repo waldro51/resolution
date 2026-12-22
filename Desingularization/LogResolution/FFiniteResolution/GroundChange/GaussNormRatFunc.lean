@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairsTrivialNorm
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.IsometricAutomorphismMoving
-import Mathlib.RingTheory.Polynomial.GaussNorm
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairsTrivialNorm
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.IsometricAutomorphismMoving
+public import Mathlib.RingTheory.Polynomial.GaussNorm
+
+@[expose] public section
 open Polynomial
 
 universe u
@@ -263,3 +267,5 @@ theorem isometricEmbeddingPair_extends_gauss : IsometricEmbeddingPairExtendsGaus
     simp only [RingHom.comp_apply, e1, e2, hb]
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldCompletionInclusions
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RootCountInDisc
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldCompletionInclusions
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RootCountInDisc
+
+@[expose] public section
 open scoped NNReal IntermediateField
 universe u
 
@@ -174,3 +178,5 @@ theorem existsRamifiedStepFullOverField_of_reexpansionPotentialMulLe (hD : Monom
   existsRamifiedStepFullOverField_of_linkedListRecord hD (monomialCaseSuccessorOfLinkedList_of_reexpansionWithChartInclusions hF (existsChart_of_existsChartOfFold p hN (existsChartOfFold_of_twistInjective p hN hI)) (reexpansionWithChartInclusions_of_reexpansionPotentialMulLe hC))
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

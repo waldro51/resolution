@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.FlowTransportAlongEq
-import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FlowTransportAlongEq
+public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -53,3 +57,5 @@ theorem fin_two_eq_zero_or_one : ∀ i : Fin 2, i = 0 ∨ i = 1 := by decide
 
 end StabilizingChartTheoremCorankSucc
 end Desingularization.LogResolution.PushedBall
+
+end

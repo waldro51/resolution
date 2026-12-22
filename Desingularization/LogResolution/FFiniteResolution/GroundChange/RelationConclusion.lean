@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinatesByKind
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameValues
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.AdmissibleRadii
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidueFieldFiniteOverGauss
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SmallFrameCoordinatesByKind
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameValues
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.AdmissibleRadii
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidueFieldFiniteOverGauss
+
+@[expose] public section
 open scoped NNReal
 open MvPowerSeries
 universe u
@@ -94,3 +98,5 @@ theorem relationConclusionAtLevelsOfKind [CharP k p] (κ : Desingularization.Log
       AnchorMovingBasis.FrameEvaluation.evalFrame_eq_zero_of_memIdealRelationsAtZeroWithUnit (frameWithGroundTies Y.l_eq hk F) (datumWithGroundTies Y.l_eq hk Δ) G'⟩)
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundFrameCorrespondence
+
+end

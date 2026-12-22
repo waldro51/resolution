@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.SncLevelIdealBlowup
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LevelBlowup
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.PrincipalLevelIdeal
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelOfLevelBlowup
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.SncLevelIdealBlowup
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LevelBlowup
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.PrincipalLevelIdeal
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelOfLevelBlowup
+
+@[expose] public section
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts Desingularization.LogResolution.FFiniteRings.PDegree.EmbeddedResolution
@@ -39,3 +43,5 @@ theorem existsLogRegularModelContainingSncPoints_of_hasRelativeResolution (k : T
     exact hG ⟨hR, hsnc⟩
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
+
+end

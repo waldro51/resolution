@@ -1,9 +1,13 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.DominantCoefficient
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.TwistedCaseAbsoluteCoordinates
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeierstrassPreparationDivision
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExpansionInPowers
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.NewtonUniqueRootOnDisc
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.BoundedHigherDerivation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.DominantCoefficient
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.TwistedCaseAbsoluteCoordinates
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeierstrassPreparationDivision
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExpansionInPowers
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.NewtonUniqueRootOnDisc
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.BoundedHigherDerivation
+
+@[expose] public section
 open scoped NNReal IntermediateField
 open Polynomial
 
@@ -290,3 +294,5 @@ theorem twistedCaseListRecordExists_of_existsDominantCoeffInCompletion (hDom : E
   exact fun h0 => (ne_of_gt hHpos) (by rw [show DD 1 ((a - c ^ p ^ j) / b ^ p ^ j) = 0 from h0, map_zero])
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

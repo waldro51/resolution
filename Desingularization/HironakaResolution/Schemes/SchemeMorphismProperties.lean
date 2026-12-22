@@ -1,5 +1,10 @@
-import Mathlib.AlgebraicGeometry.Cover.Directed
-import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+module
+
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import Mathlib.AlgebraicGeometry.Cover.Directed
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+
+@[expose] public section
 
 universe u v
 
@@ -7,7 +12,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opp
 
 namespace Desingularization.Blowup
 
-private theorem small_directedAffineCover_I₀ (X : Scheme.{u}) :
+theorem small_directedAffineCover_I₀ (X : Scheme.{u}) :
     Small.{u} X.directedAffineCover.I₀ :=
   small_self _
 
@@ -15,7 +20,7 @@ instance instSmallDirectedAffineCoverI₀ (X : Scheme.{u}) :
     Small.{u} X.directedAffineCover.I₀ :=
   small_directedAffineCover_I₀ X
 
-private theorem isThin_directedAffineCover_I₀ (X : Scheme.{u}) :
+theorem isThin_directedAffineCover_I₀ (X : Scheme.{u}) :
     Quiver.IsThin X.directedAffineCover.I₀ := by
   intro a b
   refine ⟨fun f g => ?_⟩
@@ -106,3 +111,5 @@ end Hom
 end Scheme
 
 end AlgebraicGeometry
+
+end

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.ReducedResolutionConditions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.ReducedResolutionConditions
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution.VanishingIdeals
@@ -198,3 +202,5 @@ theorem splitOfEffectiveCartierPullback : SplitOfEffectiveCartierPullback.{u} :=
     exact le_sSup (vanishesOn_of_comap_eq_bot _ _ (le_bot_iff.mp hV'))
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
+
+end

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.RadiusCapAppend
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.RadiusCapAppend
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -77,3 +81,5 @@ theorem existsStabilizingChart_of_append_gaussVariable (hCo : TranslationCoeffsU
 
 end StabilizingChartTheoremCorankSucc
 end Desingularization.LogResolution.PushedBall
+
+end

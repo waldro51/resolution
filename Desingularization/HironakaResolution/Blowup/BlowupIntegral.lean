@@ -1,4 +1,8 @@
-import Desingularization.HironakaResolution.Blowup.BlowupIsoOffCenter
+module
+
+public import Desingularization.HironakaResolution.Blowup.BlowupIsoOffCenter
+
+@[expose] public section
 
 universe u
 
@@ -158,3 +162,5 @@ theorem isIntegral_and_exists_dense_isIso_restrict :
   exact ⟨isIntegral_of_irreducibleSpace_of_isReduced X₁, U, hdenseU, hdensePre, hiso⟩
 
 end Desingularization.Blowup
+
+end

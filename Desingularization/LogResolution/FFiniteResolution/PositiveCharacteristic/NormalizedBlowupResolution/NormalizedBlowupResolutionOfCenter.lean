@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupResolutionConditions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupResolutionConditions
+
+@[expose] public section
 
 section NormalizedBlowupResolution
 
@@ -52,3 +56,5 @@ end GlobalDomination
 end Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
 
 end NormalizedBlowupResolution
+
+end

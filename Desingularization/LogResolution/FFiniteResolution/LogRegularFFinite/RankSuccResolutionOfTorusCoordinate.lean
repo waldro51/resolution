@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FramesReturnOfLambdaHypotheses
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.TorusCoordinateAdmissibility
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullCoverCubeOfTube
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullExtensionFrameProperties
-import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PBasisWithDualDerivations
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FramesReturnOfLambdaHypotheses
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.TorusCoordinateAdmissibility
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullCoverCubeOfTube
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullExtensionFrameProperties
+public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.PBasisWithDualDerivations
+
+@[expose] public section
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
@@ -64,3 +68,5 @@ theorem resolutionOfRankSuccResolution_of_principalSliceForAll (L : CommutativeA
     (nullExtensionFrameProperties_of_cubeProperties k hCF hLF hAC hSpaceIsNormalizedBlowup hV hI hSt)
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
+
+end

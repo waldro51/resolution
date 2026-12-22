@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.IsometricExtensions.FiberFinitenessAndFlatDescent
-import Desingularization.LogResolution.IsometricExtensions.HullExistenceFiberProperties
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.FiberFinitenessAndFlatDescent
+public import Desingularization.LogResolution.IsometricExtensions.HullExistenceFiberProperties
+
+@[expose] public section
 universe u
 namespace Desingularization.LogResolution.FiberSystems.FlatDescentAndHulls
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.FiberSystems Desingularization.Ultralimits
@@ -13,3 +17,5 @@ theorem existsHull : DeckTransformations.ExistsHull k p :=
     (unipotentDenseOrbitIsPolynomial_of_existsOneParameterSubgroup p (existsOneParameterSubgroupOfInfiniteUnitriangular p)) (immediateAlgebraicMemClosure p) approxByPolynomialsOfLeadingForms (fiberSystemBaseChangeAndVolume k p) (hullFiberProperties k p) (existsBigIsometricExtension k)
 
 end Desingularization.LogResolution.FiberSystems.FlatDescentAndHulls
+
+end

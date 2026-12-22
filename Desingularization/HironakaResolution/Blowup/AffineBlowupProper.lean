@@ -1,5 +1,9 @@
-import Desingularization.HironakaResolution.Blowup.AffineBlowup
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+module
+
+public import Desingularization.HironakaResolution.Blowup.AffineBlowup
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 
@@ -107,3 +111,5 @@ instance instQuasiCompactAffineBlowupToSpec (I : Ideal R) [IsNoetherianRing R] :
   quasiCompact_affineBlowup_toSpec I
 
 end Desingularization.Blowup
+
+end

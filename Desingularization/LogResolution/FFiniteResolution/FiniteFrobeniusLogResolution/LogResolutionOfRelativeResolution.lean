@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.PrincipalNormalCrossingsDivisor
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.ToricResolutionTwoBlowups
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.RegularBlowupOfNormalization
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelContainingSncPoints
-import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFiniteEquivalences
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.PrincipalNormalCrossingsDivisor
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.ToricResolutionTwoBlowups
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.RegularBlowupOfNormalization
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelContainingSncPoints
+public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFiniteEquivalences
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
@@ -78,3 +82,5 @@ theorem integralLogResolution_of_relativeResolution (k : Type u) [Field k]
     (hdom w) (hdom w') hg hrad'
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
+
+end

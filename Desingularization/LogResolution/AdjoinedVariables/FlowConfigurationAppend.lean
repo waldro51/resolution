@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdjoinedVariables.AdjoinGaussVariable
-import Desingularization.LogResolution.AdjoinedVariables.NormValuation
+module
+
+public import Desingularization.LogResolution.AdjoinedVariables.AdjoinGaussVariable
+public import Desingularization.LogResolution.AdjoinedVariables.NormValuation
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -131,3 +135,5 @@ theorem exists_flowConfiguration_with_norm_aeval_eq_one (hStartM : ExistsGaussSt
 end
 end StabilizingChart
 end Desingularization.LogResolution.PushedBall
+
+end

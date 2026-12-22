@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ToricResolution.LogChartProperties
-import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ToricResolution.LogChartProperties
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+
+@[expose] public section
 
 universe u
 
@@ -13,3 +17,5 @@ def ToricRefinementAtValuationsOverFFinite : Prop := ∀ (k : Type u) [Field k] 
 def FramesReturnOverFFiniteGround : Prop := ∀ (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k], Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.ResolutionOfRankSuccResolution k
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes
+
+end

@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.NormalizedBlowupIdeals
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.NormalizedBlowupIdeals
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
@@ -35,3 +39,5 @@ theorem principal_snc_of_isSimpleNormalCrossingsAt {k K : Type u} [Field k] [Des
     rfl
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
+
+end

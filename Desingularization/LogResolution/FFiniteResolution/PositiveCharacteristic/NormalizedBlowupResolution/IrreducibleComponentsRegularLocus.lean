@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.ReducedResolutionConditions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.ReducedResolutionConditions
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
 universe u
@@ -28,3 +32,5 @@ theorem eq_of_mem_irreducibleComponents_of_isRegularLocalRing {C D : Set X} (hC 
 end IrreducibleComponents
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
+
+end

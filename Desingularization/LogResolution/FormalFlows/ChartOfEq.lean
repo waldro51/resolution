@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartCast
-import Desingularization.LogResolution.StableChartRefinement.ChartTransportAlongEq
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartCast
+public import Desingularization.LogResolution.StableChartRefinement.ChartTransportAlongEq
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -24,3 +28,5 @@ theorem eqRec_eq_chartOfEq {F₁ F₂ : IntermediateField k Ω} (h : F₁ = F₂
 end ScaledCoefficients
 end PushedRefinement
 end Desingularization.LogResolution.PushedBall
+
+end

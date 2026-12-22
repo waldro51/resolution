@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
-import Desingularization.LogResolution.ContractionFlows.PBasisExpChar
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PIndependence
+module
+
+public import Desingularization.LogResolution.ContractionFlows.RadicialFibrations
+public import Desingularization.LogResolution.ContractionFlows.PBasisExpChar
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PIndependence
+
+@[expose] public section
 universe u
 
 namespace Desingularization.LogResolution.ArtinSchreierFlows.PIndependence
@@ -94,3 +98,5 @@ theorem intermediateFieldHasRelativePBasis {k : Type u} [Field k] {p : ℕ} [Fac
       exact Desingularization.LogResolution.ArtinSchreierFlows.PBasisRingExpChar.isPBasis_ringExpChar_comp_equiv _ hy
 
 end Desingularization.LogResolution.ArtinSchreierFlows
+
+end

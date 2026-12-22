@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrame
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrame
+
+@[expose] public section
 open scoped NNReal
 open MvPowerSeries
 
@@ -70,3 +74,5 @@ theorem isOrthonormalFrame_and_sphericallyComplete : IsOrthonormalFrame p (fFini
 
 end
 end Desingularization.LogResolution.DeckTransformations.OrthonormalFrameExistence
+
+end

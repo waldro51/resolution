@@ -1,10 +1,14 @@
-import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
-import Desingularization.LogResolution.StableChartRefinement.MonomialDenominatorsTransitivity
-import Desingularization.LogResolution.StableChartRefinement.TranslationSeries
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraSupAdjoin
-import Desingularization.LogResolution.StableChartRefinement.FlowFamilyConstruction
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleSwap
-import Desingularization.LogResolution.StableChartRefinement.FlowTransportAlongEq
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.PushedToricRefinement
+public import Desingularization.LogResolution.StableChartRefinement.MonomialDenominatorsTransitivity
+public import Desingularization.LogResolution.StableChartRefinement.TranslationSeries
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraSupAdjoin
+public import Desingularization.LogResolution.StableChartRefinement.FlowFamilyConstruction
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleSwap
+public import Desingularization.LogResolution.StableChartRefinement.FlowTransportAlongEq
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -68,3 +72,5 @@ theorem range_eq_union_of_eq_append_cast {m s t : ℕ} (b : Fin m → Ω) (u : F
 
 end PushedRefinement
 end Desingularization.LogResolution.PushedBall
+
+end

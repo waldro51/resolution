@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrame
-import Desingularization.LogResolution.OrthonormalFrames.UnitBallPBasis
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrame
+public import Desingularization.LogResolution.OrthonormalFrames.UnitBallPBasis
+
+@[expose] public section
 open scoped NNReal
 open MvPowerSeries
 
@@ -545,3 +549,5 @@ theorem frameEnlargesToDatum_of_frameValuesProperties {k : Type u} [Field k] {p 
   exact ⟨EnlargedFrame.enlargedFrame H, ⟨e, EnlargedFrame.enlargedFrame_generators H⟩, ⟨EnlargedFrame.enlargedFrameDatum H D⟩⟩
 
 end Desingularization.LogResolution.DeckTransformations
+
+end

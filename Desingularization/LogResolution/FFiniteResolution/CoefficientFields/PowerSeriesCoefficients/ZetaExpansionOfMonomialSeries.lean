@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ZetaExpansion
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ZetaExpansion
+
+@[expose] public section
 
 section ZetaExpansionApproximation
 
@@ -349,3 +353,5 @@ theorem exists_zetaExpansion_of_monomialSeries : ExistsZetaExpansionOfMonomialSe
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
 
 end ZetaExpansionOfMonomialSeries
+
+end

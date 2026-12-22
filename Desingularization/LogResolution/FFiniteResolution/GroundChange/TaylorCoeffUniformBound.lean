@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.InfiniteFiberPartners
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.TaylorCoeffUniformBoundDefs
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.IsolatedZero
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.InfiniteFiberPartners
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.TaylorCoeffUniformBoundDefs
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.IsolatedZero
+
+@[expose] public section
 universe u
 
 section
@@ -580,5 +584,7 @@ theorem taylorCoeffUniformBound : TaylorCoeffUniformBound.{u} := by
 
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end
 
 end

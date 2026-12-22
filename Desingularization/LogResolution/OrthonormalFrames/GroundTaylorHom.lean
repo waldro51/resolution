@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.UniformizationStates.FrameMatrices
-import Desingularization.CompleteValuedFields.SupNormEvalTsum
-import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
-import Desingularization.LogResolution.IsometricExtensions.JacobianEvaluationBounds
+module
+
+public import Desingularization.LogResolution.UniformizationStates.FrameMatrices
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
+public import Desingularization.LogResolution.IsometricExtensions.JacobianEvaluationBounds
+
+@[expose] public section
 open MvPowerSeries
 
 universe u
@@ -588,3 +592,5 @@ theorem memWeightedTate_groundTaylorHom : ∀ R ε : ℝ, 1 ≤ R → 0 ≤ ε �
 end
 
 end Desingularization.LogResolution.DeckTransformations.GroundTaylorHom
+
+end

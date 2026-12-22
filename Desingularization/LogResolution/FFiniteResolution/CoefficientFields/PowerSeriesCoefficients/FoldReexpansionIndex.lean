@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldCompletionPowerSeriesMap
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldReexpansionIndexReduction
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ReexpansionStrassmannIndex
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldCompletionPowerSeriesMap
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldReexpansionIndexReduction
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ReexpansionStrassmannIndex
+
+@[expose] public section
 open scoped NNReal
 universe u
 
@@ -79,3 +83,5 @@ theorem foldReexpansionIndex : FoldReexpansionIndex.{u} p := by
 theorem reexpansionReductionOrderOfLink_true : ReexpansionReductionOrderOfLink.{u} p true := reexpansionReductionOrderOfLink_true_of_foldReexpansionIndex foldReexpansionIndex
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.FoldReexpansionIndex
+
+end

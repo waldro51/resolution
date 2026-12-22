@@ -1,9 +1,13 @@
-import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
-import Desingularization.LogResolution.OrthonormalFrames.GroundTaylorHom
-import Desingularization.HahnEmbedding.ResidueAutomorphism
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
+public import Desingularization.LogResolution.OrthonormalFrames.GroundTaylorHom
+public import Desingularization.HahnEmbedding.ResidueAutomorphism
+public import Mathlib.Algebra.BigOperators.Field
+
+@[expose] public section
 
 section GroundFrameFlagMatrix
 
@@ -576,3 +580,5 @@ def FrameValuesProperties : Prop :=
 end Desingularization.LogResolution.DeckTransformations.OrthonormalFrames
 
 end OrthonormalFrame
+
+end

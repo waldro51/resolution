@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.NormalizedBlowupComp
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelSncPoints
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.NormalizedBlowupComp
+public import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelSncPoints
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
@@ -152,3 +156,5 @@ theorem existsSncBlowupOfNormalization (k : Type u) [Field k] [Desingularization
     exact hkeep _ ⟨s, hs⟩ hsnc
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
+
+end

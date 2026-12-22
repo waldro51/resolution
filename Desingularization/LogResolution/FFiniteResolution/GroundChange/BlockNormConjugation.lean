@@ -1,16 +1,20 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PolydiscHull
-import Desingularization.LogResolution.AdditivePolynomials.VarsSubsetPBasis
-import Desingularization.LogResolution.AdditivePolynomials.BoundedCoefficients
-import Desingularization.LogResolution.OrthonormalFrames.HullOverIsometry
-import Desingularization.LogResolution.OrthonormalFrames.RadicialSubstitutionInverse
-import Desingularization.LogResolution.AdditivePolynomials.BaseFiberRestriction
-import Desingularization.LogResolution.AdditivePolynomials.JoinCoordinates
-import Desingularization.CompleteValuedFields.IntegralConstantCoeffLtOne
-import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
-import Desingularization.BoundedPowerSeries.BoundedSeriesSupNorm
-import Desingularization.LogResolution.IsometricExtensions.CoeffCloseIntegralCoeffs
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussNormLowerBound
-import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PolydiscHull
+public import Desingularization.LogResolution.AdditivePolynomials.VarsSubsetPBasis
+public import Desingularization.LogResolution.AdditivePolynomials.BoundedCoefficients
+public import Desingularization.LogResolution.OrthonormalFrames.HullOverIsometry
+public import Desingularization.LogResolution.OrthonormalFrames.RadicialSubstitutionInverse
+public import Desingularization.LogResolution.AdditivePolynomials.BaseFiberRestriction
+public import Desingularization.LogResolution.AdditivePolynomials.JoinCoordinates
+public import Desingularization.CompleteValuedFields.IntegralConstantCoeffLtOne
+public import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
+public import Desingularization.BoundedPowerSeries.BoundedSeriesSupNorm
+public import Desingularization.LogResolution.IsometricExtensions.CoeffCloseIntegralCoeffs
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussNormLowerBound
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
+
+@[expose] public section
 open scoped NNReal
 open MvPowerSeries
 
@@ -801,3 +805,5 @@ theorem pBasisOfFrobeniusPowSubfield (p : ℕ) [Fact p.Prime] : PBasisOfFrobeniu
   · exact Subfield.subset_closure (Or.inr (by simp [hx]))
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end

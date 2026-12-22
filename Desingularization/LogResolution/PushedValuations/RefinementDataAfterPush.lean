@@ -1,9 +1,13 @@
-import Desingularization.LogResolution.PushedValuations.AdjoinTupleEqualizer
-import Desingularization.LogResolution.PushedValuations.RequiredChartElements
-import Desingularization.LogResolution.PushedValuations.ComapSupAdjoin
-import Desingularization.LogResolution.StableChartRefinement.GaussExtensionOfAdjoinTuple
-import Desingularization.LogResolution.StableChartRefinement.FieldRangeEquiv
-import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependentAppend
+module
+
+public import Desingularization.LogResolution.PushedValuations.AdjoinTupleEqualizer
+public import Desingularization.LogResolution.PushedValuations.RequiredChartElements
+public import Desingularization.LogResolution.PushedValuations.ComapSupAdjoin
+public import Desingularization.LogResolution.StableChartRefinement.GaussExtensionOfAdjoinTuple
+public import Desingularization.LogResolution.StableChartRefinement.FieldRangeEquiv
+public import Desingularization.LogResolution.StableChartRefinement.AlgebraicIndependentAppend
+
+@[expose] public section
 
 section RefinementOfChart
 
@@ -160,3 +164,5 @@ theorem existsRefinementDataAfterPush_of_torusStableOnRefinedChart (hT : TorusSt
 end Desingularization.LogResolution.PushedBall.PushedRefinement
 
 end RefinementDataAfterPush
+
+end

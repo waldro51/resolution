@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialTaylorExpansion
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.PerronMonomialCoordinates
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.LinkedStepRecords
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ZetaExpansionOfMonomialSeries
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldCaseOfZetaExpansion
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialTaylorExpansion
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.PerronMonomialCoordinates
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.LinkedStepRecords
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ZetaExpansionOfMonomialSeries
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldCaseOfZetaExpansion
+
+@[expose] public section
 open scoped NNReal IntermediateField
 universe u
 
@@ -556,3 +560,5 @@ theorem exists_monomialCaseLinkedListRecord (p : ℕ) [Fact p.Prime] : MonomialC
   ChartRefinement.DominantMonomialTaylorExpansion.monomialCaseLinkedListRecordExists p
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

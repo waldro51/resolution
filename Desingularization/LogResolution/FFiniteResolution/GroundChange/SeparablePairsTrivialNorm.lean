@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairsOfRestrictedPairs
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationCoeffTensor
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationGap
-import Desingularization.LogResolution.IsometricExtensions.ClosedFieldRange
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.DenseAdjoin
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairsOfRestrictedPairs
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationCoeffTensor
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationGap
+public import Desingularization.LogResolution.IsometricExtensions.ClosedFieldRange
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.DenseAdjoin
+
+@[expose] public section
 open scoped NNReal Cardinal
 open MvPowerSeries
 
@@ -1020,3 +1024,5 @@ theorem existsClosedSeparableSimpleExtensionPairs_of_gaussVariable (hCh : CharPB
 end
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end

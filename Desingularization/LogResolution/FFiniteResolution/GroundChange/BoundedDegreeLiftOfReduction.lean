@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroupAlgebraFractionMap
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameValues
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PivotBasis
-import Desingularization.CompleteValuedFields.PolynomialApprox
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroupAlgebraFractionMap
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameValues
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PivotBasis
+public import Desingularization.CompleteValuedFields.PolynomialApprox
+
+@[expose] public section
 open scoped NNReal
 
 universe u
@@ -573,3 +577,5 @@ theorem existsBoundedDegreeLiftOfReducedIdeal [CharP k p] : ExistsBoundedDegreeL
     rw [this, MvPolynomial.rename_id]; rfl
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end

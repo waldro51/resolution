@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.KrasnerApproximationOfUnstableDiscs
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.KrasnerLemma
-import Desingularization.LogResolution.RootApproximation.ValuationDisplacement
-import Desingularization.LogResolution.AbhyankarInequality.MonicRootApproximation
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.KrasnerApproximationOfUnstableDiscs
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.KrasnerLemma
+public import Desingularization.LogResolution.RootApproximation.ValuationDisplacement
+public import Desingularization.LogResolution.AbhyankarInequality.MonicRootApproximation
+
+@[expose] public section
 open scoped NNReal IntermediateField
 open Polynomial IntermediateField
 
@@ -428,3 +432,5 @@ theorem existsKrasnerApproximationOfUnstableDiscs : ExistsKrasnerApproximationOf
       exact Nat.find_min hex hj' ⟨b, hlaE' hb, hlt⟩
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

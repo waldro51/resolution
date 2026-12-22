@@ -1,10 +1,14 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.FormalFlowConditions
-import Desingularization.LogResolution.StableChartRefinement.CloseMovesAndJacobianBound
-import Desingularization.LogResolution.HahnFieldEmbeddings.ShiftedDynamicsInto
-import Desingularization.LogResolution.HahnFieldEmbeddings.ArrowTargetInverseDomain
-import Desingularization.LogResolution.HahnFieldEmbeddings.AdmissibleLocalSubalgebra
-import Desingularization.LogResolution.HahnFieldEmbeddings.RingHomOfPresentedFunctions
-import Desingularization.LogResolution.LiftedPoints.ShiftedDynamicsSurjective
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.FormalFlowConditions
+public import Desingularization.LogResolution.StableChartRefinement.CloseMovesAndJacobianBound
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ShiftedDynamicsInto
+public import Desingularization.LogResolution.HahnFieldEmbeddings.ArrowTargetInverseDomain
+public import Desingularization.LogResolution.HahnFieldEmbeddings.AdmissibleLocalSubalgebra
+public import Desingularization.LogResolution.HahnFieldEmbeddings.RingHomOfPresentedFunctions
+public import Desingularization.LogResolution.LiftedPoints.ShiftedDynamicsSurjective
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -35,3 +39,5 @@ theorem standingHypotheses_ballConditionConverse_of_isGaussTuple : StandingHypot
     (AdditiveWords.henselianCommutesWithPoint_of_henselianFunctionValues (henselianFunctionValuesMemHenselization (ChartDynamics.ChartCompatibility.normValuation_algebraMap_eq_one hBg))) ha
 
 end Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.GaussTupleMonomialization
+
+end

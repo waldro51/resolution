@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RootOfUnityAverage
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RootOfUnityAverage
+
+@[expose] public section
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.StrassmannIndex
@@ -303,3 +307,5 @@ theorem exists_reexpansion_isStrassmannIndex (p : ℕ) [Fact p.Prime] {Ω : Type
     rw [map_mul, map_pow]
     exact lt_of_le_of_lt (mul_le_of_le_one_right' (pow_le_one₀ zero_le hT1le)) ((hgs k' β hβT m).trans_lt hb)
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.StrassmannIndex
+
+end

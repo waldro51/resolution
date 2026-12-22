@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.KrasnerApproximation
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ApproxByPowerSpan
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.GaussNormOfRoots
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RefinedChartWithMonomials
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdjoinNearestRootInvariants
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.KrasnerApproximation
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ApproxByPowerSpan
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.GaussNormOfRoots
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RefinedChartWithMonomials
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdjoinNearestRootInvariants
+
+@[expose] public section
 universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
@@ -15,3 +19,5 @@ theorem existsRecentreOrAdjoinStepFullOverField (p : ℕ) [Fact p.Prime] : Exist
     (preparedSuccessor_of_existsChartOverAlgebraWithMonomials (p := p) (adjoinRootField_hasStateInvariants (p := p)) (existsChartOverAlgebraWithMonomials (p := p)))
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

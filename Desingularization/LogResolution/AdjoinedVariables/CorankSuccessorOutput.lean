@@ -1,11 +1,15 @@
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.FormalFlowExtension
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.TorusActionMonomialization
-import Desingularization.LogResolution.FormalFlows.ScaledCoeffsChartOfEq
-import Desingularization.LogResolution.FormalFlows.ToricRefinementIntegrality
-import Desingularization.LogResolution.AdjoinedVariables.ChartAndFamilyOfAdjoinGauss
-import Desingularization.LogResolution.HahnFieldEmbeddings.FamilyExtension
-import Desingularization.LogResolution.StableChartRefinement.TorusStability
-import Desingularization.LogResolution.AdjoinedVariables.LetterPairsAndTowers
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.FormalFlowExtension
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.TorusActionMonomialization
+public import Desingularization.LogResolution.FormalFlows.ScaledCoeffsChartOfEq
+public import Desingularization.LogResolution.FormalFlows.ToricRefinementIntegrality
+public import Desingularization.LogResolution.AdjoinedVariables.ChartAndFamilyOfAdjoinGauss
+public import Desingularization.LogResolution.HahnFieldEmbeddings.FamilyExtension
+public import Desingularization.LogResolution.StableChartRefinement.TorusStability
+public import Desingularization.LogResolution.AdjoinedVariables.LetterPairsAndTowers
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -341,3 +345,5 @@ theorem outputAtCorankSuccOfLowerCorank : CorankInduction.OutputAtCorankSuccOfLo
 
 end PushedRefinement
 end Desingularization.LogResolution.PushedBall
+
+end

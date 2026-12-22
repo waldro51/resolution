@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.ReducedResolutionConditions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.ReducedResolutionConditions
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution.SubschemeIdeals
@@ -70,3 +74,5 @@ theorem extensionByZeroOfComponentIdeals : ExtensionByZeroOfComponentIdeals.{u} 
     · exact iSup_le fun i => inf_le_left
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
+
+end

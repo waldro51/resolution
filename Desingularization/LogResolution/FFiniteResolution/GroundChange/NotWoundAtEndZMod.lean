@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.NotWoundOfGaussLayout
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundTies
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.NotWoundOfGaussLayout
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GroundTies
+
+@[expose] public section
 
 section GaussLayoutIndependentValues
 
@@ -35,3 +39,5 @@ theorem notWoundAtEnd_zmod (p : ℕ) [Fact p.Prime] : Desingularization.LogResol
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances
 
 end NotWoundAtEndZMod
+
+end

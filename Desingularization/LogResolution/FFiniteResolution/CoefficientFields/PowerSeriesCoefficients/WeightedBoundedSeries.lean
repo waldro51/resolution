@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RootOfUnityAverage
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RootOfUnityAverage
+
+@[expose] public section
 open scoped NNReal
 open PowerSeries
 
@@ -231,3 +235,5 @@ theorem exists_lt_one_forall_valuation_le {R : Subring Ω} [IsLocalRing R] [IsNo
 end
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.RootOfUnityAverage
+
+end

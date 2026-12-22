@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.StableChartRefinement.ChartCast
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.ChartCast
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -27,3 +31,5 @@ theorem exists_radius_witness {L : IntermediateField k Ω} (A : FormalFlow L)
 
 end PushedRefinement
 end Desingularization.LogResolution.PushedBall
+
+end

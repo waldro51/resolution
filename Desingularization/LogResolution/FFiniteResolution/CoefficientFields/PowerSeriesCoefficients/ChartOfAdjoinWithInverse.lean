@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ChartDataAtZeroPotential
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ChartDataAtZeroPotential
+
+@[expose] public section
 open scoped NNReal
 
 universe u
@@ -9,3 +13,5 @@ theorem inValuationClosure_self {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ�
   fun a ha ε hε => ⟨a, ha, by rw [sub_self, map_zero]; exact hε⟩
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

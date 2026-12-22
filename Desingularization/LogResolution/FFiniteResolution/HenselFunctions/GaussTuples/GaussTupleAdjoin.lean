@@ -1,10 +1,14 @@
-import Desingularization.LogResolution.PushedValuations.PushedParameterConditions
-import Desingularization.LogResolution.StableChartRefinement.GaussExtensionOfAdjoinTuple
-import Desingularization.LogResolution.StableChartRefinement.InductionLevelAppend
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraSupAdjoin
-import Desingularization.LogResolution.StableChartRefinement.FieldRangeEquiv
-import Desingularization.LogResolution.StableChartRefinement.FlowConfigurationAppend
-import Desingularization.LogResolution.StableChartRefinement.GaussTupleSubtuple
+module
+
+public import Desingularization.LogResolution.PushedValuations.PushedParameterConditions
+public import Desingularization.LogResolution.StableChartRefinement.GaussExtensionOfAdjoinTuple
+public import Desingularization.LogResolution.StableChartRefinement.InductionLevelAppend
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraSupAdjoin
+public import Desingularization.LogResolution.StableChartRefinement.FieldRangeEquiv
+public import Desingularization.LogResolution.StableChartRefinement.FlowConfigurationAppend
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleSubtuple
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -89,3 +93,5 @@ theorem exists_flowConfiguration_of_eq_adjoinTuple {K₀' F : IntermediateField 
 
 end AdjoinGaussTuple
 end Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.GaussTupleMonomialization
+
+end

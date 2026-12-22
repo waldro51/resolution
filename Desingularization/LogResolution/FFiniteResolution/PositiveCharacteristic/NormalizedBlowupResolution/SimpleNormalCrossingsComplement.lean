@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.ReducedResolutionConditions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.ReducedResolutionConditions
+
+@[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution.ReducedSchemeResolution
@@ -68,3 +72,5 @@ theorem isSimpleNormalCrossingsComplementAt_sigmaDesc {X : Scheme.{u}} {m : ℕ}
   rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hc]
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution.ReducedSchemeResolution
+
+end

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.BlockNormConjugation
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.ApproxSubgroundHom
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.BlockNormConjugation
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.ApproxSubgroundHom
+
+@[expose] public section
 open scoped NNReal
 open MvPowerSeries
 universe u
@@ -322,3 +326,5 @@ theorem existsAnchor_of_transitive_of_blockNormInvariant (k : Type u) [Field k] 
   existsAnchor_of_existsApproxSubgroundHomOfCardLt k p (AnchorMovingBasis.existsApproxSubgroundHom_of_algEquiv_of_blockNormConj k p (existsAlgEquivEvalSeriesMapOfCardLt_of_isometriesTransitive k p hH) (blockNormConjInvariantOfCardLt_of_blockNormTranslationInvariant k p hB))
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundFrameCorrespondence
+
+end

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.AdjoinedVariables.AdjoinGaussVariable
-import Desingularization.LogResolution.AdjoinedVariables.AdjoinedVariablesOutput
+module
+
+public import Desingularization.LogResolution.AdjoinedVariables.AdjoinGaussVariable
+public import Desingularization.LogResolution.AdjoinedVariables.AdjoinedVariablesOutput
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -53,3 +57,5 @@ theorem chartAndFamilyWithAdjoinedVariables_of_adjoin_gauss (hFamExt : FamiliesE
 
 end StabilizingChart
 end Desingularization.LogResolution.PushedBall
+
+end

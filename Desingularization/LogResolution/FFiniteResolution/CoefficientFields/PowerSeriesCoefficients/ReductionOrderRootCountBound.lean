@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.LinkedStepRecords
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.NonarchimedeanRouche
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.LinkedStepRecords
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.NonarchimedeanRouche
+
+@[expose] public section
 open scoped NNReal
 open Polynomial
 universe u
@@ -180,3 +184,5 @@ theorem reductionOrderRootCountBound (p : ℕ) [Fact p.Prime] : ReductionOrderRo
   rw [he] at h2 h3
   exact mul_le_rootCountInDisc_of_choose_sum_lt p w hΩ psc _ _ ψ J j0 m k s hm (fun h => hne 0 (zero_mem _) (by rw [h])) hP.1 hP.2.2.2.1 hs h1 h2 h3 hk
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.ReductionOrder
+
+end

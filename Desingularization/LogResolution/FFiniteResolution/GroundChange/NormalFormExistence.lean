@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.TriviallyValuedPBasisHull
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.SimpleRadicialExtension
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.TriviallyValuedPBasisHull
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.SimpleRadicialExtension
+
+@[expose] public section
 universe u
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances
 
@@ -11,3 +15,5 @@ theorem normalFormExists_zmod (p : ℕ) [Fact p.Prime] : Desingularization.LogRe
   normalFormExists_of_charP (ULift.{u} (ZMod p)) p
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances
+
+end

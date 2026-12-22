@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.StableChartRefinement.RadiusCapAppend
-import Desingularization.LogResolution.StableChartRefinement.AffineModelSupAdjoin
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.RadiusCapAppend
+public import Desingularization.LogResolution.StableChartRefinement.AffineModelSupAdjoin
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -135,3 +139,5 @@ theorem isInductionLevel_append_and_corank_eq [Desingularization.LogResolution.I
 
 end StabilizingChartTheoremCorankSucc
 end Desingularization.LogResolution.PushedBall
+
+end

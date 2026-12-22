@@ -1,6 +1,10 @@
-import Desingularization.LogResolution.StableChartRefinement.FlowConfigurationAppend
-import Desingularization.LogResolution.StableChartRefinement.TranslationCoeffUniqueness
-import Desingularization.LogResolution.StableChartRefinement.AppendExponents
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.FlowConfigurationAppend
+public import Desingularization.LogResolution.StableChartRefinement.TranslationCoeffUniqueness
+public import Desingularization.LogResolution.StableChartRefinement.AppendExponents
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -65,3 +69,5 @@ theorem adjoinTuple_adjoinTuple_append_single (K₀ : IntermediateField k Ω) {j
 
 end StabilizingChartTheoremCorankSucc
 end Desingularization.LogResolution.PushedBall
+
+end

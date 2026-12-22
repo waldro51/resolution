@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrame
-import Desingularization.LogResolution.AdditivePolynomials.GeneratorSeriesEvaluation
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrame
+public import Desingularization.LogResolution.AdditivePolynomials.GeneratorSeriesEvaluation
+
+@[expose] public section
 open scoped NNReal
 open MvPowerSeries
 
@@ -149,3 +153,5 @@ theorem evalMap_relationSeries_and_groundTaylorHom :
   ⟨evalMap_relationSeriesAtYZero_eq_zero F, evalMap_setYZero_groundTaylorHom F⟩
 
 end Desingularization.LogResolution.DeckTransformations.FrameBasis
+
+end

@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicLimitsInMaximalIdealPowers
-import Mathlib.Algebra.Group.Subgroup.Finsupp
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicLimitsInMaximalIdealPowers
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+
+@[expose] public section
 open scoped NNReal
 
 universe u
@@ -147,3 +151,5 @@ theorem powSubDivMemOfAdjoinExchange : PowSubDivMemOfAdjoinExchange.{u} p := pow
 theorem existsAdjoinRootRecordMonomial : ExistsAdjoinRootRecordMonomial.{u} p := existsAdjoinRootRecordMonomial_of_powSubDivMem p (powSubDivMemOfAdjoinRamified p) (powSubDivMemOfAdjoinExchange p)
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

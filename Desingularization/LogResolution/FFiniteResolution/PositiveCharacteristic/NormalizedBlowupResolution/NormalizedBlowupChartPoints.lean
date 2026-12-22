@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupResolutionConditions
-import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.EventualPowQuotients
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.NormalizedBlowupResolutionConditions
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.EventualPowQuotients
+
+@[expose] public section
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution.BlowupChartPoints
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
@@ -174,3 +178,5 @@ theorem blowupChartPointIsNormalizedBlowupChartPoint (k : Type u) [Field k] [Des
   BlowupChartPoints.blowupChartPoint_of_integralClosureProperties (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.subalgebraSpecProperties k) (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.integralClosureProperties k)
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution
+
+end

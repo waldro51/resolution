@@ -1,9 +1,13 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ChartDataOfZeroPotential
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HassePartialSums
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisMonomial
-import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
-import Desingularization.LogResolution.ValuationCharts.PositiveLatticeBasis
-import Desingularization.LogResolution.ValuationCharts.PositiveBasisChange
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ChartDataOfZeroPotential
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HassePartialSums
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.PBasisMonomial
+public import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
+public import Desingularization.LogResolution.ValuationCharts.PositiveLatticeBasis
+public import Desingularization.LogResolution.ValuationCharts.PositiveBasisChange
+
+@[expose] public section
 open scoped NNReal IntermediateField
 open Polynomial
 
@@ -356,3 +360,5 @@ theorem exponent_inverse_of_multiplicativelyIndependentValues {r r' : ℕ} (X : 
 end
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.ToricMonomialChange
+
+end

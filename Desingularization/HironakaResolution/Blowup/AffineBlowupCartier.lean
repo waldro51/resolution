@@ -1,5 +1,9 @@
-import Desingularization.HironakaResolution.Blowup.AffineBlowup
-import Desingularization.HironakaResolution.Blowup.BlowupBasic
+module
+
+public import Desingularization.HironakaResolution.Blowup.AffineBlowup
+public import Desingularization.HironakaResolution.Blowup.BlowupBasic
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite
 
@@ -108,3 +112,5 @@ theorem isLocallyGeneratedByNonZeroDivisor_comap_toSpec (I : Ideal R) :
   · exact map_mem_nonZeroDivisors_of_iso (chartSectionsIso I a) (chartRingHom_mem_nonZeroDivisors I a)
 
 end Desingularization.Blowup
+
+end

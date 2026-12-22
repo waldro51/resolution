@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.CoefficientBoundedSeries
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.CoefficientBoundedSeries
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+
+@[expose] public section
 open scoped NNReal
 open Polynomial
 
@@ -219,3 +223,5 @@ theorem monomialFactorMemCompletion : CoeffBoundedSeries.MonomialFactorMemComple
     simpa only [eval_mul, eval_C, eval_pow, eval_add, eval_X, eval_finsetSum, eval_sub] using h2
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.RootOfUnityAverage
+
+end

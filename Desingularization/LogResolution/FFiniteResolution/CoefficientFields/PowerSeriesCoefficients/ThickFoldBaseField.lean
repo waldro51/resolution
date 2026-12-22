@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialTaylorExpansion
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldCompletionInclusions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialTaylorExpansion
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldCompletionInclusions
+
+@[expose] public section
 open scoped NNReal IntermediateField
 universe u
 
@@ -228,3 +232,5 @@ theorem isThick_foldBaseField [IsAlgClosed Ω] (hc : ThickLocalUniformization.Is
     (by obtain ⟨A, B, -, h⟩ := hU; exact ⟨A, B, h⟩) hκSh hWκ happ hκ1S hTV1 hg1 hg2 hG hl1 hTAY).2.1
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.ChartRefinement.MonomialTaylorExpansion
+
+end

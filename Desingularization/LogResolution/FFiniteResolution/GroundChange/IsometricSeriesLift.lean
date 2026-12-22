@@ -1,5 +1,9 @@
-import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrame
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidueFieldFiniteOverGauss
+module
+
+public import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrame
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidueFieldFiniteOverGauss
+
+@[expose] public section
 open scoped NNReal
 open MvPowerSeries
 
@@ -127,3 +131,5 @@ theorem isPIndependentOverClosure_of_restrictionIsometricRingHom (hRF : Restrict
   isPIndependentOverClosure_fFiniteGroundFrame T F (isIsometricSeriesLift_of_restrictionIsometricRingHom hRF T) hxi
 
 end Desingularization.LogResolution.DeckTransformations.IsometricSeriesLift
+
+end

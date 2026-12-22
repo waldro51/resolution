@@ -1,7 +1,11 @@
-import Desingularization.LogResolution.IsometricExtensions.HullExistenceCoeffSubfield
-import Desingularization.LogResolution.IsometricExtensions.HullExistenceTriviallyValued
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussVariables
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidueFieldFiniteOverGauss
+module
+
+public import Desingularization.LogResolution.IsometricExtensions.HullExistenceCoeffSubfield
+public import Desingularization.LogResolution.IsometricExtensions.HullExistenceTriviallyValued
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussVariables
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.ResidueFieldFiniteOverGauss
+
+@[expose] public section
 universe u
 namespace Desingularization.LogResolution.FiberSystems.HullExistence
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
@@ -20,3 +24,5 @@ theorem existsHull_of_hullFiberProperties {k : Type u} [Field k] [Desingularizat
   Desingularization.LogResolution.FiberSystems.HullFromTriviallyValuedPBasis.existsHull_of_hullExistsOfTriviallyValuedPBasis (hullExistsOfTriviallyValuedPBasis_of_gaussFieldExists hGaussField hTM hUE hL hU hS hP3 hF) hPts hF hBig
 
 end Desingularization.LogResolution.FiberSystems.HullExistence
+
+end

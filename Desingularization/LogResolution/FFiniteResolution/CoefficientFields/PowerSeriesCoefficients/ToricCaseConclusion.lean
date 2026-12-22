@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractions
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractions
+
+@[expose] public section
 open scoped NNReal IntermediateField
 open IsLocalRing
 
@@ -15,3 +19,5 @@ def ConclusionOfToricCase : Prop :=
     IsRamifiedCase p w σ → HasChartOfAdjoin σ
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
+
+end

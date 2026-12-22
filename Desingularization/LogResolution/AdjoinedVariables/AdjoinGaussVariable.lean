@@ -1,8 +1,12 @@
-import Desingularization.LogResolution.StableChartRefinement.StabilizingChartAppendGaussVariable
-import Desingularization.LogResolution.StableChartRefinement.InductionLevelAppend
-import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.TorusActionMonomialization
-import Desingularization.LogResolution.StableChartRefinement.TranslationSeries
-import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraSupAdjoin
+module
+
+public import Desingularization.LogResolution.StableChartRefinement.StabilizingChartAppendGaussVariable
+public import Desingularization.LogResolution.StableChartRefinement.InductionLevelAppend
+public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.TorusActionMonomialization
+public import Desingularization.LogResolution.StableChartRefinement.TranslationSeries
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraSupAdjoin
+
+@[expose] public section
 open IntermediateField
 open scoped NNReal
 universe u
@@ -225,3 +229,5 @@ theorem existsStabilizingChart_of_adjoin_gauss_of_corank_pos (hFamExt : Families
 
 end StabilizingChart
 end Desingularization.LogResolution.PushedBall
+
+end

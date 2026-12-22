@@ -1,4 +1,8 @@
-import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
+module
+
+public import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
+
+@[expose] public section
 open MvPolynomial
 
 universe u
@@ -576,3 +580,5 @@ theorem residueFieldFiniteOverGauss_of_exists : ExistsRingPBasisGenerators.{u} p
     (fun b => ⟨(hz' b).1, (hz' b).2.2⟩) hxL
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis
+
+end
