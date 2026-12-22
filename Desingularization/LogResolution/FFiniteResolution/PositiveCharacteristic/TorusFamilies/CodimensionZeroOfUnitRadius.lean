@@ -2,9 +2,25 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PGeneratingSets
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.LogSubmersiveExpansions
-public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.HomogenizedSums
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.RankCodimension
 
 @[expose] public section
+
+section HomogenizedSums
+
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.LogSubmersions
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
+universe u
+variable {k K : Type u} [Field k] [Field K] [Algebra k K]
+
+def liftCoeffs (z : Subalgebra k K) {σ : Type} (F : MvPowerSeries σ K) (h : HasCoeffsIn (z : Set K) F) : MvPowerSeries σ z :=
+  fun d => ⟨coeff d F, h d⟩
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.LogSubmersions
+
+end HomogenizedSums
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.LogSubmersions

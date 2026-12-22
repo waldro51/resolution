@@ -1,9 +1,107 @@
 module
 
-public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.LogRegularLocusOpen
-public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.OrthantAutomorphism
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.UnitFaceProperties
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.IdealSheafAndIntegralClosureProperties
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 @[expose] public section
+
+section LogRegularLocusOpen
+
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.OpennessOfLogRegularLocus
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts
+universe u
+
+theorem exists_basicOpen_isLogRegular {k K : Type u} [Field k] [Field K] [Algebra k K] (hB : SubalgebraSpecProperties k) (hGC : LogChartOnBasicOpen k)
+    (hCG : LogChartPointHasLogCoord k) {π : IdealSheaf k K} {A R : Subalgebra k K} (hA : IsAffineChart A)
+    (hS : ∃ S : Set K, S.Finite ∧ IsGeneratedOn A π S) (hR : R ∈ spec A) (hg : IsLogRegular π R) :
+    ∃ s ∈ A, IsUnitIn R s ∧ IsAffineChart (localizationAway A s) ∧ R ∈ spec (localizationAway A s) ∧
+      ∀ R0 ∈ spec (localizationAway A s), R0 ∈ spec A ∧ IsLogRegular π R0 := by
+  obtain ⟨C⟩ := hg
+  obtain ⟨s, hs, hu, a₀, hL⟩ := hGC K π A R hA hR hS C
+  have hs0 : s ≠ 0 := hu.2.1
+  obtain ⟨hc, hsp⟩ := hB.away_chart hA hs hs0
+  refine ⟨s, hs, hu, hc, ?_, fun R0 h0 => ⟨?_, ?_⟩⟩
+  · rw [hsp]; exact ⟨hR, hu⟩
+  · rw [hsp] at h0; exact h0.1
+  · obtain ⟨C', -⟩ := hCG K π _ _ _ _ _ _ _ _ _ hL R0 h0; exact ⟨C'⟩
+
+theorem isOpenIn_setOf_isLogRegular {k K : Type u} [Field k] [Field K] [Algebra k K] (hB : SubalgebraSpecProperties k) (hGC : LogChartOnBasicOpen k)
+    (hCG : LogChartPointHasLogCoord k) (hMo : ModelProperties k) {j : ℕ} {F : TorusVarietyWithBoundary k K j} {W : BirationalSpace k K} (hW : F.IsNormalizedBlowup W) :
+    IsOpenIn {R ∈ W | IsLogRegular (pullback F.X F.π) R} W := by
+  obtain ⟨-, hInv, -, ⟨hI, -, -⟩, -⟩ := hMo.var hW
+  refine ⟨fun R h => h.1, fun R hR => ?_⟩
+  obtain ⟨A, hA, -, hRA, hAW⟩ := hInv R hR.1
+  obtain ⟨S, hSf, hSA, -, hSp⟩ := hI A hA hAW
+  obtain ⟨s, -, -, hc, hRs, hall⟩ := exists_basicOpen_isLogRegular hB hGC hCG hA ⟨S, hSf, hSA, hSp⟩ hRA hR.2
+  exact ⟨localizationAway A s, hc, hRs, fun R0 h0 => ⟨hAW (hall R0 h0).1, (hall R0 h0).2⟩⟩
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.OpennessOfLogRegularLocus
+
+end LogRegularLocusOpen
+
+section OrthantAutomorphism
+
+open scoped BigOperators
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.OpennessOfLogRegularLocus
+universe u
+
+theorem exists_addEquiv_map_orthant_eq_orthant {r r' : ℕ} (Q : AddSubmonoid (Fin r → ℤ)) (hQ : ∀ a, a ∈ Q ↔ ∀ i, 0 ≤ a i)
+    (φ : (Fin r → ℤ) →+ (Fin r' → ℤ)) (hφ : Function.Surjective φ) (T : Set (Fin r))
+    (hker : ∀ a, φ a = 0 ↔ ∀ i ∉ T, a i = 0) :
+    ∃ f : (Fin r' → ℤ) ≃+ (Fin r' → ℤ), ∀ b, b ∈ Q.map φ ↔ ∀ i, 0 ≤ f b i := by
+  classical
+  let ρ : (Fin r → ℤ) →+ ({i // i ∉ T} → ℤ) :=
+    { toFun := fun a i => a i.1, map_zero' := rfl, map_add' := fun _ _ => rfl }
+  have hρ : Function.Surjective ρ := fun g =>
+    ⟨fun i => if h : i ∈ T then 0 else g ⟨i, h⟩, funext fun i => by simp [ρ, i.2]⟩
+  have hk : φ.ker = ρ.ker := by
+    ext a
+    rw [AddMonoidHom.mem_ker, AddMonoidHom.mem_ker, hker]
+    constructor
+    · intro h; funext i; exact h i.1 i.2
+    · intro h i hi; exact congrFun h ⟨i, hi⟩
+  let e1 : (Fin r' → ℤ) ≃+ ({i // i ∉ T} → ℤ) :=
+    (QuotientAddGroup.quotientKerEquivOfSurjective φ hφ).symm.trans
+      ((QuotientAddGroup.quotientAddEquivOfEq hk).trans (QuotientAddGroup.quotientKerEquivOfSurjective ρ hρ))
+  have he1 : ∀ a, e1 (φ a) = ρ a := by
+    intro a
+    have h0 : QuotientAddGroup.quotientKerEquivOfSurjective φ hφ (QuotientAddGroup.mk a) = φ a := rfl
+    simp only [e1, AddEquiv.trans_apply]
+    rw [← h0, AddEquiv.symm_apply_apply]
+    rfl
+  have hcard : Fintype.card {i // i ∉ T} = r' := by
+    have h := (e1.toIntLinearEquiv).finrank_eq
+    rw [Module.finrank_fintype_fun_eq_card, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at h
+    exact h.symm
+  let eT : {i // i ∉ T} ≃ Fin r' := Fintype.equivFinOfCardEq hcard
+  let e2 : ({i // i ∉ T} → ℤ) ≃+ (Fin r' → ℤ) :=
+    { toFun := fun x j => x (eT.symm j), invFun := fun y i => y (eT i),
+      left_inv := fun x => funext fun i => by simp, right_inv := fun y => funext fun j => by simp,
+      map_add' := fun _ _ => rfl }
+  refine ⟨e1.trans e2, fun b => ?_⟩
+  constructor
+  · rintro ⟨a, ha, rfl⟩ i
+    simp only [AddEquiv.trans_apply]
+    show 0 ≤ e1 (φ a) (eT.symm i)
+    rw [he1]; exact (hQ a).1 ha _
+  · intro h
+    have hg : ∀ i : {i // i ∉ T}, 0 ≤ e1 b i := by
+      intro i
+      have := h (eT i)
+      simpa [e2] using this
+    refine ⟨fun i => if hi : i ∈ T then 0 else e1 b ⟨i, hi⟩, ?_, ?_⟩
+    · rw [SetLike.mem_coe, hQ]; intro i
+      by_cases hi : i ∈ T
+      · simp [hi]
+      · simp only [hi, dite_false]; exact hg _
+    · apply e1.injective
+      rw [he1]; funext i; simp [ρ, i.2]
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.OpennessOfLogRegularLocus
+
+end OrthantAutomorphism
 
 section SimpleNormalCrossingsOfLogChart
 

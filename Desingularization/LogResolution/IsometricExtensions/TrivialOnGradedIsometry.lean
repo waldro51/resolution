@@ -1,9 +1,121 @@
 module
 
-public import Desingularization.LogResolution.IsometricExtensions.PowerSeriesCardinality
-public import Desingularization.LogResolution.IsometricExtensions.TrivialOnGradedAutomorphism
+public import Desingularization.LogResolution.IsometricExtensions.SphericallyCompleteOrthonormalFamily
+public import Mathlib.Data.Finsupp.Encodable
 
 @[expose] public section
+
+section PowerSeriesCardinality
+
+open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
+
+universe u
+namespace Desingularization.LogResolution.FiberSystems.IntegralCoefficientBounds
+
+theorem infinite_finsupp_fin {m : ℕ} (hm : 0 < m) : Infinite (Fin m →₀ ℕ) :=
+  Infinite.of_injective (fun n : ℕ => Finsupp.single (⟨0, hm⟩ : Fin m) n)
+    (fun a b h => by simpa using congrArg (fun f : Fin m →₀ ℕ => f ⟨0, hm⟩) h)
+
+theorem mk_nat_arrow_prod_le_mk_mvPowerSeries {m : ℕ} (hm : 0 < m) (P : Type u) :
+    Cardinal.mk (ℕ → MvPowerSeries (Fin m) P × MvPowerSeries (Fin m) P) ≤
+      Cardinal.mk (MvPowerSeries (Fin m) P) := by
+  have := infinite_finsupp_fin hm
+  have hD : Cardinal.mk (Fin m →₀ ℕ) = Cardinal.mk ((ℕ × Bool) × (Fin m →₀ ℕ)) := by
+    rw [Cardinal.mk_eq_aleph0, Cardinal.mk_eq_aleph0]
+  obtain ⟨e⟩ := Cardinal.eq.1 hD
+  let e1 : (ℕ → MvPowerSeries (Fin m) P × MvPowerSeries (Fin m) P) ≃
+      ((ℕ × Bool) → MvPowerSeries (Fin m) P) :=
+    (Equiv.arrowCongr (Equiv.refl ℕ)
+      (Equiv.boolArrowEquivProd (MvPowerSeries (Fin m) P)).symm).trans
+      (Equiv.curry ℕ Bool (MvPowerSeries (Fin m) P)).symm
+  let e2 : ((ℕ × Bool) → MvPowerSeries (Fin m) P) ≃ ((ℕ × Bool) × (Fin m →₀ ℕ) → P) :=
+    (Equiv.curry (ℕ × Bool) (Fin m →₀ ℕ) P).symm
+  let e3 : ((ℕ × Bool) × (Fin m →₀ ℕ) → P) ≃ MvPowerSeries (Fin m) P :=
+    Equiv.arrowCongr e.symm (Equiv.refl P)
+  exact (Cardinal.mk_congr (e1.trans (e2.trans e3))).le
+
+theorem mk_field_le_mk_mvPowerSeries {p m : ℕ} {P : Type u} [NormedField P] (hm : 0 < m) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p m P) :
+    Cardinal.mk G.E ≤ Cardinal.mk (MvPowerSeries (Fin m) P) := by
+  have hc : ∀ (x : G.E) (n : ℕ), ∃ ab : G.O × G.O,
+      ‖x - G.ψ ab.1 / G.ψ ab.2‖ < 1 / ((n : ℝ) + 1) := by
+    intro x n
+    obtain ⟨a, b, h⟩ := G.dense x (1 / ((n : ℝ) + 1)) (by positivity)
+    exact ⟨(a, b), h⟩
+  choose f hf using hc
+  have hinj : Function.Injective f := by
+    intro x y hxy
+    by_contra hne
+    have hpos : 0 < ‖x - y‖ := norm_pos_iff.2 (sub_ne_zero.2 hne)
+    obtain ⟨n, hn⟩ := exists_nat_one_div_lt (half_pos hpos)
+    have h1 := hf x n
+    have h2 := hf y n
+    rw [hxy] at h1
+    have h3 := norm_sub_le_norm_sub_add_norm_sub x (G.ψ (f y n).1 / G.ψ (f y n).2) y
+    rw [norm_sub_rev (G.ψ (f y n).1 / G.ψ (f y n).2) y] at h3
+    linarith
+  let g : (ℕ → G.O × G.O) → (ℕ → MvPowerSeries (Fin m) P × MvPowerSeries (Fin m) P) :=
+    fun s n => (((s n).1 : MvPowerSeries (Fin m) P), ((s n).2 : MvPowerSeries (Fin m) P))
+  have hg : Function.Injective g := by
+    intro s t h
+    funext n
+    have hn := congrFun h n
+    exact Prod.ext (Subtype.ext (congrArg Prod.fst hn)) (Subtype.ext (congrArg Prod.snd hn))
+  exact (Cardinal.mk_le_of_injective hinj).trans
+    ((Cardinal.mk_le_of_injective hg).trans (mk_nat_arrow_prod_le_mk_mvPowerSeries hm P))
+
+end Desingularization.LogResolution.FiberSystems.IntegralCoefficientBounds
+
+end PowerSeriesCardinality
+
+section TrivialOnGradedAutomorphism
+
+open scoped NNReal
+open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
+
+universe u
+namespace Desingularization.LogResolution.FiberSystems.IntegralCoefficientBounds
+
+theorem exists_algEquiv_trivialOnGraded_comp_eq {k L Q : Type u} [Field k] [Field L] [Algebra k L] [NormedField Q]
+    [IsUltrametricDist Q] [Algebra k Q] [IsAlgClosed Q] (hsph : Desingularization.AbsorbingWords.SphericallyComplete Q)
+    (hSmallEmbeddingExtends : Desingularization.AbsorbingWords.SmallEmbeddingExtendsToRingEquiv.{u}) (η₀ η₁ : L →ₐ[k] Q)
+    (hnear : ∀ h : L, h ≠ 0 → ‖η₁ h - η₀ h‖ < ‖η₀ h‖) :
+    ∃ g : Q ≃ₐ[k] Q, Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g ∧ ∀ h, g (η₀ h) = η₁ h := by
+  classical
+  set f₀ : L →+* Q := η₀.toRingHom with hf₀
+  have hinj : Function.Injective f₀.rangeRestrictField := by
+    intro a b hab
+    have := congrArg (fun x : f₀.fieldRange => (x : Q)) hab
+    exact f₀.injective this
+  have hsurj : Function.Surjective f₀.rangeRestrictField := by
+    rintro ⟨x, hx⟩
+    obtain ⟨h, rfl⟩ := RingHom.mem_fieldRange.1 hx
+    exact ⟨h, rfl⟩
+  set e : L ≃+* f₀.fieldRange := RingEquiv.ofBijective f₀.rangeRestrictField ⟨hinj, hsurj⟩ with he
+  have he_coe : ∀ h, ((e h : f₀.fieldRange) : Q) = η₀ h := fun h => rfl
+  set σ : f₀.fieldRange →+* Q := η₁.toRingHom.comp e.symm.toRingHom with hσ
+  have hσx : ∀ x : f₀.fieldRange, x ≠ 0 → ‖σ x - x‖ < ‖(x : Q)‖ := by
+    intro x hx
+    obtain ⟨h, rfl⟩ := e.surjective x
+    have hh : h ≠ 0 := by rintro rfl; exact hx (map_zero e)
+    have : σ (e h) = η₁ h := by simp [σ]
+    rw [this, he_coe]
+    exact hnear h hh
+  obtain ⟨ρ, hρ1, hρ2⟩ := hSmallEmbeddingExtends Q hsph f₀.fieldRange σ hσx
+  have hρη : ∀ h, ρ (η₀ h) = η₁ h := by
+    intro h
+    have := hρ2 (e h)
+    rw [he_coe] at this
+    rw [this, hσ]
+    show η₁ (e.symm (e h)) = η₁ h
+    rw [RingEquiv.symm_apply_apply]
+  let g : Q ≃ₐ[k] Q := AlgEquiv.ofRingEquiv (f := ρ) fun c => by
+    rw [← η₀.commutes c, hρη, η₁.commutes]
+    exact (η₀.commutes c).symm
+  exact ⟨g, fun a ha => hρ1 a ha, hρη⟩
+
+end Desingularization.LogResolution.FiberSystems.IntegralCoefficientBounds
+
+end TrivialOnGradedAutomorphism
 
 section IsometricRingHomExtension
 

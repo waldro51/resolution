@@ -1,9 +1,130 @@
 module
 
-public import Desingularization.LogResolution.HahnFieldEmbeddings.UnitMulLaurentMonomial
+public import Desingularization.LogResolution.StableChartRefinement.StabilityProperties
+public import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
+public import Desingularization.LogResolution.StableChartRefinement.UniformNormBound
+public import Desingularization.LogResolution.StableChartRefinement.CenterSubalgebraAdjoinNorms
+public import Desingularization.LogResolution.StableChartRefinement.BallPoints
+public import Desingularization.LogResolution.StableChartRefinement.ProductChartExistence
 public import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
 
 @[expose] public section
+
+section AlgHomNormBounds
+
+open IntermediateField MvPolynomial
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.AdditiveWords
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions
+namespace LocalHenselizationCharts
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {κg : Subfield Ω}
+
+theorem norm_algHom_le_max {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (hπ : ∀ f : S, ‖π f - f‖ < 1) (f : S) :
+    ‖π f‖ ≤ max ‖π f - f‖ ‖(f : Ω)‖ := by
+  have h : π f = (π f - (f : Ω)) + (f : Ω) := by rw [sub_add_cancel]
+  rw [h]
+  exact IsUltrametricDist.norm_add_le_max _ _ |>.trans_eq (by rw [← h])
+
+theorem norm_algHom_le_one {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (hπ : ∀ f : S, ‖π f - f‖ < 1) (f : S)
+    (hf : ‖(f : Ω)‖ ≤ 1) : ‖π f‖ ≤ 1 :=
+  le_trans (norm_algHom_le_max π hπ f) (max_le (le_of_lt (hπ f)) hf)
+
+theorem norm_algHom_lt_one {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (hπ : ∀ f : S, ‖π f - f‖ < 1) (f : S)
+    (hf : ‖(f : Ω)‖ < 1) : ‖π f‖ < 1 :=
+  lt_of_le_of_lt (norm_algHom_le_max π hπ f) (max_lt (hπ f) hf)
+
+theorem isPresentedFunctionWithResidue_comm_algHom [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] {L : IntermediateField k Ω}
+    (C : ValuationChart (normValuation Ω) L) (hG : C.IsCenterOfFiniteType κg) (hT : IsFull (normValuation Ω) L) (S : Subalgebra k Ω) (hS : (S : Set Ω) = localHenselization κg (normValuation Ω) C.R)
+    {A : Type u} [CommRing A] {gA : Subring A} (I : Ideal A) (F : (A →+* Ω) → Ω) (a₀ : A) (hF : IsPresentedFunctionWithResidue gA I F a₀)
+    (σ : A →+* S) (hσ : Desingularization.HenselianFunctions.IsAdmissible I ((S.val : S →+* Ω).comp σ))
+    (hl : IsGround gA → ∃ ι : gA →+* κg, Function.Surjective ι ∧ ∀ c : gA, ‖(σ c : Ω) - ι c‖ < 1)
+    (π : S →ₐ[k] Ω) (hπ : ∀ f : S, ‖π f - f‖ < 1) :
+    ∃ z : S, (z : Ω) = F ((S.val : S →+* Ω).comp σ) ∧ F ((π : S →+* Ω).comp σ) = π z := by
+  obtain ⟨z, h1, h2⟩ := LocalHenselizationNorms.exists_presentedFunction_comp_eq_apply C hG hT S hS hF σ hσ.2 hl
+  obtain ⟨⟨S', hS', -, hle, -⟩, -⟩ := HahnFieldRefinements.chartHenselizationClosed (fun c hc => NNReal.eq (norm_algebraMap_eq_one_of_ne_zero c hc)) κg L C hG
+  have hb : ∀ f : S, ‖(f : Ω)‖ ≤ 1 := fun f =>
+    NNReal.coe_le_one.2 (hle f (by rw [← SetLike.mem_coe, hS', ← hS]; exact f.2))
+  exact ⟨z, h1, h2 _ fun f => ⟨norm_algHom_le_one π hπ f (hb f), norm_algHom_lt_one π hπ f⟩⟩
+
+end LocalHenselizationCharts
+end Desingularization.LogResolution.AdditiveWords
+
+end AlgHomNormBounds
+
+section UnitMulLaurentMonomial
+
+open IntermediateField MvPolynomial
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.AdditiveWords
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions Desingularization.LogResolution.PushedBall.ChartDynamics Desingularization.LogResolution.PushedBall.ChartDynamics.Specialization Desingularization.LogResolution.PushedBall.ChartDynamics.Specialization.BallPoints
+namespace LocalHenselizationCharts
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {κg : Subfield Ω}
+
+theorem inv_mem_localHenselization_of_norm_eq_one [CompleteSpace Ω] [IsAlgClosed Ω] {L : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) L) {f : Ω}
+    (hf : f ∈ localHenselization κg (normValuation Ω) C.R) (h1 : ‖f‖ = 1) : f⁻¹ ∈ localHenselization κg (normValuation Ω) C.R := by
+  have e : localHenselization κg (normValuation Ω) C.R = Desingularization.LogResolution.ThickLocalUniformization.henselValues κg C.R.toSubring := Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.localHenselization_centerRing_eq_henselValues κg C
+  rw [e] at hf ⊢
+  exact (Desingularization.LogResolution.ThickLocalUniformization.henselValues.isValuationLocal_subring (Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.isValuationLocal_centerRing C) hf.1).inv f hf h1
+
+def IsUnitMulLaurentMonomial (S : Subalgebra k Ω) {r : ℕ} (x : Fin r → Ω) (z : Ω) : Prop :=
+  ∃ E ∈ S, ‖E‖ = 1 ∧ ∃ γ : Fin r → ℤ, z = E * ∏ i, x i ^ γ i
+
+section
+variable {S : Subalgebra k Ω} {r : ℕ} {x : Fin r → Ω}
+
+theorem isUnitMulLaurentMonomial_of_norm_eq_one {E : Ω} (hE : E ∈ S) (h1 : ‖E‖ = 1) : IsUnitMulLaurentMonomial S x E := ⟨E, hE, h1, 0, by simp⟩
+
+theorem isUnitMulLaurentMonomial_mul (hx : ∀ i, x i ≠ 0) {f g : Ω} (hf : IsUnitMulLaurentMonomial S x f) (hg : IsUnitMulLaurentMonomial S x g) : IsUnitMulLaurentMonomial S x (f * g) := by
+  obtain ⟨e, he, he1, a, rfl⟩ := hf
+  obtain ⟨e', he', he1', b, rfl⟩ := hg
+  refine ⟨e * e', mul_mem he he', by rw [norm_mul, he1, he1', one_mul], a + b, ?_⟩
+  have h : ∀ i, x i ^ (a + b) i = x i ^ a i * x i ^ b i := fun i => zpow_add₀ (hx i) _ _
+  simp only [h, Finset.prod_mul_distrib]
+  ring
+
+theorem isUnitMulLaurentMonomial_inv (hinv : ∀ f ∈ S, ‖f‖ = 1 → f⁻¹ ∈ S) {f : Ω} (hf : IsUnitMulLaurentMonomial S x f) : IsUnitMulLaurentMonomial S x f⁻¹ := by
+  obtain ⟨e, he, he1, a, rfl⟩ := hf
+  refine ⟨e⁻¹, hinv e he he1, by rw [norm_inv, he1, inv_one], -a, ?_⟩
+  simp only [mul_inv, Pi.neg_apply, zpow_neg, Finset.prod_inv_distrib]
+
+theorem isUnitMulLaurentMonomial_zpow (hx : ∀ i, x i ≠ 0) (hinv : ∀ f ∈ S, ‖f‖ = 1 → f⁻¹ ∈ S) {f : Ω} (hf : IsUnitMulLaurentMonomial S x f) (n : ℤ) :
+    IsUnitMulLaurentMonomial S x (f ^ n) := by
+  have hn : ∀ m : ℕ, IsUnitMulLaurentMonomial S x (f ^ m) := by
+    intro m
+    induction m with
+    | zero => simpa using isUnitMulLaurentMonomial_of_norm_eq_one (x := x) (one_mem S) norm_one
+    | succ m ih =>
+      rw [pow_succ]
+      exact isUnitMulLaurentMonomial_mul hx ih hf
+  rcases Int.eq_nat_or_neg n with ⟨m, rfl | rfl⟩
+  · simpa using hn m
+  · rw [zpow_neg, zpow_natCast]
+    exact isUnitMulLaurentMonomial_inv hinv (hn m)
+
+theorem isUnitMulLaurentMonomial_prod (hx : ∀ i, x i ≠ 0) {ι : Type*} (s : Finset ι) (f : ι → Ω) (hf : ∀ i ∈ s, IsUnitMulLaurentMonomial S x (f i)) :
+    IsUnitMulLaurentMonomial S x (∏ i ∈ s, f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using isUnitMulLaurentMonomial_of_norm_eq_one (x := x) (one_mem S) norm_one
+  | insert a s ha ih =>
+    rw [Finset.prod_insert ha]
+    exact isUnitMulLaurentMonomial_mul hx (hf a (Finset.mem_insert_self a s)) (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
+
+theorem isUnitMulLaurentMonomial_of_div_monomial_mem (hx : ∀ i, x i ≠ 0) {z : Ω} (e : Fin r → ℤ) (hz : z / ∏ l, x l ^ e l ∈ S)
+    (h1 : ‖z / ∏ l, x l ^ e l‖ = 1) : IsUnitMulLaurentMonomial S x z := by
+  refine ⟨_, hz, h1, e, ?_⟩
+  have hM : ∏ l, x l ^ e l ≠ 0 := Finset.prod_ne_zero_iff.2 fun l _ => zpow_ne_zero _ (hx l)
+  rw [div_mul_cancel₀ _ hM]
+end
+
+end LocalHenselizationCharts
+end Desingularization.LogResolution.AdditiveWords
+
+end UnitMulLaurentMonomial
 
 open IntermediateField MvPolynomial
 open scoped NNReal

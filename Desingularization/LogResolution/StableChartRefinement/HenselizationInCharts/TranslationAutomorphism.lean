@@ -1,11 +1,285 @@
 module
 
-public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.IsometricExtension
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.SpecializationApproximation
+public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ExtendedTaylorMap
 public import Desingularization.LogResolution.ThickLocalUniformization.SharpClosurePBasis
 public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.ResidueIntegrality
 public import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.HenselizationSubalgebra
 
 @[expose] public section
+
+section InverseParameter
+
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
+namespace BoundedCoefficients
+open Desingularization.LogResolution.LocalMonomialization
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {L : IntermediateField k Ω} [CompleteSpace Ω]
+
+theorem hasSum_map_isometric_algEquiv (g : Ω ≃ₐ[k] Ω) (hg : ∀ x, ‖g x‖ = ‖x‖) {s : ℕ → Ω} {x : Ω} (h : HasSum s x) :
+    HasSum (fun e => g (s e)) (g x) :=
+  h.map g (AddMonoidHomClass.isometry_of_norm g hg).continuous
+
+theorem evalSeries_zero (A : PowerSeriesFlow L) (f : L) : evalSeries A 0 f = f := by
+  unfold evalSeries
+  rw [tsum_eq_single 0]
+  · simp [coeff_zero_apply]
+  · intro e he; simp [zero_pow he]
+
+theorem evalSeries_eq_sum_range (A : PowerSeriesFlow L) (β : Ω) {f : L} {d : ℕ} (hd : ∀ e, d < e → A.coeff e f = 0) :
+    evalSeries A β f = ∑ e ∈ Finset.range (d + 1), A.coeff e f * β ^ e := by
+  unfold evalSeries
+  refine (hasSum_sum_of_ne_finset_zero (s := Finset.range (d + 1)) fun e he => ?_).tsum_eq
+  rw [Finset.mem_range, not_lt] at he
+  rw [hd e (by omega), zero_mul]
+
+end BoundedCoefficients
+end Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
+
+namespace Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
+namespace BoundedCoefficients
+open Desingularization.LogResolution.LocalMonomialization
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {L : IntermediateField k Ω} [CompleteSpace Ω]
+
+section
+variable (A : PowerSeriesFlow L) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussPoint (normValuation Ω) L.val a 1) (z' : L) (j : Fin N)
+  (hz : ‖(z' : Ω)‖₊ ≤ A.radius)
+
+noncomputable def inverseParameter : Ω := -((z' : Ω) * a j) / (1 + (A.lawc : Ω) * ((z' : Ω) * a j))
+
+include hG hz in
+theorem nnnorm_one_add_lawConst_mul_eq_one : ‖1 + (A.lawc : Ω) * ((z' : Ω) * a j)‖₊ = 1 := by
+  have h : ‖(A.lawc : Ω) * ((z' : Ω) * a j)‖₊ < 1 := by
+    rw [nnnorm_mul, nnnorm_mul_coord_eq hG]
+    calc ‖(A.lawc : Ω)‖₊ * ‖(z' : Ω)‖₊ ≤ 1 * ‖(z' : Ω)‖₊ := by gcongr; exact nnnorm_lawConst_le_one A
+      _ < 1 := by rw [one_mul]; exact nnnorm_param_lt_one A z' hz
+  rw [IsUltrametricDist.nnnorm_add_eq_max_of_nnnorm_ne_nnnorm (by rw [nnnorm_one]; exact h.ne'), nnnorm_one]
+  exact max_eq_left h.le
+
+include hG hz in
+theorem nnnorm_inverseParameter_le : ‖inverseParameter A z' j (a := a)‖₊ ≤ ‖(z' : Ω)‖₊ := by
+  unfold inverseParameter
+  rw [nnnorm_div, nnnorm_neg, nnnorm_one_add_lawConst_mul_eq_one A hG z' j hz, div_one, nnnorm_mul_coord_eq hG]
+
+include hG hz in
+theorem inverseParameter_law_eq_zero : inverseParameter A z' j (a := a) + (z' : Ω) * a j + (A.lawc : Ω) * inverseParameter A z' j (a := a) * ((z' : Ω) * a j) = 0 := by
+  have h1 : (1 + (A.lawc : Ω) * ((z' : Ω) * a j)) ≠ 0 := by
+    intro h; have := nnnorm_one_add_lawConst_mul_eq_one A hG z' j hz; rw [h, nnnorm_zero] at this; exact zero_ne_one this
+  have h2 : inverseParameter A z' j (a := a) * (1 + (A.lawc : Ω) * ((z' : Ω) * a j)) = -((z' : Ω) * a j) := by
+    unfold inverseParameter; exact div_mul_cancel₀ _ h1
+  calc inverseParameter A z' j (a := a) + (z' : Ω) * a j + (A.lawc : Ω) * inverseParameter A z' j (a := a) * ((z' : Ω) * a j)
+      = inverseParameter A z' j (a := a) * (1 + (A.lawc : Ω) * ((z' : Ω) * a j)) + (z' : Ω) * a j := by ring
+    _ = 0 := by rw [h2]; ring
+
+include hG hz in
+theorem hasSum_specializationAlgHom_inverseParameter {f : L} (hf : (f : Ω) ∈ A.Sg) :
+    HasSum (fun e => specializationAlgHom A hG z' j hz (coeffElem A e f) * inverseParameter A z' j (a := a) ^ e) (f : Ω) := by
+  have h := hasSum_evalSeries_coeffElem_law A hf (X := (z' : Ω) * a j) (Y := inverseParameter A z' j (a := a)) (nnnorm_param_lt_one A z' hz)
+    (by rw [nnnorm_mul_coord_eq hG]) (nnnorm_inverseParameter_le A hG z' j hz)
+  rw [inverseParameter_law_eq_zero A hG z' j hz, evalSeries_zero] at h
+  convert h using 2 with e
+  rw [specializationAlgHom_of_mem_axisRing A hG z' j hz (f := coeffElem A e f) (A.Sg_co f e hf)]
+
+end
+end BoundedCoefficients
+end Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
+
+end InverseParameter
+
+section AutomorphismExpansion
+
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
+namespace BoundedCoefficients
+open Desingularization.LogResolution.LocalMonomialization
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {L : IntermediateField k Ω} [CompleteSpace Ω]
+
+section
+variable (A : PowerSeriesFlow L) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussPoint (normValuation Ω) L.val a 1) (z' : L) (j : Fin N)
+  (hz : ‖(z' : Ω)‖₊ ≤ A.radius)
+
+include hG hz in
+theorem hasSum_map_aut (Φ : IsometricAutFixing L a) (hΦ : ∀ f : L, Φ.g f = specializationAlgHom A hG z' j hz f)
+    (J : Ω ≃ₐ[k] Ω) (hJ : ∀ x, ‖J x‖ = ‖x‖) (P : L →ₐ[k] Ω) (hP : ∀ f : L, J f = P f)
+    (hPz : P z' = z') {f : L} (hf : (f : Ω) ∈ A.Sg) :
+    HasSum (fun e => P (coeffElem A e f) * ((z' : Ω) * J (a j)) ^ e) (J (Φ.g f)) := by
+  have hs := hasSum_evalSeries A (coeffBounded_of_mem_axisRing A hf) (nnnorm_mul_coord_le_one_mul A hG z' j hz) (nnnorm_param_lt_one A z' hz)
+  have hc : Continuous J := (AddMonoidHomClass.isometry_of_norm J hJ).continuous
+  have hm := hs.map J hc
+  rw [hΦ, specializationAlgHom_of_mem_axisRing A hG z' j hz hf]
+  convert hm using 1
+  funext e
+  simp only [Function.comp_apply, map_mul, map_pow]
+  rw [← coe_coeffElem, hP, hP, hPz]
+
+include hG hz in
+theorem map_aut_eq_evalSeries_of_fixing (Φ : IsometricAutFixing L a) (hΦ : ∀ f : L, Φ.g f = specializationAlgHom A hG z' j hz f)
+    (J : Ω ≃ₐ[k] Ω) (hJ : ∀ x, ‖J x‖ = ‖x‖) (hP : ∀ f : L, J f = f) (hb : ‖J (a j)‖₊ ≤ 1)
+    {f : L} (hf : (f : Ω) ∈ A.Sg) : J (Φ.g f) = evalSeries A ((z' : Ω) * J (a j)) f := by
+  have h1 := hasSum_map_aut A hG z' j hz Φ hΦ J hJ L.val (fun f => by simpa using hP f) (by simp) hf
+  have hb' : ‖(z' : Ω) * J (a j)‖₊ ≤ 1 * ‖(z' : Ω)‖₊ := by
+    rw [nnnorm_mul, one_mul, mul_comm]
+    exact mul_le_of_le_one_left zero_le hb
+  have h2 := hasSum_evalSeries A (coeffBounded_of_mem_axisRing A hf) hb' (nnnorm_param_lt_one A z' hz)
+  simp only [IntermediateField.coe_val, coe_coeffElem] at h1
+  exact h1.unique h2
+
+include hG hz in
+theorem respectsLaw_of_aut_eq_specializationAlgHom (hzfix : A.τ z' = PowerSeries.C z') (Φ : IsometricAutFixing L a)
+    (hΦ : ∀ f : L, Φ.g f = specializationAlgHom A hG z' j hz f) : Φ.RespectsLaw := by
+  have hz1 := nnnorm_param_lt_one A z' hz
+  refine ⟨fun i => if i = j then z' * A.lawc else 0, ?_, ?_⟩
+  · intro i
+    dsimp only
+    split_ifs with h
+    · push_cast
+      rw [norm_mul]
+      have h1 : ‖(z' : Ω)‖ ≤ 1 := by
+        have : ‖(z' : Ω)‖₊ ≤ 1 := hz1.le
+        exact_mod_cast this
+      exact mul_le_one₀ h1 (norm_nonneg _) A.law_le
+    · simp
+  intro a' a'' hG2 Q₁ Q₂ Q₃ h1 h2 h3
+  obtain ⟨j₁, hj₁, hP₁, ha₁, hQ₁⟩ := h1
+  obtain ⟨j₂, hj₂, hP₂, ha₂, hQ₂⟩ := h2
+  obtain ⟨j₃, hj₃, hP₃, ha₃, hQ₃⟩ := h3
+  have ha' : ‖a' j‖₊ = 1 := by
+    have := hG2.1 (Fin.castAdd N j); simpa [normValuation_apply] using this
+  have ha'' : ‖a'' j‖₊ = 1 := by
+    have := hG2.1 (Fin.natAdd N j); rw [Fin.append_right] at this; simpa [normValuation_apply] using this
+  have hQ1 : ∀ f : L, (f : Ω) ∈ A.Sg → Q₁ f = evalSeries A ((z' : Ω) * a' j) f := fun f hf => by
+    rw [hQ₁ f, if_pos rfl, map_aut_eq_evalSeries_of_fixing A hG z' j hz Φ hΦ j₁ hj₁ (fun f => by simpa using hP₁ f)
+      (by rw [ha₁, ha']) hf, ha₁]
+  have hQ1z : Q₁ z' = z' := by
+    rw [hQ₁, if_pos rfl, hΦ, specializationAlgHom_of_toPowerSeries_eq_C A hG z' j hz hzfix, hP₁]; rfl
+  have hX : ‖(z' : Ω) * a' j‖₊ ≤ ‖(z' : Ω)‖₊ := by rw [nnnorm_mul, ha', mul_one]
+  have hY : ‖(z' : Ω) * a'' j‖₊ ≤ ‖(z' : Ω)‖₊ := by rw [nnnorm_mul, ha'', mul_one]
+  have hQ2 : ∀ f : L, (f : Ω) ∈ A.Sg → Q₂ f = evalSeries A ((z' : Ω) * a'' j + (z' : Ω) * a' j +
+      (A.lawc : Ω) * ((z' : Ω) * a'' j) * ((z' : Ω) * a' j)) f := fun f hf => by
+    have h := hasSum_map_aut A hG z' j hz Φ hΦ j₂ hj₂ Q₁ hP₂ hQ1z hf
+    rw [ha₂] at h
+    have hfun : (fun e => Q₁ (coeffElem A e f) * ((z' : Ω) * a'' j) ^ e) =
+        fun e => evalSeries A ((z' : Ω) * a' j) (coeffElem A e f) * ((z' : Ω) * a'' j) ^ e :=
+      funext fun e => by rw [hQ1 (coeffElem A e f) (A.Sg_co f e hf)]
+    rw [hfun] at h
+    rw [hQ₂ f, if_pos rfl]
+    exact h.unique (hasSum_evalSeries_coeffElem_law A hf hz1 hX hY)
+  have ha3 : j₃ (a j) = a' j + a'' j + (z' : Ω) * (A.lawc : Ω) * a' j * a'' j := by
+    rw [ha₃ j]; simp
+  have hb3 : ‖j₃ (a j)‖₊ ≤ 1 := by
+    rw [ha3]
+    refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ?_ ?_)
+    · refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ha'.le ha''.le)
+    · rw [nnnorm_mul, nnnorm_mul, nnnorm_mul, ha', ha'', mul_one, mul_one]
+      exact mul_le_one' hz1.le (nnnorm_lawConst_le_one A)
+  have hQ3 : ∀ f : L, (f : Ω) ∈ A.Sg → Q₃ f = evalSeries A ((z' : Ω) * a'' j + (z' : Ω) * a' j +
+      (A.lawc : Ω) * ((z' : Ω) * a'' j) * ((z' : Ω) * a' j)) f := fun f hf => by
+    rw [hQ₃ f, if_pos rfl, map_aut_eq_evalSeries_of_fixing A hG z' j hz Φ hΦ j₃ hj₃ (fun f => by simpa using hP₃ f) hb3 hf, ha3]
+    congr 1; ring
+  have hsg : ∀ f : L, (f : Ω) ∈ A.Sg → Q₂ f = Q₃ f := fun f hf => by rw [hQ2 f hf, hQ3 f hf]
+  have heq : ∀ f : L, Q₂ f = Q₃ f := by
+    intro f
+    obtain ⟨n, d, hn, hd, hd0, e⟩ := exists_num_den_mem_axisRing A f
+    have hdL : d ≠ 0 := fun h => hd0 (by simp [h])
+    have hQd : Q₂ d ≠ 0 := (map_ne_zero Q₂).mpr hdL
+    have e2 := congrArg Q₂ e
+    have e3 := congrArg Q₃ e
+    rw [map_mul] at e2 e3
+    rw [← hsg n hn, ← hsg d hd, ← e2] at e3
+    exact (mul_right_cancel₀ hQd e3).symm
+  exact ⟨0, zero_lt_one, fun f => by rw [heq f, sub_self]; simp⟩
+
+end
+end BoundedCoefficients
+end Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
+
+end AutomorphismExpansion
+
+section IsometricExtension
+
+open IntermediateField Filter Topology
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
+namespace BoundedCoefficients
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {L : IntermediateField k Ω}
+
+theorem nnnorm_eval₂_le_of_isGaussPoint {N : ℕ} {a a' : Fin N → Ω} {Q Q' : L →ₐ[k] Ω} (hG : IsGaussPoint (normValuation Ω) Q a 1) (hG' : IsGaussPoint (normValuation Ω) Q' a' 1)
+    (h : ∀ x, ‖Q x‖₊ = ‖Q' x‖₊) (p : MvPolynomial (Fin N) L) :
+    ‖MvPolynomial.eval₂ (Q : L →+* Ω) a p‖₊ ≤ ‖MvPolynomial.eval₂ (Q' : L →+* Ω) a' p‖₊ := by
+  rw [MvPolynomial.eval₂_eq' (Q : L →+* Ω) a p]
+  refine nnnorm_sum_le_of_forall_le _ _ _ fun d _ => ?_
+  have h1 : ∀ i, ‖a i‖₊ = 1 := hG.1
+  have h2 := hG'.2 p d
+  simp only [Pi.one_apply, one_pow, Finset.prod_const_one, mul_one] at h2
+  rw [nnnorm_mul, nnnorm_prod]
+  simp only [nnnorm_pow, h1, one_pow, Finset.prod_const_one, mul_one]
+  exact (h _).le.trans h2
+
+theorem mk_adjoinFamily_lt {c : Cardinal.{u}} (hL : max (Cardinal.mk L) Cardinal.aleph0 < c) {N : ℕ} (a : Fin N → Ω) :
+    Cardinal.mk (adjoinFamily L a).toSubfield < c := by
+  let F : IntermediateField k Ω := (Subfield.closure ((L : Set Ω) ∪ Set.range a)).toIntermediateField fun x =>
+    Subfield.subset_closure (Or.inl (L.algebraMap_mem x))
+  have hle : adjoinFamily L a ≤ F := sup_le (fun x hx => Subfield.subset_closure (Or.inl hx))
+    (adjoin_le_iff.2 fun x hx => Subfield.subset_closure (Or.inr hx))
+  have h1 : Cardinal.mk (adjoinFamily L a).toSubfield ≤ Cardinal.mk (Subfield.closure ((L : Set Ω) ∪ Set.range a)) :=
+    Cardinal.mk_le_of_injective (f := fun x => ⟨x.1, hle x.2⟩) fun x y h => Subtype.ext (Subtype.mk.inj h)
+  refine (h1.trans (Subfield.cardinalMk_closure_le_max _)).trans_lt (lt_of_le_of_lt ?_ hL)
+  refine max_le ((Cardinal.mk_union_le _ _).trans ((Cardinal.add_le_max _ _).trans (max_le (max_le ?_ ?_) ?_))) ?_
+  · exact le_max_left _ _
+  · exact (Set.finite_range a).lt_aleph0.le.trans (le_max_right _ _)
+  · exact le_max_right _ _
+  · exact le_max_right _ _
+
+theorem exists_isometric_algEquiv_extending {c : Cardinal.{u}} (hB : IsCardinalSaturated k Ω c) (hL : max (Cardinal.mk L) Cardinal.aleph0 < c) {N : ℕ}
+    {a a' : Fin N → Ω} (hG : IsGaussPoint (normValuation Ω) L.val a 1) {φ : L →ₐ[k] Ω} (hφ : ∀ x, ‖φ x‖₊ = ‖(x : Ω)‖₊)
+    (hG' : IsGaussPoint (normValuation Ω) φ a' 1) :
+    ∃ g : Ω ≃ₐ[k] Ω, (∀ x, ‖g x‖ = ‖x‖) ∧ (∀ f : L, g f = φ f) ∧ ∀ i, g (a i) = a' i := by
+  letI := ExpansionCoefficients.mvPolynomialAlgebra (L := L) a
+  haveI := ExpansionCoefficients.isFractionRing_adjoinFamily (fun _ => one_pos) hG
+  have hn : ∀ p, ‖MvPolynomial.eval₂ (φ : L →+* Ω) a' p‖₊ = ‖((ExpansionCoefficients.evalFamily a p : adjoinFamily L a) : Ω)‖₊ := fun p => by
+    rw [ExpansionCoefficients.coe_evalFamily]
+    exact le_antisymm (nnnorm_eval₂_le_of_isGaussPoint hG' hG hφ p) (nnnorm_eval₂_le_of_isGaussPoint hG hG' (fun x => (hφ x).symm) p)
+  have hinj : Function.Injective (MvPolynomial.eval₂Hom (φ : L →+* Ω) a') := by
+    rw [injective_iff_map_eq_zero]
+    intro p hp
+    have h := hn p
+    rw [show MvPolynomial.eval₂ (φ : L →+* Ω) a' p = 0 from hp, nnnorm_zero, eq_comm, nnnorm_eq_zero] at h
+    exact ExpansionCoefficients.evalFamily_injective (fun _ => one_pos) hG (by rw [map_zero]; exact Subtype.ext h)
+  let ψ : adjoinFamily L a →+* Ω := IsFractionRing.lift hinj
+  have hψ : ∀ p, ψ (ExpansionCoefficients.evalFamily a p) = MvPolynomial.eval₂ (φ : L →+* Ω) a' p := fun p =>
+    IsFractionRing.lift_algebraMap hinj p
+  have hiso : ∀ x : adjoinFamily L a, ‖ψ x‖ = ‖(x : Ω)‖ := fun x => by
+    obtain ⟨p, q, -, rfl⟩ := ExpansionCoefficients.exists_eq_evalFamily_div x
+    have e1 := congrArg NNReal.toReal (hn p)
+    have e2 := congrArg NNReal.toReal (hn q)
+    simp only [coe_nnnorm] at e1 e2
+    rw [map_div₀, hψ, hψ, norm_div, e1, e2, ← norm_div]; rfl
+  obtain ⟨j, hj, hjψ⟩ := hB.extS (adjoinFamily L a).toSubfield (mk_adjoinFamily_lt hL a) ψ hiso
+  have hjL : ∀ f : L, j f = φ f := fun f => by
+    have h1 := hjψ (ExpansionCoefficients.evalFamily a (MvPolynomial.C f))
+    rw [hψ, ExpansionCoefficients.coe_evalFamily] at h1
+    simpa using h1
+  refine ⟨AlgEquiv.ofRingEquiv (f := j) fun x => ?_, hj, hjL, fun i => ?_⟩
+  · have := hjL (algebraMap k L x)
+    rw [AlgHom.commutes] at this; exact this
+  · have h1 := hjψ (ExpansionCoefficients.evalFamily a (MvPolynomial.X i))
+    rw [hψ, ExpansionCoefficients.coe_evalFamily] at h1
+    simpa using h1
+
+end BoundedCoefficients
+end Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
+
+end IsometricExtension
 
 open IntermediateField Filter Topology
 open scoped NNReal

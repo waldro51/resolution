@@ -1,8 +1,277 @@
 module
 
-public import Desingularization.LogResolution.AdditivePolynomials.UnitBallResidueRing
+public import Desingularization.LogResolution.AdditivePolynomials.FrameReduction
+public import Mathlib.RingTheory.Invariant.Basic
 
 @[expose] public section
+
+section InvariantTrace
+
+universe u
+namespace Desingularization.LogResolution.AnalyticFrames.ReducedInvariants
+
+section
+variable {G B : Type u} [Group G] [Fintype G] [CommRing B] [MulSemiringAction G B]
+
+def IsFiniteSumMulSmul (F : G → B) : Prop := ∃ (ι : Type) (_ : Fintype ι) (x y : ι → B), ∀ g, F g = ∑ i, x i * g • y i
+
+lemma isFiniteSumMulSmul_one : IsFiniteSumMulSmul (fun _ : G => (1 : B)) :=
+  ⟨Unit, inferInstance, fun _ => 1, fun _ => 1, fun g => by simp⟩
+
+lemma isFiniteSumMulSmul_mul {F F' : G → B} (h : IsFiniteSumMulSmul F) (h' : IsFiniteSumMulSmul F') : IsFiniteSumMulSmul (fun g => F g * F' g) := by
+  obtain ⟨ι, _, x, y, hF⟩ := h
+  obtain ⟨ι', _, x', y', hF'⟩ := h'
+  refine ⟨ι × ι', inferInstance, fun k => x k.1 * x' k.2, fun k => y k.1 * y' k.2, fun g => ?_⟩
+  show F g * F' g = _
+  rw [hF, hF', Finset.sum_mul_sum, ← Finset.univ_product_univ, Finset.sum_product]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun i' _ => ?_
+  rw [smul_mul']; ring
+
+lemma isFiniteSumMulSmul_prod (s : Finset G) (F : G → G → B) (h : ∀ d ∈ s, IsFiniteSumMulSmul (F d)) :
+    IsFiniteSumMulSmul (fun g => ∏ d ∈ s, F d g) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using (isFiniteSumMulSmul_one : IsFiniteSumMulSmul (fun _ : G => (1 : B)))
+  | insert a s ha ih =>
+    simp only [Finset.prod_insert ha]
+    exact isFiniteSumMulSmul_mul (h a (Finset.mem_insert_self _ _)) (ih fun d hd => h d (Finset.mem_insert_of_mem hd))
+
+def invariantsSubring : Subring B where
+  carrier := {b | ∀ g : G, g • b = b}
+  mul_mem' {a b} ha hb g := by rw [smul_mul', ha g, hb g]
+  one_mem' g := smul_one g
+  add_mem' {a b} ha hb g := by rw [smul_add, ha g, hb g]
+  zero_mem' g := smul_zero g
+  neg_mem' {a} ha g := by rw [smul_neg, ha g]
+
+def trace (b : B) : B := ∑ g : G, g • b
+
+lemma trace_mem_invariantsSubring (b : B) : trace (G := G) b ∈ invariantsSubring (G := G) := by
+  intro h
+  simp only [trace, Finset.smul_sum, smul_smul]
+  exact Fintype.sum_bijective (h * ·) (Group.mulLeft_bijective h) _ _ fun _ => rfl
+
+instance instIsInvariantInvariantsSubring : Algebra.IsInvariant (invariantsSubring (G := G) (B := B)) B G :=
+  ⟨fun b hb => ⟨⟨b, hb⟩, rfl⟩⟩
+
+theorem exists_sum_smul_eq_one
+    (hfree : ∀ d : G, d ≠ 1 → (1 : B) ∈ Ideal.span (Set.range fun b : B => d • b - b)) :
+    ∃ w : B, ∑ g : G, g • w = 1 := by
+  classical
+  have hfac : ∀ d : G, ∃ F : G → B, IsFiniteSumMulSmul F ∧ F 1 = 1 ∧ (d ≠ 1 → F d = 0) := by
+    intro d
+    by_cases hd : d = 1
+    · exact ⟨fun _ => 1, isFiniteSumMulSmul_one, rfl, fun h => absurd hd h⟩
+    obtain ⟨n, f, gg, hsum⟩ := Submodule.mem_span_set'.1 (hfree d hd)
+    choose b hb using fun i => (gg i).2
+    have hs : ∑ i, f i * (d • b i - b i) = 1 := by
+      rw [← hsum]; refine Finset.sum_congr rfl fun i _ => ?_; rw [← hb i, smul_eq_mul]
+    refine ⟨fun g => 1 - ∑ i, f i * (g • b i - b i), ?_, by simp, fun _ => by show 1 - _ = 0; rw [hs, sub_self]⟩
+    refine ⟨Option (Fin n), inferInstance, fun o => o.elim (1 + ∑ i, f i * b i) (fun i => -f i),
+      fun o => o.elim 1 b, fun g => ?_⟩
+    rw [Fintype.sum_option]
+    simp only [Option.elim, smul_one, mul_one, mul_sub, Finset.sum_sub_distrib, neg_mul,
+      Finset.sum_neg_distrib]
+    ring
+  choose F hFrep hF1 hF0 using hfac
+  obtain ⟨ι, _, x, y, hH⟩ := isFiniteSumMulSmul_prod Finset.univ F (fun d _ => hFrep d)
+  have hH1 : ∀ g : G, (∏ d, F d g) = if g = 1 then 1 else 0 := by
+    intro g
+    split_ifs with hg
+    · subst hg; exact Finset.prod_eq_one fun d _ => hF1 d
+    · exact Finset.prod_eq_zero (Finset.mem_univ g) (hF0 g hg)
+  have key : ∑ i, trace (G := G) (x i) * y i = 1 := by
+    have e : ∀ σ : G, ∑ i, σ • x i * y i = σ • (if σ⁻¹ = (1 : G) then (1 : B) else 0) := by
+      intro σ
+      rw [← hH1, show (∏ d, F d σ⁻¹) = ∑ i, x i * σ⁻¹ • y i from hH σ⁻¹, Finset.smul_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [smul_mul', smul_inv_smul]
+    simp only [trace, Finset.sum_mul]
+    rw [Finset.sum_comm]
+    simp only [e, inv_eq_one]
+    rw [Finset.sum_eq_single (1 : G)]
+    · simp
+    · intro σ _ hσ; simp [hσ]
+    · simp
+  let A := invariantsSubring (G := G) (B := B)
+  let T : Ideal ↥A := Ideal.span (Set.range fun b : B => (Subtype.mk (trace (G := G) b) (trace_mem_invariantsSubring b) : invariantsSubring (G := G) (B := B)))
+  have hint : Algebra.IsIntegral A B := Algebra.IsInvariant.isIntegral A B G
+  have hmap : T.map (algebraMap A B) = ⊤ := by
+    rw [Ideal.eq_top_iff_one, ← key]
+    refine Ideal.sum_mem _ fun i _ => Ideal.mul_mem_right _ _ ?_
+    exact Ideal.mem_map_of_mem (algebraMap A B) (Ideal.subset_span (Set.mem_range_self
+      (f := fun b : B => (Subtype.mk (trace (G := G) b) (trace_mem_invariantsSubring b) : invariantsSubring (G := G) (B := B))) (x i)))
+  have hker : RingHom.ker (algebraMap A B) ≤ T := by
+    intro a ha
+    have : (a : B) = 0 := ha
+    rw [show a = 0 from Subtype.ext this]; exact T.zero_mem
+  have hT := (Ideal.map_eq_top_iff_of_ker_le (algebraMap A B) hker
+    (fun b => Algebra.IsIntegral.isIntegral b)).1 hmap
+  have h1 : (1 : ↥A) ∈ T := hT ▸ Submodule.mem_top
+  obtain ⟨n, f, gg, hsum⟩ := Submodule.mem_span_set'.1 h1
+  choose w hw using fun i => (gg i).2
+  refine ⟨∑ i, (f i : B) * w i, ?_⟩
+  have e1 := congrArg A.subtype hsum
+  simp only [map_sum, map_one, Subring.coe_subtype, smul_eq_mul, Subring.coe_mul] at e1
+  have hfix : ∀ i (g : G), g • (f i : B) = f i := fun i g => (f i).2 g
+  calc ∑ g : G, g • ∑ i, (f i : B) * w i = ∑ i, (f i : B) * trace (G := G) (w i) := by
+        simp only [Finset.smul_sum, smul_mul', hfix, trace, Finset.mul_sum]
+        exact Finset.sum_comm
+    _ = ∑ i, (f i : B) * (gg i : B) := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [← hw i]
+    _ = 1 := e1
+
+end
+
+end Desingularization.LogResolution.AnalyticFrames.ReducedInvariants
+
+end InvariantTrace
+
+section UnitBallResidueRing
+
+open MvPolynomial
+
+universe u
+noncomputable section
+namespace Desingularization.LogResolution.AnalyticFrames.ReducedInvariants
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AnalyticFrames
+
+section
+variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedField P]
+  [IsUltrametricDist P] [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {j : ℕ}
+  (U : FramedSeriesSetting k p η j)
+
+def unitBall : Subring P where
+  carrier := {y | y ∈ U.AA ∧ ‖y‖ ≤ 1}
+  mul_mem' {a b} ha hb := ⟨U.AA.mul_mem ha.1 hb.1, by rw [norm_mul]; exact mul_le_one₀ ha.2 (norm_nonneg _) hb.2⟩
+  one_mem' := ⟨U.AA.one_mem, by simp⟩
+  add_mem' {a b} ha hb := ⟨U.AA.add_mem ha.1 hb.1, (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ha.2 hb.2)⟩
+  zero_mem' := ⟨U.AA.zero_mem, by simp⟩
+  neg_mem' {a} ha := ⟨U.AA.neg_mem ha.1, by rw [norm_neg]; exact ha.2⟩
+
+def normLtOneIdeal : Ideal (unitBall U) where
+  carrier := {y | ‖(y : P)‖ < 1}
+  add_mem' {a b} ha hb := lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ha hb)
+  zero_mem' := by simp
+  smul_mem' c {y} hy := by
+    change ‖((c * y : unitBall U) : P)‖ < 1
+    rw [Subring.coe_mul, norm_mul]
+    calc ‖(c : P)‖ * ‖(y : P)‖ ≤ 1 * ‖(y : P)‖ := mul_le_mul_of_nonneg_right c.2.2 (norm_nonneg _)
+      _ < 1 := by rw [one_mul]; exact hy
+
+lemma mem_normLtOneIdeal {y : unitBall U} : y ∈ normLtOneIdeal U ↔ ‖(y : P)‖ < 1 := Iff.rfl
+
+instance instIsPrimeNormLtOneIdeal : (normLtOneIdeal U).IsPrime where
+  ne_top' := by
+    intro h
+    have : (1 : unitBall U) ∈ normLtOneIdeal U := h ▸ Submodule.mem_top
+    rw [mem_normLtOneIdeal] at this; simp at this
+  mem_or_mem' {a b} hab := by
+    rw [mem_normLtOneIdeal, Subring.coe_mul, norm_mul] at hab
+    by_contra h
+    push Not at h
+    rw [mem_normLtOneIdeal, mem_normLtOneIdeal, not_lt, not_lt] at h
+    have ha1 : ‖(a : P)‖ = 1 := le_antisymm a.2.2 h.1
+    have hb1 : ‖(b : P)‖ = 1 := le_antisymm b.2.2 h.2
+    rw [ha1, hb1, one_mul] at hab; exact lt_irrefl _ hab
+
+abbrev residueRing := unitBall U ⧸ normLtOneIdeal U
+
+def reduction : unitBall U →+* residueRing U := Ideal.Quotient.mk _
+
+lemma reduction_eq_zero_iff (y : unitBall U) : reduction U y = 0 ↔ ‖(y : P)‖ < 1 := by
+  rw [reduction, Ideal.Quotient.eq_zero_iff_mem, mem_normLtOneIdeal]
+
+lemma reduction_eq_iff (y z : unitBall U) : reduction U y = reduction U z ↔ ‖(y : P) - z‖ < 1 := by
+  rw [← sub_eq_zero, ← map_sub, reduction_eq_zero_iff]; rfl
+
+lemma reduction_surjective : Function.Surjective (reduction U) := Ideal.Quotient.mk_surjective
+
+abbrev subfieldIntegers := (NormedField.valuation (K := U.K')).valuationSubring
+
+def integersToUnitBall : subfieldIntegers U →+* unitBall U where
+  toFun a := ⟨((a : U.K') : P), U.aff.2.2.1 (a : U.K').2, mem_valuationSubring_iff_norm_le_one.1 a.2⟩
+  map_one' := rfl
+  map_mul' _ _ := rfl
+  map_zero' := rfl
+  map_add' _ _ := rfl
+
+def residueFieldToResidueRing : Desingularization.NonarchimedeanAnalysis.NormResidueField U.K' →+* residueRing U :=
+  Ideal.Quotient.lift (IsLocalRing.maximalIdeal (subfieldIntegers U)) ((reduction U).comp (integersToUnitBall U)) (by
+    intro a ha
+    rw [RingHom.comp_apply, reduction_eq_zero_iff]
+    have : IsLocalRing.residue _ a = 0 := (IsLocalRing.residue_eq_zero_iff a).2 ha
+    exact (residue_eq_zero_iff_norm_lt_one a).1 this)
+
+lemma residueFieldToResidueRing_residue (a : subfieldIntegers U) : residueFieldToResidueRing U (IsLocalRing.residue _ a) = reduction U (integersToUnitBall U a) := rfl
+
+def frameUnitBall (a : Fin U.M) : unitBall U := ⟨U.x a, (U.aff.1 a).1, (U.aff.1 a).2⟩
+
+def evalFrameUnitBall : MvPolynomial (Fin U.M) (subfieldIntegers U) →+* unitBall U := eval₂Hom (integersToUnitBall U) (frameUnitBall U)
+
+def evalReducedFrame : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') →+* residueRing U := eval₂Hom (residueFieldToResidueRing U) (fun a => reduction U (frameUnitBall U a))
+
+lemma evalReducedFrame_map_residue (G : MvPolynomial (Fin U.M) (subfieldIntegers U)) :
+    evalReducedFrame U (map (IsLocalRing.residue _) G) = reduction U (evalFrameUnitBall U G) := by
+  have : (evalReducedFrame U).comp (map (IsLocalRing.residue _)) = (reduction U).comp (evalFrameUnitBall U) := by
+    apply MvPolynomial.ringHom_ext
+    · intro r; simp [evalReducedFrame, evalFrameUnitBall, residueFieldToResidueRing_residue]
+    · intro i; simp [evalReducedFrame, evalFrameUnitBall]
+  exact RingHom.congr_fun this G
+
+lemma coe_evalFrameUnitBall (G : MvPolynomial (Fin U.M) (subfieldIntegers U)) :
+    ((evalFrameUnitBall U G : unitBall U) : P) = evalCoeffField U.K' U.x (map (subfieldIntegers U).subtype G) := by
+  have : (unitBall U).subtype.comp (evalFrameUnitBall U) = (eval₂Hom U.K'.subtype U.x).comp (map (subfieldIntegers U).subtype) := by
+    apply MvPolynomial.ringHom_ext
+    · intro r; simp [evalFrameUnitBall, integersToUnitBall]
+    · intro i; simp [evalFrameUnitBall, frameUnitBall]
+  exact RingHom.congr_fun this G
+
+lemma exists_integral_lift_of_isReduction (G : MvPolynomial (Fin U.M) U.K') (Gb : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K'))
+    (h : Desingularization.NonarchimedeanAnalysis.IsReduction (G : MvPowerSeries (Fin U.M) U.K') Gb) : ∃ G' : MvPolynomial (Fin U.M) (subfieldIntegers U),
+    map (subfieldIntegers U).subtype G' = G ∧ map (IsLocalRing.residue _) G' = Gb := by
+  classical
+  rw [isReduction_iff] at h
+  refine ⟨∑ β ∈ G.support, monomial β ⟨coeff β G, mem_valuationSubring_iff_norm_le_one.2 (h β).1⟩, ?_, ?_⟩
+  · refine MvPolynomial.ext _ _ fun β => ?_
+    rw [coeff_map, coeff_sum, Finset.sum_eq_single β]
+    · rw [coeff_monomial, if_pos rfl]; rfl
+    · intro b _ hb; rw [coeff_monomial, if_neg hb]
+    · intro hβ; rw [coeff_monomial, if_pos rfl]
+      exact Subtype.ext (notMem_support_iff.1 hβ)
+  · refine MvPolynomial.ext _ _ fun β => ?_
+    rw [coeff_map, coeff_sum, Finset.sum_eq_single β]
+    · rw [coeff_monomial, if_pos rfl, ← residueOfNormLeOne_coe]; exact (h β).2
+    · intro b _ hb; rw [coeff_monomial, if_neg hb]
+    · intro hβ; rw [coeff_monomial, if_pos rfl]
+      exact Subtype.ext (notMem_support_iff.1 hβ)
+
+lemma isReduction_map_subtype (G' : MvPolynomial (Fin U.M) (subfieldIntegers U)) :
+    Desingularization.NonarchimedeanAnalysis.IsReduction ((map (subfieldIntegers U).subtype G' : MvPolynomial (Fin U.M) U.K') : MvPowerSeries (Fin U.M) U.K')
+      (map (IsLocalRing.residue _) G') := by
+  rw [isReduction_iff]
+  intro β
+  rw [coeff_map, coeff_map]
+  exact ⟨mem_valuationSubring_iff_norm_le_one.1 (coeff β G').2, residueOfNormLeOne_coe _⟩
+
+lemma mem_residueIdeal_iff (Gb : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')) : Gb ∈ U.I ↔ evalReducedFrame U Gb = 0 := by
+  rw [U.I_eq]
+  constructor
+  · rintro ⟨G, hG, hlt⟩
+    obtain ⟨G', rfl, rfl⟩ := exists_integral_lift_of_isReduction U G Gb hG
+    rw [evalReducedFrame_map_residue, reduction_eq_zero_iff, coe_evalFrameUnitBall]; exact hlt
+  · intro h
+    obtain ⟨G', rfl⟩ := MvPolynomial.map_surjective _ (IsLocalRing.residue_surjective) Gb
+    refine ⟨_, isReduction_map_subtype U G', ?_⟩
+    rw [evalReducedFrame_map_residue, reduction_eq_zero_iff, coe_evalFrameUnitBall] at h; exact h
+
+end
+
+end Desingularization.LogResolution.AnalyticFrames.ReducedInvariants
+end
+
+end UnitBallResidueRing
 
 section ResidueRingAction
 

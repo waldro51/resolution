@@ -2,13 +2,298 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.MonomialSubmonoid
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.MonomialChartOfAffineModel
-public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.ValuationClosureExpansion
-public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.SquareApproximation
-public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.MultiplicativelyIndependentValues
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.CenterLocalization
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.PBasisOfClosure
+public import Desingularization.LogResolution.AbhyankarInequality.AbhyankarInequality
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.RationalRankResidueTrdeg
 public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
+
+section ValuationClosureExpansion
+
+open scoped NNReal IntermediateField
+open IsLocalRing
+
+namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion
+
+open Desingularization.LogResolution.ThickLocalUniformization Desingularization.LogResolution.FFiniteRings.GroundFieldChange
+
+universe u
+
+section
+variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) {κ : Subfield Ω}
+  (L : IntermediateField κ Ω)
+
+theorem exists_sum_pMonomial_of_mem_valuationClosure (hcw : IsCompleteValuation w) (hth : IsThick p (Desingularization.restrict w L)) {ι : Type} [Fintype ι] [DecidableEq ι]
+    (t : ι → L) (hb : IsPBasis p t) (X Y : Set Ω)
+    (hX : ∀ x ∈ X, ∃ c : (ι → Fin p) → Ω, (∀ I, c I ∈ Y ∧ c I ∈ L) ∧ x = ∑ I, pMonomial p (fun i => (t i : Ω)) I * c I ^ p)
+    (f : Ω) (hf : f ∈ valuationClosure w X) :
+    ∃ a : (ι → Fin p) → Ω, (∀ I, a I ∈ valuationClosure w Y) ∧ f = ∑ I, pMonomial p (fun i => (t i : Ω)) I * a I ^ p := by
+  classical
+  obtain ⟨c, hc, hcb⟩ := exists_pos_mul_valuation_pow_le_of_isThick w L hth t hb
+  set ε : ℕ → ℝ≥0 := fun n => ((n : ℝ≥0) + 1)⁻¹ with hεdef
+  have hε : ∀ n, 0 < ε n := fun n => by positivity
+  have hεmono : ∀ {n N : ℕ}, N ≤ n → ε n ≤ ε N := by
+    intro n N h
+    apply inv_anti₀ (by positivity)
+    have : (N : ℝ≥0) ≤ n := by exact_mod_cast h
+    gcongr
+  choose F hF hfF using fun n => hf (ε n) (hε n)
+  choose cX hcX using fun n => hX (F n) (hF n)
+  let comp : ℕ → (ι → Fin p) → L := fun n I => ⟨cX n I, ((hcX n).1 I).2⟩
+  have hcompY : ∀ n I, ((comp n I : L) : Ω) ∈ Y := fun n I => ((hcX n).1 I).1
+  set T : (ι → Fin p) → Ω := fun I => pMonomial p (fun i => (t i : Ω)) I with hTdef
+  have hFc : ∀ n, F n = ∑ I, T I * ((comp n I : L) : Ω) ^ p := fun n => (hcX n).2
+  have hcau : ∀ I, ∀ η : ℝ≥0, 0 < η → ∃ N, ∀ m ≥ N, ∀ n ≥ N,
+      w (((comp m I : L) : Ω) - ((comp n I : L) : Ω)) < η := by
+    intro I η hη
+    obtain ⟨N, hN⟩ := exists_inv_add_one_lt (show 0 < c * η ^ p by positivity)
+    refine ⟨N, fun m hm n hn => ?_⟩
+    have h1 := hcb (fun J => comp m J - comp n J) I
+    have h2 : ∑ J, T J * (((comp m J - comp n J : L)) : Ω) ^ p = F m - F n := by
+      rw [hFc m, hFc n, ← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro J _
+      push_cast
+      rw [sub_pow_char, mul_sub]
+    rw [h2] at h1
+    have h3 : w (F m - F n) < ε N := by
+      have : F m - F n = (F m - f) + (f - F n) := by ring
+      rw [this]
+      refine w.map_add_lt ?_ ?_
+      · rw [Valuation.map_sub_swap]; exact lt_of_lt_of_le (hfF m) (hεmono hm)
+      · exact lt_of_lt_of_le (hfF n) (hεmono hn)
+    have h4 : c * w (((comp m I - comp n I : L)) : Ω) ^ p < c * η ^ p :=
+      lt_of_le_of_lt h1 (lt_trans h3 (hN N le_rfl))
+    have h5 := lt_of_mul_lt_mul_left h4 zero_le
+    push_cast at h5
+    exact lt_of_pow_lt_pow_left₀ p zero_le h5
+  choose a ha using fun I => hcw (fun n => ((comp n I : L) : Ω)) (hcau I)
+  refine ⟨a, fun I ε' hε' => ?_, ?_⟩
+  · obtain ⟨N, hN⟩ := ha I ε' hε'
+    exact ⟨(comp N I : Ω), hcompY N I, by rw [Valuation.map_sub_swap]; exact hN N le_rfl⟩
+  · rw [← sub_eq_zero]
+    by_contra hne
+    set η := w (f - ∑ I, T I * a I ^ p) with hηdef
+    have hη : 0 < η := pos_iff_ne_zero.mpr ((map_ne_zero w).mpr hne)
+    set B : ℝ≥0 := ∑ I, w (T I) + 1 with hBdef
+    have hB : 0 < B := add_pos_of_nonneg_of_pos zero_le zero_lt_one
+    set δ : ℝ≥0 := min (η / (2 * B)) 1 with hδdef
+    have hδ : 0 < δ := lt_min (by positivity) zero_lt_one
+    have hev : ∀ᶠ n in Filter.atTop, ∀ I, w (((comp n I : L) : Ω) - a I) < δ := by
+      rw [Filter.eventually_all]
+      intro I
+      obtain ⟨N, hN⟩ := ha I δ hδ
+      exact Filter.eventually_atTop.mpr ⟨N, hN⟩
+    obtain ⟨N1, hN1⟩ := Filter.eventually_atTop.mp hev
+    obtain ⟨N2, hN2⟩ := exists_inv_add_one_lt hη
+    set n := max N1 N2
+    have e1 : f - ∑ I, T I * a I ^ p = (f - F n) + ∑ I, T I * (((comp n I : L) : Ω) - a I) ^ p := by
+      rw [hFc n]
+      have e : ∀ I, (((comp n I : L) : Ω) - a I) ^ p = ((comp n I : L) : Ω) ^ p - a I ^ p :=
+        fun I => sub_pow_char _ _
+      simp_rw [e, mul_sub, Finset.sum_sub_distrib]
+      ring
+    have h1 : w (f - F n) < η := lt_trans (hfF n) (hN2 n (le_max_right _ _))
+    have h2 := valuation_sum_mul_pow_le w T (fun I => ((comp n I : L) : Ω) - a I) δ (min_le_right _ _)
+      (fun I => (hN1 n (le_max_left _ _) I).le)
+    have h3 : (∑ I, w (T I)) * δ < η := by
+      calc (∑ I, w (T I)) * δ ≤ B * δ := mul_le_mul_of_nonneg_right (by rw [hBdef]; exact le_self_add) zero_le
+        _ ≤ B * (η / (2 * B)) := mul_le_mul_of_nonneg_left (min_le_left _ _) zero_le
+        _ = η / 2 := by field_simp
+        _ < η := NNReal.half_lt_self hη.ne'
+    have h4 : w (f - ∑ I, T I * a I ^ p) < η := by
+      rw [e1]; exact w.map_add_lt h1 (lt_of_le_of_lt h2 h3)
+    exact absurd h4 (lt_irrefl _)
+
+end
+
+end Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion
+
+end ValuationClosureExpansion
+
+section SquareApproximation
+
+open scoped NNReal IntermediateField
+open IsLocalRing
+
+namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion
+
+open Desingularization.LogResolution.ThickLocalUniformization Desingularization.LogResolution.FFiniteRings.GroundFieldChange
+
+universe u
+
+section
+variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0) {k : Type u} [Field k] [Algebra k Ω] (S : Subalgebra k Ω)
+
+theorem div_approx_sq_of_approx_pow (hS1 : ∀ s ∈ S, w s ≤ 1) (hinv : ∀ s ∈ S, w s = 1 → s⁻¹ ∈ S) {ζ β u u₀ β₀ : Ω} {n : ℕ}
+    (hζ : ζ ∈ S) (hζ1 : w ζ < 1) (hβ : β ≠ 0) (hβn : ζ ^ n / β ∈ S) (hu : u / β ∈ S)
+    (hu0 : ∃ d ∈ S, u = u₀ + ζ ^ (2 * n + 2) * d) (hβ0 : ∃ d ∈ S, β = β₀ + ζ ^ (2 * n + 2) * d) :
+    β₀ ≠ 0 ∧ β₀ / β ∈ S ∧ β / β₀ ∈ S ∧ w (β₀ / β) = 1 ∧ ∃ d ∈ S, u / β = u₀ / β₀ + ζ ^ 2 * d := by
+  obtain ⟨d, hd, rfl⟩ := hu0
+  obtain ⟨d', hd', rfl⟩ := hβ0
+  have htS : ζ ^ n / (β₀ + ζ ^ (2 * n + 2) * d') ∈ S := hβn
+  have hx : ζ ^ (n + 2) * (ζ ^ n / (β₀ + ζ ^ (2 * n + 2) * d')) * d' ∈ S :=
+    S.mul_mem (S.mul_mem (S.pow_mem hζ _) htS) hd'
+  have hq : β₀ / (β₀ + ζ ^ (2 * n + 2) * d') =
+      1 - ζ ^ (n + 2) * (ζ ^ n / (β₀ + ζ ^ (2 * n + 2) * d')) * d' := by
+    field_simp
+    ring
+  have hw1 : w (ζ ^ (n + 2) * (ζ ^ n / (β₀ + ζ ^ (2 * n + 2) * d')) * d') < 1 := by
+    rw [map_mul, map_mul, map_pow]
+    have h1 : w ζ ^ (n + 2) < 1 := pow_lt_one₀ zero_le hζ1 (by omega)
+    calc w ζ ^ (n + 2) * w (ζ ^ n / (β₀ + ζ ^ (2 * n + 2) * d')) * w d' ≤ w ζ ^ (n + 2) * 1 * 1 := by
+          gcongr
+          · exact hS1 _ htS
+          · exact hS1 _ hd'
+      _ < 1 := by simpa using h1
+  have hqw : w (β₀ / (β₀ + ζ ^ (2 * n + 2) * d')) = 1 := by
+    rw [hq]; exact Valuation.map_one_sub_of_lt w hw1
+  have hqS : β₀ / (β₀ + ζ ^ (2 * n + 2) * d') ∈ S := by rw [hq]; exact S.sub_mem S.one_mem hx
+  have hβ00 : β₀ ≠ 0 := by
+    intro h; rw [h, zero_div, map_zero] at hqw; exact zero_ne_one hqw
+  have hinvS : (β₀ + ζ ^ (2 * n + 2) * d') / β₀ ∈ S := by
+    have := hinv _ hqS hqw; rwa [inv_div] at this
+  refine ⟨hβ00, hqS, hinvS, hqw, ζ ^ n * (ζ ^ n / (β₀ + ζ ^ (2 * n + 2) * d')) *
+    ((β₀ + ζ ^ (2 * n + 2) * d') / β₀) * (d - (u₀ + ζ ^ (2 * n + 2) * d) / (β₀ + ζ ^ (2 * n + 2) * d') * d'),
+    S.mul_mem (S.mul_mem (S.mul_mem (S.pow_mem hζ _) htS) hinvS) (S.sub_mem hd (S.mul_mem hu hd')), ?_⟩
+  field_simp
+  ring
+
+theorem exists_approx_sq_of_mem_centerLocalization_adjoin (hS1 : ∀ s ∈ S, w s ≤ 1) (hinv : ∀ s ∈ S, w s = 1 → s⁻¹ ∈ S) (C : Subalgebra k Ω)
+    (hCS : Desingularization.LogResolution.LocalMonomialization.centerLocalization w C ⊆ S) {ζ : Ω} (hζ : ζ ∈ S) (hζ1 : w ζ < 1) (κ₂ : Subfield Ω) (G : Set Ω)
+    (hκS : ∀ a : κ₂, (a : Ω) ∈ S) (hGS : G ⊆ S)
+    (hκ : ∀ a : κ₂, ∃ c ∈ Desingularization.LogResolution.LocalMonomialization.centerLocalization w C, ∃ d ∈ S, (a : Ω) = c + ζ ^ 2 * d)
+    (hG : ∀ g ∈ G, ∃ c ∈ Desingularization.LogResolution.LocalMonomialization.centerLocalization w C, ∃ d ∈ S, g = c + ζ ^ 2 * d) :
+    ∀ f ∈ Desingularization.LogResolution.LocalMonomialization.centerLocalization w (Algebra.adjoin κ₂ G), ∃ c ∈ Desingularization.LogResolution.LocalMonomialization.centerLocalization w C, ∃ d ∈ S, f = c + ζ ^ 2 * d := by
+  let T : Subalgebra κ₂ Ω :=
+    { carrier := {f | ∃ c ∈ Desingularization.LogResolution.LocalMonomialization.centerLocalization w C, ∃ d ∈ S, f = c + ζ ^ 2 * d}
+      mul_mem' := by
+        rintro a b ⟨c1, hc1, d1, hd1, rfl⟩ ⟨c2, hc2, d2, hd2, rfl⟩
+        exact ⟨c1 * c2, mul_mem_centerLocalization_of_mem w C hc1 hc2, d1 * c2 + c1 * d2 + ζ ^ 2 * d1 * d2,
+          S.add_mem (S.add_mem (S.mul_mem hd1 (hCS hc2)) (S.mul_mem (hCS hc1) hd2))
+            (S.mul_mem (S.mul_mem (S.pow_mem hζ 2) hd1) hd2), by ring⟩
+      add_mem' := by
+        rintro a b ⟨c1, hc1, d1, hd1, rfl⟩ ⟨c2, hc2, d2, hd2, rfl⟩
+        exact ⟨c1 + c2, add_mem_centerLocalization_of_mem w C hc1 hc2, d1 + d2, S.add_mem hd1 hd2, by ring⟩
+      algebraMap_mem' := fun a => hκ a }
+  have hle : Algebra.adjoin κ₂ G ≤ T := Algebra.adjoin_le (fun g hg => hG g hg)
+  rintro f ⟨g, hg, h, hh, hw, rfl⟩
+  obtain ⟨c, hc, d, hd, rfl⟩ := hle hg
+  obtain ⟨c', hc', d', hd', hce⟩ := hle hh
+  subst hce
+  have hc'S : c' ∈ S := hCS hc'
+  have hcS : c ∈ S := hCS hc
+  have e1 : w (ζ ^ 2 * d') < w (c' + ζ ^ 2 * d') := by
+    rw [hw, map_mul, map_pow]
+    have h1 : w ζ ^ 2 < 1 := pow_lt_one₀ zero_le hζ1 (by norm_num)
+    calc w ζ ^ 2 * w d' ≤ w ζ ^ 2 * 1 := by gcongr; exact hS1 _ hd'
+      _ < 1 := by simpa using h1
+  have hc'w : w c' = 1 := by
+    have e1' : w (-(ζ ^ 2 * d')) < w (c' + ζ ^ 2 * d') := by rwa [Valuation.map_neg]
+    have := Valuation.map_add_eq_of_lt_left w e1'
+    have e2 : c' + ζ ^ 2 * d' + -(ζ ^ 2 * d') = c' := by ring
+    rw [e2, hw] at this
+    exact this
+  have hhS : c' + ζ ^ 2 * d' ∈ S := S.add_mem hc'S (S.mul_mem (S.pow_mem hζ 2) hd')
+  have hh0 : c' + ζ ^ 2 * d' ≠ 0 := fun e => by rw [e, map_zero] at hw; exact zero_ne_one hw
+  have hc'0 : c' ≠ 0 := fun e => by rw [e, map_zero] at hc'w; exact zero_ne_one hc'w
+  have hinvhc : ((c' + ζ ^ 2 * d') * c')⁻¹ ∈ S :=
+    hinv _ (S.mul_mem hhS hc'S) (by rw [map_mul, hw, hc'w, one_mul])
+  refine ⟨c / c', div_mem_centerLocalization_of_valuation_eq_one w C hc hc' hc'w, (d * c' - c * d') * ((c' + ζ ^ 2 * d') * c')⁻¹,
+    S.mul_mem (S.sub_mem (S.mul_mem hd hc'S) (S.mul_mem hcS hd')) hinvhc, ?_⟩
+  field_simp
+  ring
+
+end
+
+end Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion
+
+end SquareApproximation
+
+section MultiplicativelyIndependentValues
+
+open scoped NNReal IntermediateField
+open IsLocalRing
+
+namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion
+
+open Desingularization.LogResolution.ThickLocalUniformization Desingularization.LogResolution.FFiniteRings.GroundFieldChange
+
+universe u
+
+section
+variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0)
+
+theorem exists_multiplicativelyIndependentValues_lt_one (κ : Subfield Ω) (L : IntermediateField κ Ω) (hV : Desingularization.IsRankOneFunctionFieldValuation κ (Desingularization.restrict w L)) :
+    1 ≤ Desingularization.rationalRank (Desingularization.restrict w L) ∧ ∃ z : Fin (Desingularization.rationalRank (Desingularization.restrict w L)) → Ω, (∀ j, z j ∈ L) ∧ (∀ j, w (z j) < 1) ∧
+      Desingularization.MultiplicativelyIndependentValues w z := by
+  classical
+  have : Algebra.EssFiniteType κ L := hV.1
+  have hw : Desingularization.LogResolution.Henselization.IsTrivialOn κ Ω w := by
+    intro c hc
+    have := hV.2.1 c hc
+    rw [IsScalarTower.algebraMap_apply κ L Ω]
+    exact this
+  obtain ⟨x0, hx00, hx01⟩ := hV.2.2
+  have hone : 1 ≤ Desingularization.rationalRank (Desingularization.restrict w L) := by
+    apply le_csSup (Desingularization.LogResolution.Henselization.AbhyankarIndependence.bddAbove_card_independent_values_residues hw L).1
+    refine ⟨fun _ => x0, fun _ => ?_, fun a ha => ?_⟩
+    · intro h; apply hx00; simp only at h; rw [h, map_zero]
+    · funext i
+      fin_cases i
+      simp only [Finset.univ_unique, Fin.default_eq_zero, Finset.prod_singleton] at ha
+      simp only [Fin.zero_eta, Fin.isValue, Pi.zero_apply]
+      by_contra hne
+      rcases lt_or_gt_of_ne hne with hlt | hgt
+      · have h2 : (Desingularization.restrict w L x0) ^ ((-a 0).toNat) = 1 := by
+          have : (Desingularization.restrict w L x0) ^ (a 0) = ((Desingularization.restrict w L x0) ^ ((-a 0).toNat))⁻¹ := by
+            rw [← zpow_natCast, ← zpow_neg, Int.toNat_of_nonneg (by omega), neg_neg]
+          rw [this, inv_eq_one] at ha; exact ha
+        exact hx01 ((pow_eq_one_iff_of_nonneg zero_le (by omega)).1 h2)
+      · have h2 : (Desingularization.restrict w L x0) ^ ((a 0).toNat) = 1 := by
+          rw [← zpow_natCast, Int.toNat_of_nonneg (by omega)]; exact ha
+        exact hx01 ((pow_eq_one_iff_of_nonneg zero_le (by omega)).1 h2)
+  refine ⟨hone, ?_⟩
+  obtain ⟨x, hxL, hx⟩ := Desingularization.LogResolution.Henselization.AbhyankarIndependence.exists_multiplicativelyIndependentValues_rationalRank_mem hw L
+  have hx1 : ∀ j, w (x j) ≠ 1 := by
+    intro j h1
+    have := hx.2 (Pi.single j 1) (by
+      rw [Finset.prod_eq_single j (fun b _ hb => by simp [hb]) (by simp)]
+      simp [h1])
+    have h2 := congrFun this j
+    simp at h2
+  have hx0 : ∀ j, w (x j) ≠ 0 := fun j => (map_ne_zero w).2 (hx.1 j)
+  let s : Fin (Desingularization.rationalRank (Desingularization.restrict w L)) → ℤ := fun j => if w (x j) < 1 then 1 else -1
+  let z : Fin (Desingularization.rationalRank (Desingularization.restrict w L)) → Ω := fun j => if w (x j) < 1 then x j else (x j)⁻¹
+  have hzs : ∀ j, w (z j) = w (x j) ^ (s j) := by
+    intro j; simp only [z, s]; split_ifs <;> simp
+  refine ⟨z, fun j => ?_, fun j => ?_, fun j => ?_, fun a ha => ?_⟩
+  · simp only [z]; split_ifs
+    · exact hxL j
+    · exact L.inv_mem (hxL j)
+  · simp only [z]; split_ifs with h
+    · exact h
+    · rw [map_inv₀]
+      have : 1 < w (x j) := lt_of_le_of_ne (not_lt.1 h) (Ne.symm (hx1 j))
+      exact inv_lt_one_of_one_lt₀ this
+  · simp only [z]; split_ifs
+    · exact hx.1 j
+    · exact inv_ne_zero (hx.1 j)
+  · have h2 : ∏ i, w (x i) ^ (s i * a i) = 1 := by
+      rw [← ha]; refine Finset.prod_congr rfl (fun i _ => ?_); rw [hzs, ← zpow_mul]
+    have h3 := hx.2 _ h2
+    funext i
+    have h4 := congrFun h3 i
+    simp only [Pi.zero_apply, s] at h4 ⊢
+    split_ifs at h4 <;> omega
+
+end
+
+end Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion
+
+end MultiplicativelyIndependentValues
 
 open scoped NNReal IntermediateField
 open IsLocalRing

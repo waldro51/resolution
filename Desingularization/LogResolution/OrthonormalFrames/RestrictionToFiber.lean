@@ -1,9 +1,246 @@
 module
 
-public import Desingularization.LogResolution.OrthonormalFrames.VirtualCoordinateConjugation
+public import Desingularization.PowerSeriesOrder.SubstCoeffBounds
+public import Desingularization.LogResolution.PurelyInseparableApproximation.FieldTower
+public import Desingularization.LogResolution.ContractionFlows.UniversalPolydisc
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Desingularization.LogResolution.IsometricExtensions.PBasisTwistedDerivation
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisReindex
 public import Desingularization.LogResolution.ContractionFlows.JacobianChainRule
 
 @[expose] public section
+
+section SeparatingBasisOfPBasis
+
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.NormDetectingFibers
+
+theorem isPBasis_apply_ne_pow {L : Type u} [Field L] (p : ℕ) [hp : Fact p.Prime] {ι : Type} [Fintype ι] [DecidableEq ι]
+    {τ : ι → L} (hτ : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p τ) (i0 : ι) (u : L) (hu : τ i0 = u ^ p) : False := by
+  classical
+  have hp1 : 1 < p := hp.out.one_lt
+  let one : Fin p := ⟨1, hp1⟩
+  let I1 : ι → Fin p := Function.update (fun _ => (⟨0, hp.out.pos⟩ : Fin p)) i0 one
+  let I0 : ι → Fin p := fun _ => ⟨0, hp.out.pos⟩
+  have hI10 : I1 ≠ I0 := by
+    intro h
+    have := congrFun h i0
+    simp only [I1, I0, Function.update_self, one, Fin.mk.injEq] at this
+    exact one_ne_zero this
+  have hpM1 : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial p τ I1 = τ i0 := by
+    unfold Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial
+    rw [Finset.prod_eq_single i0 (fun j _ hj => by simp [I1, Function.update_of_ne hj])
+      (fun h => absurd (Finset.mem_univ i0) h)]
+    simp [I1, one]
+  have hpM0 : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial p τ I0 = 1 := by
+    unfold Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial; simp [I0]
+  obtain ⟨a, -, huniq⟩ := hτ (τ i0)
+  have h1 := huniq (fun I => if I = I1 then 1 else 0) (by
+    beta_reduce
+    rw [Finset.sum_eq_single I1 (fun J _ hJ => by simp [hJ, zero_pow hp.out.ne_zero])
+      (fun h => absurd (Finset.mem_univ I1) h)]
+    simp [hpM1])
+  have h0 := huniq (fun I => if I = I0 then u else 0) (by
+    beta_reduce
+    rw [Finset.sum_eq_single I0 (fun J _ hJ => by simp [hJ, zero_pow hp.out.ne_zero])
+      (fun h => absurd (Finset.mem_univ I0) h)]
+    simp [hpM0, hu])
+  have := congrFun (h1.trans h0.symm) I1
+  simp [hI10] at this
+
+theorem isSeparatingBasis_of_isRelativePBasis_perfectField {k L : Type u} [Field k] [PerfectField k] (p : ℕ) [hp : Fact p.Prime] [CharP k p]
+    [Field L] [Algebra k L] {ι : Type} [Fintype ι] [DecidableEq ι] {n : ℕ} (x : ι → L) (e : Fin n ≃ ι)
+    (h : Desingularization.LogResolution.FiberSystems.IsRelativePBasis (⊥ : IntermediateField k L) x) : Desingularization.LogResolution.AlgClosedValuedFields.IsSeparatingBasis k (x ∘ e) := by
+  classical
+  haveI : CharP L p := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.charP_of_algebra p k L
+  obtain ⟨l, tb, htb, hpbf⟩ := h
+  have hpb : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p (Sum.elim tb x) := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.isPBasis_char_of_isPBasis p hpbf
+  have hl : l = 0 := by
+    by_contra hl0
+    let i0 : Fin l := ⟨0, Nat.pos_of_ne_zero hl0⟩
+    have hmem : tb i0 ∈ (⊥ : IntermediateField k L) := by
+      rw [htb]; exact IntermediateField.subset_adjoin k _ ⟨i0, rfl⟩
+    obtain ⟨c, hc⟩ := IntermediateField.mem_bot.1 hmem
+    haveI : ExpChar k p := ExpChar.prime hp.out
+    haveI : PerfectRing k p := PerfectField.toPerfectRing p
+    obtain ⟨d, hd⟩ := surjective_frobenius k p c
+    refine isPBasis_apply_ne_pow p hpb (Sum.inl i0) (algebraMap k L d) ?_
+    rw [Sum.elim_inl, ← hc, ← hd, frobenius_def, map_pow]
+  subst hl
+  let σ : Fin n ≃ Fin 0 ⊕ ι := e.trans (Equiv.emptySum (Fin 0) ι).symm
+  have hσ : (Sum.elim tb x) ∘ σ = x ∘ e := by
+    funext m; simp [σ, Equiv.emptySum]
+  have h2 := Desingularization.LogResolution.PBasisDegree.PDegree.isPBasis_comp_equiv p (Sum.elim tb x) σ hpb
+  rw [hσ] at h2
+  show Desingularization.LogResolution.AlgClosedValuedFields.IsPBasis (x ∘ e)
+  unfold Desingularization.LogResolution.AlgClosedValuedFields.IsPBasis
+  rw [Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.ringExpChar_eq_of_charP p L]
+  exact h2
+
+end Desingularization.LogResolution.DeckTransformations.NormDetectingFibers
+
+end SeparatingBasisOfPBasis
+
+section VirtualCoordinateConjugation
+
+open MvPowerSeries
+
+universe u
+
+namespace Desingularization.LogResolution.DeckTransformations.NormDetectingFibers
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems
+
+section
+variable {k : Type u} [Field k]
+
+theorem isSeparatingBasis_comp_of_isRelativePBasis [PerfectField k] {p : ℕ} [Fact p.Prime] [CharP k p] {L : Type u} [Field L] [Algebra k L]
+    {ι : Type} [Fintype ι] [DecidableEq ι] {n : ℕ} (x : ι → L)
+    (e : Fin n ≃ ι) (h : IsRelativePBasis (⊥ : IntermediateField k L) x) : IsSeparatingBasis k (x ∘ e) :=
+  isSeparatingBasis_of_isRelativePBasis_perfectField p x e h
+
+def finEquivBaseSumVertical (n j : ℕ) : Fin n ≃ Desingularization.NonarchimedeanAnalysis.FinBelow n j ⊕ Desingularization.NonarchimedeanAnalysis.FrameIndex n j where
+  toFun m := if h : (m : ℕ) < j then Sum.inl ⟨m, h⟩ else Sum.inr ⟨m, not_lt.1 h⟩
+  invFun := Sum.elim Subtype.val Subtype.val
+  left_inv m := by by_cases h : (m : ℕ) < j <;> simp [h]
+  right_inv x := by
+    rcases x with ⟨m, h⟩ | ⟨m, h⟩
+    · simp [h]
+    · simp [not_lt.2 h]
+
+lemma finEquivBaseSumVertical_of_lt {n j : ℕ} (m : Fin n) (h : (m : ℕ) < j) : finEquivBaseSumVertical n j m = Sum.inl ⟨m, h⟩ := by
+  simp [finEquivBaseSumVertical, h]
+
+end
+
+section
+variable {k : Type u} [Field k] {p : ℕ}
+variable {L Q : Type u} [Field L] [Algebra k L] [NormedField Q] [IsUltrametricDist Q] [Algebra k Q]
+  {n : ℕ}
+
+lemma isContractingPolydisc_of_isVirtualCoordinates (η' : L →ₐ[k] Q) (Φ' : L →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) (hΦ' : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η' Φ')
+    (i : Q →ₐ[k] Q) (η : L →ₐ[k] Q) (hi : ∀ h, i (η h) = η' h) : IsContractingPolydisc ⊥ (i.comp η) Φ' where
+  const h := by rw [hΦ'.const, AlgHom.comp_apply, hi]
+  contr h I := by rw [AlgHom.comp_apply, hi]; exact hΦ'.contr h I
+  cst b hb := by
+    obtain ⟨c, rfl⟩ := IntermediateField.mem_bot.1 hb
+    rw [AlgHom.commutes, AlgHom.comp_apply, AlgHom.commutes, AlgHom.commutes,
+      MvPowerSeries.algebraMap_apply]
+
+theorem exists_subst_map_eq_both_ways (hVC : VirtualCoordinatesIsFiberSystem k p) (η η' : L →ₐ[k] Q) (Φ Φ' : L →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q)
+    (hΦ : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) (hΦ' : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η' Φ') (g : Q ≃ₐ[k] Q) (hg : IsIsometric g) (hgη : ∀ h, g (η h) = η' h)
+    (t : Fin n → L) (ht : IsSeparatingBasis k t) (hsm : Desingularization.LogResolution.DeckTransformations.CardLtResidueField (Set.range η))
+    (hsm' : Desingularization.LogResolution.DeckTransformations.CardLtResidueField (Set.range η')) :
+    ∃ τ τ₂ : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q, (∀ m, CoeffNormLeOne (τ m) ∧ constantCoeff (τ m) = 0) ∧
+      (∀ m, CoeffNormLeOne (τ₂ m) ∧ constantCoeff (τ₂ m) = 0) ∧
+      (∀ h, Φ' h = subst τ (map (g : Q →+* Q) (Φ h))) ∧
+      (∀ h, Φ h = subst τ₂ (map (g.symm : Q →+* Q) (Φ' h))) ∧
+      jacobianAtOrigin (fun a => Φ (t a)) ≠ 0 ∧ jacobianAtOrigin (fun a => Φ' (t a)) ≠ 0 := by
+  have hF := (hVC L Q n η Φ hΦ hsm).1 t ht
+  have hF' := (hVC L Q n η' Φ' hΦ' hsm').1 t ht
+  have hgs : IsIsometric (g.symm : Q → Q) := fun x => by
+    have := hg (g.symm x); rw [AlgEquiv.apply_symm_apply] at this; exact this.symm
+  obtain ⟨τ, hτ, heq⟩ := hF.univ Q g.toAlgHom hg (Fin n) Φ'
+    (isContractingPolydisc_of_isVirtualCoordinates η' Φ' hΦ' g.toAlgHom η hgη)
+  obtain ⟨τ₂, hτ₂, heq₂⟩ := hF'.univ Q g.symm.toAlgHom hgs (Fin n) Φ
+    (isContractingPolydisc_of_isVirtualCoordinates η Φ hΦ g.symm.toAlgHom η' (fun h => by
+      simp [← hgη]))
+  exact ⟨τ, τ₂, hτ, hτ₂, heq, heq₂, hF.et, hF'.et⟩
+
+end
+
+section
+variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {n : ℕ}
+
+noncomputable def linearPart (τ : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) : Matrix (Fin n) (Fin n) Q :=
+  Matrix.of fun a b => coeff (Finsupp.single b 1) (τ a)
+
+lemma constantCoeff_jacobian (τ : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian τ) = (linearPart τ).det := by
+  rw [Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian, RingHom.map_det]
+  congr 1
+  ext a b
+  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, linearPart]
+  rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, zero_add, Finsupp.coe_zero,
+    Pi.zero_apply, zero_add, Nat.cast_one, one_mul]
+
+lemma linearPart_subst (τ A : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q) (hA : ∀ i, constantCoeff (A i) = 0) :
+    linearPart (fun a => subst A (τ a)) = linearPart τ * linearPart A := by
+  ext a b
+  simp only [linearPart, Matrix.of_apply, Matrix.mul_apply]
+  exact Desingularization.FiniteGeneration.SubstitutionOrder.coeff_subst_of_degree_eq_one A hA (τ a) _ (Finsupp.degree_single b 1)
+
+lemma linearPart_X : linearPart (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q)) = 1 := by
+  ext a b
+  simp only [linearPart, Matrix.of_apply, coeff_X, Matrix.one_apply]
+  by_cases h : a = b
+  · subst h; simp
+  · rw [if_neg, if_neg h]
+    intro h'; exact h (Finsupp.single_left_injective one_ne_zero h').symm
+
+lemma norm_det_linearPart_le_one {τ : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q} (h : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (τ m)) : ‖(linearPart τ).det‖ ≤ 1 := by
+  rw [← constantCoeff_jacobian]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_constantCoeff_le_one_of_hasIntegralCoeffs (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasIntegralCoeffs_jacobian h)
+
+lemma isAutFixingOrigin_of_subst_eq_X {A B : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q} (hA : ∀ m, CoeffNormLeOne (A m) ∧ constantCoeff (A m) = 0)
+    (hB : ∀ m, CoeffNormLeOne (B m) ∧ constantCoeff (B m) = 0)
+    (hc : (fun m => subst A (B m)) = fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q)) : IsAutFixingOrigin A := by
+  have hdet : (linearPart B).det * (linearPart A).det = 1 := by
+    rw [← Matrix.det_mul, ← linearPart_subst B A (fun i => (hA i).2), hc, linearPart_X, Matrix.det_one]
+  have h1 := norm_det_linearPart_le_one (τ := B) fun m => (hB m).1
+  have h2 := norm_det_linearPart_le_one (τ := A) fun m => (hA m).1
+  have hn : ‖(linearPart B).det‖ * ‖(linearPart A).det‖ = 1 := by rw [← norm_mul, hdet, norm_one]
+  refine ⟨⟨fun m => ⟨(hA m).1, by rw [(hA m).2, norm_zero]; exact zero_lt_one⟩, ?_⟩, fun m => (hA m).2⟩
+  rw [constantCoeff_jacobian]
+  refine le_antisymm h2 ?_
+  by_contra hlt
+  push_neg at hlt
+  have : ‖(linearPart B).det‖ * ‖(linearPart A).det‖ < 1 :=
+    lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) h1) hlt
+  linarith
+
+end
+
+section
+variable {k : Type u} [Field k] {p : ℕ}
+variable {L Q : Type u} [Field L] [Algebra k L] [NormedField Q] [IsUltrametricDist Q] [Algebra k Q]
+  {n : ℕ}
+
+lemma map_map_symm (g : Q ≃ₐ[k] Q) {σ : Type} (f : MvPowerSeries σ Q) :
+    map (g : Q →+* Q) (map (g.symm : Q →+* Q) f) = f := by
+  ext I; simp [coeff_map]
+
+lemma map_symm_map (g : Q ≃ₐ[k] Q) {σ : Type} (f : MvPowerSeries σ Q) :
+    map (g.symm : Q →+* Q) (map (g : Q →+* Q) f) = f := by
+  ext I; simp [coeff_map]
+
+lemma coeffNormLeOne_map (g : Q ≃ₐ[k] Q) (hg : IsIsometric g) {σ : Type} {f : MvPowerSeries σ Q} (hf : CoeffNormLeOne f) :
+    CoeffNormLeOne (map (g : Q →+* Q) f) := fun I => by
+  rw [coeff_map]; exact (hg _).le.trans (hf I)
+
+lemma constantCoeff_map_eq_zero (g : Q ≃ₐ[k] Q) {σ : Type} {f : MvPowerSeries σ Q} (hf : constantCoeff f = 0) :
+    constantCoeff (map (g : Q →+* Q) f) = 0 := by
+  rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply, hf, map_zero]
+
+lemma isIsometric_symm (g : Q ≃ₐ[k] Q) (hg : IsIsometric g) : IsIsometric (g.symm : Q → Q) := fun x => by
+  have := hg (g.symm x); rw [AlgEquiv.apply_symm_apply] at this; exact this.symm
+
+lemma subst_map_comp_eq_X {ι : Type} [Fintype ι] [DecidableEq ι] (g : Q ≃ₐ[k] Q) (F : ι → MvPowerSeries ι Q)
+    (hF : jacobianAtOrigin F ≠ 0)
+    (τ τ₂ : ι → MvPowerSeries ι Q) (hτ : ∀ m, constantCoeff (τ m) = 0) (hτ₂ : ∀ m, constantCoeff (τ₂ m) = 0)
+    (G : ι → MvPowerSeries ι Q) (h1 : ∀ a, F a = subst τ (map (g : Q →+* Q) (G a)))
+    (h2 : ∀ a, G a = subst τ₂ (map (g.symm : Q →+* Q) (F a))) :
+    (fun m => subst τ (map (g : Q →+* Q) (τ₂ m))) = fun m => (X m : MvPowerSeries ι Q) := by
+  have hs₂ : HasSubst (fun m => map (g : Q →+* Q) (τ₂ m)) :=
+    hasSubst_of_constantCoeff_zero fun m => constantCoeff_map_eq_zero g (hτ₂ m)
+  have hs : HasSubst τ := hasSubst_of_constantCoeff_zero hτ
+  refine Desingularization.FiniteGeneration.SubstitutionOrder.eq_of_subst_eq_of_det_ne_zero hF (fun m => constantCoeff_subst_eq_zero hs hτ (constantCoeff_map_eq_zero g (hτ₂ m)))
+    (fun m => constantCoeff_X m) fun a => ?_
+  rw [subst_self, id]
+  conv_rhs => rw [h1 a, h2 a, map_subst (hasSubst_of_constantCoeff_zero hτ₂), map_map_symm]
+  rw [subst_comp_subst_apply hs₂ hs]
+
+end
+end Desingularization.LogResolution.DeckTransformations.NormDetectingFibers
+
+end VirtualCoordinateConjugation
 
 section BaseEmbeddingConjugation
 

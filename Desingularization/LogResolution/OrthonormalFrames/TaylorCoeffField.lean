@@ -1,10 +1,309 @@
 module
 
-public import Desingularization.LogResolution.OrthonormalFrames.BinomialShiftMatrix
-public import Desingularization.LogResolution.OrthonormalFrames.FlagMatrixImage
+public import Desingularization.LogResolution.UniformizationStates.TriangularFrames
+public import Mathlib.Analysis.Normed.Ring.Ultra
+public import Desingularization.LogResolution.OrthonormalFrames.TateFiniteness
+public import Desingularization.CompleteValuedFields.SupNormEvalTsum
 public import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
 
 @[expose] public section
+
+section BinomialShiftMatrix
+
+open Finset Matrix
+
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.BinomialShiftMatrix
+
+section
+variable {H : Type u} [Field H] {σ : Type} [Fintype σ] [DecidableEq σ] {p : ℕ}
+
+noncomputable def binomialShiftMatrix (p : ℕ) (e : σ → H) : Matrix (σ → Fin p) (σ → Fin p) H :=
+  fun J I => ∏ m, ((((I m : ℕ).choose (J m) : ℕ) : H) * e m ^ ((I m : ℕ) - J m))
+
+noncomputable def monomial (y : σ → H) (I : σ → Fin p) : H := ∏ m, y m ^ (I m : ℕ)
+
+noncomputable def pBasisExpansion (p : ℕ) (y : σ → H) (a : (σ → Fin p) → H) : H := ∑ I, monomial y I * a I ^ p
+
+variable [Fact p.Prime] [CharP H p]
+
+lemma natCast_pow_char (n : ℕ) : ((n : H)) ^ p = n := by
+  rw [← frobenius_def]; exact map_natCast _ n
+
+lemma add_pow_char_pow_eq_sum_fin (w e : H) (n : ℕ) (hn : n < p) :
+    (w + e ^ p) ^ n = ∑ s : Fin p, w ^ (s : ℕ) * (((n.choose s : ℕ) : H) * (e ^ p) ^ (n - s)) := by
+  rw [add_pow, Fin.sum_univ_eq_sum_range (fun s => w ^ s * (((n.choose s : ℕ) : H) * (e ^ p) ^ (n - s))) p]
+  rw [← Finset.sum_subset (Finset.range_subset_range.2 (show n + 1 ≤ p by omega))
+    (fun s hs hns => by
+      simp only [Finset.mem_range] at hs hns
+      rw [Nat.choose_eq_zero_of_lt (by omega)]; simp)]
+  exact Finset.sum_congr rfl fun s _ => by ring
+
+lemma binomialShiftMatrix_pow (e : σ → H) (J I : σ → Fin p) :
+    binomialShiftMatrix p e J I ^ p = ∏ m, ((((I m : ℕ).choose (J m) : ℕ) : H) * (e m ^ p) ^ ((I m : ℕ) - J m)) := by
+  unfold binomialShiftMatrix
+  rw [← Finset.prod_pow]
+  refine Finset.prod_congr rfl fun m _ => ?_
+  rw [mul_pow, natCast_pow_char, ← pow_mul, ← pow_mul, mul_comm p]
+
+lemma pBasisExpansion_add_pow_eq_sum (w e : σ → H) (a : (σ → Fin p) → H) :
+    pBasisExpansion p (fun m => w m + e m ^ p) a = pBasisExpansion p w (fun J => ∑ I, binomialShiftMatrix p e J I * a I) := by
+  unfold pBasisExpansion monomial
+  simp_rw [sum_pow_char, mul_pow, binomialShiftMatrix_pow, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun I _ => ?_
+  have h1 : ∀ m, (w m + e m ^ p) ^ (I m : ℕ) = ∑ s : Fin p,
+      w m ^ (s : ℕ) * ((((I m : ℕ).choose s : ℕ) : H) * (e m ^ p) ^ ((I m : ℕ) - s)) :=
+    fun m => add_pow_char_pow_eq_sum_fin _ _ _ (I m).2
+  simp_rw [h1]
+  rw [Finset.prod_univ_sum, Fintype.piFinset_univ, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun J _ => ?_
+  rw [Finset.prod_mul_distrib]; ring
+
+end
+
+section
+variable {H : Type u} [NormedField H] [IsUltrametricDist H] {σ : Type} [Fintype σ] [DecidableEq σ]
+  {p : ℕ} [Fact p.Prime] [CharP H p]
+
+lemma pBasisExpansion_sub (y : σ → H) (a b : (σ → Fin p) → H) : pBasisExpansion p y (a - b) = pBasisExpansion p y a - pBasisExpansion p y b := by
+  unfold pBasisExpansion; simp_rw [Pi.sub_apply, sub_pow_char, mul_sub, Finset.sum_sub_distrib]
+
+lemma pBasisExpansion_add_mul (y : σ → H) (a b : (σ → Fin p) → H) (c : H) :
+    pBasisExpansion p y (fun I => a I + c * b I) = pBasisExpansion p y a + c ^ p * pBasisExpansion p y b := by
+  unfold pBasisExpansion; simp_rw [add_pow_char, mul_pow, mul_add, Finset.sum_add_distrib, Finset.mul_sum]
+  congr 1; exact Finset.sum_congr rfl fun I _ => by ring
+
+lemma eq_of_pBasisExpansion_eq {ρ : ℝ} (hρ : 0 < ρ) (hsmall : ∀ ε : ℝ, 0 < ε → ∃ c : H, c ≠ 0 ∧ ‖c‖ < ε) (y : σ → H)
+    (hu : ∀ x : H, ∃! z : (σ → Fin p) → H, x = pBasisExpansion p y z ∧ ∀ I, ‖z I‖ ^ p ≤ ρ * ‖x‖)
+    {a b : (σ → Fin p) → H} (h : pBasisExpansion p y a = pBasisExpansion p y b) : a = b := by
+  have h0 : pBasisExpansion p y (a - b) = 0 := by rw [pBasisExpansion_sub, h, sub_self]
+  obtain ⟨z₀, ⟨hz1, hz2⟩, huq⟩ := hu 1
+  obtain ⟨Z, hZ0, hZ⟩ : ∃ Z : ℝ, 0 < Z ∧ ∀ I, ‖(a - b) I‖ ≤ Z :=
+    ⟨∑ I, ‖(a - b) I‖ + 1, by positivity, fun I => by
+      have := Finset.single_le_sum (f := fun I => ‖(a - b) I‖) (fun I _ => norm_nonneg _)
+        (Finset.mem_univ I)
+      linarith⟩
+  obtain ⟨c, hc0, hc⟩ := hsmall (min 1 ρ / Z) (by positivity)
+  have hcZ : ‖c‖ * Z < min 1 ρ := by rwa [lt_div_iff₀ hZ0] at hc
+  have key := huq (fun I => z₀ I + c * (a - b) I) ⟨by rw [pBasisExpansion_add_mul, h0, mul_zero, add_zero, ← hz1],
+    fun I => ?_⟩
+  · funext I
+    have h1 : c * (a - b) I = 0 := by have := congrFun key I; linear_combination this
+    exact sub_eq_zero.1 ((mul_eq_zero.1 h1).resolve_left hc0)
+  · rw [norm_one, mul_one] at hz2 ⊢
+    have h1 : ‖c * (a - b) I‖ ≤ min 1 ρ := by
+      rw [norm_mul]; exact (mul_le_mul_of_nonneg_left (hZ I) (norm_nonneg _)).trans hcZ.le
+    have h2 : ‖c * (a - b) I‖ ^ p ≤ ρ :=
+      calc ‖c * (a - b) I‖ ^ p ≤ ‖c * (a - b) I‖ :=
+            pow_le_of_le_one (norm_nonneg _) (h1.trans (min_le_left _ _)) (Fact.out : p.Prime).ne_zero
+        _ ≤ ρ := h1.trans (min_le_right _ _)
+    rcases le_max_iff.1 (IsUltrametricDist.norm_add_le_max (z₀ I) (c * (a - b) I)) with h3 | h3
+    · exact (pow_le_pow_left₀ (norm_nonneg _) h3 _).trans (hz2 I)
+    · exact (pow_le_pow_left₀ (norm_nonneg _) h3 _).trans h2
+
+lemma norm_binomialShiftMatrix_le_one (e : σ → H) (he : ∀ m, ‖e m‖ ≤ 1) (J I : σ → Fin p) : ‖binomialShiftMatrix p e J I‖ ≤ 1 := by
+  unfold binomialShiftMatrix
+  rw [norm_prod]
+  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => ?_
+  rw [norm_mul, norm_pow]
+  exact mul_le_one₀ (IsUltrametricDist.norm_natCast_le_one H _) (pow_nonneg (norm_nonneg _) _)
+    (pow_le_one₀ (norm_nonneg _) (he m))
+
+lemma pBasisExpansion_add_pow_eq_mulVec (w e : σ → H) (a : (σ → Fin p) → H) :
+    pBasisExpansion p (fun m => w m + e m ^ p) a = pBasisExpansion p w (binomialShiftMatrix p e *ᵥ a) := pBasisExpansion_add_pow_eq_sum w e a
+
+theorem isAlmostOrthonormalPBasis_add_pow {ρ : ℝ} (hρ : 0 < ρ) (hsmall : ∀ ε : ℝ, 0 < ε → ∃ c : H, c ≠ 0 ∧ ‖c‖ < ε)
+    (y d : σ → H) (hd : ∀ m, ‖d m‖ ≤ 1) (hv : ∀ m, ‖y m + d m ^ p‖ ≤ 1)
+    (hu : ∀ x : H, ∃! z : (σ → Fin p) → H, x = pBasisExpansion p y z ∧ ∀ I, ‖z I‖ ^ p ≤ ρ * ‖x‖) :
+    Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames.IsAlmostOrthonormalPBasis p (fun m => y m + d m ^ p) ρ := by
+  have U := fun {a b} h => eq_of_pBasisExpansion_eq (a := a) (b := b) hρ hsmall y hu h
+  have good : ∀ z I, ‖z I‖ ^ p ≤ ρ * ‖pBasisExpansion p y z‖ := fun z I => by
+    obtain ⟨z₀, ⟨h1, h2⟩, -⟩ := hu (pBasisExpansion p y z)
+    obtain rfl := U h1; exact h2 I
+  set v : σ → H := fun m => y m + d m ^ p with hv_def
+  have hy : (fun m => v m + (-d m) ^ p) = y := by
+    funext m
+    have : (-d m) ^ p = -(d m ^ p) := by rw [← frobenius_def, map_neg, frobenius_def]
+    rw [this, hv_def]; ring
+  have back : ∀ b, pBasisExpansion p y b = pBasisExpansion p v (binomialShiftMatrix p (fun m => -d m) *ᵥ b) := fun b => by
+    have := pBasisExpansion_add_pow_eq_mulVec (p := p) v (fun m => -d m) b; rwa [hy] at this
+  have fwd : ∀ a, pBasisExpansion p v a = pBasisExpansion p y (binomialShiftMatrix p d *ᵥ a) := fun a => pBasisExpansion_add_pow_eq_mulVec y d a
+  have hAB : binomialShiftMatrix p d * binomialShiftMatrix p (fun m => -d m) = 1 := by
+    ext i j
+    have := U (a := binomialShiftMatrix p d *ᵥ (binomialShiftMatrix p (fun m => -d m) *ᵥ Pi.single j 1)) (b := Pi.single j 1)
+      (by rw [← fwd, ← back])
+    rw [Matrix.mulVec_mulVec, Matrix.mulVec_single_one] at this
+    have := congrFun this i
+    simp only [Matrix.col_apply] at this
+    rw [this, Matrix.one_apply, Pi.single_apply]
+  have hBA : binomialShiftMatrix p (fun m => -d m) * binomialShiftMatrix p d = 1 := mul_eq_one_comm.1 hAB
+  refine ⟨hv, fun x => ?_, fun a J => ?_⟩
+  · obtain ⟨z₀, ⟨h1, -⟩, -⟩ := hu x
+    exact ⟨_, h1.trans (back z₀)⟩
+  · have ha : a = binomialShiftMatrix p (fun m => -d m) *ᵥ (binomialShiftMatrix p d *ᵥ a) := by
+      rw [Matrix.mulVec_mulVec, hBA, Matrix.one_mulVec]
+    have hx : ∑ I, (∏ s, v s ^ (I s : ℕ)) * a I ^ p = pBasisExpansion p y (binomialShiftMatrix p d *ᵥ a) := fwd a
+    rw [hx]
+    obtain ⟨I, -, hI⟩ := IsUltrametricDist.exists_norm_finsetSum_le (Finset.univ : Finset (σ → Fin p))
+      (fun I => binomialShiftMatrix p (fun m => -d m) J I * (binomialShiftMatrix p d *ᵥ a) I)
+    have hJ : a J = ∑ I, binomialShiftMatrix p (fun m => -d m) J I * (binomialShiftMatrix p d *ᵥ a) I := by
+      conv_lhs => rw [ha]
+      rfl
+    have h1 : ‖a J‖ ≤ ‖(binomialShiftMatrix p d *ᵥ a) I‖ := by
+      rw [hJ]; refine hI.trans ?_
+      rw [norm_mul]
+      exact mul_le_of_le_one_left (norm_nonneg _)
+        (norm_binomialShiftMatrix_le_one _ (fun m => by rw [norm_neg]; exact hd m) _ _)
+    exact (pow_le_pow_left₀ (norm_nonneg _) h1 _).trans (good _ I)
+
+end
+end Desingularization.LogResolution.DeckTransformations.BinomialShiftMatrix
+
+end BinomialShiftMatrix
+
+section FlagMatrixImage
+
+section CompTaylorHom
+
+open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc
+
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.BinomialShiftMatrix
+
+section
+variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
+  [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K} {hj : j ≤ n} {κ : QuotientKind}
+  (Y : DescentLevel p η t j hj κ) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
+
+lemma taylorImmediate_mem_boundedSubalgebra (x : Y.T.K') : Y.tay' x ∈ G.O := (G.O_eq _).2 ⟨‖(x : P)‖, Y.tay'_le x⟩
+
+noncomputable def compTaylorHom : Y.T.K' →+* G.E := G.ψ.comp (Y.tay'.codRestrict G.O (taylorImmediate_mem_boundedSubalgebra Y G))
+
+lemma compTaylorHom_apply (x : Y.T.K') : compTaylorHom Y G x = G.ψ ⟨Y.tay' x, taylorImmediate_mem_boundedSubalgebra Y G x⟩ := rfl
+
+lemma supNorm_taylorImmediate (x : Y.T.K') : Desingularization.NonarchimedeanAnalysis.supNorm (Y.tay' x) = ‖(x : P)‖ := by
+  apply le_antisymm
+  · exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) (Y.tay'_le x)
+  · have h := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm ⟨‖(x : P)‖, Y.tay'_le x⟩ 0
+    rwa [MvPowerSeries.coeff_zero_eq_constantCoeff_apply, Y.tay'_c] at h
+
+lemma norm_compTaylorHom (x : Y.T.K') : ‖compTaylorHom Y G x‖ = ‖(x : P)‖ := by
+  rw [compTaylorHom_apply, G.iso]
+  exact supNorm_taylorImmediate Y x
+
+lemma coe_algebraMap_boundedSubalgebra (c : P) : ((algebraMap P G.O c : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C c := by
+  rw [Subalgebra.coe_algebraMap]
+  exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C (Fin j) P c
+
+lemma compTaylorHom_of_mem_perfectSubfield (h4 : ∀ x : Y.T.K', (x : P) ∈ Y.T.P₀ → Y.tay' x = C (x : P)) (x : Y.T.K')
+    (hx : (x : P) ∈ Y.T.P₀) : compTaylorHom Y G x = G.ψ (algebraMap P G.O x) := by
+  rw [compTaylorHom_apply]
+  congr 1
+  apply Subtype.ext
+  rw [coe_algebraMap_boundedSubalgebra]
+  exact h4 x hx
+
+lemma compTaylorHom_baseCoords (i : Fin j) :
+    compTaylorHom Y G (Y.T.u i) = G.ψ (algebraMap P G.O (Y.T.u i : P)) + G.ψ (G.u i) := by
+  rw [compTaylorHom_apply, ← map_add]
+  congr 1
+  apply Subtype.ext
+  rw [Subalgebra.coe_add, coe_algebraMap_boundedSubalgebra, G.u_eq]
+  exact Y.tay'_u i
+
+lemma compTaylorHom_eq_embedding_of_eq_map_generator (h6 : ∀ m (x : Y.T.K'), (x : P) = η (t (Fin.castLE hj m)) → Y.tay' x = Y.β' m)
+    (β : Fin j → G.O) (hβ : ∀ m, (β m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Y.β' m) (m : Fin j) (x : Y.T.K')
+    (hx : (x : P) = η (t (Fin.castLE hj m))) : compTaylorHom Y G x = G.ψ (β m) := by
+  rw [compTaylorHom_apply]
+  congr 1
+  apply Subtype.ext
+  rw [hβ]
+  exact h6 m x hx
+
+lemma charP_gaussField [CharP k p] [Fact p.Prime] : CharP G.E p := by
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  rw [CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)]
+  rw [← map_natCast G.ψ, ← map_natCast (algebraMap P G.O), CharP.cast_eq_zero, map_zero, map_zero]
+
+noncomputable def eqLocusSubfield {H : Type u} [Field H] (T₁ T₂ : G.E →+* H) : Subfield P :=
+  (((T₁.comp (compTaylorHom Y G)).eqLocusField (T₂.comp (compTaylorHom Y G)))).map Y.T.K'.subtype
+
+lemma mem_eqLocusSubfield_iff {H : Type u} [Field H] (T₁ T₂ : G.E →+* H) (x : P) :
+    x ∈ eqLocusSubfield Y G T₁ T₂ ↔ ∃ hx : x ∈ Y.T.K', T₁ (compTaylorHom Y G ⟨x, hx⟩) = T₂ (compTaylorHom Y G ⟨x, hx⟩) := by
+  unfold eqLocusSubfield
+  rw [Subfield.mem_map]
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    exact ⟨y.2, hy⟩
+  · rintro ⟨hx, h⟩
+    exact ⟨⟨x, hx⟩, h, rfl⟩
+
+lemma map_mem_eqLocusSubfield_of_mem_baseField (h4 : ∀ x : Y.T.K', (x : P) ∈ Y.T.P₀ → Y.tay' x = C (x : P))
+    (h6 : ∀ m (x : Y.T.K'), (x : P) = η (t (Fin.castLE hj m)) → Y.tay' x = Y.β' m)
+    (β : Fin j → G.O) (hβ : ∀ m, (β m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Y.β' m)
+    {H : Type u} [Field H] (T₁ T₂ : G.E →+* H)
+    (hc : ∀ c : P, T₁ (G.ψ (algebraMap P G.O c)) = T₂ (G.ψ (algebraMap P G.O c)))
+    (hb : ∀ m, T₁ (G.ψ (β m)) = T₂ (G.ψ (β m))) :
+    ∀ h ∈ Y.T.B₀, η h ∈ eqLocusSubfield Y G T₁ T₂ := by
+  have hk : ∀ c : k, algebraMap k P c ∈ eqLocusSubfield Y G T₁ T₂ := fun c => by
+    have hc0 := Y.T.P₀_k c
+    rw [mem_eqLocusSubfield_iff]
+    refine ⟨Y.T.le₁ hc0, ?_⟩
+    rw [compTaylorHom_of_mem_perfectSubfield Y G h4 _ hc0]
+    exact hc _
+  let E₀ : IntermediateField k P := (eqLocusSubfield Y G T₁ T₂).toIntermediateField hk
+  have hle : baseSubfield k t j ≤ E₀.comap η := by
+    rw [baseSubfield, IntermediateField.adjoin_le_iff]
+    rintro _ ⟨m, hm, rfl⟩
+    have hm' : Fin.castLE hj ⟨m, hm⟩ = m := Fin.ext rfl
+    show η (t m) ∈ eqLocusSubfield Y G T₁ T₂
+    have hx : η (t m) ∈ Y.T.K' := Y.T.B₀_le _
+      (by rw [Y.B₀_eq]; exact IntermediateField.subset_adjoin _ _ ⟨m, hm, rfl⟩)
+    rw [mem_eqLocusSubfield_iff]
+    refine ⟨hx, ?_⟩
+    rw [compTaylorHom_eq_embedding_of_eq_map_generator Y G h6 β hβ ⟨m, hm⟩ ⟨_, hx⟩ (by rw [hm'])]
+    exact hb _
+  intro h hh
+  rw [Y.B₀_eq] at hh
+  exact hle hh
+
+end
+end Desingularization.LogResolution.DeckTransformations.BinomialShiftMatrix
+
+end CompTaylorHom
+
+section FlagMatrixImage
+
+open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Polynomial
+
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.BinomialShiftMatrix
+
+section
+variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
+  [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K} {hj : j ≤ n} {κ : QuotientKind}
+  (Y : DescentLevel p η t j hj κ) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
+
+end
+
+section
+variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
+  [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K} {hj : j ≤ n} {κ : QuotientKind}
+  (Y : DescentLevel p η t j hj κ) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
+
+noncomputable def flagMatrixImage (F : OrthonormalFlagFrame Y.T.toUltrametricSetting) : Matrix (Fin F.M) (Fin F.M) G.E :=
+  Matrix.of fun a l => compTaylorHom Y G ⟨F.A a l, F.A_mem a l⟩
+
+noncomputable def imageAppend {r₁ r₂ : ℕ} (b₁ : Fin r₁ → Y.T.K') (b₂ : Fin r₂ → Y.T.K') : Fin (r₁ + r₂) → G.E :=
+  Fin.append (fun s => compTaylorHom Y G (b₁ s)) (fun s => compTaylorHom Y G (b₂ s))
+
+end
+end Desingularization.LogResolution.DeckTransformations.BinomialShiftMatrix
+
+end FlagMatrixImage
+
+end FlagMatrixImage
 
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.FiberSystems Finset
 

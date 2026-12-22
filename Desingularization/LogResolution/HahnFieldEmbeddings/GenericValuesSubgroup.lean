@@ -1,9 +1,167 @@
 module
 
 public import Desingularization.LogResolution.HahnFieldEmbeddings.GenericWordSubgroup
-public import Desingularization.LogResolution.HahnFieldEmbeddings.WordAtBasePoint
+public import Desingularization.HahnEmbedding.FiberGroupAction
+public import Desingularization.LogResolution.HahnFieldEmbeddings.WordExtension
 
 @[expose] public section
+
+section FiberGroupAction
+
+open Set
+
+namespace Desingularization.LogResolution.AdditiveWords.FiberGroupWords
+open Desingularization.AbsorbingWords.AlgebraicClosureMatroid
+
+variable {k κ 𝒜 Y Ξ I : Type*} [Field k] [Field κ] [Algebra k κ] [Group 𝒜]
+  [MulAction 𝒜 Y] [MulAction 𝒜 Ξ] {N n : ℕ} (S : Desingularization.AbsorbingWords.MoveSystem k κ 𝒜 Y Ξ I N n)
+
+theorem exists_stabilizer_smul_eq {y₀ : Y} {L' : IntermediateField k κ} (hL : S.L (S.xi y₀) ≤ L')
+    (σ : κ ≃ₐ[L'] κ) : ∃ g : S.Stabilizer y₀, ∀ c, g • c = σ c := by
+  obtain ⟨g, h1, h2⟩ := S.lift y₀ (σ.restrictScalars k) fun c hc => σ.commutes ⟨c, hL hc⟩
+  exact ⟨Desingularization.AbsorbingWords.MoveSystem.Stabilizer.ofSmulEq S g h1, fun c => by rw [Desingularization.AbsorbingWords.MoveSystem.Stabilizer.smul_def, Desingularization.AbsorbingWords.MoveSystem.Stabilizer.val_ofSmulEq, h2]; rfl⟩
+
+theorem smul_finiteRankSupportSubgroup_congr {y₀ : Y} {g g' : S.Stabilizer y₀} (hg : ∀ c : κ, g • c = g' • c) (γ : S.finiteRankSupportSubgroup y₀) :
+    g • γ = g' • γ := by
+  apply Desingularization.AbsorbingWords.MoveSystem.finiteRankSupportSubgroup.ext_of_apply_fiberBasePoint_eq S
+  rw [Desingularization.AbsorbingWords.MoveSystem.finiteRankSupportSubgroup.smul_apply_fiberBasePoint, Desingularization.AbsorbingWords.MoveSystem.finiteRankSupportSubgroup.smul_apply_fiberBasePoint]
+  obtain ⟨_, T, _, hT⟩ := γ.2
+  have h1 := hT (g'⁻¹ * g) (fun c _ => by rw [mul_smul, hg, inv_smul_smul]) (S.fiberBasePoint y₀)
+  rw [Desingularization.AbsorbingWords.MoveSystem.smul_fiberBasePoint] at h1
+  conv_rhs => rw [h1]
+  rw [mul_smul, smul_inv_smul]
+
+def FiberGroupOver (y₀ : Y) (L' : IntermediateField k κ) (_ : S.L (S.xi y₀) ≤ L') : Type _ := S.finiteRankSupportSubgroup y₀
+
+variable {S}
+
+instance instGroupFiberGroupOver {y₀ : Y} {L' : IntermediateField k κ} {hL : S.L (S.xi y₀) ≤ L'} :
+    Group (FiberGroupOver S y₀ L' hL) :=
+  inferInstanceAs (Group (S.finiteRankSupportSubgroup y₀))
+
+noncomputable def stabilizerLift {y₀ : Y} {L' : IntermediateField k κ} (hL : S.L (S.xi y₀) ≤ L')
+    (σ : κ ≃ₐ[L'] κ) : S.Stabilizer y₀ := Classical.choose (exists_stabilizer_smul_eq S hL σ)
+
+theorem stabilizerLift_smul {y₀ : Y} {L' : IntermediateField k κ} (hL : S.L (S.xi y₀) ≤ L')
+    (σ : κ ≃ₐ[L'] κ) (c : κ) : stabilizerLift hL σ • c = σ c := Classical.choose_spec (exists_stabilizer_smul_eq S hL σ) c
+
+def toFiberGroupOver {y₀ : Y} {L' : IntermediateField k κ} (hL : S.L (S.xi y₀) ≤ L') (γ : S.finiteRankSupportSubgroup y₀) :
+    FiberGroupOver S y₀ L' hL := γ
+
+def ofFiberGroupOver {y₀ : Y} {L' : IntermediateField k κ} {hL : S.L (S.xi y₀) ≤ L'} (γ : FiberGroupOver S y₀ L' hL) :
+    S.finiteRankSupportSubgroup y₀ := γ
+
+@[simp] theorem ofFiberGroupOver_toFiberGroupOver {y₀ : Y} {L' : IntermediateField k κ} (hL : S.L (S.xi y₀) ≤ L')
+    (γ : S.finiteRankSupportSubgroup y₀) : ofFiberGroupOver (toFiberGroupOver hL γ) = γ := rfl
+
+theorem ofFiberGroupOver_injective {y₀ : Y} {L' : IntermediateField k κ} {hL : S.L (S.xi y₀) ≤ L'} :
+    Function.Injective (ofFiberGroupOver (hL := hL)) := fun _ _ e => e
+
+noncomputable instance instMulDistribMulActionAlgEquivFiberGroupOver
+    {y₀ : Y} {L' : IntermediateField k κ} {hL : S.L (S.xi y₀) ≤ L'} :
+    MulDistribMulAction (κ ≃ₐ[L'] κ) (FiberGroupOver S y₀ L' hL) where
+  smul σ γ := toFiberGroupOver hL (stabilizerLift hL σ • ofFiberGroupOver γ)
+  one_smul γ := (smul_finiteRankSupportSubgroup_congr S (g' := 1) (fun c => by rw [stabilizerLift_smul, one_smul]; rfl)
+    (ofFiberGroupOver γ)).trans (one_smul _ _)
+  mul_smul σ τ γ := (smul_finiteRankSupportSubgroup_congr S (g' := stabilizerLift hL σ * stabilizerLift hL τ)
+    (fun c => by rw [stabilizerLift_smul, mul_smul, stabilizerLift_smul, stabilizerLift_smul]; rfl)
+    (ofFiberGroupOver γ)).trans (mul_smul _ _ _)
+  smul_mul σ a b := smul_mul' (stabilizerLift hL σ) (ofFiberGroupOver a) (ofFiberGroupOver b)
+  smul_one σ := (smul_one (stabilizerLift hL σ) : stabilizerLift hL σ • (1 : S.finiteRankSupportSubgroup y₀) = 1)
+
+theorem ofFiberGroupOver_smul_of_smul_eq {y₀ : Y} {L' : IntermediateField k κ} {hL : S.L (S.xi y₀) ≤ L'}
+    (σ : κ ≃ₐ[L'] κ) (γ : FiberGroupOver S y₀ L' hL) (g : S.Stabilizer y₀) (hg : ∀ c, g • c = σ c) :
+    ofFiberGroupOver (σ • γ) = g • ofFiberGroupOver γ :=
+  smul_finiteRankSupportSubgroup_congr S (g := stabilizerLift hL σ) (g' := g) (fun c => by rw [stabilizerLift_smul, hg]) _
+
+theorem hasBoundedRankSupport_fiberGroupOver (y₀ : Y) :
+    Desingularization.AbsorbingWords.HasBoundedRankSupport (κ ≃ₐ[S.L (S.xi y₀)] κ) (AlgebraicIndependent.matroid (S.L (S.xi y₀)) κ)
+      (FiberGroupOver S y₀ (S.L (S.xi y₀)) le_rfl) n := by
+  intro γ
+  obtain ⟨A, h1, h2, h3⟩ := S.hasBoundedRankSupport_finiteRankSupportSubgroup y₀ γ
+  refine ⟨A, h1, h2, fun σ hσ => ofFiberGroupOver_injective ?_⟩
+  rw [ofFiberGroupOver_smul_of_smul_eq σ γ (stabilizerLift le_rfl σ) (stabilizerLift_smul le_rfl σ)]
+  exact h3 (stabilizerLift le_rfl σ) (by intro a ha; rw [stabilizerLift_smul]; exact hσ ha)
+
+end Desingularization.LogResolution.AdditiveWords.FiberGroupWords
+
+end FiberGroupAction
+
+section WordAtBasePoint
+
+open Set
+
+namespace Desingularization.LogResolution.AdditiveWords.FiberGroupWords
+open Desingularization.AbsorbingWords.AlgebraicClosureMatroid
+
+variable {k κ 𝒜 Y Ξ I : Type*} [Field k] [Field κ] [Algebra k κ] [Group 𝒜]
+  [MulAction 𝒜 Y] [MulAction 𝒜 Ξ] {N n : ℕ} {S : Desingularization.AbsorbingWords.MoveSystem k κ 𝒜 Y Ξ I N n}
+  {i₀ : I} {j₀ : Fin N} {R : S.AdditiveFamily i₀ j₀} {M : ℕ} {sh : List (((I × Bool) × Fin M) ⊕ Bool)}
+  {u : ∀ y₀ : Y, MvPolynomial (Fin (M * N)) (S.L (S.xi y₀))}
+  {h : ∀ y₀ : Y, (Fin (M * N) → κ) → κ → S.finiteRankSupportSubgroup y₀}
+
+theorem isGenericFamilyOver_curry_iff_algebraicIndependent (L : IntermediateField k κ) (α : Fin (M * N) → κ) :
+    Desingularization.AbsorbingWords.IsGenericFamilyOver k (L : Set κ) (fun i j => α (finProdFinEquiv (i, j))) ↔ AlgebraicIndependent L α := by
+  rw [Desingularization.AbsorbingWords.isGenericFamilyOver_iff_isGenericOver_uncurry, Desingularization.AbsorbingWords.isGenericOver_intermediateField_iff_algebraicIndependent]
+  exact algebraicIndependent_equiv finProdFinEquiv
+
+variable (h) in
+def wordAtBasePoint (α : Fin (M * N) → κ) (s : κ) (w : Y) : Y := ((h w α s).1 (S.fiberBasePoint w)).1
+
+theorem family_toAut_apply_eq_smul (E : ExtendsToOpenParameters S R sh u h) (g : 𝒜) {y₀ y₁ : Y} (e : g • y₀ = y₁)
+    (α : Fin (M * N) → κ) (s : κ) (y : S.Fiber y₀) (y' : S.Fiber y₁) (hy : y'.1 = g • y.1)
+    (hu : MvPolynomial.aeval α (u y₀) ≠ 0) :
+    ((h y₁ (fun i => S.res g (α i)) (S.res g s)).1 y').1 = g • ((h y₀ α s).1 y).1 := by
+  subst e
+  exact E.smul g y₀ α s y y' hu hy
+
+theorem wordAtBasePoint_toAut_smul (E : ExtendsToOpenParameters S R sh u h) (g : 𝒜) {w : Y} (α : Fin (M * N) → κ) (s : κ)
+    (hu : MvPolynomial.aeval α (u w) ≠ 0) :
+    wordAtBasePoint h (fun i => S.res g (α i)) (S.res g s) (g • w) = g • wordAtBasePoint h α s w :=
+  family_toAut_apply_eq_smul E g rfl α s (S.fiberBasePoint w) (S.fiberBasePoint (g • w)) rfl hu
+
+theorem family_apply_eq_wordAtBasePoint (E : ExtendsToOpenParameters S R sh u h) {y₀ : Y} {α : Fin (M * N) → κ}
+    (hu : MvPolynomial.aeval α (u y₀) ≠ 0) (s : κ) (y : S.Fiber y₀) :
+    ((h y₀ α s).1 y).1 = wordAtBasePoint h α s y.1 := by
+  obtain ⟨g, hg, e⟩ := S.Gp_trans y₀ y.1 y.2.symm
+  have h1 := family_toAut_apply_eq_smul E g e α s (S.fiberBasePoint y₀) (S.fiberBasePoint y.1) e.symm hu
+  have h2 : ∀ c, S.res g c = c := fun c => by rw [S.Gp_res g hg]; rfl
+  simp only [h2] at h1
+  rw [wordAtBasePoint, h1]
+  exact (h y₀ α s).2.1 g hg (S.fiberBasePoint y₀) y e.symm
+
+theorem wordAtBasePoint_eq_evalShape (E : ExtendsToOpenParameters S R sh u h) {w : Y} {α : Fin (M * N) → κ}
+    (hα : AlgebraicIndependent (S.L (S.xi w)) α) (s : κ) :
+    wordAtBasePoint h α s w = S.evalShape R sh (fun i j => α (finProdFinEquiv (i, j))) s w :=
+  E.gen w α s (S.fiberBasePoint w) hα
+
+theorem aeval_ne_zero_of_algebraicIndependent {L : IntermediateField k κ} {P : ℕ} {α : Fin P → κ}
+    (hα : AlgebraicIndependent L α) {f : MvPolynomial (Fin P) L} (hf : f ≠ 0) :
+    MvPolynomial.aeval α f ≠ 0 := fun e => hf (hα.eq_zero_of_aeval_eq_zero f e)
+
+variable (h) in
+def wordProduct : (m : ℕ) → (Fin m → Fin (M * N) → κ) → (Fin m → κ) → Y → Y
+  | 0, _, _, w => w
+  | m + 1, α, s, w => wordAtBasePoint h (α 0) (s 0) (wordProduct m (fun j => α j.succ) (fun j => s j.succ) w)
+
+theorem valueWord_succ {G : Type*} [Group G] {P : ℕ} (h' : (Fin P → κ) → κ → G) {m : ℕ}
+    (α : Fin (m + 1) → Fin P → κ) (s : Fin (m + 1) → κ) :
+    Desingularization.AbsorbingWords.valueWord h' (fun _ => 1) α s =
+      h' (α 0) (s 0) * Desingularization.AbsorbingWords.valueWord h' (fun _ => 1) (fun j => α j.succ) (fun j => s j.succ) := by
+  simp [Desingularization.AbsorbingWords.valueWord, List.ofFn_succ]
+
+theorem valueWord_apply_eq_wordProduct (E : ExtendsToOpenParameters S R sh u h) : ∀ (m : ℕ) (α : Fin m → Fin (M * N) → κ)
+    (s : Fin m → κ) {y₀ : Y}, (∀ j, MvPolynomial.aeval (α j) (u y₀) ≠ 0) → ∀ y : S.Fiber y₀,
+    ((Desingularization.AbsorbingWords.valueWord (h y₀) (fun _ => 1) α s).1 y).1 = wordProduct h m α s y.1
+  | 0, α, s, y₀, _, y => rfl
+  | m + 1, α, s, y₀, hu, y => by
+    rw [valueWord_succ, Subgroup.coe_mul, Equiv.Perm.mul_apply, family_apply_eq_wordAtBasePoint E (hu 0),
+      valueWord_apply_eq_wordProduct E m _ _ (fun j => hu j.succ) y]
+    rfl
+
+end Desingularization.LogResolution.AdditiveWords.FiberGroupWords
+
+end WordAtBasePoint
 
 section FiberConjugation
 

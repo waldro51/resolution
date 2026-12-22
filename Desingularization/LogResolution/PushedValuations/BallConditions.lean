@@ -1,9 +1,312 @@
 module
 
-public import Desingularization.LogResolution.PushedValuations.QuotientNorms
+public import Desingularization.LogResolution.StableChartRefinement.MonomialUnitBall
+public import Desingularization.LogResolution.PushedValuations.AlmostInvariantElements
+public import Desingularization.LogResolution.PushedValuations.FlowTranslateTransfer
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.GaussTuples.MovedGroundAffineModel
 
 @[expose] public section
+
+section OneUnitNorms
+
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall.PushedRefinement
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions
+namespace NearUnitEstimates
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+
+theorem norm_le_one_of_norm_sub_one_lt {x : Ω} (hx : ‖x - 1‖ < 1) : ‖x‖ ≤ 1 := by
+  have h := IsUltrametricDist.norm_add_le_max (x - 1) 1
+  rw [sub_add_cancel, norm_one] at h
+  exact h.trans (max_le hx.le le_rfl)
+
+theorem norm_eq_one_of_norm_sub_one_lt {x : Ω} (hx : ‖x - 1‖ < 1) : ‖x‖ = 1 := by
+  have := AlmostInvariance.norm_eq_of_norm_sub_lt (x := (1 : Ω)) (y := x) (by rw [norm_one]; exact hx)
+  rw [this, norm_one]
+
+theorem ne_zero_of_norm_sub_one_lt {x : Ω} (hx : ‖x - 1‖ < 1) : x ≠ 0 := by
+  intro h
+  have := norm_eq_one_of_norm_sub_one_lt hx
+  rw [h, norm_zero] at this
+  exact zero_ne_one this
+
+theorem norm_mul_sub_one_lt_one {x y : Ω} (hx : ‖x - 1‖ < 1) (hy : ‖y - 1‖ < 1) : ‖x * y - 1‖ < 1 := by
+  have e : x * y - 1 = x * (y - 1) + (x - 1) := by ring
+  rw [e]
+  refine lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ?_ hx)
+  rw [norm_mul]
+  calc ‖x‖ * ‖y - 1‖ ≤ 1 * ‖y - 1‖ :=
+        mul_le_mul_of_nonneg_right (norm_le_one_of_norm_sub_one_lt hx) (norm_nonneg _)
+    _ < 1 := by rw [one_mul]; exact hy
+
+theorem norm_inv_sub_one_lt_one {x : Ω} (hx : ‖x - 1‖ < 1) : ‖x⁻¹ - 1‖ < 1 := by
+  have h0 := ne_zero_of_norm_sub_one_lt hx
+  have e : x⁻¹ - 1 = -(x - 1) * x⁻¹ := by field_simp; ring
+  rw [e, norm_mul, norm_neg, norm_inv, norm_eq_one_of_norm_sub_one_lt hx, inv_one, mul_one]
+  exact hx
+
+theorem norm_one_sub_one_lt_one : ‖(1 : Ω) - 1‖ < 1 := by rw [sub_self, norm_zero]; exact zero_lt_one
+
+theorem norm_pow_sub_one_lt_one {x : Ω} (hx : ‖x - 1‖ < 1) (n : ℕ) : ‖x ^ n - 1‖ < 1 := by
+  induction n with
+  | zero => rw [pow_zero]; exact norm_one_sub_one_lt_one
+  | succ n ih => rw [pow_succ]; exact norm_mul_sub_one_lt_one ih hx
+
+theorem norm_prod_sub_one_lt_one {ι : Type*} (s : Finset ι) (f : ι → Ω) (h : ∀ i ∈ s, ‖f i - 1‖ < 1) : ‖(∏ i ∈ s, f i) - 1‖ < 1 :=
+  Finset.prod_induction f (fun y => ‖y - 1‖ < 1) (fun _ _ => norm_mul_sub_one_lt_one) norm_one_sub_one_lt_one h
+
+theorem norm_div_sub_one_lt_one_of_norm_sub_lt {y x : Ω} (hx : x ≠ 0) (h : ‖y - x‖ < ‖x‖) : ‖y / x - 1‖ < 1 := by
+  rw [div_sub_one hx, norm_div]
+  exact (div_lt_one (norm_pos_iff.2 hx)).2 h
+
+theorem norm_sub_lt_norm_of_eq_mul {y x r : Ω} (hx : x ≠ 0) (hy : y = x * r) (hr : ‖r - 1‖ < 1) : ‖y - x‖ < ‖x‖ := by
+  have e : y - x = x * (r - 1) := by rw [hy]; ring
+  rw [e, norm_mul]
+  calc ‖x‖ * ‖r - 1‖ < ‖x‖ * 1 := mul_lt_mul_of_pos_left hr (norm_pos_iff.2 hx)
+    _ = ‖x‖ := mul_one _
+
+theorem norm_sub_lt_of_isInUnitBall_isMonomial {L : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) L) {π : C.R →ₐ[k] Ω}
+    (hπ : IsInUnitBall (normValuation Ω) C.R C.x π) (f : C.R) (hf : C.IsMonomial (f : Ω)) : ‖π f - f‖ < ‖(f : Ω)‖ := by
+  obtain ⟨e, he, hw, a, hga⟩ := hf
+  let pos : Fin C.r → ℕ := fun i => (a i).toNat
+  let neg : Fin C.r → ℕ := fun i => (-a i).toNat
+  let X : Fin C.r → C.R := fun i => ⟨C.x i, (C.x_mem i).1⟩
+  let E : C.R := ⟨e, he⟩
+  have hx0 : ∀ i, C.x i ≠ 0 := C.valIndep.1
+  have hE1 : ‖(e : Ω)‖ = 1 := by
+    have : ‖e‖₊ = 1 := hw
+    rw [← coe_nnnorm, this, NNReal.coe_one]
+  have he0 : e ≠ 0 := by
+    intro h
+    rw [h, norm_zero] at hE1
+    exact zero_ne_one hE1
+  have hkey : (f : Ω) * ∏ i, C.x i ^ neg i = e * ∏ i, C.x i ^ pos i := by
+    rw [hga, mul_assoc, ← Finset.prod_mul_distrib]
+    congr 1
+    refine Finset.prod_congr rfl (fun i _ => ?_)
+    rw [← zpow_natCast, ← zpow_natCast, ← zpow_add₀ (hx0 i)]
+    congr 1
+    have := Int.toNat_sub_toNat_neg (a i)
+    simp only [pos, neg]
+    omega
+  have hkeyR : f * ∏ i, X i ^ neg i = E * ∏ i, X i ^ pos i := by
+    apply Subtype.ext
+    push_cast
+    exact hkey
+  have hπk := congrArg π hkeyR
+  simp only [map_mul, map_prod, map_pow] at hπk
+  obtain ⟨r, hr, hrn⟩ : ∃ r : Fin C.r → Ω, (∀ i, π (X i) = C.x i * r i) ∧ ∀ i, ‖r i - 1‖ < 1 :=
+    ⟨fun i => π (X i) / C.x i, fun i => by rw [mul_div_cancel₀ _ (hx0 i)],
+      fun i => norm_div_sub_one_lt_one_of_norm_sub_lt (hx0 i) (RingFormIffBallForm.norm_sub_lt_and_norm_eq_of_isInUnitBall C hπ i (X i) rfl).1⟩
+  obtain ⟨rE, hrE, hrEn⟩ : ∃ rE : Ω, π E = e * rE ∧ ‖rE - 1‖ < 1 := by
+    refine ⟨π E / e, by rw [mul_div_cancel₀ _ he0], norm_div_sub_one_lt_one_of_norm_sub_lt he0 ?_⟩
+    have h1 : ‖π E - E‖₊ < 1 := by
+      obtain ⟨θ, hθ, hb⟩ := hπ.1
+      exact lt_of_le_of_lt (hb E) hθ
+    rw [hE1]
+    exact_mod_cast h1
+  simp only [hr, hrE, mul_pow, Finset.prod_mul_distrib] at hπk
+  set P := ∏ i, C.x i ^ neg i
+  set Pp := ∏ i, C.x i ^ pos i
+  set Rn := ∏ i, r i ^ neg i
+  set Rp := ∏ i, r i ^ pos i
+  have hRn : ‖Rn - 1‖ < 1 := norm_prod_sub_one_lt_one _ _ (fun i _ => norm_pow_sub_one_lt_one (hrn i) _)
+  have hRp : ‖Rp - 1‖ < 1 := norm_prod_sub_one_lt_one _ _ (fun i _ => norm_pow_sub_one_lt_one (hrn i) _)
+  have hP : P ≠ 0 := Finset.prod_ne_zero_iff.2 (fun i _ => pow_ne_zero _ (hx0 i))
+  have h2 : π f * Rn * P = rE * Rp * f * P := by linear_combination hπk - rE * Rp * hkey
+  have h3 : π f * Rn = rE * Rp * f := mul_right_cancel₀ hP h2
+  have hRn0 := ne_zero_of_norm_sub_one_lt hRn
+  have hf0 : (f : Ω) ≠ 0 := by
+    rw [hga]
+    exact mul_ne_zero he0 (Finset.prod_ne_zero_iff.2 (fun i _ => zpow_ne_zero _ (hx0 i)))
+  refine norm_sub_lt_norm_of_eq_mul hf0 (r := rE * Rp * Rn⁻¹) ?_ (norm_mul_sub_one_lt_one (norm_mul_sub_one_lt_one hrEn hRp) (norm_inv_sub_one_lt_one hRn))
+  field_simp
+  linear_combination h3
+
+end NearUnitEstimates
+end Desingularization.LogResolution.PushedBall.PushedRefinement
+
+end OneUnitNorms
+
+section QuotientNorms
+
+section ExtendedPoint
+
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall.PushedRefinement
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions
+namespace NearUnitEstimates
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {κg : Subfield Ω}
+
+theorem mem_of_mem_localSubalgebra {L : IntermediateField k Ω} (A : FormalFlow L) {x : Ω} (hx : x ∈ A.Sg) : x ∈ L := by
+  obtain ⟨_, B, hB, hS⟩ := A.Sg_aff
+  have hx' : x ∈ (A.Sg : Set Ω) := hx
+  rw [hS] at hx'
+  obtain ⟨g, hg, h, hh, -, rfl⟩ := hx'
+  have hgL : g ∈ L := (hB.2.2 g).2 ⟨g, hg, 1, one_mem _, by simp⟩
+  have hhL : h ∈ L := (hB.2.2 h).2 ⟨h, hh, 1, one_mem _, by simp⟩
+  exact div_mem hgL hhL
+
+theorem mem_centerSubalgebra_of_mem (B : Subalgebra k Ω) {x : Ω} (hx : x ∈ B) : x ∈ centerSubalgebra (normValuation Ω) B := by
+  show x ∈ centerLocalization (normValuation Ω) B
+  exact ⟨x, hx, 1, one_mem _, map_one _, (div_one x).symm⟩
+
+theorem adjoin_image_localSubalgebra {L : IntermediateField k Ω} (A : FormalFlow L) :
+    Algebra.adjoin k ((fun f : L => L.val f) '' {f : L | (f : Ω) ∈ A.Sg}) = A.Sg := by
+  have h : ((fun f : L => L.val f) '' {f : L | (f : Ω) ∈ A.Sg}) = (A.Sg : Set Ω) := by
+    ext x
+    constructor
+    · rintro ⟨f, hf, rfl⟩
+      exact hf
+    · intro hx
+      exact ⟨⟨x, mem_of_mem_localSubalgebra A hx⟩, hx, rfl⟩
+  rw [h, Algebra.adjoin_eq]
+
+variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
+  {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
+
+def liftToAdjoin (Z : GaussExtension Y) (f : K) : adjoinTuple (adjoinTuple K ![Y.u]) Z.b :=
+  ⟨f, (le_sup_left : adjoinTuple K ![Y.u] ≤ adjoinTuple (adjoinTuple K ![Y.u]) Z.b) ((le_sup_left : K ≤ adjoinTuple K ![Y.u]) f.2)⟩
+
+theorem extendedPoint_liftToAdjoin (Z : GaussExtension Y) (f : K) : Z.Qb (liftToAdjoin Z f) = Y.Q (inclusion le_sup_left f) :=
+  Z.Qb_Q _ _ rfl
+
+theorem gaussVariable_mem_fieldRange_extendedPoint (Z : GaussExtension Y) : Y.u ∈ Z.Qb.fieldRange := by
+  let u' : adjoinTuple K ![Y.u] :=
+    ⟨Y.u, (le_sup_right : adjoin k (Set.range ![Y.u]) ≤ adjoinTuple K ![Y.u]) (subset_adjoin k _ ⟨0, rfl⟩)⟩
+  let u'' : adjoinTuple (adjoinTuple K ![Y.u]) Z.b :=
+    ⟨Y.u, (le_sup_left : adjoinTuple K ![Y.u] ≤ adjoinTuple (adjoinTuple K ![Y.u]) Z.b) u'.2⟩
+  exact AlgHom.mem_fieldRange.2 ⟨u'', by rw [Z.Qb_Q u' u'' rfl, Y.Q_u u' rfl]⟩
+
+theorem gaussVars_mem_fieldRange_extendedPoint (Z : GaussExtension Y) (j : Fin Z.m) : Z.b j ∈ Z.Qb.fieldRange := by
+  let b' : adjoinTuple (adjoinTuple K ![Y.u]) Z.b :=
+    ⟨Z.b j, (le_sup_right : adjoin k (Set.range Z.b) ≤ adjoinTuple (adjoinTuple K ![Y.u]) Z.b)
+      (subset_adjoin k _ ⟨j, rfl⟩)⟩
+  exact AlgHom.mem_fieldRange.2 ⟨b', Z.Qb_b j b' rfl⟩
+
+theorem embedding_mem_chart_centerRing [CompleteSpace Ω] (Z : GaussExtension Y) (f : K) (hf : (f : Ω) ∈ X.C₂.R) :
+    Y.Q (inclusion le_sup_left f) ∈ Z.R₁.R ∧ (‖(f : Ω)‖ < 1 → ‖Y.Q (inclusion le_sup_left f)‖ < 1) := by
+  have h3 : (f : Ω) ∈ X.C₃.R := (X.h₃ true).le.1.1 hf
+  refine ⟨?_, fun hlt => ?_⟩
+  · rw [← extendedPoint_liftToAdjoin Z f]
+    exact (Z.above (liftToAdjoin Z f) h3).1
+  · have h := AlmostInvariance.norm_embedding_sub_lt_one_of_mem_thirdChart Y ⟨f, h3⟩ (inclusion le_sup_left f) rfl
+    have h1 := IsUltrametricDist.norm_add_le_max (Y.Q (inclusion le_sup_left f) - (f : Ω)) (f : Ω)
+    rw [sub_add_cancel] at h1
+    exact h1.trans_lt (max_lt h hlt)
+
+theorem embedding_isMonomial_chart [CompleteSpace Ω] (Z : GaussExtension Y) (f : K) (hf : X.C₂.IsMonomial (f : Ω)) :
+    Z.R₁.IsMonomial (Y.Q (inclusion le_sup_left f)) ∧ ‖Y.Q (inclusion le_sup_left f)‖ = ‖(f : Ω)‖ := by
+  refine ⟨?_, AlmostInvariance.norm_embedding_eq_of_isMonomial_secondChart Y _ hf⟩
+  obtain ⟨e, he, he1, c, hfe⟩ := hf
+  have heK : e ∈ K := MonomialElements.mem_of_mem_centerRing X.C₂ he
+  have hxK : ∀ i, X.C₂.x i ∈ K := fun i => MonomialElements.mem_of_mem_centerRing X.C₂ (X.C₂.x_mem i).1
+  let E : K := ⟨e, heK⟩
+  let Xi : Fin X.C₂.r → K := fun i => ⟨X.C₂.x i, hxK i⟩
+  have hcoe : ((E * ∏ i, Xi i ^ c i : K) : Ω) = e * ∏ i, X.C₂.x i ^ c i := by
+    have h := map_mul K.val E (∏ i, Xi i ^ c i)
+    rw [map_prod] at h
+    simp only [map_zpow₀] at h
+    exact h
+  have hF : f = E * ∏ i, Xi i ^ c i := Subtype.ext (hfe.trans hcoe.symm)
+  rw [hF]
+  simp only [map_mul, map_prod, map_zpow₀]
+  refine MonomialElements.isMonomial_mul _ ?_ (MonomialElements.isMonomial_prod _ _ _ fun i _ => MonomialElements.isMonomial_zpow _ ?_ _)
+  · have hE := (Z.above (liftToAdjoin Z E) ((X.h₃ true).le.1.1 he)).2.2
+      (MonomialElements.isMonomial_of_nnnorm_eq_one X.C₃ ((X.h₃ true).le.1.1 he) he1)
+    rwa [extendedPoint_liftToAdjoin] at hE
+  · have hX := (Z.above (liftToAdjoin Z (Xi i)) ((X.h₃ true).le.1.1 (X.C₂.x_mem i).1)).2.2
+      (MonomialElements.isMonomial_of_isDominatedBy (X.h₃ true).le (MonomialElements.isMonomial_monomialCoords X.C₂ i))
+    rwa [extendedPoint_liftToAdjoin] at hX
+
+end NearUnitEstimates
+end Desingularization.LogResolution.PushedBall.PushedRefinement
+
+end ExtendedPoint
+
+section QuotientNorms
+
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall.PushedRefinement
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions
+namespace NearUnitEstimates
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+
+theorem ne_zero_of_isMonomial {L : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) L) {f : Ω} (hf : C.IsMonomial f) : f ≠ 0 := by
+  obtain ⟨e, he, he1, c, rfl⟩ := hf
+  have hx0 : ∀ i, C.x i ≠ 0 := C.valIndep.1
+  have hE1 : ‖(e : Ω)‖ = 1 := by
+    have : ‖e‖₊ = 1 := he1
+    rw [← coe_nnnorm, this, NNReal.coe_one]
+  have he0 : e ≠ 0 := by
+    intro h
+    rw [h, norm_zero] at hE1
+    exact zero_ne_one hE1
+  exact mul_ne_zero he0 (Finset.prod_ne_zero_iff.2 (fun i _ => zpow_ne_zero _ (hx0 i)))
+
+theorem nnnorm_mul_div_le_of_nnnorm_le {c'' a b pa pb : Ω} (ρ : ℝ≥0) (hc : ‖c''‖ ≤ 1) (ha : ‖pa‖ = ‖a‖) (hb : ‖pb‖ = ‖b‖) (hb0 : b ≠ 0)
+    (h : ‖a‖₊ ≤ ‖b‖₊ * ρ) : ‖c'' * pa / pb‖₊ ≤ ρ := by
+  have hb' : 0 < ‖b‖ := norm_pos_iff.2 hb0
+  have h' : ‖a‖ ≤ ‖b‖ * ρ := by exact_mod_cast h
+  rw [← NNReal.coe_le_coe, coe_nnnorm, norm_div, norm_mul, ha, hb, div_le_iff₀ hb']
+  calc ‖c''‖ * ‖a‖ ≤ 1 * ‖a‖ := mul_le_mul_of_nonneg_right hc (norm_nonneg _)
+    _ = ‖a‖ := one_mul _
+    _ ≤ ‖b‖ * ρ := h'
+    _ = (ρ : ℝ) * ‖b‖ := mul_comm _ _
+
+theorem norm_mul_div_eq_of_norm_eq_of_denom_ne_zero {c'' pq pz : Ω} (h : ‖pq‖ = ‖pz‖) (hz : pz ≠ 0) : ‖c'' * pq / pz‖ = ‖c''‖ := by
+  rw [norm_div, norm_mul, h, mul_div_assoc, div_self (norm_ne_zero_iff.2 hz), mul_one]
+
+theorem norm_div_sub_div_lt_one_of_near {z q pz pq : Ω} (hz : z ≠ 0) (hq : ‖q‖ = ‖z‖) (h0 : ‖pz - z‖ < ‖z‖) (h1 : ‖pq - q‖ < ‖q‖) :
+    ‖pq / pz - q / z‖ < 1 := by
+  have hq0 : q ≠ 0 := by
+    intro h
+    rw [h, norm_zero] at hq
+    exact hz (norm_eq_zero.1 hq.symm)
+  have hr0 := norm_div_sub_one_lt_one_of_norm_sub_lt hz h0
+  have hr1 := norm_div_sub_one_lt_one_of_norm_sub_lt hq0 h1
+  have hpz : pz ≠ 0 := by
+    intro h
+    rw [h, zero_sub, norm_neg] at h0
+    exact lt_irrefl _ h0
+  have e : pq / pz - q / z = (q / z) * ((pq / q) * (pz / z)⁻¹ - 1) := by field_simp
+  rw [e, norm_mul, norm_div, hq, div_self (norm_ne_zero_iff.2 hz), one_mul]
+  exact norm_mul_sub_one_lt_one hr1 (norm_inv_sub_one_lt_one hr0)
+
+theorem norm_mul_div_sub_eq_one_of_near {c'' s z q pz pq : Ω} (hz : z ≠ 0) (hq : ‖q‖ = ‖z‖) (h0 : ‖pz - z‖ < ‖z‖) (h1 : ‖pq - q‖ < ‖q‖)
+    (hc : ‖c''‖ = 1) (hs : ‖c'' - s * z / q‖ = 1) : ‖c'' * pq / pz - s‖ = 1 := by
+  have hq0 : q ≠ 0 := by
+    intro h
+    rw [h, norm_zero] at hq
+    exact hz (norm_eq_zero.1 hq.symm)
+  have hd := norm_div_sub_div_lt_one_of_near hz hq h0 h1
+  have e : c'' * pq / pz - s = (q / z) * (c'' - s * z / q) + c'' * (pq / pz - q / z) := by
+    field_simp
+    ring
+  have n1 : ‖(q / z) * (c'' - s * z / q)‖ = 1 := by
+    rw [norm_mul, norm_div, hq, div_self (norm_ne_zero_iff.2 hz), one_mul, hs]
+  have n2 : ‖c'' * (pq / pz - q / z)‖ < 1 := by
+    rw [norm_mul, hc, one_mul]
+    exact hd
+  rw [e, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rw [n1]; exact (ne_of_lt n2).symm), n1]
+  exact max_eq_left n2.le
+
+theorem norm_mul_div_eq_of_norm_eq_of_num_ne_zero {s z q : Ω} (hz : z ≠ 0) (hq : ‖q‖ = ‖z‖) : ‖s * z / q‖ = ‖s‖ := by
+  rw [norm_div, norm_mul, hq, mul_div_assoc, div_self (norm_ne_zero_iff.2 hz), mul_one]
+
+end NearUnitEstimates
+end Desingularization.LogResolution.PushedBall.PushedRefinement
+
+end QuotientNorms
+
+end QuotientNorms
 
 open IntermediateField
 open scoped NNReal

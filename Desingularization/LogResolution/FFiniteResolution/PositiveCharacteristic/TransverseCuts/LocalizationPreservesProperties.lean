@@ -1,10 +1,81 @@
 module
 
-public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.PullbackUnderLocalization
-public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ModelAsBlowupOfFrame
+public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.DominationOfLocalSubalgebras
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.ExtensionFromInvariantOpen
 
 @[expose] public section
+
+section PullbackUnderLocalization
+
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.LocalizationPreservesProperties
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts
+universe u
+variable {k : Type u} [Field k]
+
+theorem mem_space_and_one_mem_of_one_mem_pullback (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (A : LocalizedFrame k) {J φ : IdealSheaf k A.K}
+    {F' : TorusVarietyWithBoundary k A.K A.j} (hop : F'.X ⊆ normalizedBlowup A.space J) (hJ : IsCoherentIdeal A.space J) (hφ : IsCoherentIdeal A.space φ)
+    (hiso : IsIsoOffLocus A φ J) {R : Subalgebra k A.K} (hR : R ∈ F'.X) (h1 : (1 : A.K) ∈ pullback A.space φ R) :
+    R ∈ A.space ∧ (1 : A.K) ∈ φ R := by
+  obtain ⟨hRl, R₁, hR₁, hd⟩ := isLocalSubalgebra_and_dominates_of_mem_normalizedBlowup hB (hop hR)
+  have h1' := one_mem_of_one_mem_pullback_of_dominates hB hV hI A.F.var hφ hRl hR₁ hd h1
+  have heq : R = R₁ :=
+    hV.dom_eq (hN.var A.F.var hJ).1 (hop hR) (hiso R₁ hR₁ h1') hRl (dominates_refl R) hd
+  subst heq
+  exact ⟨hR₁, h1'⟩
+
+theorem one_mem_pullback_of_one_mem (hI : IdealSheafProperties k) (A : LocalizedFrame k) {φ : IdealSheaf k A.K} (hφ : IsCoherentIdeal A.space φ) {R : Subalgebra k A.K}
+    (hR : R ∈ A.space) (h1 : (1 : A.K) ∈ φ R) : (1 : A.K) ∈ pullback A.space φ R := by
+  rw [hI.pull_self A.F.var hφ hR]
+  exact h1
+
+theorem boundaryIdeal_eq_of_isLocalization (hI : IdealSheafProperties k) (A : LocalizedFrame k) {J : IdealSheaf k A.K} {F' : TorusVarietyWithBoundary k A.K A.j} {c' : PresentationChain F' F'.X}
+    (hL : IsLocalization A.F F' A.c c' J) {R : Subalgebra k A.K} (hR : R ∈ F'.X) (hRX : R ∈ A.space) :
+    F'.π R = A.F.π R := by
+  rw [hL.π_eq R hR, hI.pull_self A.F.var A.F.idl hRX]
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.LocalizationPreservesProperties
+
+end PullbackUnderLocalization
+
+section ModelAsBlowupOfFrame
+
+open scoped BigOperators
+open MvPowerSeries
+namespace Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts
+open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.LocalizationPreservesProperties
+universe u
+
+theorem modelIsBlowupOfFrame_of_localizationProperties {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hV : VarietyProperties k) (hM : ModelProperties k)
+    (hLF : BallAppending.LocalizationProperties k) : ModelIsBlowupOfFrame k := by
+  intro A J F' c' hL hX' I' hI'
+  obtain ⟨htube1, -, -, -, -, -, hlast⟩ := hLF A J F' c' hL
+  obtain ⟨I, d, hIst, hI⟩ := hlast I' hI'
+  have hmodJ : A.F.IsNormalizedBlowup F'.X := ⟨J, hL.st.1, hX'⟩
+  have hT' : F'.tube F'.X = A.F.tube A.space := by
+    rw [htube1]
+    exact (hM.var hmodJ).2.2.2.2.1
+  refine ⟨⟨I, hIst, Set.ext fun R => ⟨fun hR => ?_, fun hR => ?_⟩⟩, fun w hw w' hw' => ?_⟩
+  · have hmodI : A.F.IsNormalizedBlowup (normalizedBlowup A.space I) := ⟨I, hIst.1, rfl⟩
+    obtain ⟨w, hw, -, hc⟩ := (hM.surj hmodI hR).1
+    rw [← hT'] at hw
+    exact ((hI w hw).2 R |>.2 ⟨hR, hc⟩).1
+  · have hmod : F'.IsNormalizedBlowup (normalizedBlowup F'.X I') := hM.isModel_normalizedBlowup (hM.self F').1 hI'.1
+    obtain ⟨w, hw, -, hc⟩ := (hM.surj hmod hR).1
+    exact ((hI w hw).2 R |>.1 ⟨hR, hc⟩).1
+  · have hwt : w ∈ A.F.tube A.space := hw.1
+    have hwt' : w' ∈ A.F.tube A.space := hw'.1.1
+    have hpos : 0 < A.idealNorm J w :=
+      hM.pos (hM.self A.F).1 (isOpenIn_self hV A.F.var) hL.st.1.1 hL.st.1.2.2 hwt
+    have e1 := (hI w (hT' ▸ hwt)).1
+    have e2 := (hI w' (hT' ▸ hwt')).1
+    rw [hw'.2 I hIst, hw'.2 J hL.st, e1] at e2
+    exact (mul_left_cancel₀ (pow_ne_zero d hpos.ne') e2).symm
+
+end Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts
+
+end ModelAsBlowupOfFrame
 
 open scoped BigOperators
 open MvPowerSeries

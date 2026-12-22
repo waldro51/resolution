@@ -1,9 +1,120 @@
 module
 
-public import Desingularization.LogResolution.StableChartRefinement.SameChartBall
-public import Desingularization.LogResolution.StableChartRefinement.GenericDynamics
+public import Desingularization.LogResolution.StableChartRefinement.EqualizerSubalgebra
+public import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
 
 @[expose] public section
+
+section SameChartBall
+
+open IntermediateField MvPolynomial
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall
+open Desingularization.LogResolution.LocalMonomialization
+namespace ChartDynamics
+namespace GaussStableDynamics
+noncomputable section
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {κg : Subfield Ω}
+variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
+  {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
+
+theorem sameChartBall_equivalence (Z : GaussExtension Y) : Equivalence (SameChartBall Z) := by
+  refine ⟨fun P => Or.inl rfl, ?_, ?_⟩
+  · rintro P P' (rfl | ⟨π, π', hπ, ho, ho', hs⟩)
+    · exact Or.inl rfl
+    · exact Or.inr ⟨π', π, isCentredPoint_of_isInUnitBallOf hπ hs, ho', ho, isInUnitBallOf_symm hs⟩
+  · rintro P P' P'' (rfl | ⟨π, π', hπ, ho, ho', hs⟩) h2
+    · exact h2
+    · rcases h2 with rfl | ⟨σ, σ', hσ, hoσ, hoσ', hs'⟩
+      · exact Or.inr ⟨π, π', hπ, ho, ho', hs⟩
+      · have e : π' = σ := eq_of_liesOver Z π' σ (isCentredPoint_of_isInUnitBallOf hπ hs).2 P' ho' hoσ
+        subst e
+        exact Or.inr ⟨π, σ', hπ, ho, hoσ', isInUnitBallOf_trans hs hs'⟩
+
+theorem variables_eq_gaussVariable_or_gaussVars (Z : GaussExtension Y) (i : Fin (Z.m + 1)) : allGaussVars Z i = Y.u ∨ ∃ j, allGaussVars Z i = Z.b j := by
+  refine Fin.cases (Or.inl (variables_zero Z)) (fun j => Or.inr ⟨j, variables_succ Z j⟩) i
+
+theorem exists_isCentredPoint_liesOver_of_isConjugateOverChartPoint (hB : IsLargeHahnField k Ω) (Z : GaussExtension Y) (Q : Point Z) (hQ : IsConjugateOverChartPoint Z Q) :
+    ∃ π, IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π ∧ LiesOver Z π Q := by
+  obtain ⟨j, hj, -, ho⟩ := hQ
+  exact ⟨_, isCentredPoint_comp_of_isometry hB Y Z.R₁ j hj, ho⟩
+
+theorem sameChartBall_of_isClose (hB : IsLargeHahnField k Ω) (Z : GaussExtension Y) (hZ : Z.LiftsCloseMoves) (Q Q' Q'' : Point Z) (hQ : IsConjugateOverChartPoint Z Q)
+    (h1 : SameChartBall Z Q Q') (h2 : IsClose Z Q' Q'') : SameChartBall Z Q Q'' := by
+  obtain ⟨π₀, hπ₀, ho₀⟩ := exists_isCentredPoint_liesOver_of_isConjugateOverChartPoint hB Z Q hQ
+  have key : ∃ π', IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π' ∧ LiesOver Z π' Q' ∧ (π' = π₀ ∨ IsInUnitBallOf Z.R₁.x π₀ π') := by
+    rcases h1 with rfl | ⟨π, π', hπ, ho, ho', hs⟩
+    · exact ⟨π₀, hπ₀, ho₀, Or.inl rfl⟩
+    · have e : π₀ = π := eq_of_liesOver Z π₀ π hπ₀.2 Q ho₀ ho
+      subst e
+      exact ⟨π', isCentredPoint_of_isInUnitBallOf hπ hs, ho', Or.inr hs⟩
+  obtain ⟨π', hπ', ho', hb⟩ := key
+  obtain ⟨hc1, hc2⟩ := h2
+  obtain ⟨π'', hs'', hU'', hfix⟩ := hZ π' Q'.1 Q''.1 hπ' ho'.1 hc1
+  have ho'' : LiesOver Z π'' Q'' := by
+    refine ⟨hU'', fun i f hf => ?_⟩
+    have hf' : (f : Ω) = Y.u ∨ ∃ l, (f : Ω) = Z.b l := by
+      rcases variables_eq_gaussVariable_or_gaussVars Z i with h | ⟨l, h⟩
+      · exact Or.inl (hf.trans h)
+      · exact Or.inr ⟨l, hf.trans h⟩
+    rw [hfix f hf', ho'.2 i f hf, hc2]
+  refine Or.inr ⟨π₀, π'', hπ₀, ho₀, ho'', ?_⟩
+  rcases hb with rfl | hb
+  · exact hs''
+  · exact isInUnitBallOf_trans hb hs''
+
+end
+end GaussStableDynamics
+end ChartDynamics
+end Desingularization.LogResolution.PushedBall
+
+end SameChartBall
+
+section GenericDynamics
+
+open IntermediateField MvPolynomial
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall
+open Desingularization.LogResolution.LocalMonomialization
+namespace ChartDynamics
+namespace GaussStableDynamics
+noncomputable section
+variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {κg : Subfield Ω}
+variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
+  {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
+
+def UnderPointMemLevelSix (Z : GaussExtension Y) : Prop :=
+  ∀ π Q₀, IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π → Z.LiesUnder π Q₀ → Q₀ ∈ X.Lev 6
+
+def IsOverOfGenericConjugate (Z : GaussExtension Y) : Prop := ∀ P s, IsConjugateOfIdentity Z P → IsGenericParam Z P s → IsConjugateOverChartPoint Z (thetaMap Z true s P)
+
+def IsOverOfGenericIsOver (Z : GaussExtension Y) : Prop := ∀ Q c, IsConjugateOverChartPoint Z Q → IsGenericParam Z Q c → IsConjugateOverChartPoint Z (thetaMap Z true c Q)
+
+def ExistsCommonGenericTranslate (Z : GaussExtension Y) : Prop := ∀ P s s', IsConjugateOfIdentity Z P → IsGenericParam Z P s → IsGenericParam Z P s' → ∃ t, IsGenericParam Z P t ∧
+  IsGenericParam Z (thetaMap Z true s P) (t - s) ∧ IsGenericParam Z (thetaMap Z true s' P) (t - s') ∧ IsGenericParam Z (thetaMap Z true t P) (s - t)
+
+def GaussStableMapsInto (Z : GaussExtension Y) : Prop := ∀ Q c c' Q', IsConjugateOverChartPoint Z Q → IsGenericParam Z Q c → (∀ i, ‖(c - c') i‖₊ * Y.ru < 1) →
+  SameChartBall Z Q Q' → SameChartBall Z (thetaMap Z true c Q) (thetaMap Z true c' Q')
+
+def GaussStableMapsOnto (Z : GaussExtension Y) : Prop := ∀ Q c c' Q'', IsConjugateOverChartPoint Z Q → IsGenericParam Z Q c → (∀ i, ‖(c - c') i‖₊ * Y.ru < 1) →
+  SameChartBall Z (thetaMap Z true c Q) Q'' → ∃ Q', SameChartBall Z Q Q' ∧ thetaMap Z true c' Q' = Q''
+
+def GenericDynamicsOfHyps : Prop := ∀ (Z : GaussExtension Y), IsLargeHahnField k Ω → CompleteSpace Ω → IsAlgClosed Ω → Desingularization.LogResolution.IsPerfectPrimeField k → Z.LiftsCloseMoves →
+  IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1 → IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1 →
+  (∃ g : Ω ≃ₐ[k] Ω, (∀ y, ‖g y‖ = ‖y‖) ∧ (∀ f ∈ adjoinTuple Y.Q.fieldRange (Fin.append a Y.c), g f = Y.Θp.g f) ∧
+    (∀ i, g (Z.b i) = Z.b i) ∧ MapsCenterToHenselization Y.pushedGround Z.R₁ (Fin.append a Y.c) g) →
+  ExistsCommonGenericTranslate Z ∧ GaussStableMapsInto Z ∧ GaussStableMapsOnto Z
+
+end
+end GaussStableDynamics
+end ChartDynamics
+end Desingularization.LogResolution.PushedBall
+
+end GenericDynamics
 
 open IntermediateField MvPolynomial
 open scoped NNReal

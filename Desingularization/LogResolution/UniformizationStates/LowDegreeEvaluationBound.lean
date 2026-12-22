@@ -1,10 +1,396 @@
 module
 
-public import Desingularization.LogResolution.UniformizationStates.SeparatingBasisTaylorChart
+public import Desingularization.LogResolution.UniformizationStates.PowerSeriesAlgHomExt
+public import Desingularization.CompleteValuedFields.NonarchimedeanPBasisDefs
+public import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
 public import Mathlib.Topology.MetricSpace.Contracting
 
 @[expose] public section
+
+section RescaledTaylor
+
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.AlgClosedValuedFields.TaylorCharts
+open MvPowerSeries
+
+variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Algebra k P] {n : ℕ}
+
+noncomputable def rescaledTaylor (η : K →ₐ[k] P) (T : K →ₐ[k] MvPowerSeries (Fin n) K) (τ : Fin n → K) :
+    K →ₐ[k] MvPowerSeries (Fin n) P where
+  toRingHom := (rescale (fun i => η (τ i))).comp ((MvPowerSeries.map η.toRingHom).comp T.toRingHom)
+  commutes' c := by
+    classical
+    ext I
+    have e1 : (algebraMap k (MvPowerSeries (Fin n) K)) c = C (algebraMap k K c) :=
+      MvPowerSeries.algebraMap_apply
+    have e2 : (algebraMap k (MvPowerSeries (Fin n) P)) c = C (algebraMap k P c) :=
+      MvPowerSeries.algebraMap_apply
+    show coeff I (rescale (fun i => η (τ i)) (MvPowerSeries.map η.toRingHom (T (algebraMap k K c)))) = _
+    rw [T.commutes, e1, e2, coeff_rescale, MvPowerSeries.coeff_map, coeff_C, coeff_C]
+    split_ifs with h
+    · subst h; simp
+    · simp
+
+lemma coeff_rescaledTaylor (η : K →ₐ[k] P) (T : K →ₐ[k] MvPowerSeries (Fin n) K) (τ : Fin n → K) (g : K)
+    (I : Fin n →₀ ℕ) : coeff I (rescaledTaylor η T τ g) = (∏ i, η (τ i) ^ I i) * η (coeff I (T g)) := by
+  simp only [rescaledTaylor, AlgHom.coe_mk, RingHom.coe_comp, Function.comp_apply, coeff_rescale,
+    MvPowerSeries.coeff_map, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
+  rw [Finsupp.prod_fintype _ _ (fun _ => pow_zero _)]
+
+variable {η : K →ₐ[k] P} {T : K →ₐ[k] MvPowerSeries (Fin n) K} {τ : Fin n → K}
+  (hT0 : ∀ g, constantCoeff (T g) = g) (hT1 : ∀ i, T (τ i) = C (τ i) + X i)
+include hT0
+
+lemma constantCoeff_rescaledTaylor (g : K) : constantCoeff (rescaledTaylor η T τ g) = η g := by
+  rw [← coeff_zero_eq_constantCoeff_apply, coeff_rescaledTaylor, coeff_zero_eq_constantCoeff_apply, hT0]
+  simp
+
+include hT1 in
+lemma rescaledTaylor_apply_coord (i : Fin n) : rescaledTaylor η T τ (τ i) = C (η (τ i)) + η (τ i) • X i := by
+  classical
+  ext I
+  rw [coeff_rescaledTaylor, hT1]
+  simp only [map_add, coeff_C, coeff_X, coeff_smul, smul_eq_mul]
+  by_cases h0 : I = 0
+  · subst h0
+    have : (0 : Fin n →₀ ℕ) ≠ Finsupp.single i 1 := fun h => by
+      have := congrArg Finsupp.degree h; simp at this
+    simp [this]
+  · by_cases h1 : I = Finsupp.single i 1
+    · subst h1
+      simp only [h0, ↓reduceIte, map_zero, map_one, zero_add, mul_one]
+      rw [Finset.prod_eq_single i]
+      · simp
+      · intro b _ hb; simp [Finsupp.single_apply, Ne.symm hb]
+      · simp
+    · simp [h0, h1]
+
+omit hT0 in
+lemma norm_coeff_rescaledTaylor_le {v : Valuation K ℝ≥0} (hη : ∀ g, ‖η g‖ = v g) {c : ℝ≥0}
+    (hTb : ∀ g (I : Fin n →₀ ℕ), v (coeff I (T g)) * ∏ i, v (τ i) ^ I i ≤ c ^ (2 * I.degree) * v g)
+    (g : K) (I : Fin n →₀ ℕ) : ‖coeff I (rescaledTaylor η T τ g)‖ ≤ ((c : ℝ) ^ 2) ^ I.degree * v g := by
+  rw [coeff_rescaledTaylor, norm_mul, norm_prod]
+  simp only [norm_pow, hη]
+  have := hTb g I
+  rw [← pow_mul]
+  calc (∏ i, (v (τ i) : ℝ) ^ I i) * (v (coeff I (T g)) : ℝ)
+      = ((v (coeff I (T g)) * ∏ i, v (τ i) ^ I i : ℝ≥0) : ℝ) := by push_cast; ring
+    _ ≤ ((c ^ (2 * I.degree) * v g : ℝ≥0) : ℝ) := by exact_mod_cast this
+    _ = (c : ℝ) ^ (2 * I.degree) * v g := by push_cast; ring
+
+include hT1 in
+lemma hasUnitCostCoordinatePresentation_rescaledTaylor [IsUltrametricDist P] {v : Valuation K ℝ≥0} (hη : ∀ g, ‖η g‖ = v g)
+    (hτ0 : ∀ i, τ i ≠ 0) : Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasUnitCostCoordinatePresentation v (rescaledTaylor η T τ) := by
+  intro i
+  have hne : η (τ i) ≠ 0 := by
+    intro h; have := hη (τ i); rw [h, norm_zero] at this
+    exact hτ0 i ((map_eq_zero v).1 (by exact_mod_cast this.symm))
+  refine ⟨τ i, (η (τ i))⁻¹, -1, ?_, ?_, by simp⟩
+  · rw [rescaledTaylor_apply_coord hT0 hT1, smul_add, smul_smul, inv_mul_cancel₀ hne, one_smul, smul_eq_C_mul,
+      ← map_mul, inv_mul_cancel₀ hne, map_one]
+    simp
+  · rw [norm_inv, hη, inv_mul_cancel₀]
+    intro h; exact hτ0 i ((map_eq_zero v).1 (by exact_mod_cast h))
+
+end Desingularization.LogResolution.AlgClosedValuedFields.TaylorCharts
+
+end RescaledTaylor
+
+section TaylorChart
+
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.AlgClosedValuedFields.TaylorCharts
+open MvPowerSeries
+
+section
+variable {P : Type u} [CommRing P] {n : ℕ}
+
+lemma coeff_single_subst_of_constantCoeff_eq_zero {G : Fin n → MvPowerSeries (Fin n) P} (hG0 : ∀ i, constantCoeff (G i) = 0)
+    {F : MvPowerSeries (Fin n) P} (hF0 : constantCoeff F = 0) (l : Fin n) :
+    coeff (Finsupp.single l 1) (subst G F) =
+      ∑ j, coeff (Finsupp.single j 1) F * coeff (Finsupp.single l 1) (G j) := by
+  set E : Fin n → MvPowerSeries (Fin n) P := fun _ => F
+  set A : Matrix (Fin n) (Fin n) P := fun _ j => coeff (Finsupp.single j 1) F
+  have h2 := Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.vanishesBelowDegree_two_subst_nonlinearPart (E := E) (A := A) (fun _ => hF0) (fun _ _ => rfl) l G hG0
+  have hF : F = ∑ j, A l j • X j + Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.nonlinearPart E A l := by simp [Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.nonlinearPart, E]
+  conv_lhs => rw [hF]
+  rw [Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.subst_sum_smul_X_add hG0, map_add, h2 _ (by rw [Finsupp.degree_single]; norm_num), add_zero, map_sum]
+  simp [A, coeff_smul]
+
+end
+
+variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
+  [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {v : Valuation K ℝ≥0} {n : ℕ}
+
+def HasTaylorCharts (p : ℕ) (v : Valuation K ℝ≥0) (n : ℕ) : Prop :=
+  ∀ c : ℝ≥0, 1 < c → ∃ (τ : Fin n → K) (T : K →ₐ[k] MvPowerSeries (Fin n) K),
+    (∀ g, constantCoeff (T g) = g) ∧ (∀ i, T (τ i) = C (τ i) + X i) ∧ (∀ i, τ i ≠ 0) ∧
+    (∀ g, ∃ a : (Fin n → Fin p) → K, g = ∑ I, evalMonomial τ I * a I ^ p) ∧
+    ∀ g (I : Fin n →₀ ℕ), v (coeff I (T g)) * ∏ i, v (τ i) ^ I i ≤ c ^ (2 * I.degree) * v g
+
+theorem exists_isVirtualCoordinates (hP : Desingularization.AbsorbingWords.SphericallyComplete P) (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
+    (η : K →ₐ[k] P) (hη : ∀ g, ‖η g‖ = v g) (hch : HasTaylorCharts (k := k) p v n) :
+    ∃ Φ : K →ₐ[k] MvPowerSeries (Fin n) P, Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ := by
+  classical
+  have hp2 : 2 ≤ p := (Fact.out : p.Prime).two_le
+  obtain ⟨τ₀, T₀, hT0, hT1, hτ0, -, hTb⟩ := hch 2 (by norm_num)
+  set Θ := rescaledTaylor η T₀ τ₀
+  have hX : Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasUnitCostCoordinatePresentation v Θ := hasUnitCostCoordinatePresentation_rescaledTaylor hT0 hT1 hη hτ0
+  have hΘc : ∀ g, constantCoeff (Θ g) = η g := constantCoeff_rescaledTaylor hT0
+  have hΘb : ∀ g I, ‖coeff I (Θ g)‖ ≤ (4 : ℝ) ^ I.degree * v g := fun g I => by
+    have := norm_coeff_rescaledTaylor_le hη hTb g I; norm_num at this; exact this
+  obtain ⟨x, hx1, hxlow⟩ := Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.exists_orthonormal_basis_linearPartSeminorm (p := p) hX hp2 hP honto (by norm_num : (0 : ℝ) < 4) hΘb
+  have hlift := fun m => Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.exists_lift_of_linearPartSeminorm_le_one hX hp2 hP (x m) (hx1 m)
+  choose E hE0 hE1 hEnu using hlift
+  set A : Matrix (Fin n) (Fin n) P := fun m l => x m l
+  have hli : LinearIndependent P (fun m => A m) := by
+    rw [Fintype.linearIndependent_iff]
+    intro c hc m
+    have := hxlow c m
+    rw [show (∑ j, c j • x j) = 0 from hc, (Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.isUltrametricSeminorm_linearPartSeminorm hX hp2).map_zero] at this
+    exact norm_le_zero_iff.1 this
+  have hAu : IsUnit A := Matrix.linearIndependent_rows_iff_isUnit.1 hli
+  set B := A⁻¹
+  have hAB : A * B = 1 := Matrix.mul_nonsing_inv A ((Matrix.isUnit_iff_isUnit_det A).1 hAu)
+  have hBA : B * A = 1 := mul_eq_one_comm.1 hAB
+  obtain ⟨G, hG0, hG1, hGE⟩ := Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.exists_subst_inverse_of_mul_eq_one E A B hE0 (fun m l => hE1 m l) hAB
+  have hs := Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.hasSubst_of_constantCoeff_eq_zero hG0
+  let Φ : K →ₐ[k] MvPowerSeries (Fin n) P := ((substAlgHom hs).restrictScalars k).comp Θ
+  have hΦ : ∀ g, Φ g = subst G (Θ g) := fun g => by simp [Φ]
+  have hgen : ∀ (N : ℕ) (m : Fin n) (c : ℝ), 1 < c → ∃ (r : ℕ) (h : Fin r → K) (a : Fin r → P),
+      (∀ s, ‖a s‖ * v (h s) ≤ c) ∧ Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.CoeffEqOnBox p N (X m) (∑ s, a s • Φ (h s)) := by
+    intro N m c hc
+    obtain ⟨r, h, a, hcost, he⟩ := Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.hasBoxPresentationLE_of_truncTensorSeminorm_lt hX (lt_of_le_of_lt (hEnu m N) hc)
+    refine ⟨r, h, a, hcost, ?_⟩
+    have := Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.CoeffEqOnBox.subst hG0 he
+    rw [hGE m, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.subst_sum_smul hG0] at this
+    simpa [hΦ] using this
+  refine ⟨Φ, ⟨fun g => ?_, ?_, fun N m c hc => ?_⟩⟩
+  · rw [hΦ, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.constantCoeff_subst_of_constantCoeff_eq_zero hG0, constantCoeff_rescaledTaylor hT0]
+  · have := Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.norm_coeff_le_valuation_of_subst_approx v (fun g => Φ g) hgen ?_
+    · intro g I; rw [hη]; exact this g I
+    intro c hc
+    set c' : ℝ≥0 := ⟨Real.sqrt c, Real.sqrt_nonneg c⟩
+    have hc' : 1 < c' := by
+      show (1 : ℝ) < Real.sqrt c
+      rw [Real.lt_sqrt zero_le_one]; simpa using hc
+    have hc'2 : ((c' : ℝ)) ^ 2 = c := Real.sq_sqrt (by linarith)
+    obtain ⟨τ, T, hTc0, hTc1, hτc0, hspan, hTcb⟩ := hch c' hc'
+    set Θc := rescaledTaylor η T τ
+    have hΘcc : ∀ g, constantCoeff (Θc g) = η g := constantCoeff_rescaledTaylor hTc0
+    have hne : ∀ i, η (τ i) ≠ 0 := fun i h => by
+      have := hη (τ i); rw [h, norm_zero] at this
+      exact hτc0 i ((map_eq_zero v).1 (by exact_mod_cast this.symm))
+    set D : Fin n → MvPowerSeries (Fin n) P := fun i => (η (τ i))⁻¹ • (Φ (τ i) - C (η (τ i)))
+    have hD0 : ∀ i, constantCoeff (D i) = 0 := fun i => by
+      simp only [D, smul_eq_C_mul, map_mul, map_sub, constantCoeff_C, hΦ, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.constantCoeff_subst_of_constantCoeff_eq_zero hG0,
+        hΘc, sub_self, mul_zero]
+    have hsD := Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.hasSubst_of_constantCoeff_eq_zero hD0
+    refine ⟨fun g => Θc g, D, hD0, fun i l => ?_, fun g I => ?_, fun g => ?_⟩
+    · set F : MvPowerSeries (Fin n) P := (η (τ i))⁻¹ • (Θ (τ i) - C (η (τ i)))
+      have hF0 : constantCoeff F = 0 := by
+        simp only [F, smul_eq_C_mul, map_mul, map_sub, constantCoeff_C, hΘc, sub_self,
+          mul_zero]
+      have hDF : D i = subst G F := by
+        simp only [D, F, hΦ]
+        rw [subst_smul hs, subst_sub hs, subst_C]
+      set z : Fin n → P := fun j => coeff (Finsupp.single j 1) F
+      have hz : Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.linearPartSeminorm v Θ p z ≤ 1 := by
+        refine Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.linearPartSeminorm_le ⟨zero_le_one, F, ?_, hF0, fun l => rfl⟩
+        have e : F = (η (τ i))⁻¹ • Θ (τ i) + (-1 : P) • Θ 1 := by
+          simp only [F, map_one, smul_sub, smul_eq_C_mul, map_neg, map_one, neg_mul, one_mul]
+          rw [← map_mul, inv_mul_cancel₀ (hne i), map_one]; ring
+        rw [e]
+        refine ((Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasBoxPresentationLE.smul_generator 1 _ (τ i)).mono ?_).add ((Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasBoxPresentationLE.smul_generator 1 (-1) 1).mono (by simp))
+        rw [norm_inv, hη, inv_mul_cancel₀]
+        intro h; exact hτc0 i ((map_eq_zero v).1 (by exact_mod_cast h))
+      set y : Fin n → P := fun m => ∑ j, z j * B j m
+      have hzy : (∑ m, y m • x m) = z := by
+        funext j
+        simp only [y, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul]
+        rw [Finset.sum_comm]
+        simp only [mul_assoc, ← Finset.mul_sum]
+        have : ∀ j', ∑ m, B j' m * x m j = (B * A) j' j := fun j' => (Matrix.mul_apply).symm
+        simp only [this, hBA, Matrix.one_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
+          Finset.mem_univ, if_true]
+      have := hxlow y l
+      rw [hzy] at this
+      rw [hDF, coeff_single_subst_of_constantCoeff_eq_zero hG0 hF0 l]
+      simp only [hG1]
+      exact this.trans hz
+    · have := norm_coeff_rescaledTaylor_le (η := η) (T := T) (τ := τ) hη hTcb g I
+      rwa [hc'2] at this
+    · have hU := algHom_ext_of_constantCoeff (p := p) Φ (((substAlgHom hsD).restrictScalars k).comp Θc) τ hspan
+        (fun g => by simp only [AlgHom.coe_comp, Function.comp_apply, AlgHom.coe_restrictScalars',
+          substAlgHom_apply, hΦ, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.constantCoeff_subst_of_constantCoeff_eq_zero hG0, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.constantCoeff_subst_of_constantCoeff_eq_zero hD0, hΘc, hΘcc])
+        (fun i => by
+          simp only [AlgHom.coe_comp, Function.comp_apply, AlgHom.coe_restrictScalars',
+            substAlgHom_apply, Θc, rescaledTaylor_apply_coord hTc0 hTc1, subst_add hsD, subst_C, subst_smul hsD,
+            subst_X hsD, D, smul_smul, mul_inv_cancel₀ (hne i), one_smul]
+          ring)
+      have := congrArg (fun F : K →ₐ[k] MvPowerSeries (Fin n) P => F g) hU
+      simpa using this
+  · obtain ⟨r, h, a, hcost, he⟩ := hgen N m c hc
+    exact ⟨r, h, a, fun s => by rw [hη]; exact hcost s, fun I hI => (he I hI).symm⟩
+
+end Desingularization.LogResolution.AlgClosedValuedFields.TaylorCharts
+
+end TaylorChart
+
+section SeparatingBasisTaylorChart
+
+open scoped NNReal
+open IntermediateField
+universe u
+namespace Desingularization.LogResolution.AlgClosedValuedFields.TaylorCharts
+open MvPowerSeries
+
+variable {k K : Type u} [Field k] [Field K] [Algebra k K]
+
+lemma card_eq_of_isSeparatingBasis {p : ℕ} [Fact p.Prime] [CharP K p] {n n' : ℕ} {τ : Fin n → K} {τ' : Fin n' → K}
+    (h : IsSeparatingBasis k τ) (h' : IsSeparatingBasis k τ') : n = n' := by
+  have hp : ringExpChar K = p := ringExpChar.eq K p
+  have e1 : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p K n := ⟨τ, by
+    have h0 := h; unfold IsSeparatingBasis IsPBasis at h0; rw [hp] at h0; exact h0⟩
+  have e2 : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p K n' := ⟨τ', by
+    have h0 := h'; unfold IsSeparatingBasis IsPBasis at h0; rw [hp] at h0; exact h0⟩
+  exact (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.hasUniquePDegreeOfFrobeniusFinite p K (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.frobeniusFiniteOfHasPDegree p K n e1)).2 n n' e1 e2
+
+lemma ne_zero_of_isOrthoPBasis {p : ℕ} [hp : Fact p.Prime] {v : Valuation K ℝ≥0} {n : ℕ} {τ : Fin n → K} {c : ℝ≥0}
+    (h : IsOrthoPBasis v p τ c) (i : Fin n) : τ i ≠ 0 := by
+  classical
+  intro h0
+  let I0 : Fin n → Fin p := fun _ => ⟨1, hp.out.one_lt⟩
+  have hs : ∑ I, evalMonomial τ I * (if I = I0 then (1 : K) else 0) ^ p = 0 := by
+    have hpz : p ≠ 0 := hp.out.ne_zero
+    simp only [ite_pow, one_pow, zero_pow hpz, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
+      Finset.mem_univ, if_true]
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [I0, h0])
+  have := congrFun (h.1 _ hs) I0
+  simp at this
+
+section
+variable {p : ℕ} [hp : Fact p.Prime] [CharP K p] (v : Valuation K ℝ≥0) {n : ℕ} (τ : Fin n → K)
+  {c : ℝ≥0} (hc : 1 ≤ c) (hopb : IsOrthoPBasis v p τ c)
+include hc hopb
+
+theorem exists_sum_prod_pow_mul_pow_pow_le : ∀ (N : ℕ) (h : K), ∃ (ι : Type) (_ : Fintype ι) (E : ι → Fin n → ℕ) (g : ι → K),
+    h = ∑ s, (∏ i, τ i ^ E s i) * g s ^ p ^ N ∧
+      ∀ s, v ((∏ i, τ i ^ E s i) * g s ^ p ^ N) ≤ c ^ p ^ N * v h := by
+  intro N
+  induction N with
+  | zero =>
+    intro h
+    refine ⟨Unit, inferInstance, fun _ _ => 0, fun _ => h, by simp, fun _ => ?_⟩
+    simp only [pow_zero, Finset.prod_const_one, one_mul, pow_one]
+    exact le_mul_of_one_le_left (by positivity) hc
+  | succ N ih =>
+    intro h
+    obtain ⟨ι, hι, E, g, hsum, hbd⟩ := ih h
+    choose a ha hab using fun s => hopb.2 (g s)
+    refine ⟨ι × (Fin n → Fin p), inferInstance, fun x i => E x.1 i + (x.2 i : ℕ) * p ^ N,
+      fun x => a x.1 x.2, ?_, fun x => ?_⟩
+    · conv_lhs => rw [hsum]
+      rw [Fintype.sum_prod_type]
+      refine Finset.sum_congr rfl fun s _ => ?_
+      have hg : g s ^ p ^ N = ∑ I, (evalMonomial τ I) ^ p ^ N * a s I ^ p ^ (N + 1) := by
+        rw [ha s, sum_pow_char_pow]
+        refine Finset.sum_congr rfl fun I _ => ?_
+        rw [mul_pow, ← pow_mul, ← pow_succ']
+      rw [hg, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun I _ => ?_
+      simp only [evalMonomial, ← Finset.prod_pow, ← mul_assoc, ← Finset.prod_mul_distrib, ← pow_mul, ← pow_add]
+    · obtain ⟨s, I⟩ := x
+      have h1 := hab s I
+      have h2 := hbd s
+      simp only
+      have e : (∏ i, τ i ^ (E s i + (I i : ℕ) * p ^ N)) * a s I ^ p ^ (N + 1) =
+          (∏ i, τ i ^ E s i) * (evalMonomial τ I * a s I ^ p) ^ p ^ N := by
+        rw [mul_pow, ← mul_assoc]
+        congr 1
+        · rw [evalMonomial, ← Finset.prod_pow, ← Finset.prod_mul_distrib]
+          refine Finset.prod_congr rfl fun i _ => ?_
+          rw [← pow_mul, ← pow_add]
+        · rw [← pow_mul, pow_succ']
+      rw [e, map_mul, map_pow]
+      calc v (∏ i, τ i ^ E s i) * v (evalMonomial τ I * a s I ^ p) ^ p ^ N
+          ≤ v (∏ i, τ i ^ E s i) * (c * v (g s)) ^ p ^ N := by gcongr
+        _ = c ^ p ^ N * v ((∏ i, τ i ^ E s i) * g s ^ p ^ N) := by
+            rw [map_mul, map_pow, mul_pow]; ring
+        _ ≤ c ^ p ^ N * (c ^ p ^ N * v h) := by gcongr
+        _ = c ^ (p ^ N + p ^ N) * v h := by rw [pow_add]; ring
+        _ ≤ c ^ p ^ (N + 1) * v h := by
+            gcongr
+            rw [pow_succ]; nlinarith [hp.out.two_le, Nat.one_le_pow N p hp.out.pos]
+
+end
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P] {p : ℕ} [hp : Fact p.Prime]
+  [CharP K p] [CharP P p]
+
+lemma norm_le_of_distLE {η Q : K → P} {d : ℝ} (hd : d < 1) (h : Desingularization.NonarchimedeanAnalysis.DistLE η Q d) (x : K) :
+    ‖Q x‖ ≤ ‖η x‖ := by
+  have h1 := IsUltrametricDist.norm_add_le_max (Q x - η x) (η x)
+  rw [sub_add_cancel] at h1
+  refine h1.trans (max_le ?_ le_rfl)
+  exact (h x).trans (mul_le_of_le_one_left (norm_nonneg _) hd.le)
+
+theorem algHom_eq_of_distLE_of_apply_eq (v : Valuation K ℝ≥0) (η : K →ₐ[k] P) (hη : ∀ g, ‖η g‖ = v g) {n : ℕ}
+    (τ : Fin n → K) {c : ℝ≥0} (hc : 1 ≤ c) (hopb : IsOrthoPBasis v p τ c) (Q Q' : K →ₐ[k] P) {d : ℝ}
+    (hd0 : 0 ≤ d) (hdc : d * c < 1) (hQ : Desingularization.NonarchimedeanAnalysis.DistLE (⇑η) (⇑Q) d) (hQ' : Desingularization.NonarchimedeanAnalysis.DistLE (⇑η) (⇑Q') d)
+    (hτ : ∀ i, Q (τ i) = Q' (τ i)) : Q = Q' := by
+  have hc1 : (1 : ℝ) ≤ c := by exact_mod_cast hc
+  have hd1 : d < 1 := lt_of_le_of_lt (le_mul_of_one_le_right hd0 hc1) hdc
+  ext h
+  by_contra hne
+  have hx : 0 < ‖Q h - Q' h‖ := norm_pos_iff.2 (sub_ne_zero.2 hne)
+  have hbound : ∀ N, ‖Q h - Q' h‖ ≤ (d * c) ^ p ^ N * v h := by
+    intro N
+    obtain ⟨ι, _, E, g, hsum, hbd⟩ := exists_sum_prod_pow_mul_pow_pow_le v τ hc hopb N h
+    have hdiff : Q h - Q' h = ∑ s, Q (∏ i, τ i ^ E s i) * (Q (g s) - Q' (g s)) ^ p ^ N := by
+      conv_lhs => rw [hsum]
+      rw [map_sum, map_sum, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun s _ => ?_
+      have : Q (∏ i, τ i ^ E s i) = Q' (∏ i, τ i ^ E s i) := by simp [map_prod, map_pow, hτ]
+      rw [map_mul, map_mul, this, map_pow, map_pow, ← mul_sub, sub_pow_char_pow]
+    rw [hdiff]
+    refine Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.norm_sum_le_of_forall_norm_le _ _ (by positivity) fun s _ => ?_
+    have hg : ‖Q (g s) - Q' (g s)‖ ≤ d * v (g s) := by
+      have := IsUltrametricDist.norm_add_le_max (Q (g s) - η (g s)) (η (g s) - Q' (g s))
+      rw [sub_add_sub_cancel] at this
+      refine this.trans (max_le ?_ ?_)
+      · rw [← hη]; exact hQ (g s)
+      · rw [norm_sub_rev, ← hη]; exact hQ' (g s)
+    have hb := hbd s
+    rw [map_mul, map_pow] at hb
+    rw [norm_mul, norm_pow]
+    calc ‖Q (∏ i, τ i ^ E s i)‖ * ‖Q (g s) - Q' (g s)‖ ^ p ^ N
+        ≤ v (∏ i, τ i ^ E s i) * (d * v (g s)) ^ p ^ N := by
+          gcongr
+          · exact (norm_le_of_distLE hd1 hQ _).trans (hη _).le
+      _ = d ^ p ^ N * ((v (∏ i, τ i ^ E s i) * v (g s) ^ p ^ N : ℝ≥0) : ℝ) := by
+          push_cast; ring
+      _ ≤ d ^ p ^ N * ((c ^ p ^ N * v h : ℝ≥0) : ℝ) := by gcongr
+      _ = (d * c) ^ p ^ N * v h := by push_cast; ring
+  have hdc0 : 0 ≤ d * c := by positivity
+  obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one (div_pos hx (by positivity : (0:ℝ) < v h + 1)) hdc
+  have h1 := hbound m
+  have h2 : (d * c) ^ p ^ m ≤ (d * c) ^ m :=
+    pow_le_pow_of_le_one hdc0 hdc.le (Nat.lt_pow_self hp.out.one_lt).le
+  have h3 : (d * c) ^ m * v h < ‖Q h - Q' h‖ := by
+    rw [lt_div_iff₀ (by positivity)] at hm
+    nlinarith [NNReal.coe_nonneg (v h), pow_nonneg hdc0 m]
+  nlinarith [NNReal.coe_nonneg (v h)]
+
+end
+
+end Desingularization.LogResolution.AlgClosedValuedFields.TaylorCharts
+
+end SeparatingBasisTaylorChart
 
 section VirtualCoordinateEvaluation
 

@@ -1,11 +1,230 @@
 module
 
-public import Desingularization.LogResolution.StableChartRefinement.ImageOnBase
-public import Desingularization.LogResolution.StableChartRefinement.CompatibleFamilyCriterion
+public import Desingularization.LogResolution.StableChartRefinement.GaussTupleAlgHomExtension
+public import Desingularization.LogResolution.StableChartRefinement.PushedEmbedding
+public import Desingularization.LogResolution.HahnFieldEmbeddings.GaussTupleCriteria
+public import Desingularization.LogResolution.StableChartRefinement.PushforwardHypotheses
 public import Desingularization.LogResolution.StableChartRefinement.HenselizationSubalgebra
 public import Desingularization.LogResolution.StableChartRefinement.ChartTowerGround
 
 @[expose] public section
+
+section SupAdjoinEvaluation
+
+open Set MvPolynomial IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall.PushedFamilies
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.AdditiveWords.GaussTupleEvaluation
+
+section
+variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {k : Type u} [Field k] [Algebra k Ω]
+
+theorem mem_of_mem_centerRing {K : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) K) {f : Ω} (hf : f ∈ C.R) : f ∈ K := by
+  obtain ⟨_, B, hB, hR⟩ := C.aff
+  have hf' : f ∈ centerLocalization (normValuation Ω) B := by rw [← hR]; exact hf
+  obtain ⟨g, hg, h, hh, -, rfl⟩ := hf'
+  exact (hB.2.2 _).2 ⟨g, hg, h, hh, rfl⟩
+
+theorem exists_mvPolynomial_eval₂_eq_of_mem_sup_adjoin {K : IntermediateField k Ω} (Ch : ValuationChart (normValuation Ω) K) {N : ℕ} (a : Fin N → Ω) {g : Ω}
+    (hg : g ∈ Ch.R ⊔ Algebra.adjoin k (range a)) :
+    ∃ p : MvPolynomial (Fin N) K, (∀ d, ((p.coeff d : K) : Ω) ∈ Ch.R) ∧ g = eval₂ (K.val : K →+* Ω) a p := by
+  classical
+  let G : Subalgebra k Ω :=
+    { carrier := {g | ∃ p : MvPolynomial (Fin N) K, (∀ d, ((p.coeff d : K) : Ω) ∈ Ch.R) ∧ g = eval₂ (K.val : K →+* Ω) a p}
+      mul_mem' := by
+        rintro _ _ ⟨p, hp, rfl⟩ ⟨q, hq, rfl⟩
+        refine ⟨p * q, fun d => ?_, by rw [eval₂_mul]⟩
+        rw [coeff_mul]
+        push_cast
+        exact Subalgebra.sum_mem _ fun x _ => Subalgebra.mul_mem _ (hp _) (hq _)
+      add_mem' := by
+        rintro _ _ ⟨p, hp, rfl⟩ ⟨q, hq, rfl⟩
+        refine ⟨p + q, fun d => ?_, by rw [eval₂_add]⟩
+        rw [coeff_add]; push_cast
+        exact Subalgebra.add_mem _ (hp _) (hq _)
+      algebraMap_mem' := fun c => by
+        refine ⟨C (algebraMap k K c), fun d => ?_, by simp⟩
+        rw [coeff_C]
+        split_ifs
+        · simpa using Ch.R.algebraMap_mem c
+        · simpa using Ch.R.zero_mem }
+  have h1 : Ch.R ≤ G := fun f hf =>
+    ⟨MvPolynomial.C ⟨f, mem_of_mem_centerRing Ch hf⟩, fun d => by
+      rw [coeff_C]; split_ifs
+      · exact hf
+      · simpa using Ch.R.zero_mem, by simp⟩
+  have h2 : Algebra.adjoin k (range a) ≤ G := by
+    rw [Algebra.adjoin_le_iff]
+    rintro _ ⟨i, rfl⟩
+    refine ⟨X i, fun d => ?_, by simp⟩
+    rw [coeff_X]; split_ifs
+    · simpa using Ch.R.one_mem
+    · simpa using Ch.R.zero_mem
+  exact (sup_le h1 h2) hg
+
+theorem norm_eval₂_le_one {L : IntermediateField k Ω} (φ : L →ₐ[k] Ω) {N : ℕ} {a : Fin N → Ω} (ha : ∀ i, ‖a i‖ ≤ 1)
+    (p : MvPolynomial (Fin N) L) (hp : ∀ d, ‖φ (p.coeff d)‖ ≤ 1) : ‖eval₂ (φ : L →+* Ω) a p‖ ≤ 1 := by
+  rw [Desingularization.LogResolution.AdditiveWords.GaussTupleEvaluation.eval₂_eq_sum_support]
+  refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun d _ => ?_
+  rw [norm_mul, norm_prod]
+  exact mul_le_one₀ (hp d) (Finset.prod_nonneg fun _ _ => norm_nonneg _) (Finset.prod_le_one (fun _ _ => norm_nonneg _)
+    fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i))
+
+theorem norm_eval₂_lt_one {L : IntermediateField k Ω} (φ : L →ₐ[k] Ω) {N : ℕ} {a : Fin N → Ω} (ha : ∀ i, ‖a i‖ ≤ 1)
+    (p : MvPolynomial (Fin N) L) (hp : ∀ d, ‖φ (p.coeff d)‖ < 1) : ‖eval₂ (φ : L →+* Ω) a p‖ < 1 := by
+  rw [Desingularization.LogResolution.AdditiveWords.GaussTupleEvaluation.eval₂_eq_sum_support]
+  refine norm_sum_lt_of_forall_lt _ _ zero_lt_one fun d _ => ?_
+  rw [norm_mul, norm_prod]
+  calc ‖φ (p.coeff d)‖ * ∏ i, ‖a i ^ d i‖ ≤ ‖φ (p.coeff d)‖ * 1 :=
+        mul_le_mul_of_nonneg_left (Finset.prod_le_one (fun _ _ => norm_nonneg _)
+          fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i)) (norm_nonneg _)
+    _ < 1 := by rw [mul_one]; exact hp d
+
+end
+end Desingularization.LogResolution.PushedBall.PushedFamilies
+
+end SupAdjoinEvaluation
+
+section ImageOnBase
+
+open Set MvPolynomial IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall.PushedFamilies
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.AdditiveWords.GaussTupleEvaluation Desingularization.LogResolution.AdditiveWords.GaussTupleAppend
+
+section
+variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {k : Type u} [Field k] [Algebra k Ω]
+variable {κg : Subfield Ω}
+variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
+  {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
+
+noncomputable def imageOnBase (Y : PushedValuation X) : K →ₐ[k] Ω := Y.Q.comp (IntermediateField.inclusion le_sup_left)
+
+theorem apply_mem_adjoinTuple (i : Fin N) : a i ∈ adjoinTuple K a :=
+  (le_sup_right : adjoin k (range a) ≤ adjoinTuple K a) (subset_adjoin k _ ⟨i, rfl⟩)
+
+theorem isGaussTuple_imageOnBase (Y : PushedValuation X) (hg1 : IsGaussTuple (normValuation Ω) Y.Q.fieldRange.val (Fin.append a Y.c) 1) :
+    IsGaussTuple (normValuation Ω) (imageOnBase Y) a 1 := by
+  have h := isGaussTuple_of_forall_mem (φ := imageOnBase Y) (M := Y.Q.fieldRange) (fun x => ⟨_, rfl⟩) hg1
+  have h2 := isGaussTuple_comp_of_injective h (Fin.castAdd_injective N X.e)
+  simp only [Function.comp_def, Fin.append_left] at h2
+  exact h2
+
+theorem exists_algHom_adjoinTuple_extending_imageOnBase (Y : PushedValuation X) (hg1 : IsGaussTuple (normValuation Ω) Y.Q.fieldRange.val (Fin.append a Y.c) 1)
+    (hga : IsGaussTuple (normValuation Ω) K.val a 1) :
+    ∃ Qa : adjoinTuple K a →ₐ[k] Ω, (∀ f : K, Qa (IntermediateField.inclusion le_sup_left f) = imageOnBase Y f) ∧
+      (∀ i, Qa ⟨a i, apply_mem_adjoinTuple i⟩ = a i) ∧
+      ∀ q : MvPolynomial (Fin N) K, Qa (evalTupleHom le_sup_left apply_mem_adjoinTuple q) = eval₂ (imageOnBase Y : K →+* Ω) a q :=
+  exists_algHom_extension_of_isGaussTuple le_sup_left apply_mem_adjoinTuple le_rfl (fun _ => zero_lt_one) hga (isGaussTuple_imageOnBase Y hg1)
+
+theorem norm_imageOnBase_of_mem_thirdChart (Y : PushedValuation X) (hY : PushedHasSmallerCorank Y) (f : K) (hf : (f : Ω) ∈ X.C₃.R) :
+    ‖imageOnBase Y f‖ ≤ 1 ∧ (‖(f : Ω)‖ < 1 → ‖imageOnBase Y f‖ < 1) ∧ ‖imageOnBase Y f - f‖ < 1 :=
+  hY.1 (IntermediateField.inclusion le_sup_left f) hf
+
+theorem secondChart_centerRing_le_thirdChart (X : ChartTower p K a FF ℓA) : X.C₂.R ≤ X.C₃.R := (X.h₃ true).le.1.1
+
+theorem norm_algHom_of_mem_secondChart_sup_adjoin (Y : PushedValuation X) (hY : PushedHasSmallerCorank Y) (hg1 : IsGaussTuple (normValuation Ω) Y.Q.fieldRange.val (Fin.append a Y.c) 1)
+    (hga : IsGaussTuple (normValuation Ω) K.val a 1) (Qa : adjoinTuple K a →ₐ[k] Ω)
+    (hQa : ∀ q : MvPolynomial (Fin N) K, Qa (evalTupleHom le_sup_left apply_mem_adjoinTuple q) = eval₂ (imageOnBase Y : K →+* Ω) a q)
+    (g : adjoinTuple K a) (hg : (g : Ω) ∈ X.C₂.R ⊔ Algebra.adjoin k (range a)) :
+    ‖Qa g‖ ≤ 1 ∧ (‖(g : Ω)‖ < 1 → ‖Qa g‖ < 1) ∧ (‖(g : Ω)‖ = 1 → ‖Qa g‖ = 1) := by
+  obtain ⟨q, hq, hgq⟩ := exists_mvPolynomial_eval₂_eq_of_mem_sup_adjoin X.C₂ a hg
+  have hg' : g = evalTupleHom le_sup_left apply_mem_adjoinTuple q := Subtype.ext (by rw [coe_evalTupleHom, hgq])
+  have ha1 : ∀ i, ‖a i‖ ≤ 1 := fun i => ((norm_eq_and_le_of_isGaussTuple hga).1 i).le
+  have hc := fun d => norm_imageOnBase_of_mem_thirdChart Y hY (q.coeff d) (secondChart_centerRing_le_thirdChart X (hq d))
+  have hGK := (norm_eq_and_le_of_isGaussTuple hga).2 q
+  have hGQ := (norm_eq_and_le_of_isGaussTuple (isGaussTuple_imageOnBase Y hg1)).2 q
+  have hmon : ∀ d : Fin N →₀ ℕ, ‖∏ i, a i ^ d i‖ = 1 := fun d => by
+    rw [norm_prod]; exact Finset.prod_eq_one fun i _ => by rw [norm_pow, (norm_eq_and_le_of_isGaussTuple hga).1 i]; simp
+  rw [hg', hQa]
+  have hgv : ((evalTupleHom le_sup_left apply_mem_adjoinTuple q : adjoinTuple K a) : Ω) = eval₂ (K.val : K →+* Ω) a q := by
+    rw [coe_evalTupleHom]
+  rw [hgv]
+  refine ⟨norm_eval₂_le_one _ ha1 q fun d => (hc d).1, fun hlt => ?_, fun h1 => ?_⟩
+  · refine norm_eval₂_lt_one _ ha1 q fun d => (hc d).2.1 ?_
+    have h3 := hGK d
+    rw [hmon, mul_one] at h3
+    exact lt_of_le_of_lt h3 hlt
+  · refine le_antisymm (norm_eval₂_le_one _ ha1 q fun d => (hc d).1) ?_
+    by_contra hcon
+    push Not at hcon
+    have hex : ∃ d, ‖((q.coeff d : K) : Ω)‖ = 1 := by
+      by_contra hno
+      push Not at hno
+      have hlt : ∀ d, ‖K.val (q.coeff d)‖ < 1 := fun d => by
+        have h2 := hGK d
+        rw [hmon, mul_one] at h2
+        exact lt_of_le_of_ne (h2.trans h1.le) (hno d)
+      have h4 := norm_eval₂_lt_one K.val ha1 q hlt
+      rw [h1] at h4
+      exact lt_irrefl _ h4
+    obtain ⟨d, hd⟩ := hex
+    have hQd : ‖imageOnBase Y (q.coeff d)‖ = 1 := by
+      rw [← hd]; exact norm_eq_of_norm_sub_lt (by rw [hd]; exact (hc d).2.2)
+    have h5 := hGQ d
+    rw [hmon, mul_one, hQd] at h5
+    exact absurd h5 (not_le.2 hcon)
+
+end
+end Desingularization.LogResolution.PushedBall.PushedFamilies
+
+end ImageOnBase
+
+section CompatibleFamilyCriterion
+
+open IntermediateField
+open scoped NNReal
+universe u
+namespace Desingularization.LogResolution.PushedBall
+open Desingularization.LogResolution.LocalMonomialization
+namespace PushedFamilies
+
+section
+variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
+variable {κg : Subfield Ω}
+variable {p : ℕ} {K : IntermediateField k Ω} {N n nA : ℕ}
+  {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
+  {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA}
+
+def IsPointOfImage (Y : PushedValuation X) (S : Subalgebra k (Ω)) (π : S →ₐ[k] Ω) : Prop :=
+  IsCentredPoint S X.C₂.x π ∧
+  (∀ (f : adjoinTuple (K) ![Y.u]) (f' : S), (f : Ω) ∈ X.C₂.R → (f : Ω) = f' → π f' = Y.Q f) ∧
+  (∀ i (f' : S), (f' : Ω) = a i → π f' = a i)
+
+def ExistsUniquePoint (Y : PushedValuation X) : Prop := ∀ (S : Subalgebra k (Ω)), (S : Set (Ω)) = localHenselization κg (normValuation Ω) (centerSubalgebraSupAdjoin X.C₂ a) →
+  (∃ π, IsPointOfImage Y S π) ∧ ∀ π π', IsPointOfImage Y S π → IsPointOfImage Y S π' → π = π'
+
+def FixesParameterAndMatchesPoints (Y : PushedValuation X) (t : Fin n) (Φ₁ : AutomorphismFamily Y.pushedGround Y.Q.fieldRange (Fin.append a Y.c)) : Prop :=
+  Φ₁.g Y.u = Y.u ∧
+  (∀ (S : Subalgebra k (Ω)), (S : Set (Ω)) = localHenselization κg (normValuation Ω) (centerSubalgebraSupAdjoin X.C₂ a) → ∀ π, IsCentredPoint S X.C₂.x π →
+    (∀ (f : adjoinTuple (K) ![Y.u]) (f' : S), (f : Ω) ∈ X.C₂.R → (f : Ω) = f' → π f' = Y.Q f) →
+    (∀ i (f' : S), (f' : Ω) = a i → π f' = a i) →
+    ∀ (f : adjoinTuple (K) ![Y.u]), (f : Ω) ∈ X.C₁.R → ∀ f' : S,
+      ((f' : Ω) = (FF t).g f → Φ₁.g (Y.Q f) = π f') ∧ ((f' : Ω) = (FF t).g.symm f → Φ₁.g.symm (Y.Q f) = π f')) ∧
+  (∀ (Qa : adjoinTuple (adjoinTuple (K) ![Y.u]) a →ₐ[k] Ω),
+    (∀ (f : adjoinTuple (K) ![Y.u]) (f' : adjoinTuple (adjoinTuple (K) ![Y.u]) a), (f : Ω) = f' → Qa f' = Y.Q f) →
+    (∀ i (f' : adjoinTuple (adjoinTuple (K) ![Y.u]) a), (f' : Ω) = a i → Qa f' = a i) →
+    ∀ (f : adjoinTuple (K) ![Y.u]) (h : adjoinTuple (adjoinTuple (K) ![Y.u]) a), (f : Ω) ∈ K →
+      (FF t).g f = h → Φ₁.g (Y.Q f) = Qa h)
+
+end
+
+section
+variable {k κ : Type u} [Field k] [Field κ] [Algebra k κ]
+variable {κg : Subfield (Desingularization.AbsorbingWords.RealHahnSeries κ)}
+variable {p : ℕ} {K₀ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)} {j : ℕ} {T : Fin j → Desingularization.AbsorbingWords.RealHahnSeries κ} {N n nA : ℕ}
+  {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} {FF : Fin n → AutomorphismFamily κg (adjoinTuple K₀ T) a}
+  {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation _) (adjoinTuple K₀ T)) (Desingularization.AbsorbingWords.RealHahnSeries κ) 1} {X : ChartTower p (adjoinTuple K₀ T) a FF ℓA}
+
+theorem isCompatibleFamily_of_fixesParameterAndMatchesPoints {Y : PushedValuation X} {t : Fin n} {Φ₁ : AutomorphismFamily Y.pushedGround Y.Q.fieldRange (Fin.append a Y.c)} (h : FixesParameterAndMatchesPoints Y t Φ₁)
+    (hg : Φ₁.HasGroupLaw) : IsCompatibleFamily Y t Φ₁ := ⟨h.1, h.2.1, h.2.2, hg⟩
+end
+end PushedFamilies
+end Desingularization.LogResolution.PushedBall
+
+end CompatibleFamilyCriterion
 
 section CenterSubalgebraAdjoinTuple
 

@@ -1,11 +1,451 @@
 module
 
-public import Desingularization.LogResolution.OrthonormalFrames.RestrictTaylorCompletion
-public import Desingularization.LogResolution.OrthonormalFrames.MinpolyCoeffTateAlgebraIsometry
+public import Desingularization.LogResolution.OrthonormalFrames.ReductionSubalgebraIndependence
+public import Desingularization.LogResolution.IsometricExtensions.TateAlgebra
+public import Desingularization.LogResolution.PurelyInseparableApproximation.TateAlgebraPolynomialValues
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
 public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 
 @[expose] public section
+
+section RestrictTaylorCompletion
+
+section AlgebraicIndependentSpanOfReduction
+
+open scoped NNReal Topology
+open MvPowerSeries Filter
+
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.AdjoinRangeClosure
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NilpotentDerivations.Reduction Desingularization.LogResolution.DeckTransformations.TateFractionField
+
+section
+variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
+  [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n n' j m : ℕ}
+variable {T : SettingWithHull p η n n' j m}
+variable (hR : RestrictTaylorProperties T)
+include hR
+
+lemma memTateAlgebra_eval_of_coeff_norm_le_one [CompleteSpace P] (C' : MvPolynomial (Fin m) P) (hC : ∀ I, C'.coeff I ∈ T.K' ∧ ‖C'.coeff I‖ ≤ 1)
+    (w : Fin m → P) : MemTateAlgebra T.K' w 1 (MvPolynomial.eval w C') := by
+  refine ⟨C', Desingularization.LogResolution.FiberSystems.TranslationComposition.isRestricted_coe C', fun I => ?_, ?_⟩
+  · rw [MvPolynomial.coeff_coe]; exact hC I
+  · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_coe]; rfl
+
+lemma exists_memTateAlgebra_norm_sub_sum_lt_one [CompleteSpace P] (wb : Fin m → MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) (wK : Fin m → T.KK)
+    (hw1 : ∀ i, ‖(wK i : P)‖ ≤ 1) (hwA : ∀ i, (wK i : P) ∈ T.toUltrametricSetting.adjoinRangeClosure)
+    (hwr : ∀ i, (wb i : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restrictTaylor (wK i)))
+    {s : ℕ} (bb : Fin s → MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) (yb : Fin s → T.KK)
+    (hbA : ∀ i, (yb i : P) ∈ T.toUltrametricSetting.adjoinRangeClosure) (hb1 : ∀ i, ‖(yb i : P)‖ ≤ 1)
+    (hbr : ∀ i, (bb i : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restrictTaylor (yb i)))
+    (hspan : ∀ f ∈ reductionSubalgebra hR, f ∈ Submodule.span (Algebra.adjoin (residueSubfield T.K') (Set.range wb)) (Set.range bb)) :
+    ∀ y ∈ T.toUltrametricSetting.adjoinRangeClosure, ‖y‖ ≤ 1 → ∃ c : Fin s → P, (∀ i, MemTateAlgebra T.K' (fun i => (wK i : P)) 1 (c i)) ∧
+      ‖y - ∑ i, c i * (yb i : P)‖ < 1 := by
+  classical
+  intro y hy hy1
+  set yK : T.KK := ⟨y, hR.sub y hy⟩
+  obtain ⟨G, hG⟩ := exists_mvPolynomial_eq_reduction_restrictTaylor hR hy hy1 (x := yK)
+  have hGMemReduction : G ∈ reductionSubalgebra hR := ⟨yK, hy, hy1, hG⟩
+  obtain ⟨r, hr⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 (hspan G hGMemReduction)
+  have hQ : ∀ i, ∃ Q : MvPolynomial (Fin m) (residueSubfield T.K'), MvPolynomial.aeval wb Q = r i := by
+    intro i
+    have h3 : ((r i : MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P))) ∈ (MvPolynomial.aeval (R := residueSubfield T.K') wb).range := by
+      rw [← Algebra.adjoin_range_eq_range_aeval]; exact (r i).2
+    exact h3
+  choose Q hQ using hQ
+  choose Q' hQ'K hQ'r using fun i => exists_unitBall_lift_of_residueSubfield T.K' (Q i)
+  set C' : Fin s → MvPolynomial (Fin m) P := fun i => MvPolynomial.map (Desingularization.NilpotentDerivations.Reduction.unitBall P).subtype (Q' i) with hC'def
+  have hC' : ∀ i I, (C' i).coeff I ∈ T.K' ∧ ‖(C' i).coeff I‖ ≤ 1 := fun i I => by
+    rw [hC'def, MvPolynomial.coeff_map]; exact ⟨hQ'K i I, Desingularization.NilpotentDerivations.Reduction.norm_coe_unitBall_le_one _⟩
+  set cK : Fin s → T.KK := fun i => evalAmbient (C' i) (fun I => (hC' i I).1) wK with hcK
+  have hcK1 : ∀ i, ‖(cK i : P)‖ ≤ 1 := fun i => by
+    rw [hcK, coe_evalAmbient]; exact norm_eval_le_of_norm_coeff_le hw1 _ zero_le_one fun I => (hC' i I).2
+  refine ⟨fun i => (cK i : P), fun i => ?_, ?_⟩
+  · have := memTateAlgebra_eval_of_coeff_norm_le_one hR (C' i) (hC' i) (fun i => (wK i : P))
+    rw [← coe_evalAmbient (C' i) (fun I => (hC' i I).1) wK] at this
+    exact this
+  set d : T.KK := yK - ∑ i, cK i * yb i with hd
+  have hdc : (d : P) = y - ∑ i, (cK i : P) * (yb i : P) := by rw [hd]; push_cast; rfl
+  rw [← hdc]
+  have hdA : (d : P) ∈ T.toUltrametricSetting.adjoinRangeClosure := by
+    rw [hdc]
+    exact (adjoinRangeClosureSubring T.toUltrametricSetting).sub_mem hy (Subring.sum_mem _ fun i _ => (adjoinRangeClosureSubring T.toUltrametricSetting).mul_mem
+      (evalAmbient_mem_adjoinRangeClosure _ _ _ hwA) (hbA i))
+  have hterm1 : ∀ i, ‖(cK i : P) * (yb i : P)‖ ≤ 1 := fun i => by
+    rw [norm_mul]; exact mul_le_one₀ (hcK1 i) (norm_nonneg _) (hb1 i)
+  have hd1 : ‖(d : P)‖ ≤ 1 := by
+    rw [hdc, sub_eq_add_neg]
+    refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hy1 ?_)
+    rw [norm_neg]
+    exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => hterm1 i
+  refine norm_lt_one_of_reduction_restrictTaylor_eq_zero hR hdA hd1 ?_
+  have hint : ∀ i, Desingularization.NilpotentDerivations.Reduction.HasIntegralCoeffs (T.restrictTaylor (cK i * yb i)) := fun i => hasIntegralCoeffs_restrictTaylor hR (hterm1 i)
+  have hsumI := reduction_sum_and_hasIntegralCoeffs_sum Finset.univ (fun i => T.restrictTaylor (cK i * yb i)) hint
+  have hres : T.restrictTaylor d = T.restrictTaylor yK - ∑ i, T.restrictTaylor (cK i * yb i) := by
+    rw [hd, ← restrictTaylorHom_apply hR, map_sub, map_sum]; rfl
+  have hred : ∀ i, Desingularization.NilpotentDerivations.Reduction.reduction (T.restrictTaylor (cK i * yb i)) =
+      ((MvPolynomial.aeval wb (Q i) * bb i : MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) := by
+    intro i
+    rw [(hR.add _ _).2, Desingularization.NilpotentDerivations.Reduction.reduction_mul (hasIntegralCoeffs_restrictTaylor hR (hcK1 i)) (hasIntegralCoeffs_restrictTaylor hR (hb1 i)), MvPolynomial.coe_mul, hbr,
+      reduction_restrictTaylor_evalAmbient hR wK hw1 wb (fun a => hwr a) (C' i) (hC' i) (Q' i) (Q i) rfl (hQ'r i)]
+  rw [hres, Desingularization.NilpotentDerivations.Reduction.reduction_sub (hasIntegralCoeffs_restrictTaylor hR hy1) hsumI.2, hsumI.1, ← hG]
+  simp_rw [hred]
+  rw [sub_eq_zero]
+  have : G = ∑ i, MvPolynomial.aeval wb (Q i) * bb i := by
+    rw [← hr]; refine Finset.sum_congr rfl fun i _ => ?_; rw [hQ]; rfl
+  rw [this]
+  exact map_sum (MvPolynomial.coeToMvPowerSeries.ringHom (σ := Fin m) (R := Desingularization.NilpotentDerivations.Reduction.residueField P)) _ _
+
+end
+
+end Desingularization.LogResolution.DeckTransformations.AdjoinRangeClosure
+
+end AlgebraicIndependentSpanOfReduction
+
+section RestrictTaylorCompletion
+
+open scoped NNReal Topology
+open MvPowerSeries Filter
+
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.AdjoinRangeClosure
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NilpotentDerivations.Reduction Desingularization.LogResolution.DeckTransformations.TateFractionField Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap
+
+section
+variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
+  [Algebra k P] {p : ℕ} {η : K →ₐ[k] P} {n n' j m : ℕ}
+variable {T : SettingWithHull p η n n' j m} (hR : RestrictTaylorProperties T)
+include hR
+
+noncomputable def restrictTaylorBounded : T.KK →+* Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesSubring m P :=
+  (restrictTaylorHom hR).codRestrict (Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesSubring m P) fun x => (hR.iso x).1
+
+noncomputable def restrictTaylorCompletion : T.KK →+* completedSeriesField m P := (boundedSeriesToCompletion m P).comp (restrictTaylorBounded hR)
+
+lemma norm_restrictTaylorCompletion (x : T.KK) : ‖restrictTaylorCompletion hR x‖ = ‖(x : P)‖ := by
+  rw [restrictTaylorCompletion, RingHom.comp_apply, norm_boundedSeriesToCompletion]; exact supNorm_restrictTaylor hR x
+
+lemma restrictTaylorCompletion_of_mem_coeffField {x : T.KK} (hx : (x : P) ∈ T.K') : restrictTaylorCompletion hR x = completionC m P x := by
+  rw [restrictTaylorCompletion, RingHom.comp_apply, completionC, RingHom.comp_apply]
+  congr 1
+  exact Subtype.ext (hR.cst x hx)
+
+end
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P] {m : ℕ}
+
+lemma eval₂_boundedSeriesToCompletion (f : Fin m → Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesSubring m P) (G₀ : MvPolynomial (Fin m) P) :
+    MvPolynomial.eval₂ (completionC m P) (fun i => boundedSeriesToCompletion m P (f i)) G₀ =
+      boundedSeriesToCompletion m P ⟨MvPolynomial.eval₂ (C : P →+* MvPowerSeries (Fin m) P) (fun i => (f i : MvPowerSeries (Fin m) P)) G₀,
+        hasBoundedCoeffs_eval₂ G₀ _ fun i => (f i).2⟩ := by
+  have e : (⟨MvPolynomial.eval₂ (C : P →+* MvPowerSeries (Fin m) P) (fun i => (f i : MvPowerSeries (Fin m) P)) G₀,
+      hasBoundedCoeffs_eval₂ G₀ _ fun i => (f i).2⟩ : Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesSubring m P) = MvPolynomial.eval₂ (boundedC m P) f G₀ := by
+    apply Subtype.ext
+    show _ = (Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesSubring m P).subtype (MvPolynomial.eval₂ (boundedC m P) f G₀)
+    rw [MvPolynomial.eval₂_comp_left]; rfl
+  rw [e, MvPolynomial.eval₂_comp_left]; rfl
+
+lemma isGaussVariables_boundedSeriesToCompletion_of_reduction (hP : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) (f : Fin m → Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesSubring m P)
+    (hf : ∀ i, Desingularization.NilpotentDerivations.Reduction.HasIntegralCoeffs (f i : MvPowerSeries (Fin m) P)) (wb : Fin m → MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P))
+    (hwb : ∀ i, (wb i : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (f i : MvPowerSeries (Fin m) P))
+    (hind : AlgebraicIndependent (Desingularization.NilpotentDerivations.Reduction.residueField P) wb) : IsGaussVariables (constantSubfield m P) (fun i => boundedSeriesToCompletion m P (f i)) := by
+  refine ⟨fun i => by rw [norm_boundedSeriesToCompletion]; exact supNorm_le_one_of_hasIntegralCoeffs (hf i), fun G hG I => ?_⟩
+  have hr : G ∈ Set.range (MvPolynomial.map (completionC m P)) := by
+    rw [MvPolynomial.mem_range_map_iff_coeffs_subset]
+    intro z hz
+    obtain ⟨J, -, rfl⟩ := MvPolynomial.mem_coeffs_iff.1 hz
+    exact hG J
+  obtain ⟨G₀, rfl⟩ := hr
+  rw [MvPolynomial.eval_map, eval₂_boundedSeriesToCompletion, norm_boundedSeriesToCompletion, MvPolynomial.coeff_map, norm_completionC]
+  have hK : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ (⊤ : Subfield P), ‖x‖ = r := fun r hr => by
+    obtain ⟨a, ha⟩ := hP r hr; exact ⟨a, trivial, ha⟩
+  have hind1 : AlgebraicIndependent (residueSubfield (⊤ : Subfield P)) wb :=
+    hind.restrictScalars (Subtype.val_injective)
+  have hind2 : AlgebraicIndependent (residueSubfield (⊤ : Subfield P)) fun i => Desingularization.NilpotentDerivations.Reduction.reduction (f i : MvPowerSeries (Fin m) P) := by
+    have := hind1.map' (f := ((MvPolynomial.coeToMvPowerSeries.algHom (Desingularization.NilpotentDerivations.Reduction.residueField P)).restrictScalars
+      (residueSubfield (⊤ : Subfield P)) : MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P) →ₐ[residueSubfield (⊤ : Subfield P)] MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)))
+      (MvPolynomial.coe_injective _ _)
+    convert this using 1
+    funext a; rw [← hwb a]; rfl
+  exact norm_coeff_le_supNorm_eval₂_of_reduction_indep (⊤ : Subfield P) hK (fun i => (f i : MvPowerSeries (Fin m) P)) hf hind2 G₀
+    (fun _ => trivial) I
+
+end
+
+section
+variable {P : Type u} [NormedField P] [IsUltrametricDist P] {m : ℕ}
+
+lemma isRestricted_eval₂ {τ : Type*} (G : MvPolynomial τ P) (f : τ → MvPowerSeries (Fin m) P)
+    (hf : ∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (f i)) : Desingularization.NonarchimedeanAnalysis.IsRestricted (MvPolynomial.eval₂ (C : P →+* MvPowerSeries (Fin m) P) f G) := by
+  induction G using MvPolynomial.induction_on with
+  | C a => rw [MvPolynomial.eval₂_C]; exact Desingularization.LogResolution.FiberSystems.TranslationComposition.isRestricted_C a
+  | add a b ha hb => rw [MvPolynomial.eval₂_add]; exact Desingularization.LogResolution.FiberSystems.TranslationComposition.isRestricted_add ha hb
+  | mul_X a i ha => rw [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_X]; exact Desingularization.LogResolution.FiberSystems.TranslationComposition.isRestricted_mul ha (hf i)
+
+lemma isRestricted_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries (Fin m) P) (hf : ∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (f i)) :
+    Desingularization.NonarchimedeanAnalysis.IsRestricted (∑ i ∈ s, f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using Desingularization.LogResolution.FiberSystems.TranslationComposition.isRestricted_zero
+  | insert a s ha ih => rw [Finset.sum_insert ha]; exact Desingularization.LogResolution.FiberSystems.TranslationComposition.isRestricted_add (hf a) ih
+
+noncomputable def liftedGeneratorCompletion {s : ℕ} (bt' : Fin s → MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.unitBall P)) (i : Fin s) : completedSeriesField m P :=
+  boundedSeriesToCompletion m P ⟨((MvPolynomial.map (Desingularization.NilpotentDerivations.Reduction.unitBall P).subtype (bt' i) : MvPolynomial (Fin m) P) : MvPowerSeries (Fin m) P),
+    hasBoundedCoeffs_coe _⟩
+
+lemma exists_isBoundedPolynomialCombination_norm_sub_lt_one (f : Fin m → Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesSubring m P) (hf : ∀ i, Desingularization.NilpotentDerivations.Reduction.HasIntegralCoeffs (f i : MvPowerSeries (Fin m) P))
+    (hfr : ∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (f i : MvPowerSeries (Fin m) P)) (wb : Fin m → MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P))
+    (hwb : ∀ i, (wb i : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (f i : MvPowerSeries (Fin m) P))
+    {s : ℕ} (bt' : Fin s → MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.unitBall P))
+    (hspan : Submodule.span (Algebra.adjoin (Desingularization.NilpotentDerivations.Reduction.residueField P) (Set.range wb))
+      (Set.range fun i => MvPolynomial.map (IsLocalRing.residue (Desingularization.NilpotentDerivations.Reduction.unitBall P)) (bt' i)) = ⊤)
+    (Z : MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.unitBall P)) :
+    ∃ l, IsBoundedPolynomialCombination (constantSubfield m P) (fun i => boundedSeriesToCompletion m P (f i)) (liftedGeneratorCompletion bt') l ∧
+      ‖boundedSeriesToCompletion m P ⟨((MvPolynomial.map (Desingularization.NilpotentDerivations.Reduction.unitBall P).subtype Z : MvPolynomial (Fin m) P) : MvPowerSeries (Fin m) P),
+        hasBoundedCoeffs_coe _⟩ - l‖ < 1 := by
+  classical
+  set bt := fun i => MvPolynomial.map (IsLocalRing.residue (Desingularization.NilpotentDerivations.Reduction.unitBall P)) (bt' i) with hbt
+  have hZ : MvPolynomial.map (IsLocalRing.residue (Desingularization.NilpotentDerivations.Reduction.unitBall P)) Z ∈ Submodule.span
+      (Algebra.adjoin (Desingularization.NilpotentDerivations.Reduction.residueField P) (Set.range wb)) (Set.range bt) := by rw [hspan]; trivial
+  obtain ⟨r, hr⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 hZ
+  have hQ : ∀ i, ∃ Q : MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P), MvPolynomial.aeval wb Q = r i := by
+    intro i
+    have h3 : ((r i : MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P))) ∈ (MvPolynomial.aeval (R := Desingularization.NilpotentDerivations.Reduction.residueField P) wb).range := by
+      rw [← Algebra.adjoin_range_eq_range_aeval]; exact (r i).2
+    exact h3
+  choose Q hQ using hQ
+  choose Q' hQ' using fun i => MvPolynomial.map_surjective _ IsLocalRing.residue_surjective (Q i)
+  have hfi : ∀ i, Desingularization.NilpotentDerivations.Reduction.HasIntegralCoeffs ((fun a => (f a : MvPowerSeries (Fin m) P)) i) := hf
+  set Gs : Fin s → MvPowerSeries (Fin m) P := fun i =>
+    MvPolynomial.eval₂ ((C : P →+* MvPowerSeries (Fin m) P).comp (Desingularization.NilpotentDerivations.Reduction.unitBall P).subtype)
+      (fun a => (f a : MvPowerSeries (Fin m) P)) (Q' i) with hGs
+  have hGsI : ∀ i, Desingularization.NilpotentDerivations.Reduction.HasIntegralCoeffs (Gs i) := fun i => hasIntegralCoeffs_eval₂ _ _ hfi
+  have hGsB : ∀ i, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Gs i) := fun i => ⟨1, hGsI i⟩
+  have hGs2 : ∀ i, Gs i = MvPolynomial.eval₂ (C : P →+* MvPowerSeries (Fin m) P)
+      (fun a => (f a : MvPowerSeries (Fin m) P)) (MvPolynomial.map (Desingularization.NilpotentDerivations.Reduction.unitBall P).subtype (Q' i)) := fun i => by
+    rw [hGs, MvPolynomial.eval₂_map]
+  set g : Fin s → completedSeriesField m P := fun i => boundedSeriesToCompletion m P ⟨Gs i, hGsB i⟩ with hg
+  have hgPW : ∀ i, g i ∈ polynomialValues (constantSubfield m P) (fun i => boundedSeriesToCompletion m P (f i)) := by
+    intro i
+    obtain ⟨A', hA'⟩ := exists_eval₂_constantSubfield_eq_eval₂_completionC (MvPolynomial.map (Desingularization.NilpotentDerivations.Reduction.unitBall P).subtype (Q' i)) (fun i => boundedSeriesToCompletion m P (f i))
+    refine ⟨A', ?_⟩
+    rw [MvPolynomial.coe_eval₂Hom, hA', eval₂_boundedSeriesToCompletion]
+    exact congrArg (boundedSeriesToCompletion m P) (Subtype.ext (hGs2 i).symm)
+  refine ⟨∑ i, g i * liftedGeneratorCompletion bt' i, ⟨g, fun i => ⟨hgPW i, ?_⟩, rfl⟩, ?_⟩
+  · rw [hg, norm_boundedSeriesToCompletion]; exact supNorm_le_one_of_hasIntegralCoeffs (hGsI i)
+  set Bs : Fin s → MvPowerSeries (Fin m) P := fun i =>
+    ((MvPolynomial.map (Desingularization.NilpotentDerivations.Reduction.unitBall P).subtype (bt' i) : MvPolynomial (Fin m) P) : MvPowerSeries (Fin m) P) with hBs
+  set Zs : MvPowerSeries (Fin m) P :=
+    ((MvPolynomial.map (Desingularization.NilpotentDerivations.Reduction.unitBall P).subtype Z : MvPolynomial (Fin m) P) : MvPowerSeries (Fin m) P) with hZs
+  have hcoeI : ∀ Y : MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.unitBall P), Desingularization.NilpotentDerivations.Reduction.HasIntegralCoeffs (((MvPolynomial.map (Desingularization.NilpotentDerivations.Reduction.unitBall P).subtype Y :
+      MvPolynomial (Fin m) P) : MvPowerSeries (Fin m) P)) := fun Y I => by
+    rw [MvPolynomial.coeff_coe, MvPolynomial.coeff_map]; exact Desingularization.NilpotentDerivations.Reduction.norm_coe_unitBall_le_one _
+  set D := Zs - ∑ i, Gs i * Bs i with hD
+  have hDB : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs D := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub (hasBoundedCoeffs_coe _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun i _ =>
+    Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (hGsB i) (hasBoundedCoeffs_coe _))
+  have hΦD : boundedSeriesToCompletion m P ⟨Zs, hasBoundedCoeffs_coe _⟩ - ∑ i, g i * liftedGeneratorCompletion bt' i = boundedSeriesToCompletion m P ⟨D, hDB⟩ := by
+    have e : (⟨D, hDB⟩ : Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesSubring m P) = ⟨Zs, hasBoundedCoeffs_coe _⟩ - ∑ i, (⟨Gs i, hGsB i⟩ : Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesSubring m P) *
+        ⟨Bs i, hasBoundedCoeffs_coe _⟩ := by
+      apply Subtype.ext; simp [hD]
+    rw [e, map_sub, map_sum]
+    simp only [map_mul]
+    rfl
+  rw [hΦD, norm_boundedSeriesToCompletion]
+  show Desingularization.NonarchimedeanAnalysis.supNorm D < 1
+  have hprodI : ∀ i, Desingularization.NilpotentDerivations.Reduction.HasIntegralCoeffs (Gs i * Bs i) := fun i => Desingularization.NilpotentDerivations.Reduction.hasIntegralCoeffs_mul (hGsI i) (hcoeI _)
+  have hsumI := reduction_sum_and_hasIntegralCoeffs_sum Finset.univ (fun i => Gs i * Bs i) hprodI
+  have hDI : Desingularization.NilpotentDerivations.Reduction.HasIntegralCoeffs D := Desingularization.NilpotentDerivations.Reduction.hasIntegralCoeffs_sub (hcoeI Z) hsumI.2
+  have hDr : Desingularization.NonarchimedeanAnalysis.IsRestricted D := Desingularization.LogResolution.FiberSystems.TranslationComposition.isRestricted_sub (Desingularization.LogResolution.FiberSystems.TranslationComposition.isRestricted_coe _)
+    (isRestricted_sum _ _ fun i => Desingularization.LogResolution.FiberSystems.TranslationComposition.isRestricted_mul (by rw [hGs2]; exact isRestricted_eval₂ _ _ hfr)
+      (Desingularization.LogResolution.FiberSystems.TranslationComposition.isRestricted_coe _))
+  refine supNorm_lt_one_of_reduction_eq_zero hDr hDI ?_
+  rw [hD, Desingularization.NilpotentDerivations.Reduction.reduction_sub (hcoeI Z) hsumI.2, hsumI.1, sub_eq_zero, reduction_coe_map_subtype]
+  have hterm : ∀ i, Desingularization.NilpotentDerivations.Reduction.reduction (Gs i * Bs i) =
+      ((MvPolynomial.aeval wb (Q i) * bt i : MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) := by
+    intro i
+    rw [Desingularization.NilpotentDerivations.Reduction.reduction_mul (hGsI i) (hcoeI _), hGs, reduction_eval₂_subtype_eq_aeval (Q' i) _ hfi wb hwb, hQ' i, reduction_coe_map_subtype,
+      MvPolynomial.coe_mul]
+  simp_rw [hterm]
+  rw [← hr]
+  have : ∑ i, (r i) • bt i = ∑ i, MvPolynomial.aeval wb (Q i) * bt i := by
+    refine Finset.sum_congr rfl fun i _ => ?_; rw [hQ]; rfl
+  rw [this]
+  exact map_sum (MvPolynomial.coeToMvPowerSeries.ringHom (σ := Fin m) (R := Desingularization.NilpotentDerivations.Reduction.residueField P)) _ _
+
+end
+
+end Desingularization.LogResolution.DeckTransformations.AdjoinRangeClosure
+
+end RestrictTaylorCompletion
+
+end RestrictTaylorCompletion
+
+section MinpolyCoeffTateAlgebraIsometry
+
+section TateAlgebraMapIsometry
+
+open scoped NNReal Topology
+open MvPowerSeries Filter
+
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.AdjoinRangeClosure
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.DeckTransformations.TateFractionField
+
+section
+variable {P H : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
+    [NormedField H] [IsUltrametricDist H] [CompleteSpace H]
+
+lemma memTateAlgebra_zero (K' : Subfield P) {m : ℕ} (w : Fin m → P) : MemTateAlgebra K' w 1 (0 : P) :=
+  ⟨0, fun ε hε => by simp [(not_le.2 hε)],
+    fun I => by simp [zero_mem], by simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]⟩
+
+lemma memTateAlgebra_of_map_isometry (KK : Subfield P) (hKK : IsClosed (KK : Set P)) (K' : Subfield P)
+    {m : ℕ} (w : Fin m → P) (hwKK : ∀ i, w i ∈ KK) (hw1 : ∀ i, ‖w i‖ ≤ 1)
+    (φ : KK →+* H) (hφ : ∀ x, ‖φ x‖ = ‖(x : P)‖)
+    (K'H : Subfield H) (hK'H : ∀ z, z ∈ K'H ↔ ∃ c : KK, (c : P) ∈ K' ∧ φ c = z)
+    (wH : Fin m → H) (hwH : ∀ i, wH i = φ ⟨w i, hwKK i⟩)
+    (x : KK) (hx : MemTateAlgebra K'H wH 1 (φ x)) : MemTateAlgebra K' w 1 (x : P) := by
+  obtain ⟨c, hcr, hc, hce⟩ := hx
+  have ha : ∀ I, ∃ b : KK, (b : P) ∈ K' ∧ φ b = coeff I c := fun I => (hK'H _).1 (hc I).1
+  choose a ha1 ha2 using ha
+  let s : MvPowerSeries (Fin m) P := fun I => ((a I : KK) : P)
+  have hs : ∀ I, coeff I s = ((a I : KK) : P) := fun I => rfl
+  have hsn : ∀ I, ‖coeff I s‖ = ‖coeff I c‖ := fun I => by rw [hs, ← hφ, ha2]
+  have hsr : Desingularization.NonarchimedeanAnalysis.IsRestricted s := fun ε hε => (hcr ε hε).subset fun I hI => by
+    simp only [Set.mem_ofPred_eq] at hI ⊢; rwa [hsn] at hI
+  refine ⟨s, hsr, fun I => ⟨by rw [hs]; exact ha1 I, by rw [hsn]; exact (hc I).2⟩, ?_⟩
+  have hsum := (summable_coeff_mul_monomialEval_of_isRestricted hw1 hsr).hasSum
+  set S := ∑' I, coeff I s * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w I with hSdef
+  let w' : Fin m → KK := fun i => ⟨w i, hwKK i⟩
+  let t : (Fin m →₀ ℕ) → KK := fun I => a I * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w' I
+  have ht : ∀ I, ((t I : KK) : P) = coeff I s * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w I := fun I => by
+    show KK.subtype (a I * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w' I) = _
+    rw [map_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, map_finsuppProd]
+    simp [w', hs]
+  have hSK : S ∈ KK := hKK.mem_of_tendsto hsum (Eventually.of_forall fun F => by
+    simp only [← ht]; exact sum_mem fun I _ => (t I).2)
+  have hsumK : HasSum t ⟨S, hSK⟩ := by
+    have hI : Topology.IsInducing (KK.subtype : KK → P) := Topology.IsInducing.subtypeVal
+    refine (hI.hasSum_iff t ⟨S, hSK⟩).1 ?_
+    simpa [Function.comp_def, ht] using hsum
+  have hcont : Continuous φ := (AddMonoidHomClass.isometry_of_norm φ hφ).continuous
+  have hsumH := hsumK.map φ hcont
+  have hev : Desingularization.NonarchimedeanAnalysis.evalTsum wH c = φ ⟨S, hSK⟩ := by
+    rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, ← hsumH.tsum_eq]
+    congr 1; funext I
+    simp only [Function.comp_apply, t, map_mul, ha2, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, map_finsuppProd, map_pow, hwH]
+    rfl
+  have := (RingHom.injective φ) (hev.symm.trans hce)
+  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, ← hSdef]; exact congrArg Subtype.val this
+
+end
+
+end Desingularization.LogResolution.DeckTransformations.AdjoinRangeClosure
+
+end TateAlgebraMapIsometry
+
+section MinpolyCoeffTateAlgebraIsometry
+
+open scoped NNReal Topology
+open MvPowerSeries Filter
+
+universe u
+namespace Desingularization.LogResolution.DeckTransformations.AdjoinRangeClosure
+open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
+
+theorem minpoly_coeff_memTateAlgebra_of_isometry {P H : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
+    [NormedField H] [IsUltrametricDist H] [CompleteSpace H]
+    (KK : Subfield P) (hKK : IsClosed (KK : Set P)) (K' : Subfield P) (hK'KK : K' ≤ KK)
+    {m : ℕ} (w : Fin m → P) (hwKK : ∀ i, w i ∈ KK) (hw1 : ∀ i, ‖w i‖ ≤ 1)
+    (φ : KK →+* H) (hφ : ∀ x, ‖φ x‖ = ‖(x : P)‖)
+    (Kc : Subfield P) (hKc : (Kc : Set P) = closure (adjoinVariables K' w : Set P))
+    (K'H : Subfield H) (hK'H : ∀ z, z ∈ K'H ↔ ∃ c : KK, (c : P) ∈ K' ∧ φ c = z)
+    (wH : Fin m → H) (hwH : ∀ i, wH i = φ ⟨w i, hwKK i⟩)
+    (KcH : Subfield H) (hKcH : (KcH : Set H) = closure (adjoinVariables K'H wH : Set H))
+    (y : KK) (hy : ∀ i, MemTateAlgebra K'H wH 1 ((minpoly KcH (φ y)).coeff i : KcH)) :
+    ∀ i, MemTateAlgebra K' w 1 ((minpoly Kc (y : P)).coeff i : Kc) := by
+  classical
+  have hRK : adjoinVariables K' w ≤ KK :=
+    sup_le hK'KK (Subfield.closure_le.2 (Set.range_subset_iff.2 hwKK))
+  have hKcKK : Kc ≤ KK := fun x hx => by
+    rw [← SetLike.mem_coe, hKc] at hx
+    exact hKK.closure_subset_iff.2 (fun z hz => hRK hz) hx
+  have hR1 : adjoinVariables K' w ≤ Subfield.map KK.subtype ((adjoinVariables K'H wH).comap φ) := by
+    refine sup_le (fun c hc => ⟨⟨c, hK'KK hc⟩, ?_, rfl⟩) (Subfield.closure_le.2 ?_)
+    · exact (le_sup_left : K'H ≤ adjoinVariables K'H wH) ((hK'H _).2 ⟨_, hc, rfl⟩)
+    · rintro _ ⟨i, rfl⟩
+      refine ⟨⟨w i, hwKK i⟩, ?_, rfl⟩
+      exact (le_sup_right : Subfield.closure (Set.range wH) ≤ adjoinVariables K'H wH)
+        (Subfield.subset_closure ⟨i, hwH i⟩)
+  have hR1' : ∀ x : KK, (x : P) ∈ adjoinVariables K' w → φ x ∈ adjoinVariables K'H wH := fun x hx => by
+    obtain ⟨x', hx', hxx⟩ := hR1 hx
+    have : x' = x := Subtype.ext hxx
+    subst this; exact hx'
+  have hR2 : adjoinVariables K'H wH ≤ Subfield.map φ ((adjoinVariables K' w).comap KK.subtype) := by
+    refine sup_le (fun z hz => ?_) (Subfield.closure_le.2 ?_)
+    · obtain ⟨c, hc, rfl⟩ := (hK'H z).1 hz
+      exact ⟨c, (le_sup_left : K' ≤ adjoinVariables K' w) hc, rfl⟩
+    · rintro _ ⟨i, rfl⟩
+      exact ⟨⟨w i, hwKK i⟩, (le_sup_right : Subfield.closure (Set.range w) ≤ adjoinVariables K' w)
+        (Subfield.subset_closure ⟨i, rfl⟩), (hwH i).symm⟩
+  have hiso : Isometry φ := AddMonoidHomClass.isometry_of_norm φ hφ
+  have hinto : ∀ x : KK, (x : P) ∈ Kc → φ x ∈ KcH := fun x hx => by
+    rw [← SetLike.mem_coe, hKc] at hx
+    rw [← SetLike.mem_coe, hKcH]
+    have hx' : x ∈ closure {z : KK | (z : P) ∈ adjoinVariables K' w} := by
+      rw [closure_subtype]
+      have hsub : (adjoinVariables K' w : Set P) ⊆ Subtype.val '' {z : KK | (z : P) ∈ adjoinVariables K' w} :=
+        fun z hz => ⟨⟨z, hRK hz⟩, hz, rfl⟩
+      exact closure_mono hsub hx
+    exact map_mem_closure hiso.continuous hx' fun z hz => hR1' z hz
+  have hA : IsClosed (φ '' {z : KK | (z : P) ∈ Kc}) := by
+    have : CompleteSpace KK := hKK.completeSpace_coe
+    have hcl : IsClosed {z : KK | (z : P) ∈ Kc} := by
+      have : IsClosed (Kc : Set P) := by rw [hKc]; exact isClosed_closure
+      exact this.preimage continuous_subtype_val
+    exact ((hiso.isUniformInducing.isComplete_iff).2 hcl.isComplete).isClosed
+  have hsurj : ∀ z ∈ KcH, ∃ x : KK, (x : P) ∈ Kc ∧ φ x = z := fun z hz => by
+    rw [← SetLike.mem_coe, hKcH] at hz
+    refine hA.closure_subset_iff.2 (fun z hz => ?_) hz
+    obtain ⟨x, hx, rfl⟩ := hR2 hz
+    refine ⟨x, ?_, rfl⟩
+    rw [Set.mem_ofPred_eq, ← SetLike.mem_coe, hKc]; exact subset_closure hx
+  let f : Kc →+* KcH := (φ.comp (Subfield.inclusion hKcKK)).codRestrict KcH
+    (fun x => hinto _ x.2)
+  have hf : ∀ x : Kc, ((f x : KcH) : H) = φ ⟨x, hKcKK x.2⟩ := fun x => rfl
+  have hfs : Function.Surjective f := fun z => by
+    obtain ⟨x, hx, hxz⟩ := hsurj z z.2
+    exact ⟨⟨x, hx⟩, Subtype.ext (by rw [hf, ← hxz])⟩
+  let e : Kc ≃+* KcH := RingEquiv.ofBijective f ⟨f.injective, hfs⟩
+  intro i
+  by_cases hint : IsIntegral Kc (y : P)
+  swap
+  · rw [minpoly.eq_zero hint]; simpa using memTateAlgebra_zero K' w
+  set p := minpoly Kc (y : P) with hp
+  have hev : Polynomial.eval₂ (Subfield.inclusion hKcKK) y p = 0 := by
+    apply Subtype.val_injective
+    change KK.subtype _ = _
+    rw [Polynomial.hom_eval₂]
+    exact minpoly.aeval Kc (y : P)
+  have key : p.map f = minpoly KcH (φ y) := by
+    refine minpoly.eq_of_irreducible_of_monic ?_ ?_ ((minpoly.monic hint).map f)
+    · have : p.map f = Polynomial.mapEquiv e p := rfl
+      rw [this, MulEquiv.irreducible_iff]
+      exact minpoly.irreducible hint
+    · rw [Polynomial.aeval_def, Polynomial.eval₂_map]
+      have : (algebraMap KcH H).comp f = φ.comp (Subfield.inclusion hKcKK) :=
+        RingHom.ext fun _ => rfl
+      rw [this, ← Polynomial.hom_eval₂, hev, map_zero]
+  have := hy i
+  rw [← key, Polynomial.coeff_map, hf] at this
+  exact memTateAlgebra_of_map_isometry KK hKK K' w hwKK hw1 φ hφ K'H hK'H wH hwH _ this
+
+end Desingularization.LogResolution.DeckTransformations.AdjoinRangeClosure
+
+end MinpolyCoeffTateAlgebraIsometry
+
+end MinpolyCoeffTateAlgebraIsometry
 
 section MinpolyCoeffTateAlgebra
 
