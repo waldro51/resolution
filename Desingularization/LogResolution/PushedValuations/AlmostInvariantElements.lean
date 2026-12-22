@@ -2,7 +2,6 @@ module
 
 public import Desingularization.LogResolution.PushedValuations.PushedParameterConditions
 public import Desingularization.LogResolution.StableChartRefinement.LogNormalizer
-public import Desingularization.LogResolution.StableChartRefinement.InvariantRadius
 public import Desingularization.LogResolution.StableChartRefinement.CenterLocalizationAlgHom
 
 @[expose] public section

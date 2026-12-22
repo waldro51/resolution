@@ -15,29 +15,26 @@ namespace PushedRefinement
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {κg : Subfield Ω}
 
-theorem exists_norm_lt_coeff_mul_pow_of_radius_lt_radiusCap {L : IntermediateField k Ω} (A : FormalFlow L) (hth : 0 < A.radius) (hcap : A.radius < A.cap)
-    {γ : ℝ≥0} (hγ : 1 < γ) : ∃ (f : L) (e : ℕ) (t : ℝ≥0), t < A.radius * γ ∧ ‖(f : Ω)‖₊ < ‖A.coeff e f‖₊ * t ^ e := by
-  have hth1 : A.radius < 1 := hcap.trans A.cap_lt
-  have hlt : A.radius < min (A.radius * γ) 1 := lt_min (lt_mul_of_one_lt_right hth hγ) hth1
-  obtain ⟨t, ht1, ht2⟩ := exists_between hlt
+theorem exists_large_coeff_ratio_of_radius_lt_cap {L : IntermediateField k Ω} (A : FormalFlow L)
+    (hth : 0 < A.radius) (hcap : A.radius < A.cap) {γ : ℝ≥0} (hγ : 1 < γ) :
+    ∃ (f : L) (e : ℕ), 1 < ‖A.coeff e f / (f : Ω)‖₊ * (A.radius * γ) ^ e := by
+  let t := min A.cap (A.radius * γ)
+  have ht : A.radius < t := lt_min hcap (lt_mul_of_one_lt_right hth hγ)
+  have htcap : t ≤ A.cap := min_le_left _ _
   have hnf : ¬ A.NormNonincreasingOnDisc t := by
     intro hF
     have hbdd : BddAbove {t : ℝ≥0 | t ≤ 1 ∧ A.NormNonincreasingOnDisc t} := ⟨1, fun s hs => hs.1⟩
-    have hle : t ≤ sSup {t : ℝ≥0 | t ≤ 1 ∧ A.NormNonincreasingOnDisc t} :=
-      le_csSup hbdd ⟨ht2.le.trans (min_le_right _ _), hF⟩
-    have hth' : A.radius = sSup {t : ℝ≥0 | t ≤ 1 ∧ A.NormNonincreasingOnDisc t} := by
-      unfold FormalFlow.radius
-      rcases le_total A.cap (sSup {t : ℝ≥0 | t ≤ 1 ∧ A.NormNonincreasingOnDisc t}) with h | h
-      · exfalso
-        have : A.radius = A.cap := by unfold FormalFlow.radius; exact min_eq_left h
-        exact absurd this (ne_of_lt hcap)
-      · exact min_eq_right h
-    rw [← hth'] at hle
-    exact absurd ht1 (not_lt.2 hle)
+    exact ht.not_ge (le_min htcap (le_csSup hbdd ⟨htcap.trans A.cap_lt.le, hF⟩))
   unfold FormalFlow.NormNonincreasingOnDisc at hnf
   push Not at hnf
   obtain ⟨f, e, hfe⟩ := hnf
-  exact ⟨f, e, t, lt_of_lt_of_le ht2 (min_le_left _ _), hfe⟩
+  have hf : (f : Ω) ≠ 0 := by
+    intro h0
+    have : f = 0 := Subtype.ext h0
+    simp [this, FormalFlow.coeff, axisCoeff] at hfe
+  refine ⟨f, e, ?_⟩
+  rw [nnnorm_div, div_mul_eq_mul_div, one_lt_div₀ (nnnorm_pos.mpr hf)]
+  exact hfe.trans_le (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ zero_le (min_le_right _ _) e) zero_le)
 
 theorem scaledCoeffsIntegral_congr_coeff {L : IntermediateField k Ω} {A A' : FormalFlow L} (h : ∀ e f, A.coeff e f = A'.coeff e f)
     (C : ValuationChart (normValuation Ω) L) (z : Ω) : ScaledCoeffsIntegral A C z ↔ ScaledCoeffsIntegral A' C z := by

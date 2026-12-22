@@ -1,6 +1,7 @@
 module
 
-public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.ToricResolutionOfFFinite
+public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
+public import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFiniteEquivalences
 public import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.WallRelativeEquivalence
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.CharPReduction
 

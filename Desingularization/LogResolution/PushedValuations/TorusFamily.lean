@@ -35,28 +35,13 @@ theorem mapsTo_adjoinTuple_of_isTorusAction {L : IntermediateField k Ω} {m N : 
   have ha : ∀ i, a i ∈ adjoinTuple (adjoinTuple L bv) a := fun i => ChartCast.apply_mem_adjoinTuple _ a i
   have hfixLa : ∀ f ∈ adjoinTuple L a, g f = f := StabilizingChartTheoremCorankSucc.apply_eq_self_of_mem_adjoinTuple g hg.2.2.1 hg.2.1
   let M := adjoinTuple (adjoinTuple L bv) a
-  let E : IntermediateField k Ω :=
-    { carrier := {x | g x ∈ M ∧ g.symm x ∈ M}
-      mul_mem' := fun {x y} hx hy => by
-        simp only [Set.mem_setOf_eq] at *
-        rw [map_mul, map_mul]
-        exact ⟨mul_mem hx.1 hy.1, mul_mem hx.2 hy.2⟩
-      add_mem' := fun {x y} hx hy => by
-        simp only [Set.mem_setOf_eq] at *
-        rw [map_add, map_add]
-        exact ⟨add_mem hx.1 hy.1, add_mem hx.2 hy.2⟩
-      algebraMap_mem' := fun c => by
-        simp only [Set.mem_setOf_eq, AlgEquiv.commutes]
-        exact ⟨M.algebraMap_mem c, M.algebraMap_mem c⟩
-      inv_mem' := fun x hx => by
-        simp only [Set.mem_setOf_eq] at *
-        rw [map_inv₀, map_inv₀]
-        exact ⟨inv_mem hx.1, inv_mem hx.2⟩ }
+  let E := IntermediateField.comap g.toAlgHom M ⊓ IntermediateField.comap g.symm.toAlgHom M
   have hM : M ≤ E := by
-    refine sup_le (sup_le (fun f hf => ⟨?_, ?_⟩) ((adjoin_le_iff).2 ?_)) ((adjoin_le_iff).2 ?_)
-    · rw [hg.2.2.1 f hf]; exact hLE hf
-    · rw [GaussTupleAppend.symm_apply_eq_self_of_apply_eq_self (hg.2.2.1 f hf)]; exact hLE hf
-    · rintro _ ⟨i, rfl⟩
+    refine ChartCast.adjoinTuple_le (ChartCast.adjoinTuple_le (fun f hf => ?_) ?_) ?_
+    · change g f ∈ M ∧ g.symm f ∈ M
+      rw [hg.2.2.1 f hf, GaussTupleAppend.symm_apply_eq_self_of_apply_eq_self (hg.2.2.1 f hf)]
+      exact ⟨hLE hf, hLE hf⟩
+    · intro i
       obtain ⟨w, hw, hw1, hgw⟩ := StableToricRefinement.AutomorphismAction.NormOneMultiplier.exists_norm_one_multiplier hGa hg ⟨i, rfl⟩
       have hwM : w ∈ M := adjoinTuple_le_adjoinTuple_adjoinTuple L bv a hw
       have hw0 : w ≠ 0 := by
@@ -71,12 +56,10 @@ theorem mapsTo_adjoinTuple_of_isTorusAction {L : IntermediateField k Ω} {m N : 
           rw [AlgEquiv.symm_apply_eq, map_mul, map_inv₀, hfixLa w hw, hgw, mul_assoc,
             mul_inv_cancel₀ hw0, mul_one]
         rw [hs]; exact mul_mem (hbv i) (inv_mem hwM)
-    · rintro _ ⟨i, rfl⟩
-      refine ⟨?_, ?_⟩
-      · show g (a i) ∈ M
-        rw [hg.2.1 i]; exact ha i
-      · show g.symm (a i) ∈ M
-        rw [GaussTupleAppend.symm_apply_eq_self_of_apply_eq_self (hg.2.1 i)]; exact ha i
+    · intro i
+      change g (a i) ∈ M ∧ g.symm (a i) ∈ M
+      rw [hg.2.1 i, GaussTupleAppend.symm_apply_eq_self_of_apply_eq_self (hg.2.1 i)]
+      exact ⟨ha i, ha i⟩
   exact fun f hf => hM hf
 
 theorem mem_henselizationOver_of_isTorusAction {L : IntermediateField k Ω} {m N : ℕ} {bv : Fin m → Ω} {a : Fin N → Ω} {K' : IntermediateField k Ω}

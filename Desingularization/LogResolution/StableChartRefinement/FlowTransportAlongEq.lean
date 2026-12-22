@@ -53,8 +53,8 @@ theorem expansion_eq_C_iff {L : IntermediateField k Ω} (A : FormalFlow L) (f : 
 
 theorem expansion_axisOfEq_eq_C_iff (h : L₁ = L₂) (A : FormalFlow L₁) (f₁ : L₁) (f₂ : L₂) (hf : (f₁ : Ω) = f₂) :
     (axisOfEq h A).τ f₂ = PowerSeries.C f₂ ↔ A.τ f₁ = PowerSeries.C f₁ := by
-  rw [expansion_eq_C_iff, expansion_eq_C_iff]
-  simp only [axisOfEq_coeff h A _ f₁ f₂ hf, hf]
+  subst h
+  rw [axisOfEq_def, Subtype.ext hf]
 
 theorem expansion_inclusion_eq_C_of_isExtensionTo {L L' : IntermediateField k Ω} {A : FormalFlow L} {hLL : L ≤ L'} {Z : Set Ω} {A' : FormalFlow L'}
     (hA : A.IsExtensionTo hLL Z A') (f : L) (hf : A.τ f = PowerSeries.C f) :

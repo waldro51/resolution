@@ -64,9 +64,10 @@ theorem existsStabilizingChart_of_isSemiInvariant_norm_aeval (hTP : ExistsLetter
   set γ : ℝ≥0 := NNReal.sqrt g₁ with hγdef
   have hγ1 : 1 < γ := by rw [hγdef]; rw [← NNReal.sqrt_one]; exact NNReal.sqrt_lt_sqrt.2 hg₁1
   have hγγ : γ * γ = g₁ := NNReal.mul_self_sqrt g₁
-  choose W hWK hWt hWu using fun l => exists_finset_containing_radius_witnesses (St.Ax l) (hthpos l) hγ1
+  choose W hWt hWu using fun l => exists_radius_witness (St.Ax l) (hthpos l) hγ1
   set E : Finset (Desingularization.AbsorbingWords.RealHahnSeries κ) := (Ψ ∪ Finset.univ.image (fun l => T (St.var l)) ∪
-    Finset.univ.image (fun l => ((St.Ax l).lawc : Desingularization.AbsorbingWords.RealHahnSeries κ)) ∪ Finset.univ.biUnion W).filter (· ≠ 0) with hEdef
+    Finset.univ.image (fun l => ((St.Ax l).lawc : Desingularization.AbsorbingWords.RealHahnSeries κ)) ∪
+    Finset.univ.image (fun l => (W l : Desingularization.AbsorbingWords.RealHahnSeries κ))).filter (· ≠ 0) with hEdef
   have hEK : ∀ x ∈ E, x ∈ adjoinTuple K₀ T ∧ x ≠ 0 := by
     intro x hx
     rw [hEdef, Finset.mem_filter] at hx
@@ -79,18 +80,18 @@ theorem existsStabilizingChart_of_isSemiInvariant_norm_aeval (hTP : ExistsLetter
           exact (le_sup_right : adjoin k (Set.range T) ≤ adjoinTuple K₀ T) (subset_adjoin k _ ⟨_, rfl⟩)
       · obtain ⟨l, -, rfl⟩ := Finset.mem_image.1 h
         exact ((St.Ax l).lawc).2
-    · obtain ⟨l, -, h⟩ := Finset.mem_biUnion.1 h
-      exact hWK l x h
-  have memE : ∀ x, x ≠ 0 → (x ∈ Ψ ∨ (∃ l, x = T (St.var l)) ∨ (∃ l, x = ((St.Ax l).lawc : Desingularization.AbsorbingWords.RealHahnSeries κ)) ∨ ∃ l, x ∈ W l) →
+    · obtain ⟨l, -, rfl⟩ := Finset.mem_image.1 h
+      exact (W l).2
+  have memE : ∀ x, x ≠ 0 → (x ∈ Ψ ∨ (∃ l, x = T (St.var l)) ∨ (∃ l, x = ((St.Ax l).lawc : Desingularization.AbsorbingWords.RealHahnSeries κ)) ∨ ∃ l, x = (W l : Desingularization.AbsorbingWords.RealHahnSeries κ)) →
       x ∈ E := by
     intro x hx0 hx
     rw [hEdef, Finset.mem_filter]
     refine ⟨?_, hx0⟩
-    rcases hx with h | ⟨l, rfl⟩ | ⟨l, rfl⟩ | ⟨l, h⟩
+    rcases hx with h | ⟨l, rfl⟩ | ⟨l, rfl⟩ | ⟨l, rfl⟩
     · simp [h]
     · simp
     · simp
-    · exact Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨l, Finset.mem_univ _, h⟩)
+    · exact Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ _))
   obtain ⟨X, Y, hX1, hXρ, hνA, hEs, hzν, hGu⟩ := hEf E hEK
   have hSg : ∀ l, ((St.Ax l).Sg : Set (Desingularization.AbsorbingWords.RealHahnSeries κ)) ⊆ X.C₁.R := fun l => by
     obtain ⟨B, hBa, hSgB⟩ := St.axG l
@@ -101,19 +102,16 @@ theorem existsStabilizingChart_of_isSemiInvariant_norm_aeval (hTP : ExistsLetter
     · exact (hEs _ (memE _ h0 (Or.inr (Or.inr (Or.inl ⟨l, rfl⟩))))).2.1 (by
         show ‖((St.Ax l).lawc : Desingularization.AbsorbingWords.RealHahnSeries κ)‖₊ ≤ 1
         exact_mod_cast (St.Ax l).law_le)
-  have hco0 : ∀ l e, (St.Ax l).coeff e (0 : adjoinTuple K₀ T) = 0 := fun l e => by simp [FormalFlow.coeff, axisCoeff]
-  have hU1 : ∀ i, (St.Ax (lA i)).radius < (St.Ax (lA i)).cap → ∃ (f : adjoinTuple K₀ T) (e : ℕ) (t : ℝ≥0),
-      t < (St.Ax (lA i)).radius * γ ∧ ‖(f : Desingularization.AbsorbingWords.RealHahnSeries κ)‖₊ < ‖(St.Ax (lA i)).coeff e f‖₊ * t ^ e ∧ X.C₂.IsMonomial (f : Desingularization.AbsorbingWords.RealHahnSeries κ) ∧
-      X.C₂.IsMonomial ((St.Ax (lA i)).coeff e f) := fun i hi => by
-    obtain ⟨f, e, t, ht, hft, h1, h2⟩ := hWu (lA i) hi
-    have hc0 : (St.Ax (lA i)).coeff e f ≠ 0 := by
-      intro h0; rw [h0, nnnorm_zero, zero_mul] at hft; exact absurd hft (not_lt.2 zero_le)
-    have hf0 : (f : Desingularization.AbsorbingWords.RealHahnSeries κ) ≠ 0 := by
+  have hU1 : ∀ i, (St.Ax (lA i)).radius < (St.Ax (lA i)).cap → ∃ (f : adjoinTuple K₀ T) (e : ℕ),
+      1 < ‖(St.Ax (lA i)).coeff e f / (f : Desingularization.AbsorbingWords.RealHahnSeries κ)‖₊ *
+        ((St.Ax (lA i)).radius * γ) ^ e ∧
+      X.C₂.IsMonomial ((St.Ax (lA i)).coeff e f / (f : Desingularization.AbsorbingWords.RealHahnSeries κ)) := fun i hi => by
+    obtain ⟨f, e, hratio, hw⟩ := hWu (lA i) ((hact _).2 ⟨i, rfl⟩) hi
+    have hne : (St.Ax (lA i)).coeff e f / (f : Desingularization.AbsorbingWords.RealHahnSeries κ) ≠ 0 := by
       intro h0
-      have : f = 0 := Subtype.ext h0
-      rw [this, hco0] at hc0; exact hc0 rfl
-    exact ⟨f, e, t, ht, hft, (hEs _ (memE _ hf0 (Or.inr (Or.inr (Or.inr ⟨_, h1⟩))))).1,
-      (hEs _ (memE _ hc0 (Or.inr (Or.inr (Or.inr ⟨_, h2⟩))))).1⟩
+      rw [h0, nnnorm_zero, zero_mul] at hratio
+      exact hratio.not_ge zero_le
+    exact ⟨f, e, hratio, (hEs _ (memE _ hne (Or.inr (Or.inr (Or.inr ⟨_, hw⟩))))).1⟩
   have hS' : StabilizingChartTheoremCorankSucc.IsInductionLevel κg K₀ T a := ⟨hEss, hAI, hLocalUnifAllEmbeddings, hSmallFiniteType, hFull, hN, hGa⟩
   obtain ⟨b, rb, K₀', T₁, n₁, St₁, em, hrb, hGb, hK₀', hT₁T, hT₁u, hT₁b, hF₁, hS₁, hcor₁, hιF, hΘ, htoru, htorb,
     hAx₁, hfroz₁, hV₁⟩ := hInductionDatumAtPushedVal κg hB St hS' X Y lA hSg hlaw γ hγ1 hU1 M hMtr
@@ -326,17 +324,14 @@ theorem existsStabilizingChart_of_isSemiInvariant_norm_aeval (hTP : ExistsLetter
         _ < 1 := hthρ l
     refine ⟨by rw [St.var_norm]; exact min_le_left _ _, by rw [St.var_norm]; exact lt_mul_of_one_lt_right hth0 hg1,
       fun _ => rfl, Or.inl ⟨_, St.var_mem l, rfl⟩, ?_⟩
-    obtain ⟨f, e, he, hf0, heq, hfW, hcoW⟩ := (hWt l) htight
-    have hco0 : (St.Ax l).coeff e f ≠ 0 := by
-      intro h0; rw [h0, nnnorm_zero, zero_mul] at heq
-      exact hf0 (nnnorm_eq_zero.1 heq.symm)
     exact ScaledCoefficients.scaledCoeffsIntegral_of_reflTransGen_isToricRefinement hTA hCK hB (adjoinTuple K₀ T) (St.Ax l) N a (T (St.var l)) (St.par l) (St.family (St.fam l))
       (Fin.append ![Y.u] Z.b) rf (StabilizingChartTheoremCorankSucc.chartOfEq hLeq R₀) (StabilizingChartTheoremCorankSucc.chartOfEq hLeq C') (FFf (St.fam l)) hchf (St.axG l) hSmallFiniteType hFull hGa hrf
       (MonomialElements.isGaussTuple_of_le le_sup_right hGfin) (St.isAx l) (St.var_norm l)
       ⟨⟨_, hzK⟩, rfl, St.expansion_adjoinedVar_eq_C l _ (St.var_mem l) ⟨_, hzK⟩ rfl⟩
       (hSeesf _ (memE _ hz0 (Or.inr (Or.inl ⟨l, rfl⟩))))
-      ⟨f, e, he, hf0, heq, (hSeesf _ (memE _ hf0 (Or.inr (Or.inr (Or.inr ⟨l, hfW⟩))))).1,
-        (hSeesf _ (memE _ hco0 (Or.inr (Or.inr (Or.inr ⟨l, hcoW⟩))))).1⟩
+      (fun hcap => by
+        obtain ⟨e, he, hf0, heq⟩ := hWt l htight hcap
+        exact ⟨W l, e, he, hf0, heq, (hSeesf _ (memE _ hf0 (Or.inr (Or.inr (Or.inr ⟨l, rfl⟩))))).1⟩)
       (hFFf (St.fam l)).2.2.2 (hFFf (St.fam l)).2.1 (hFFf (St.fam l)).2.2.1
       (fun B hBa hSgB => hDenBf l B hBa hSgB) hSeesUf hz1
 

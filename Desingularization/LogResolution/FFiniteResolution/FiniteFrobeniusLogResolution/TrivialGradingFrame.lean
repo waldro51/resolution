@@ -1,5 +1,4 @@
 import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.PrincipalBoundaryVariety
-import Desingularization.ResolutionByOneBlowup.ResolutionByOneBlowup
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.FunctionFieldModels.RegularParametersOfSnc
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.NormalizedBlowupResolution.IdealBoundedCharts
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.MulInverseIdeal
@@ -33,7 +32,7 @@ theorem principalBoundaryVarietyIsFrame (k : Type u) [Field k] [Desingularizatio
   let F : TorusVarietyWithBoundary k K 0 := TorusVarietyWithBoundary.mk X FunctionFieldModels.trivialGrading π hS.var (TrivialGrading.isCoveredByGradedCharts_trivialGrading hS.var) hS.idl
     (TrivialGrading.isHomogeneousIdeal_trivialGrading hS.idl) hS.good
   have pp : BoundaryIdealPrincipal F := hS.pr
-  have hps : ∀ R ∈ X, pullback X π R = π R := fun R hR => FunctionFieldModels.ValuationCenters.pullback_eq_of_mem hS.var hS.idl hR
+  have hps : ∀ R ∈ X, pullback X π R = π R := fun R hR => (BirationalSubalgebras.StructuralProperties.idealSheafProperties k).pull_self hS.var hS.idl hR
   refine ⟨F, pp, rfl, rfl, ?_, ?_, ?_, ?_⟩
   · exact FunctionFieldModels.effectiveDimension_toNat_le_of_trdeg_le _ n hn
   · intro J hJ hOff

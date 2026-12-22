@@ -23,11 +23,12 @@ theorem existsLogRegularModelContainingSncPoints_of_hasRelativeResolution (k : T
   have hBlowupBoundary := (normalizedBlowupPreservesPrincipalBoundary k K F.X F.π I₁ F.var F.idl F.reg hI₁ hOff₁).2.2.2.2.2.2
   refine ⟨J, ⟨hJ, FunctionFieldModels.ValuationCenters.isHomogeneousIdeal_of_rank_zero F.G hJ, ?_⟩, ?_, ?_⟩
   · intro R hR
-    rw [FunctionFieldModels.ValuationCenters.pullback_eq_of_mem F.var F.idl hR]
+    rw [(BirationalSubalgebras.StructuralProperties.idealSheafProperties k).pull_self F.var F.idl hR]
     exact MinorsIdealIsStable.isCosupportedIn_of_one_mem hB hV F.var hJ F.idl hJoff R hR
   · intro R hR
     rw [heq] at hR
-    obtain ⟨hl, R₁, hR₁, hd⟩ := NormalizedBlowupComposition.isLocalSubalgebra_and_dominates_of_mem_normalizedBlowup hB hR
+    obtain ⟨hl, R₁, hR₁, hd⟩ :=
+      NormalizedBlowupResolution.GlobalDomination.isLocalSubalgebra_and_exists_dominates_of_mem_normalizedBlowup hB hR
     have e := hBlowupBoundary R hl ⟨R₁, hR₁, hd⟩
     have hg := hgood₂ R hR
     unfold Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsLogRegular at hg ⊢

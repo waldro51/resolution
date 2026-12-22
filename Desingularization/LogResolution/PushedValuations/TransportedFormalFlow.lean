@@ -51,25 +51,23 @@ theorem existsTransportedFormalFlow_of_flowProperties (hFormalFlowExtends : Flow
   have hth_lt : A₁.radius < A.radius * γ := by
     have hthcap : A.radius ≤ A.cap := min_le_left _ _
     rcases lt_or_eq_of_le hthcap with hlt | heq
-    · obtain ⟨f, e, t, ht, hft, hfm, hgm⟩ := hwit hlt
-      have hnf : ¬ A₁.NormNonincreasingOnDisc t := by
-        intro hfix
-        let F : adjoinTuple K ![Y.u] := inclusion (le_sup_left : K ≤ adjoinTuple K ![Y.u]) f
-        let G : adjoinTuple K ![Y.u] := PowerSeries.coeff e (A'.τ F)
-        have hGc : (G : Ω) = A.coeff e f := hExt.2.1 f e
-        have h1 := hfix ⟨Y.Q F, F, rfl⟩ e
-        rw [hTr.2 F ⟨Y.Q F, F, rfl⟩ e rfl] at h1
-        have hQF : ‖Y.Q F‖₊ = ‖(f : Ω)‖₊ := by
-          have := AlmostInvariance.norm_embedding_eq_of_isMonomial_secondChart Y F hfm
-          ext; exact this
-        have hNormQEqCoeff : ‖Y.Q G‖₊ = ‖A.coeff e f‖₊ := by
-          have := AlmostInvariance.norm_embedding_eq_of_isMonomial_secondChart Y G (hGc ▸ hgm)
-          rw [hGc] at this
-          ext; simpa using this
-        have h1' : ‖Y.Q G‖₊ * t ^ e ≤ ‖Y.Q F‖₊ := h1
-        rw [hNormQEqCoeff, hQF] at h1'
-        exact absurd (hft.trans_le h1') (lt_irrefl _)
-      exact (InvariantRadius.radius_le_of_not_normNonincreasingOnDisc A₁ hnf).trans_lt ht
+    · obtain ⟨f, e, hratio, hmono⟩ := hwit hlt
+      let F : adjoinTuple K ![Y.u] := inclusion (le_sup_left : K ≤ adjoinTuple K ![Y.u]) f
+      let G := PowerSeries.coeff e (A'.τ F)
+      have hGc : (G : Ω) = A.coeff e f := hExt.2.1 f e
+      have hquot : ((G / F : adjoinTuple K ![Y.u]) : Ω) = A.coeff e f / (f : Ω) :=
+        congrArg (fun g => g / (f : Ω)) hGc
+      -- The pushed valuation only has to preserve one quotient.
+      have hQ : ‖Y.Q G / Y.Q F‖₊ = ‖A.coeff e f / (f : Ω)‖₊ := by
+        rw [← map_div₀, ← hquot]
+        exact NNReal.eq (AlmostInvariance.norm_embedding_eq_of_isMonomial_secondChart Y (G / F)
+          (by rw [hquot]; exact hmono))
+      have hbound := (hAF Y.pushedGround hBig _ A₁ hA₁G Y.vff.1.2).1 ⟨Y.Q F, F, rfl⟩ e
+      rw [hTr.2 F ⟨Y.Q F, F, rfl⟩ e rfl] at hbound
+      change ‖Y.Q G‖₊ * A₁.radius ^ e ≤ ‖Y.Q F‖₊ at hbound
+      rw [← hQ, nnnorm_div, div_mul_eq_mul_div] at hratio
+      refine lt_of_not_ge fun hle => hratio.not_ge (div_le_one_of_le₀ ?_ zero_le)
+      exact (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ zero_le hle e) zero_le).trans hbound
     · have h0 : 0 < A.radius := by rw [heq]; exact A.cap_pos
       calc A₁.radius ≤ A₁.cap := min_le_left _ _
         _ = A.radius := hcap.trans heq.symm

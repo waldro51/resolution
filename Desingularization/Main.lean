@@ -1,13 +1,10 @@
-import Desingularization.StrictNormalCrossings
-import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularFormalFibers.FrobeniusPushforward.FrobeniusFiniteQuasiExcellent
-import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.HironakaTheorem
-import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalStrictNormalCrossings.NonNormalCrossingsLocusFiniteness
-import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CompleteLocalLogResolution.InvertibleIdealStalks.BlowupMulCartier
-import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CompleteLocalLogResolution.InvertibleIdealStalks.InvertibleAt
-import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CompleteLocalLogResolution.InvertibleIdealStalks.InvertibleAtOpenImmersion
-import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CompleteLocalLogResolution.InvertibleIdealStalks.StalkGeneralization
-import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CompleteLocalLogResolution.SimpleNormalCrossings.LogResolutionOfRegular
-import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CompleteLocalLogResolution.SimpleNormalCrossings.LogResolutionOfRegularIntegral
+import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.ReducedLogResolution
+import Desingularization.LogResolution.FFiniteResolution.LocalUniformizationAllDegrees
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ToricRefinement
+import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.FramesReturnOverFFiniteGround
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ValuationChartsOfStableTranslationChart
+import Desingularization.LogResolution.AdjoinedVariables.StableTranslationChartAllGrounds
+import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RegularChartInClosure
 
 open AlgebraicGeometry CategoryTheory
 
@@ -15,72 +12,51 @@ universe u
 
 namespace Desingularization
 
-open LogResolution.ExistenceOfResolution
-open LogResolution.ExistenceOfResolution.ComponentLogResolution
-open LogResolution.ExistenceOfResolution.ComponentLogResolution.ElkikReduction
+open LogResolution.FFiniteRings
+open LogResolution.FFiniteRings.PDegree.LogRegularModels
 open StrictNormalCrossings
-
-private theorem resolveRegular : ExistsLogResolutionOfRegular.{u} :=
-  existsLogResolutionOfRegular_of_integral
-    (existsLogResolutionOfRegularIntegral isInvertibleAt_of_isIso_restrict
-      (isInvertibleAtMapOfOpenImmersion stalkIsLocalizationOfGeneralization stalkIdealGeneralizationEqMap)
-      isInvertibleAt_iff_isEffectiveCartier exists_eq_mul_of_le_effectiveCartier isBlowup_of_isBlowup_mul_cartier)
-    isSncAt_iff_of_isIso_stalkMap
 
 theorem logResolutionFFiniteField : LogResolutionFFiniteField.{u} := by
   intro k _ p _ _ hk X f _ _ _ _ B hsing hint
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := {}
-
-  -- Resolve X by a blowup supported on its singular locus.
-  obtain ⟨a, Y, π, U, hπ, ha, hreg, hprop, -, hiso, hU⟩ :=
-    LogResolution.FFiniteRings.ResolutionByOneBlowup.reducedResolutionByOneBlowupOverFFiniteField
-      k p hk X f
-  have hb : Blowup.IsBlowupAlongIdealSheaf π a := hπ
-  haveI : IsProper π := hprop
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (π ≫ f)
-
-  -- Resolve the inverse image of B on the regular scheme Y.
-  let D : TopologicalSpace.Closeds Y := ⟨π.base ⁻¹' (B : Set X), B.isClosed.preimage π.continuous⟩
-  have hD : interior (D : Set Y) = ∅ := by
-    have hd := FunctorialResolution.HironakaTheorem.DensePreimageBlowup.dense_preimage_of_isBlowupAlongIdealSheaf
-      π a hb inferInstance _ (interior_eq_empty_iff_dense_compl.mp hint)
-    rw [Set.preimage_compl] at hd
-    exact interior_eq_empty_iff_dense_compl.mpr hd
-  obtain ⟨b, W, ρ, hρ, hbD, hinv, hsnc⟩ :=
-    resolveRegular k p hk Y (π ≫ f) hreg D D D.isClosed D.isClosed (Set.Subset.refl _) hD
-      (fun y hy => simple_of_not_mem D y hy (hreg y))
-
-  -- Realize the composite as one blowup and track its center.
-  obtain ⟨J, hJ, hsupp⟩ :=
-    CohenRingPBasis.CohenStructureAndGRings.blowupCompIsBlowup X Y W π ρ a b hb hρ
-  have hproper : IsProper (ρ ≫ π) := Blowup.isProper_of_isBlowupAlongIdealSheaf hJ
-  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian (ρ ≫ π)
-  let E : TopologicalSpace.Closeds W := ⟨ρ.base ⁻¹' (D : Set Y), D.isClosed.preimage ρ.continuous⟩
+  have : LogResolution.FFiniteCharPos k := FFiniteFrobeniusFinite.fFiniteCharPos_of_isFFinite k p hk
+  have resolve := integralLogResolution_of_relativeResolution k p fun n =>
+    PDegree.ReductionToToricResolution.FoundationalProperties.hasRelativeResolutionOfEffectiveDimLE_of_toricRefinement
+      k n
+      (PDegree.LocalCubeCharts.GaussExtensionTransfer.valuationChartsOverFFinite_of_stableTranslationChart
+        LogResolution.AdditiveWords.hahnFieldIsLargeComplete
+        LogResolution.PushedBall.existsStableTranslationChartOverAllGrounds p
+        (LocalUniformizationToResolution.localUniformizationThickAllDegrees_of_existsRegularChartInClosure
+          (fun q _ Ω _ _ _ w hc =>
+            ApproximatingSubalgebraRegularModel.existsRegularChartInClosureWithMultiplier (p := q) Ω w hc) p)
+        k n)
+      (PDegree.LocalCubeCharts.ToricRefinement.toricRefinement k)
+      (NullAdmissibleCubes.framesReturnOverFFiniteGround k)
+  obtain ⟨J, W, π, hπ, hsupp, hsnc, hgood⟩ := reducedLogResolution k resolve X f B hsing hint
+  have hproper : IsProper π := Blowup.isProper_of_isBlowupAlongIdealSheaf hπ
+  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian π
+  let E : TopologicalSpace.Closeds W := ⟨π.base ⁻¹' (B : Set X), B.isClosed.preimage π.continuous⟩
   have hstrict : IsStrictNormalCrossings (Scheme.IdealSheafData.vanishingIdeal E) :=
     fun w => (simple_iff_strict E w).mp (hsnc w)
-  have hsub : (J.support : Set X) ⊆ B := by
-    intro x hx
-    rcases hsupp hx with h | ⟨y, hy, rfl⟩
-    · exact hsing (ha h)
-    · exact hbD hy
 
-  -- Both centers are invertible over the original strict normal crossings locus.
-  have hgood : ∀ x : X, IsStrictNormalCrossingsAt (Scheme.IdealSheafData.vanishingIdeal B) x →
-      IsInvertibleAt J x := by
-    intro x hx
-    refine isInvertibleAt_blowup_comp X Y W π ρ a J b hb hρ hJ x
-      (isInvertibleAt_of_isIso_restrict X Y π a hb U hiso x ((hU x).mpr hx.1)) ?_
-    rintro y rfl
-    have hya : π.base y ∉ a.support := fun h => ha h hx.1
-    exact hinv y ((simple_preimage_iff_off_center hb B y hya).mpr ((simple_iff_strict B _).mpr hx))
-  have hopen : IsOpen {x : X | IsStrictNormalCrossingsAt (Scheme.IdealSheafData.vanishingIdeal B) x} :=
-    StrictNormalCrossingsLocusOpen.isOpen_setOf_isStrictNormalCrossingsDivisorAt k
-      (CohenRingPBasis.GeometricallyRegularFibers.isQuasiExcellentOfFrobeniusFinite p k hk).2.2
-      f (Scheme.IdealSheafData.vanishingIdeal B)
-  let G : X.Opens := ⟨_, hopen⟩
-  exact ⟨J, W, ρ ≫ π, hsub, hJ, hproper, fun w => (hstrict w).1, hstrict, hgood, G, rfl,
-    isIso_restrict_of_isInvertibleAt X W (ρ ≫ π) J hJ G hgood⟩
+  -- The center is Cartier at every SNC point. Conversely the blowup is an
+  -- isomorphism on the Cartier locus, so the resolved boundary is SNC there.
+  let G := effectiveCartierLocus J
+  have hiso : IsIso (π ∣_ G) := isIso_restrict_effectiveCartierLocus π J hπ
+  have hG : (G : Set X) = {x | IsStrictNormalCrossingsAt (Scheme.IdealSheafData.vanishingIdeal B) x} := by
+    ext x
+    exact ⟨fun hx => (simple_iff_strict B x).mp
+      (isSimpleNormalCrossingsAt_of_isIso_restrict π B G hsnc x hx),
+      fun hx => hgood x ((simple_iff_strict B x).mpr hx)⟩
+
+  refine ⟨J, W, π, hsupp, hπ, hproper, fun w => (hstrict w).1, hstrict, ?_, G, hG, hiso⟩
+  intro x hx
+  obtain ⟨U, a, hxU, ha, hJ⟩ := hgood x ((simple_iff_strict B x).mpr hx)
+  refine ⟨(X.presheaf.germ U.1 x hxU).hom a, ?_, ?_⟩
+  · let := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
+    have := U.2.isLocalization_stalk ⟨x, hxU⟩
+    exact IsLocalization.nonZeroDivisors_le_comap (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
+      (X.presheaf.stalk x) ha
+  · rw [idealAt_eq_map_germ J x U hxU, hJ, Ideal.map_span, Set.image_singleton]
 
 end Desingularization

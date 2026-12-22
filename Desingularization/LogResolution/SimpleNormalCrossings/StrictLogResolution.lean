@@ -1,6 +1,6 @@
 module
 
-public import Desingularization.ResolutionByOneBlowup.ResolutionByOneBlowup
+public import Desingularization.Statements
 
 @[expose] public section
 
@@ -9,8 +9,6 @@ open AlgebraicGeometry CategoryTheory
 universe u
 
 namespace Desingularization.LogResolution.LocallyPrincipalBlowup.StrictLogResolution
-
-open Desingularization.SingleBlowup.BlowupResolutions
 
 def IsSimpleNormalCrossingsAt (X : Scheme.{u}) (D : Set X) (x : X) : Prop :=
   ∃ (_ : IsRegularLocalRing (X.presheaf.stalk x)) (m : ℕ) (z : Fin m → X.presheaf.stalk x)

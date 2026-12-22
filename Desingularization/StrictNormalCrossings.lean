@@ -1,19 +1,62 @@
 import Desingularization.Statements
 import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.RegularLocalRingNormalCrossings
-import Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.StalkIdealCartier
-import Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CompleteLocalLogResolution.SimpleNormalCrossings.SimpleNormalCrossingsPreimage
+import Desingularization.LocalEquations
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
 
 universe u
 
-namespace Desingularization
+namespace Desingularization.StrictNormalCrossings
 
-open LogResolution.ExistenceOfResolution
-open LogResolution.ExistenceOfResolution.ComponentLogResolution
-open LogResolution.LocallyPrincipalBlowup.StrictLogResolution
+open LogResolution.LocallyPrincipalBlowup.StrictLogResolution LocalEquations
 
-namespace StrictNormalCrossings
+/-- Any one affine neighborhood computes the full stalk ideal. -/
+theorem idealAt_eq_map_germ {X : Scheme.{u}} (I : X.IdealSheafData) (x : X)
+    (U : X.affineOpens) (hx : x ∈ U.1) :
+    idealAt I x = Ideal.map (X.presheaf.germ U.1 x hx).hom (I.ideal U) := by
+  have res (V W : X.affineOpens) (h : W ≤ V) (hv : x ∈ V.1) (hw : x ∈ W.1) :
+      Ideal.map (X.presheaf.germ V.1 x hv).hom (I.ideal V) =
+      Ideal.map (X.presheaf.germ W.1 x hw).hom (I.ideal W) := by
+    rw [← I.map_ideal h, Ideal.map_map, ← CommRingCat.hom_comp, X.presheaf.germ_res' (homOfLE h).op x hw]
+  unfold idealAt
+  refine le_antisymm (iSup₂_le fun V hv => ?_) (le_iSup₂_of_le U hx le_rfl)
+  obtain ⟨_, ⟨W, hW, rfl⟩, hw, hsub⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
+    (Set.mem_inter hx hv) (U.1.isOpen.inter V.1.isOpen)
+  exact ((res V ⟨W, hW⟩ (fun _ ht => (hsub ht).2) hv hw).trans
+    (res U ⟨W, hW⟩ (fun _ ht => (hsub ht).1) hx hw).symm).le
+
+private theorem strict_of_local_equation {Y : Scheme.{u}} [IsLocallyNoetherian Y] (D : Y.IdealSheafData) (y : Y)
+    (hreg : IsRegularLocalRing (Y.presheaf.stalk y)) (n : ℕ) (x : Fin n → Y.presheaf.stalk y)
+    (J : Finset (Fin n)) (hx : IsRegularSystemOfParameters (Y.presheaf.stalk y) n x)
+    (hD : idealAt D y = Ideal.span {∏ i ∈ J, x i}) : IsStrictNormalCrossingsAt D y := by
+  obtain ⟨U, hyU⟩ := Y.exists_affineOpens_mem y
+  let := Y.presheaf.algebra_section_stalk ⟨y, hyU⟩
+  have := U.2.isLocalization_stalk ⟨y, hyU⟩
+  choose a u hau using fun i =>
+    exists_eq_unit_mul_algebraMap (U.2.primeIdealOf ⟨y, hyU⟩).asIdeal.primeCompl (x i)
+  have hxe : x = fun i => (u i : Y.presheaf.stalk y) * Y.presheaf.germ U.1 y hyU (a i) :=
+    funext hau
+  have hunit : IsUnit (∏ i ∈ J, (u i : Y.presheaf.stalk y)) := by
+    rw [← Units.coe_prod]; exact Units.isUnit _
+  have hprod : Ideal.span {∏ i ∈ J, x i} =
+      Ideal.span {Y.presheaf.germ U.1 y hyU (∏ i ∈ J, a i)} := by
+    rw [hxe, Finset.prod_mul_distrib, map_prod]
+    exact Ideal.span_singleton_mul_left_unit hunit _
+  have hmap : (D.ideal U).map (Y.presheaf.germ U.1 y hyU).hom =
+      (Ideal.span {∏ i ∈ J, a i}).map (Y.presheaf.germ U.1 y hyU).hom := by
+    rw [← idealAt_eq_map_germ D y U hyU, hD, hprod, Ideal.map_span, Set.image_singleton]
+  obtain ⟨t, hyt, he⟩ := exists_basicOpen_eq_of_germ D U y hyU _ hmap
+  refine ⟨hreg, Y.affineBasicOpen t, hyt, n,
+    fun i => (Y.presheaf.map (homOfLE (Y.basicOpen_le t)).op).hom (a i), J, ?_, ?_⟩
+  · have hg : (fun i => Y.presheaf.germ (Y.affineBasicOpen t).1 y hyt
+        ((Y.presheaf.map (homOfLE (Y.basicOpen_le t)).op).hom (a i))) =
+        fun i => Y.presheaf.germ U.1 y hyU (a i) := by
+      funext i; exact Y.presheaf.germ_res_apply _ y hyt (a i)
+    rw [hg]
+    refine ⟨?_, hx.2⟩
+    rw [← hx.1, hxe, span_range_unit_mul]
+  · rw [he, Ideal.map_span, Set.image_singleton, map_prod]
+    rfl
 
 private theorem mem_iff_forall_not_isUnit_germ {X : Scheme.{u}} (B : TopologicalSpace.Closeds X) (V : X.affineOpens) (y : X) (hy : y ∈ V.1) :
     y ∈ (B : Set X) ↔ ∀ b ∈ (Scheme.IdealSheafData.vanishingIdeal B).ideal V,
@@ -25,32 +68,39 @@ private theorem mem_iff_forall_not_isUnit_germ {X : Scheme.{u}} (B : Topological
   refine forall₂_congr fun b _ => ?_
   rw [Scheme.mem_basicOpen X b y hy]
 
+/-- The reduced boundary has the product of the chosen parameters as its local
+equation. This also supplies the principal ideal on the function field model. -/
+theorem local_equation_of_simple {X : Scheme.{u}} (B : TopologicalSpace.Closeds X) (x : X)
+    (hx : IsSimpleNormalCrossingsAt X (B : Set X) x) :
+    ∃ (m : ℕ) (z : Fin m → X.presheaf.stalk x) (S : Finset (Fin m)),
+      IsRegularSystemOfParameters (X.presheaf.stalk x) m z ∧
+      idealAt (Scheme.IdealSheafData.vanishingIdeal B) x = Ideal.span {∏ i ∈ S, z i} := by
+  obtain ⟨hreg, m, z, S, hspan, hdim, hD⟩ := hx
+  refine ⟨m, z, S, ⟨hspan, hdim.symm⟩, ?_⟩
+  obtain ⟨V', hxV⟩ := X.exists_affineOpens_mem x
+  rw [idealAt_eq_map_germ _ x V' hxV]
+  have hI : ((Scheme.IdealSheafData.vanishingIdeal B).ideal V').radical =
+      (Scheme.IdealSheafData.vanishingIdeal B).ideal V' := by
+    have h1 : (Scheme.IdealSheafData.vanishingIdeal B).radical =
+        Scheme.IdealSheafData.vanishingIdeal B := by
+      have h2 : (Scheme.IdealSheafData.vanishingIdeal B).support = B :=
+        SetLike.coe_injective (Scheme.IdealSheafData.coe_support_vanishingIdeal B)
+      rw [← Scheme.IdealSheafData.vanishingIdeal_support, h2]
+    conv_rhs => rw [← h1]
+    rfl
+  refine Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels.RegularLocalStalks.map_germ_eq_span_singleton_of_radical_eq V'.2 hxV _ hI _ ?_
+    (Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels.RegularLocalStalks.radical_span_prod_eq_of_span_eq_maximalIdeal z hspan hdim S)
+  intro y h hy
+  rw [← mem_iff_forall_not_isUnit_germ B V' y hy, ← not_iff_not, not_not]
+  exact hD y h
+
 theorem simple_iff_strict {X : Scheme.{u}} [IsLocallyNoetherian X] (B : TopologicalSpace.Closeds X) (x : X) :
     IsSimpleNormalCrossingsAt X (B : Set X) x ↔ IsStrictNormalCrossingsAt (Scheme.IdealSheafData.vanishingIdeal B) x := by
   classical
   constructor
-  · rintro ⟨hreg, m, z, S, hspan, hdim, hD⟩
-    have := hreg
-    refine AdmissibleModification.StrictNormalCrossingsCartier.isStrictNormalCrossingsDivisorAt_of_stalkIdeal_eq_span_prod
-      (Scheme.IdealSheafData.vanishingIdeal B) x hreg m z S ⟨hspan, hdim.symm⟩ ?_
-    obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
-      X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-    let V' : X.affineOpens := ⟨V, hV⟩
-    rw [LogResolution.CharZeroEmbeddedResolution.stalkIdeal_eq_map_germ _ x V' hxV]
-    have hI : ((Scheme.IdealSheafData.vanishingIdeal B).ideal V').radical =
-        (Scheme.IdealSheafData.vanishingIdeal B).ideal V' := by
-      have h1 : (Scheme.IdealSheafData.vanishingIdeal B).radical =
-          Scheme.IdealSheafData.vanishingIdeal B := by
-        have h2 : (Scheme.IdealSheafData.vanishingIdeal B).support = B :=
-          SetLike.coe_injective (Scheme.IdealSheafData.coe_support_vanishingIdeal B)
-        rw [← Scheme.IdealSheafData.vanishingIdeal_support, h2]
-      conv_rhs => rw [← h1]
-      rfl
-    refine Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels.RegularLocalStalks.map_germ_eq_span_singleton_of_radical_eq hV hxV _ hI _ ?_
-      (Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels.RegularLocalStalks.radical_span_prod_eq_of_span_eq_maximalIdeal z hspan hdim S)
-    intro y h hy
-    rw [← mem_iff_forall_not_isUnit_germ B V' y hy, ← not_iff_not, not_not]
-    exact hD y h
+  · intro hx
+    obtain ⟨m, z, S, hz, hD⟩ := local_equation_of_simple B x hx
+    exact strict_of_local_equation _ x hx.1 m z S hz hD
   · rintro ⟨hreg, U, hx, n, f, J, hf, hD⟩
     refine ⟨hreg, n, _, J, hf.1, hf.2.symm, ?_⟩
     intro x' h
@@ -70,45 +120,4 @@ theorem simple_iff_strict {X : Scheme.{u}} [IsLocallyNoetherian X] (B : Topologi
     · intro hu H
       exact H _ (Ideal.mem_span_singleton_self _) hu
 
-theorem simple_preimage_iff_off_center {X X' : Scheme.{u}} {f : X' ⟶ X} {C : X.IdealSheafData} (h : Desingularization.Blowup.IsBlowupAlongIdealSheaf f C) (D : Set X) (w : X')
-    (hw : f.base w ∉ C.support) : IsSimpleNormalCrossingsAt X' (f.base ⁻¹' D) w ↔ IsSimpleNormalCrossingsAt X D (f.base w) := by
-  let V : X.Opens := C.support.compl
-  have hI : IsIso (f ∣_ V) := Desingularization.Blowup.blowupIsIsoOffCenter X X' f C h
-  let g := (f ⁻¹ᵁ V).ι
-  have hcomp : g ≫ f = (f ∣_ V) ≫ V.ι := (morphismRestrict_ι f V).symm
-  have hoi : IsOpenImmersion (g ≫ f) := by rw [hcomp]; infer_instance
-  let u : (f ⁻¹ᵁ V).toScheme := ⟨w, hw⟩
-  have h1 := ElkikReduction.SncOpenImmersionPreimage.isSimpleNormalCrossingsAt_preimage_iff g (f.base ⁻¹' D) u
-  have h2 := ElkikReduction.SncOpenImmersionPreimage.isSimpleNormalCrossingsAt_preimage_iff (g ≫ f) D u
-  exact h1.symm.trans h2
-
-private theorem exists_isRegularParameterSystem (A : Type u) [CommRing A] [IsRegularLocalRing A] :
-    ∃ (n : ℕ) (r : Fin n → A), Desingularization.LogResolution.CharZeroEmbeddedResolution.IsRegularParameterSystem A n r := by
-  obtain ⟨s, hs, hspan⟩ :=
-    (IsNoetherian.noetherian (IsLocalRing.maximalIdeal A)).exists_span_finset_card_eq_spanFinrank
-  refine ⟨s.card, fun i => (s.equivFin.symm i : A), ?_, ?_⟩
-  · have hr : Set.range (fun i => (s.equivFin.symm i : A)) = (s : Set A) := by
-      ext a
-      constructor
-      · rintro ⟨i, rfl⟩
-        exact (s.equivFin.symm i).2
-      · intro ha
-        exact ⟨s.equivFin ⟨a, ha⟩, by simp⟩
-    rw [hr]
-    exact hspan
-  · rw [hs]
-    exact IsRegularLocalRing.spanFinrank_maximalIdeal
-
-theorem simple_of_not_mem {X : Scheme.{u}} (B : TopologicalSpace.Closeds X) (x : X)
-    (hx : x ∉ (B : Set X)) (hreg : IsRegularLocalRing (X.presheaf.stalk x)) :
-    IsSimpleNormalCrossingsAt X (B : Set X) x := by
-  haveI := hreg
-  obtain ⟨n, z, hz⟩ := exists_isRegularParameterSystem (X.presheaf.stalk x)
-  refine ⟨hreg, n, z, ∅, hz.1, hz.2.symm, ?_⟩
-  intro t ht
-  have htB : t ∉ (B : Set X) := ht.mem_open B.isClosed.isOpen_compl hx
-  exact iff_of_true htB (by simp)
-
-end StrictNormalCrossings
-
-end Desingularization
+end Desingularization.StrictNormalCrossings

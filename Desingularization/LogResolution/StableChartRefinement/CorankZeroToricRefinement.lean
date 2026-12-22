@@ -121,7 +121,7 @@ theorem coeff_mem {L : IntermediateField k Ω} (A : FormalFlow L) (e : ℕ) (f :
 
 theorem exists_witness_existsScaledCoeffUnit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] (hBig : IsLargeHahnField k Ω) (hAx : FormalFlowRadiusProperties k Ω)
     (hUnitScaledCoeffWitness : ExistsScaledCoeffUnitOfMonomialWitness k Ω) {L : IntermediateField k Ω} (A : FormalFlow L) (hAG : A.IsAffineOver κg) (hSm : IsSmall L) (z : Ω)
-    (hz : ‖z‖₊ = A.radius) (hzL : z ∈ L)
+    (hz : ‖z‖₊ = A.radius)
     (hLocalMonomialization : HasLocalMonomialization κg (normValuation Ω) L) (hnp : ¬ CorankPos κg L) :
     ∃ W : Finset Ω, (∀ x ∈ W, x ∈ L ∧ x ≠ 0) ∧
       ∀ C : ValuationChart (normValuation Ω) L, (∀ x ∈ W, C.IsMonomial x) → ScaledCoeffsIntegral A C z → ‖z‖₊ < A.cap → ExistsScaledCoeffUnit A C z := by
@@ -130,19 +130,12 @@ theorem exists_witness_existsScaledCoeffUnit [Desingularization.LogResolution.Is
   · rcases (hAx κg hBig L A hAG hSm).2.2.2.2.1 hLocalMonomialization hnp with ⟨f, e, he, hf0, heq⟩ | heq
     · have hn : ‖z ^ e * A.coeff e f‖₊ = ‖(f : Ω)‖₊ := by
         rw [nnnorm_mul, nnnorm_pow, hz, mul_comm]; exact heq
-      refine ⟨{(f : Ω), z ^ e * A.coeff e f}, ?_, ?_⟩
+      refine ⟨{(f : Ω)}, ?_, fun C hm hα _ => ?_⟩
       · intro x hx
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-        rcases hx with rfl | rfl
-        · exact ⟨f.2, hf0⟩
-        · refine ⟨mul_mem (pow_mem hzL e) (coeff_mem A e f), fun h0 => hf0 ?_⟩
-          rw [h0, nnnorm_zero] at hn
-          exact nnnorm_eq_zero.mp hn.symm
-      · intro C hm hα _
-        have hr : ‖z ^ e * A.coeff e f‖ = ‖(f : Ω)‖ := by
-          have := congrArg NNReal.toReal hn
-          simpa only [coe_nnnorm] using this
-        exact hUnitScaledCoeffWitness L A C z hα f e he (hm _ (by simp)) (hm _ (by simp)) hr
+        rw [Finset.mem_singleton.mp hx]
+        exact ⟨f.2, hf0⟩
+      · exact hUnitScaledCoeffWitness L A C z hα f e he (hm _ (Finset.mem_singleton_self _))
+          (congrArg NNReal.toReal hn)
     · exact absurd heq (ne_of_lt hlt)
   · refine ⟨∅, by simp, fun C _ _ h => ?_⟩
     rw [hz] at h; exact absurd h hlt
@@ -171,7 +164,7 @@ theorem exists_chart_family_of_eq_adjoinTuple [Desingularization.LogResolution.I
   have hSm : IsSmall (adjoinTuple K₀ T) := hV.1.2
   obtain ⟨C', hC'G, -, -⟩ := hLocalMonomialization A hA ∅ (by simp)
   have hnp := not_corankPos_of_numParamCoords_eq_zero hC'G ((corank_eq_numParamCoords hC'G).symm.trans hcor)
-  choose W hW using fun l => exists_witness_existsScaledCoeffUnit hBig hAx hUnitScaledCoeffWitness (St.Ax l) (St.axG l) hSm (T (St.var l)) (St.var_norm l) (hTL _)
+  choose W hW using fun l => exists_witness_existsScaledCoeffUnit hBig hAx hUnitScaledCoeffWitness (St.Ax l) (St.axG l) hSm (T (St.var l)) (St.var_norm l)
     hLocalMonomialization hnp
   choose B hB hSgB using fun l => St.axG l
   choose sB hsB using fun l => (hB l).1.2.2

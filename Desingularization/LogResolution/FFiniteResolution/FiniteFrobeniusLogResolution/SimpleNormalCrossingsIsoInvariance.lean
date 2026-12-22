@@ -1,23 +1,28 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelSncPoints
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+import Desingularization.LogResolution.SimpleNormalCrossings.StrictLogResolution
+
+open AlgebraicGeometry CategoryTheory
+
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
 open Desingularization.LogResolution.LocallyPrincipalBlowup
-open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
+
 universe u
 
-theorem isSimpleNormalCrossingsAt_of_isIso_restrict {X W : Scheme.{u}} (π : W ⟶ X) (D : Set X) (U V : X.Opens)
-    (hU : ∀ x : X, x ∈ U ↔ x ∉ D ∧ IsRegularLocalRing (X.presheaf.stalk x))
-    (hW : Desingularization.SingleBlowup.BlowupResolutions.IsSimpleNormalCrossingsComplement W (π ⁻¹ᵁ U)) [IsIso (π ∣_ V)] :
+/-- An open chart on the source that maps isomorphically onto an open of the
+target detects a stalk isomorphism for the original morphism. -/
+theorem isIso_stalkMap_of_open_comp {U Y X : Scheme.{u}} (g : U ⟶ Y) (π : Y ⟶ X)
+    [IsOpenImmersion g] [IsOpenImmersion (g ≫ π)] (y : U) : IsIso (π.stalkMap (g y)) := by
+  have h : IsIso ((g ≫ π).stalkMap y) := inferInstance
+  rw [Scheme.Hom.stalkMap_comp] at h
+  exact @IsIso.of_isIso_comp_right _ _ _ _ _ _ _ _ h
+
+theorem isSimpleNormalCrossingsAt_of_isIso_restrict {X W : Scheme.{u}} (π : W ⟶ X) (D : Set X) (V : X.Opens)
+    (hW : ∀ w, StrictLogResolution.IsSimpleNormalCrossingsAt W (π.base ⁻¹' D) w) [IsIso (π ∣_ V)] :
     ∀ x ∈ V, StrictLogResolution.IsSimpleNormalCrossingsAt X D x := by
   intro x hx
   let g := (π ⁻¹ᵁ V).ι
   have hcomp : g ≫ π = (π ∣_ V) ≫ V.ι := (morphismRestrict_ι π V).symm
   have hf : IsOpenImmersion (g ≫ π) := by rw [hcomp]; infer_instance
-  have hiso : ∀ y : (π ⁻¹ᵁ V).toScheme, IsIso (π.stalkMap (g y)) := by
-    intro y
-    have h1 : IsIso ((g ≫ π).stalkMap y) := inferInstance
-    rw [Scheme.Hom.stalkMap_comp] at h1
-    exact @IsIso.of_isIso_comp_right _ _ _ _ _ _ _ _ h1
+  have hiso := isIso_stalkMap_of_open_comp g π
   have hsurj : ∀ x ∈ V, ∃ y : (π ⁻¹ᵁ V).toScheme, π (g y) = x := by
     intro x hx
     obtain ⟨y, hy⟩ := (π ∣_ V).surjective ⟨x, hx⟩
@@ -46,9 +51,7 @@ theorem isSimpleNormalCrossingsAt_of_isIso_restrict {X W : Scheme.{u}} (π : W �
         Ideal.span (Set.range fun i => e.symm (z i)) := by
       rw [Ideal.map_span, ← Set.range_comp]; rfl
     rw [← h2, hspan]
-    ext a
-    rw [Ideal.map_symm, Ideal.mem_comap, IsLocalRing.mem_maximalIdeal,
-      IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, mem_nonunits_iff, isUnit_map_iff]
+    exact IsLocalRing.map_ringEquiv_maximalIdeal _
   · rw [ringKrullDim_eq_of_ringEquiv e, hdim]
   · intro x' h
     obtain ⟨y', rfl, hy'⟩ := hgen y x' h
@@ -56,13 +59,8 @@ theorem isSimpleNormalCrossingsAt_of_isIso_restrict {X W : Scheme.{u}} (π : W �
     have := hiso y'
     let e' : X.presheaf.stalk (π (g y')) ≃+* W.presheaf.stalk (g y') :=
       (asIso (π.stalkMap (g y'))).commRingCatIsoToRingEquiv
-    have hreg' : IsRegularLocalRing (X.presheaf.stalk (π (g y'))) := by
-      obtain ⟨hr, -⟩ := hW (g y')
-      exact IsRegularLocalRing.of_ringEquiv e'.symm
-    have hD : π (g y') ∉ D ↔ g y' ∈ π ⁻¹ᵁ U := by
-      change _ ↔ π (g y') ∈ U
-      rw [hU]; exact ⟨fun h => ⟨h, hreg'⟩, fun h => h.1⟩
-    rw [hD, hu (g y') hw]
+    change π (g y') ∉ D ↔ _
+    rw [show π (g y') ∉ D ↔ IsUnit (W.presheaf.stalkSpecializes hw (∏ i ∈ s, z i)) from hu (g y') hw]
     have key := π.stalkSpecializes_stalkMap_apply (g y') (g y) hw (∏ i ∈ s, e.symm (z i))
     have hprod : π.stalkMap (g y) (∏ i ∈ s, e.symm (z i)) = ∏ i ∈ s, z i := by
       rw [map_prod]; exact Finset.prod_congr rfl fun i _ => e.apply_symm_apply (z i)

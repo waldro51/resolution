@@ -18,8 +18,7 @@ theorem scaledCoeffsIntegral_of_reflTransGen_isToricRefinement (hTA : RingCondit
     (hGa : IsGaussTuple (normValuation Ω) K.val a 1) (hr : ∀ i, 0 < r i ∧ r i ≤ 1) (hGu : IsGaussTuple (normValuation Ω) (adjoinTuple K a).val u r)
     (hAx : IsFlowFamily A z jp Φ) (hz : ‖z‖₊ = A.radius) (hfix : ∃ f : K, (f : Ω) = z ∧ A.τ f = PowerSeries.C f)
     (hzS : C₀.IsAdaptedMonomial z)
-    (hW : ∃ (f : K) (e : ℕ), 0 < e ∧ (f : Ω) ≠ 0 ∧ ‖A.coeff e f‖₊ * A.radius ^ e = ‖(f : Ω)‖₊ ∧ C₀.IsMonomial (f : Ω) ∧
-      C₀.IsMonomial (A.coeff e f))
+    (hW : A.radius < A.cap → ∃ (f : K) (e : ℕ), 0 < e ∧ (f : Ω) ≠ 0 ∧ ‖A.coeff e f‖₊ * A.radius ^ e = ‖(f : Ω)‖₊ ∧ C₀.IsMonomial (f : Ω))
     (hhens : ∀ f ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K a), Φ'.g f = Φ.g f) (hΦu : ∀ i, Φ'.g (u i) = u i)
     (hst : IsStableAt κg C₀ a Φ'.g)
     (hden : ∀ B : Subalgebra k Ω, IsAffineModel κg (normValuation Ω) K B → (A.Sg : Set Ω) = centerLocalization (normValuation Ω) B →

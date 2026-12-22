@@ -151,7 +151,7 @@ end ExistsScaledCoeffUnitOfMonomialWitness
 open Desingularization.LogResolution.PushedBall.ExistsScaledCoeffUnitOfMonomialWitness in
 theorem existsScaledCoeffUnitOfMonomialWitness {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
     [Algebra k Ω] : ExistsScaledCoeffUnitOfMonomialWitness k Ω := by
-  intro _ L A C z hα f e he hf _ hnorm
+  intro _ L A C z hα f e he hf hnorm
   by_contra hβ
   have hR : ∀ g : L, (g : Ω) ∈ C.R → ∀ n, 0 < n → ‖z ^ n * A.coeff n g‖ < 1 := by
     intro g hg n hn

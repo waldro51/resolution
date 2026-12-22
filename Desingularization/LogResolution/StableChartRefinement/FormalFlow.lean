@@ -123,7 +123,7 @@ def ScaledCoeffsIntegralOfStable : Prop := ∀ κg : Subfield Ω, ∀ [Desingula
   (A.Sg : Set Ω) ⊆ C.R → z ∈ C.R → ‖z‖ < 1 → ScaledCoeffsIntegral A C z
 
 def ExistsScaledCoeffUnitOfMonomialWitness : Prop := ∀ [Desingularization.LogResolution.IsPerfectPrimeField k] (L : IntermediateField k Ω) (A : FormalFlow L) (C : ValuationChart (normValuation Ω) L) (z : Ω),
-  ScaledCoeffsIntegral A C z → ∀ (f : L) (e : ℕ), 0 < e → C.IsMonomial (f : Ω) → C.IsMonomial (z ^ e * A.coeff e f) →
+  ScaledCoeffsIntegral A C z → ∀ (f : L) (e : ℕ), 0 < e → C.IsMonomial (f : Ω) →
   ‖z ^ e * A.coeff e f‖ = ‖(f : Ω)‖ → ExistsScaledCoeffUnit A C z
 
 def FormalFlowRadiusProperties : Prop := ∀ κg : Subfield Ω, ∀ [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω], IsLargeHahnField k Ω → ∀ (L : IntermediateField k Ω) (A : FormalFlow L),

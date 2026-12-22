@@ -6,7 +6,7 @@ open CategoryTheory AlgebraicGeometry CategoryTheory.Limits Opposite
 
 namespace Desingularization.Blowup
 
-private theorem eq_span_inv_of_map_eq_span {R S : CommRingCat.{u}} (φ : R ⟶ S) [IsIso φ]
+theorem eq_span_inv_of_map_eq_span {R S : CommRingCat.{u}} (φ : R ⟶ S) [IsIso φ]
     (J : Ideal R) (s : S) (h : J.map φ.hom = Ideal.span {s}) :
     J = Ideal.span {(CategoryTheory.inv φ).hom s} := by
   have hcomp : (CategoryTheory.inv φ).hom.comp φ.hom = RingHom.id R := by

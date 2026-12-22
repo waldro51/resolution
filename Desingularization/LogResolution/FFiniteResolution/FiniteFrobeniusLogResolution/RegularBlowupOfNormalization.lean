@@ -1,3 +1,4 @@
+import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.NormalizedBlowupComp
 import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelSncPoints
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
@@ -5,14 +6,11 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 
 open Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolution.GlobalDomination in
-theorem existsRegularSncBlowupOfNormalization_of_twoBlowups (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (n : ℕ) (hSK : ExistsTwoBlowupsRegularSncContainingSncPoints k n) : ExistsRegularSncBlowupOfNormalization k n := by
+theorem existsSncBlowupOfNormalization (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (n : ℕ) (hSK : ExistsSncBlowupContainingSncPoints k n) : ExistsSncBlowupOfNormalization k n := by
   intro K _ _ X₀ _ _ M₀ hNF I₀ htr hnr hgen
   have hB := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.subalgebraSpecProperties k
   have hV := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.varietyProperties k
   have hId := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.idealSheafProperties k
-  have hNb := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.normalizedBlowupProperties k
-  have hCG : ClosureExtensionOfIdeal k := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.closureExtensionOfIdeal k
-  have hBC : NormalizedBlowupCompEqBlowupMul k := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.normalizedBlowupCompEqBlowupMul k
   have hRegularNormalIff := stalkRegularNormalIffSubalgebra k
   have hDU := modelPointDominatedUnique k
   have hPL := modelPointIsLocal k
@@ -87,76 +85,36 @@ theorem existsRegularSncBlowupOfNormalization_of_twoBlowups (k : Type u) [Field 
     rw [heq x h1N (hicN _), e1]
     exact hr0
   obtain ⟨F, hFX, hFπ, hPP⟩ := hInitialFrame K S M (M.idealOfSheaf I') hic hI'd hpr hreg
-  obtain ⟨I, m, hIi, hmi, hvI, hvIm, hIu, hmu, hregW, hsncW, hkeep⟩ := hSK K F hPP htr
-  rw [hFX] at hIi hmi hvI hvIm hIu hmu hregW hsncW hkeep
-  rw [hFπ] at hIu hmu hsncW hkeep
-  have hvar1 := (hNb.var hvarN hI0N).1
-  have hov1 := (hNb.var hvarN hI0N).2.1.1
-  have hIN : IsCoherentIdeal (normalizedBlowup (NormalizationModels.normalizationModel M₀ hNF).space ((NormalizationModels.normalizationModel M₀ hNF).idealOfSheaf I1)) I := hsp ▸ hIi
-  obtain ⟨d, hd2⟩ := hBC hvarN hI0N hIN
-  obtain ⟨-, hnbl2⟩ := hd2 d le_rfl
-  have hpull1 := (hId.pull_idl hvarN (isOpenIn_self hV hvar1) hov1 hI0N).1
-  have hmul1 := (hId.ops ((hId.ops hpull1 hpull1).2.2.1 d) hIN).1
-  obtain ⟨J2, hJ2def⟩ : ∃ J2, J2 = extendFromOpen (normalizedBlowup (NormalizationModels.normalizationModel M₀ hNF).space ((NormalizationModels.normalizationModel M₀ hNF).idealOfSheaf I1))
-      (mulIdeal (powIdeal (pullback (NormalizationModels.normalizationModel M₀ hNF).space ((NormalizationModels.normalizationModel M₀ hNF).idealOfSheaf I1)) d) I) := ⟨_, rfl⟩
-  have hJ2 : IsCoherentIdeal (NormalizationModels.normalizationModel M₀ hNF).space J2 := hJ2def ▸ (hCG hvarN hvar1 hmul1).1
-  rw [← hJ2def] at hnbl2
-  have hmN : IsCoherentIdeal (normalizedBlowup (NormalizationModels.normalizationModel M₀ hNF).space J2) m := by rw [hnbl2, ← hsp]; exact hmi
-  obtain ⟨d', hd3⟩ := hBC hvarN hJ2 hmN
-  obtain ⟨-, hnbl3⟩ := hd3 d' le_rfl
-  have hvar2 := (hNb.var hvarN hJ2).1
-  have hov2 := (hNb.var hvarN hJ2).2.1.1
-  have hpull2 := (hId.pull_idl hvarN (isOpenIn_self hV hvar2) hov2 hJ2).1
-  have hmul2 := (hId.ops ((hId.ops hpull2 hpull2).2.2.1 d') hmN).1
-  obtain ⟨J3, hJ3def⟩ : ∃ J3, J3 = extendFromOpen (normalizedBlowup (NormalizationModels.normalizationModel M₀ hNF).space J2)
-      (mulIdeal (powIdeal (pullback (NormalizationModels.normalizationModel M₀ hNF).space J2) d') m) := ⟨_, rfl⟩
-  have hJ3 : IsCoherentIdeal (NormalizationModels.normalizationModel M₀ hNF).space J3 := hJ3def ▸ (hCG hvarN hvar2 hmul2).1
-  rw [← hJ3def] at hnbl3
-  have hfin : normalizedBlowup (NormalizationModels.normalizationModel M₀ hNF).space J3 = normalizedBlowup (normalizedBlowup M.space I) m := by rw [hnbl3, hnbl2, ← hsp]
-  have h2u : ∀ R ∈ (NormalizationModels.normalizationModel M₀ hNF).space, (1 : K) ∈ (NormalizationModels.normalizationModel M₀ hNF).idealOfSheaf I1 R → (1 : K) ∈ J2 R := by
-    intro R hR h1
-    rw [hJ2def]
-    refine ⟨R.one_mem, fun R' hR' hle => ?_⟩
-    obtain ⟨hl, R₁, hR₁, hd1⟩ := isLocalSubalgebra_and_exists_dominates_of_mem_normalizedBlowup hB hR'
-    have h1₁ := one_mem_of_le_of_one_mem hId hvarN hI0N hR hR₁ (le_of_le_of_dominates hB hV hvarN hR hR₁ hl hle hd1) h1
-    have hp : (1 : K) ∈ pullback (NormalizationModels.normalizationModel M₀ hNF).space ((NormalizationModels.normalizationModel M₀ hNF).idealOfSheaf I1) R' :=
-      Submodule.subset_span ⟨R₁, hR₁, hd1, h1₁⟩
-    rw [← hsp] at hR'
-    obtain ⟨x, rfl⟩ := hR'
-    have hIx : (1 : K) ∈ I (M.stalkSubalgebra x) := hIu _ ⟨x, rfl⟩ (by rw [hI'e x, ← hPNS x]; exact hp)
-    exact one_mem_spanIn_mul_of_one_mem (one_mem_span_pow_of_one_mem hp d) hIx
-  have h3u : ∀ R ∈ (NormalizationModels.normalizationModel M₀ hNF).space, (1 : K) ∈ (NormalizationModels.normalizationModel M₀ hNF).idealOfSheaf I1 R → (1 : K) ∈ J3 R := by
-    intro R hR h1
-    rw [hJ3def]
-    refine ⟨R.one_mem, fun R' hR' hle => ?_⟩
-    obtain ⟨hl, R₁, hR₁, hd1⟩ := isLocalSubalgebra_and_exists_dominates_of_mem_normalizedBlowup hB hR'
-    have h1₁ := one_mem_of_le_of_one_mem hId hvarN hI0N hR hR₁ (le_of_le_of_dominates hB hV hvarN hR hR₁ hl hle hd1) h1
-    have hp : (1 : K) ∈ pullback (NormalizationModels.normalizationModel M₀ hNF).space J2 R' :=
-      Submodule.subset_span ⟨R₁, hR₁, hd1, h2u R₁ hR₁ h1₁⟩
-    have hR'2 : R' ∈ normalizedBlowup M.space I := by rw [hsp, ← hnbl2]; exact hR'
-    obtain ⟨-, R'', ⟨x, rfl⟩, hdx⟩ := isLocalSubalgebra_and_exists_dominates_of_mem_normalizedBlowup hB hR'2
-    obtain ⟨y, rfl⟩ := hR₁
-    have hm : (1 : K) ∈ m R' := hmu R' hR'2 (by
-      rw [hpullS R' hl x hdx, hPN R' hl y hd1]; exact Submodule.subset_span h1₁)
-    exact one_mem_spanIn_mul_of_one_mem (one_mem_span_pow_of_one_mem hp d') hm
-  refine ⟨J3, hvarN, hJ3, ?_, ?_, ?_, ?_, ?_⟩
-  · intro R' hR'
-    rw [hfin] at hR'
-    exact hregW R' hR'
-  · intro R' hR'
-    rw [hfin] at hR'
-    obtain ⟨hl, R'', hR'', hd''⟩ := isLocalSubalgebra_and_exists_dominates_of_mem_normalizedBlowup hB hR'
-    obtain ⟨-, R₀, ⟨x, rfl⟩, hdx⟩ := isLocalSubalgebra_and_exists_dominates_of_mem_normalizedBlowup hB hR''
-    have e := hpullS R' hl x (NormalizedBlowupModels.dominates_trans hdx hd'')
-    have hs := hsncW R' hR'
+  obtain ⟨I, hI, hu, hsnc, hkeep⟩ := hSK K F hPP htr
+  rw [hFX] at hI hu hsnc hkeep
+  rw [hFπ] at hu hsnc hkeep
+  -- On the principalization, the boundary is precisely the pullback of I1.
+  -- Hence the same composition lemma applies once more on the normalization.
+  let N := NormalizationModels.normalizationModel M₀ hNF
+  have hunit : EmbeddedResolution.IsUnitOffBoundary
+      (normalizedBlowup N.space (N.idealOfSheaf I1)) (pullback N.space (N.idealOfSheaf I1)) I := by
+    rw [← hsp]
+    rintro _ ⟨x, rfl⟩ hx
+    exact hu _ ⟨x, rfl⟩ (by rw [hI'e x, ← hPNS x]; exact hx)
+  obtain ⟨J, hJ, hJu, hfin⟩ := EmbeddedResolution.normalizedBlowupCompIsNormalizedBlowup k
+    K N.space (N.idealOfSheaf I1) (N.idealOfSheaf I1) I hvarN hI0N hI0N
+      (fun _ _ h => h) (by rw [← hsp]; exact hI) hunit
+  rw [← hsp] at hfin
+  have under : ∀ R ∈ normalizedBlowup M.space I,
+      IsLocalSubalgebra R ∧ ∃ x, Dominates R (M.stalkSubalgebra x) := by
+    intro R hR
+    obtain ⟨hl, _, ⟨x, rfl⟩, hd'⟩ := isLocalSubalgebra_and_exists_dominates_of_mem_normalizedBlowup hB hR
+    exact ⟨hl, x, hd'⟩
+  refine ⟨J, hvarN, hJ, ?_, ?_, ?_, ?_⟩
+  · rw [hfin]
+    intro R hR
+    obtain ⟨hl, x, hdom⟩ := under R hR
+    have hs := hsnc R hR
     unfold IsSimpleNormalCrossingsAt at hs ⊢
-    rw [e] at hs
-    exact hs
-  · intro R' hR'
-    rw [hfin] at hR'
-    obtain ⟨hl, R'', hR'', hd''⟩ := isLocalSubalgebra_and_exists_dominates_of_mem_normalizedBlowup hB hR'
-    obtain ⟨-, R₀, ⟨x, rfl⟩, hdx⟩ := isLocalSubalgebra_and_exists_dominates_of_mem_normalizedBlowup hB hR''
-    have hdom := NormalizedBlowupModels.dominates_trans hdx hd''
+    rwa [hpullS R hl x hdom] at hs
+  · rw [hfin]
+    intro R' hR'
+    obtain ⟨hl, x, hdom⟩ := under R' hR'
     obtain ⟨g, hg⟩ := hpr x
     rw [hI'e x] at hg
     unfold IsPrincipalAt
@@ -164,7 +122,7 @@ theorem existsRegularSncBlowupOfNormalization_of_twoBlowups (k : Type u) [Field 
   · intro R hR h1
     obtain ⟨y, rfl⟩ := hR
     rw [← hI1e y] at h1
-    exact h3u _ ⟨y, rfl⟩ h1
+    exact hJu _ ⟨y, rfl⟩ h1
   · intro x hxr hxp hxs
     have hfsurj : ∀ y : X₀, ∃ y' : NormalizationModels.normalization X₀, (NormalizationModels.normalizationMap X₀).base y' = y := by
       have := NormalizationModels.isFinite_normalizationMap M₀ hNF

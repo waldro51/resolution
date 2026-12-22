@@ -1,80 +1,80 @@
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.SimpleNormalCrossingsIsoInvariance
 import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.PrincipalNormalCrossingsDivisor
 import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.ToricResolutionTwoBlowups
 import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.RegularBlowupOfNormalization
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.NormalizedBlowupIdeals
 import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LogRegularModelContainingSncPoints
-import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.FiniteFrobeniusLogResolution
 import Desingularization.LogResolution.FFiniteResolution.FrobeniusFinite.FrobeniusFiniteEquivalences
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels
 
 open Desingularization.LogResolution.LocallyPrincipalBlowup
-open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels
+open GlobalPresentations BirationalSubalgebras FunctionFieldModels
 
 universe u
 
-theorem logResolutionOfFiniteFrobenius_of_relRes (hE : ∀ (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (p : ℕ) [Fact p.Prime] [CharP k p]
-    (n : ℕ), Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.HasRelativeResolutionOfEffectiveDimLE k n) : Desingularization.LogResolution.FFiniteRings.LogResolutionFiniteFrobenius.FiniteFrobenius.LogResolutionOfFiniteFrobenius.{u} := by
-  intro k _ p _ _ hk X f _ _ _ _ D hD hDne
-  have : Desingularization.LogResolution.FFiniteCharPos k := Desingularization.LogResolution.FFiniteRings.FFiniteFrobeniusFinite.fFiniteCharPos_of_isFFinite k p hk
-  obtain ⟨n, hn⟩ := Desingularization.LogResolution.FFiniteRings.PDegree.ReductionToToricResolution.TopologicalKrullDimension.exists_topologicalKrullDim_le_of_quasiCompact f
+/-- An integral log resolution with a prescribed lower bound on the center as a closed
+subscheme. The extra ideal will cut out the overlaps with the other components. -/
+def IntegralLogResolution (k : Type u) [Field k] : Prop :=
+  ∀ (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of k))
+    [IsIntegral X] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f],
+    ∀ D : Set X, IsClosed D → D ≠ Set.univ →
+    (∀ x, ¬ IsRegularLocalRing (X.presheaf.stalk x) → x ∈ D) →
+    ∀ e : X.IdealSheafData, (e.support : Set X) ⊆ D →
+    ∃ (a : X.IdealSheafData) (W : Scheme.{u}) (π : W ⟶ X),
+      Desingularization.Blowup.IsBlowupAlongIdealSheaf π a ∧ a ≤ e ∧ (a.support : Set X) ⊆ D ∧
+      (∀ w, StrictLogResolution.IsSimpleNormalCrossingsAt W (π.base ⁻¹' D) w) ∧
+      ∀ x, StrictLogResolution.IsSimpleNormalCrossingsAt X D x → x ∈ effectiveCartierLocus a
+
+theorem integralLogResolution_of_relativeResolution (k : Type u) [Field k]
+    [Desingularization.LogResolution.FFiniteCharPos k] (p : ℕ) [Fact p.Prime] [CharP k p]
+    (hE : ∀ n, BallAppending.HasRelativeResolutionOfEffectiveDimLE k n) :
+    IntegralLogResolution k := by
+  intro X f _ _ _ _ D hD hDne hsing e he
+  obtain ⟨n, hn⟩ := ReductionToToricResolution.TopologicalKrullDimension.exists_topologicalKrullDim_le_of_quasiCompact f
   let _ : Algebra k X.functionField := (InitialFrames.baseFieldToFunctionField f).toAlgebra
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   let M₀ := InitialFrames.modelOfStructureMorphism f
-  let R : X.Opens := ⟨{x | IsRegularLocalRing (X.presheaf.stalk x)},
-    isOpenRegularLocus_of_dimensionFormula k (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.dimensionFormula k) _ X M₀⟩
-  let U : X.Opens := ⟨Dᶜ ∩ (R : Set X), hD.isOpen_compl.inter R.isOpen⟩
-  have hU : ∀ x : X, x ∈ U ↔ x ∉ D ∧ IsRegularLocalRing (X.presheaf.stalk x) := fun x => Iff.rfl
-  let Z : Closeds X := ⟨(U : Set X)ᶜ, U.isOpen.isClosed_compl⟩
-  let I₀ : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal Z
-  have hmem : ∀ x, x ∈ I₀.support ↔ x ∉ U := fun x => by
-    rw [← SetLike.mem_coe, Scheme.IdealSheafData.coe_support_vanishingIdeal]; rfl
-  have hI₀ : ∀ x, x ∈ I₀.support ↔ x ∈ D ∨ ¬ IsRegularLocalRing (X.presheaf.stalk x) := fun x => by
-    rw [hmem, hU]; tauto
-  have hnr : ∀ x, ¬ IsRegularLocalRing (X.presheaf.stalk x) → x ∈ I₀.support :=
-    fun x hx => (hI₀ x).2 (Or.inr hx)
-  have hgen : genericPoint X ∉ I₀.support := by
-    rw [hmem, not_not, hU]
-    refine ⟨fun h => hDne ?_, by show IsRegularLocalRing X.functionField; infer_instance⟩
-    ext z
-    simp only [Set.mem_univ, iff_true]
-    exact ((genericPoint_spec X).specializes (Set.mem_univ z)).mem_closed hD h
-  have hrad : I₀ = Scheme.IdealSheafData.vanishingIdeal I₀.support := by
-    show Scheme.IdealSheafData.vanishingIdeal Z = Scheme.IdealSheafData.vanishingIdeal
-      (Scheme.IdealSheafData.vanishingIdeal Z).support
-    congr 1
-  have hSK := existsTwoBlowupsRegularSncContainingSncPoints_of_toricResolution k n (existsLogRegularModelContainingSncPoints_of_hasRelativeResolution k p n (hE k p)) (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.normalizedBlowupIsVariety k)
-    (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.globalToricResolution k) (isRegularLocalRingOfSnc_of_sncIffRegularMonomialBoundary k (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.LogChartProperties.sncIffRegularMonomialBoundary k))
-  obtain ⟨J, hV, hJ, hreg, hsnc, hPr, hone, hkeep⟩ :=
-    existsRegularSncBlowupOfNormalization_of_twoBlowups k n hSK X.functionField X M₀ (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.normalizationFinite k) I₀ (InitialFrames.trdeg_functionField_le_of_topologicalKrullDim_le f n hn) hnr hgen
-  let Gm : Set X := {x | StrictLogResolution.IsSimpleNormalCrossingsAt X D x}
-  have hGm : ∀ x ∈ Gm, IsRegularLocalRing (X.presheaf.stalk x) ∧ IsPrincipalAt (M₀.idealOfSheaf I₀) (M₀.stalkSubalgebra x) ∧
-      M₀.stalkSubalgebra x ∈ normalizedBlowup (NormalizationModels.normalizationModel M₀ (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.normalizationFinite k)).space J := by
+  let Z : Closeds X := ⟨D, hD⟩
+  let I₀ := Scheme.IdealSheafData.vanishingIdeal Z
+  have hs : (I₀.support : Set X) = D := Scheme.IdealSheafData.coe_support_vanishingIdeal Z
+  have hnr : ∀ x, ¬ IsRegularLocalRing (X.presheaf.stalk x) → x ∈ I₀.support := by
     intro x hx
-    obtain ⟨hr, hp, hs⟩ := isRegular_principal_snc_of_isSimpleNormalCrossingsAt M₀ D I₀ hI₀ hrad x hx
-    exact ⟨hr, hp, hkeep x hr hp hs⟩
-  obtain ⟨a, W, hW, M', π, hbl, hsupp, -, hnbl, hdom, hregW, hprop, -, hisoG, hGsub⟩ :=
+    rw [← SetLike.mem_coe, hs]
+    exact hsing x hx
+  have hgen : genericPoint X ∉ I₀.support := by
+    rw [← SetLike.mem_coe, hs]
+    intro h
+    exact hDne (Set.eq_univ_of_forall fun z =>
+      ((genericPoint_spec X).specializes (Set.mem_univ z)).mem_closed hD h)
+  have hSK := existsSncBlowupContainingSncPoints_of_toricResolution k n
+    (existsLogRegularModelContainingSncPoints_of_hasRelativeResolution k p n hE)
+    (StructuralProperties.normalizedBlowupIsVariety k) (StructuralProperties.globalToricResolution k)
+  obtain ⟨J, hV, hJ, hsnc, hPr, hone, hkeep⟩ :=
+    existsSncBlowupOfNormalization k n hSK X.functionField X M₀ (StructuralProperties.normalizationFinite k) I₀ (InitialFrames.trdeg_functionField_le_of_topologicalKrullDim_le f n hn) hnr hgen
+  let Gm : Set X := {x | StrictLogResolution.IsSimpleNormalCrossingsAt X D x}
+  have hGm : ∀ x ∈ Gm, IsRegularLocalRing (X.presheaf.stalk x) ∧
+      M₀.stalkSubalgebra x ∈ normalizedBlowup (NormalizationModels.normalizationModel M₀ (StructuralProperties.normalizationFinite k)).space J := by
+    intro x hx
+    obtain ⟨hp, hsn⟩ := principal_snc_of_isSimpleNormalCrossingsAt M₀ Z x hx
+    exact ⟨hx.1, hkeep x hx.1 hp hsn⟩
+  obtain ⟨a, W, hW, M', π, hbl, hle, hsupp, hnbl, hdom, hGsub⟩ :=
     exists_regular_blowup_into_normalizedBlowup k (NormalizedBlowupResolution.blowupChartPointIsNormalizedBlowupChartPoint k) (NormalizedBlowupResolution.conductorContainsPow k) (NormalizedBlowupResolution.blowupChartOfLocalRingDescendsToAffine k) (NormalizedBlowupResolution.powMulIntegralClosurePowEqSpanAt k)
-      (NormalizedBlowupResolution.idealOfPushforwardEqSpanOnAffine_of_sectionsSpan k (NormalizedBlowupResolution.idealOfSheafEqSpanSectionsOnAffine k)) (NormalizedBlowupResolution.idealOfSheafEqSpanSectionsOnAffine k) M₀ (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.normalizationFinite k) I₀ hnr hgen J hV hJ
-      hreg hPr hone Gm hGm
-  have hVn : IsNormalSeparatedVariety (normalizedBlowup (NormalizationModels.normalizationModel M₀ (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.normalizationFinite k)).space J) :=
-    ((Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.normalizedBlowupProperties k).var hV hJ).1
-  have hsncW : Desingularization.SingleBlowup.BlowupResolutions.IsSimpleNormalCrossingsComplement W (π ⁻¹ᵁ U) := by
-    intro w
-    obtain ⟨A, hA, hRA, -⟩ := ValuationCenters.exists_isAffineChart_mem_spec hVn (hnbl w)
-    refine SimpleNormalCrossingsStalks.exists_regularParameters_of_isSimpleNormalCrossingsAt (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.LogChartProperties.sncIffRegularMonomialBoundary k) M' w _ ⟨A, hA, hRA⟩ (hsnc _ (hnbl w)) (π ⁻¹ᵁ U) ?_
-    intro w' h g hg hrad'
-    change π.base w' ∈ U ↔ _
-    have key : π.base w' ∈ U ↔ (1 : X.functionField) ∈ M₀.idealOfSheaf I₀ (M₀.stalkSubalgebra (π.base w')) :=
-      ⟨fun hu => NormalizedBlowupModels.one_mem_idealOfSheaf_of_not_mem_support M₀ (fun hs => (hmem _).1 hs hu),
-        fun h1 => by_contra fun hn => notMemSupportOfOneMemIdeal k _ X M₀ I₀ _ h1 ((hmem _).2 hn)⟩
-    rw [key]
-    exact SimpleNormalCrossingsStalks.one_mem_idealOfSheaf_iff_isUnitIn M₀ (modelPointIsLocal k) (modelPointDominatedUnique k) I₀ (h.map π.base.hom.continuous) M' h
-      (hdom w) (hdom w') hg hrad'
-  have : IsIso (π ∣_ effectiveCartierLocus a) := hisoG
-  refine ⟨a, W, π, U, effectiveCartierLocus a, hbl, fun x hx => (hI₀ x).1 (hsupp hx), hW, hregW, hprop, hU, hsncW,
-    fun x => ⟨fun hx => isSimpleNormalCrossingsAt_of_isIso_restrict π D U (effectiveCartierLocus a) hU hsncW x hx, fun hx => hGsub hx⟩, hisoG⟩
+      (NormalizedBlowupResolution.idealOfPushforwardEqSpanOnAffine_of_sectionsSpan k (NormalizedBlowupResolution.idealOfSheafEqSpanSectionsOnAffine k)) (NormalizedBlowupResolution.idealOfSheafEqSpanSectionsOnAffine k) M₀ (StructuralProperties.normalizationFinite k) I₀ e hnr hgen (by rw [hs]; exact he) J hV hJ
+      hPr hone Gm hGm
+  have hVn : IsNormalSeparatedVariety (normalizedBlowup (NormalizationModels.normalizationModel M₀ (StructuralProperties.normalizationFinite k)).space J) :=
+    ((StructuralProperties.normalizedBlowupProperties k).var hV hJ).1
+  refine ⟨a, W, π, hbl, hle, hs ▸ hsupp, fun w => ?_, fun x hx => hGsub hx⟩
+  let U : X.Opens := ⟨Dᶜ, hD.isOpen_compl⟩
+  obtain ⟨A, hA, hRA, -⟩ := ValuationCenters.exists_isAffineChart_mem_spec hVn (hnbl w)
+  refine SimpleNormalCrossingsStalks.exists_regularParameters_of_isSimpleNormalCrossingsAt (BirationalSubalgebras.LogCharts.LogChartProperties.sncIffRegularMonomialBoundary k) M' w _ ⟨A, hA, hRA⟩ (hsnc _ (hnbl w)) (π ⁻¹ᵁ U) ?_
+  intro w' h g hg hrad'
+  change π.base w' ∉ D ↔ _
+  rw [← hs]
+  have key : π.base w' ∉ (I₀.support : Set X) ↔ (1 : X.functionField) ∈ M₀.idealOfSheaf I₀ (M₀.stalkSubalgebra (π.base w')) :=
+    ⟨fun hu => NormalizedBlowupModels.one_mem_idealOfSheaf_of_not_mem_support M₀ hu,
+      fun h1 => notMemSupportOfOneMemIdeal k _ X M₀ I₀ _ h1⟩
+  rw [key]
+  exact SimpleNormalCrossingsStalks.one_mem_idealOfSheaf_iff_isUnitIn M₀ (modelPointIsLocal k) (modelPointDominatedUnique k) I₀ (h.map π.base.hom.continuous) M' h
+    (hdom w) (hdom w') hg hrad'
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels

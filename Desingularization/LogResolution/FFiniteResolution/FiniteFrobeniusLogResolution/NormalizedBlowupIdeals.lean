@@ -1,3 +1,4 @@
+import Desingularization.StrictNormalCrossings
 import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.EffectiveCartierLocus
 import Desingularization.LogResolution.FFiniteResolution.FiniteFrobeniusLogResolution.LocallyPrincipalIdeal
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
@@ -43,34 +44,40 @@ theorem mulIdeal_powIdeal_integralClosureIdeal_eq_spanIn_singleton [Desingulariz
   show spanIn R {f | ∃ a ∈ powIdeal I s R, ∃ b ∈ Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal (powIdeal J d) R, f = a * b} = _
   rw [hicl, powIdeal_eq_spanIn_pow_of_eq_spanIn_singleton I h₁ s, spanIn_mul_spanIn_singleton_eq_spanIn_singleton_mul]
 
-theorem ideal_span_eq_of_spanIn_image_val_eq {R : Subalgebra k K} (T₁ T₂ : Set R)
-    (h : spanIn R (Subtype.val '' T₁) = spanIn R (Subtype.val '' T₂)) : Ideal.span T₁ = Ideal.span T₂ := by
-  apply Submodule.map_injective_of_injective (f := Algebra.linearMap R K) Subtype.val_injective
-  show Submodule.map _ (Submodule.span R T₁) = Submodule.map _ (Submodule.span R T₂)
-  rw [Submodule.map_span, Submodule.map_span]
-  exact SetLike.coe_injective h
-
-variable {X₀ : Scheme.{u}} [IsIntegral X₀] (M₀ : FunctionFieldModel X₀ k K)
-
-theorem ideal_span_germ_image_eq_span_singleton_of_spanIn_eq (I : X₀.IdealSheafData) (U : X₀.affineOpens) {x : X₀} (hx : x ∈ (U : X₀.Opens))
-    (hη : genericPoint X₀ ∈ (U : X₀.Opens)) {g : K} (hg : g ∈ M₀.stalkSubalgebra x)
-    (h : spanIn (M₀.stalkSubalgebra x) (SectionSubalgebras.sectionsToField M₀ (U : X₀.Opens) hη '' (I.ideal U : Set Γ(X₀, (U : X₀.Opens)))) =
-      spanIn (M₀.stalkSubalgebra x) {g}) :
-    Ideal.span ((X₀.presheaf.germ (U : X₀.Opens) x hx).hom '' (I.ideal U : Set Γ(X₀, (U : X₀.Opens)))) =
-      Ideal.span {(VarietyCharts.stalkEquiv M₀ x).symm ⟨g, hg⟩} := by
-  set e := VarietyCharts.stalkEquiv M₀ x
-  have h2 : Ideal.span ((e : X₀.presheaf.stalk x →+* M₀.stalkSubalgebra x) ''
-      ((X₀.presheaf.germ (U : X₀.Opens) x hx).hom '' (I.ideal U : Set Γ(X₀, (U : X₀.Opens))))) =
-      Ideal.span {(⟨g, hg⟩ : M₀.stalkSubalgebra x)} := by
-    refine ideal_span_eq_of_spanIn_image_val_eq _ _ ?_
-    rw [Set.image_singleton]
-    convert h using 2
-    rw [Set.image_image, Set.image_image]
+/-- Under the stalk equivalence, a principal equation can be read either in
+the local ring or in its realization as a subalgebra of the function field. -/
+theorem model_ideal_eq_span_iff {X : Scheme.{u}} [IsIntegral X] (M : FunctionFieldModel X k K)
+    (I : X.IdealSheafData) (x : X) (g : X.presheaf.stalk x) :
+    M.idealOfSheaf I (M.stalkSubalgebra x) =
+      spanIn (M.stalkSubalgebra x) {((VarietyCharts.stalkEquiv M x) g : K)} ↔
+    idealAt I x = Ideal.span {g} := by
+  obtain ⟨U, hx⟩ := X.exists_affineOpens_mem x
+  let R := M.stalkSubalgebra x
+  let e := VarietyCharts.stalkEquiv M x
+  let φ : X.presheaf.stalk x →+* R := e
+  let ρ := φ.comp (X.presheaf.germ U.1 x hx).hom
+  have model : M.idealOfSheaf I R =
+      Subtype.val '' (Ideal.map φ (idealAt I x) : Set R) := by
+    rw [VarietyCharts.idealOfSheaf_stalkSubalgebra M I U x hx,
+      StrictNormalCrossings.idealAt_eq_map_germ I x U hx, Ideal.map_map]
+    have key := BlowupModels.spanIn_image_eq_map_span R ρ (I.ideal U : Set Γ(X, U.1))
+    rw [Ideal.span_eq] at key
+    refine Eq.trans ?_ key
+    apply congrArg (spanIn R)
     refine Set.image_congr fun a _ => ?_
-    exact VarietyCharts.stalkToField_germ M₀ (U : X₀.Opens) x hx a
-  have h3 := congrArg (Ideal.map (e.symm : M₀.stalkSubalgebra x →+* X₀.presheaf.stalk x)) h2
-  rw [Ideal.map_span, Ideal.map_span, Set.image_image, Set.image_singleton] at h3
-  simpa using h3
+    exact (VarietyCharts.stalkToField_germ M U.1 x hx a).symm
+  have gen := BlowupModels.spanIn_image_eq_map_span R φ {g}
+  rw [Set.image_singleton] at gen
+  change M.idealOfSheaf I R = spanIn R {(φ g : K)} ↔ _
+  rw [model, gen]
+  constructor
+  · intro h
+    have eq : Ideal.map φ (idealAt I x) = Ideal.map φ (Ideal.span {g}) :=
+      SetLike.coe_injective (Set.image_injective.mpr Subtype.val_injective h)
+    have back := congrArg (Ideal.comap φ) eq
+    rwa [Ideal.comap_map_of_bijective φ e.bijective, Ideal.comap_map_of_bijective φ e.bijective] at back
+  · intro h
+    rw [h]
 
 end PrincipalBlowupIdeals
 
@@ -78,24 +85,22 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.NormalizedBlowupResolu
 theorem exists_regular_blowup_into_normalizedBlowup (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hBlowupChartPtIsNormalized : NormalizedBlowupResolution.BlowupChartPointIsNormalizedBlowupChartPoint k) (hCond : NormalizedBlowupResolution.ConductorContainsPow k)
     (hRed : NormalizedBlowupResolution.BlowupChartOfLocalRingDescendsToAffine k) (hBg : NormalizedBlowupResolution.PowMulIntegralClosurePowEqSpanAt k) (hMap : NormalizedBlowupResolution.IdealOfPushforwardEqSpanOnAffine k) (hIA : NormalizedBlowupResolution.IdealOfSheafEqSpanSectionsOnAffine k) {K : Type u} [Field K]
     [Algebra k K] {X₀ : Scheme.{u}} [IsIntegral X₀] [QuasiSeparatedSpace X₀] (M₀ : FunctionFieldModel X₀ k K) (hNF : NormalizationFinite k)
-    (I₀ : X₀.IdealSheafData) (hnr : ∀ x, ¬ IsRegularLocalRing (X₀.presheaf.stalk x) → x ∈ I₀.support)
-    (hgen : genericPoint X₀ ∉ I₀.support) (J : IdealSheaf k K)
+    (I₀ e : X₀.IdealSheafData) (hnr : ∀ x, ¬ IsRegularLocalRing (X₀.presheaf.stalk x) → x ∈ I₀.support)
+    (hgen : genericPoint X₀ ∉ I₀.support) (he : (e.support : Set X₀) ⊆ I₀.support) (J : IdealSheaf k K)
     (hV : IsNormalSeparatedVariety (NormalizationModels.normalizationModel M₀ hNF).space) (hJ : IsCoherentIdeal (NormalizationModels.normalizationModel M₀ hNF).space J)
-    (hreg : ∀ R' ∈ normalizedBlowup (NormalizationModels.normalizationModel M₀ hNF).space J, IsRegularLocalRing R')
     (hPr : ∀ R' ∈ normalizedBlowup (NormalizationModels.normalizationModel M₀ hNF).space J, IsPrincipalAt (pullback M₀.space (M₀.idealOfSheaf I₀)) R')
     (hone : ∀ R ∈ (NormalizationModels.normalizationModel M₀ hNF).space, (1 : K) ∈ pullback M₀.space (M₀.idealOfSheaf I₀) R → (1 : K) ∈ J R)
-    (Gm : Set X₀) (hGm : ∀ x ∈ Gm, IsRegularLocalRing (X₀.presheaf.stalk x) ∧ IsPrincipalAt (M₀.idealOfSheaf I₀) (M₀.stalkSubalgebra x) ∧
+    (Gm : Set X₀) (hGm : ∀ x ∈ Gm, IsRegularLocalRing (X₀.presheaf.stalk x) ∧
       M₀.stalkSubalgebra x ∈ normalizedBlowup (NormalizationModels.normalizationModel M₀ hNF).space J) :
     ∃ (a : X₀.IdealSheafData) (W : Scheme.{u}) (_ : IsIntegral W) (M' : FunctionFieldModel W k K) (π : W ⟶ X₀),
-      Desingularization.Blowup.IsBlowupAlongIdealSheaf π a ∧ (a.support : Set X₀) ⊆ I₀.support ∧ IsCompatible M₀ M' π ∧
+      Desingularization.Blowup.IsBlowupAlongIdealSheaf π a ∧ a ≤ e ∧ (a.support : Set X₀) ⊆ I₀.support ∧
       (∀ w, M'.stalkSubalgebra w ∈ normalizedBlowup (NormalizationModels.normalizationModel M₀ hNF).space J) ∧ (∀ w, Dominates (M'.stalkSubalgebra w) (M₀.stalkSubalgebra (π.base w))) ∧
-      (∀ w : W, IsRegularLocalRing (W.presheaf.stalk w)) ∧ IsProper π ∧ IsIso (π ∣_ NormalizedBlowupResolution.supportCompl I₀) ∧
-      IsIso (π ∣_ effectiveCartierLocus a) ∧ Gm ⊆ effectiveCartierLocus a := by
+      Gm ⊆ effectiveCartierLocus a := by
   have := M₀.qc
   have := M₀.ft
   have hN : IsLocallyNoetherian X₀ := LocallyOfFiniteType.isLocallyNoetherian M₀.s
   have : CompactSpace X₀ := QuasiCompact.compactSpace_of_compactSpace M₀.s
-  have hchG := exists_idealBoundedChart_mem M₀ hNF hIA hCond I₀ I₀ hnr hgen subset_rfl J hJ
+  have hchG := exists_idealBoundedChart_mem M₀ hNF hIA hCond I₀ e hnr hgen he J hJ
   have hch : ∀ y : X₀, ∃ ch : AffineCoverChart M₀ J I₀, y ∈ (ch.U : X₀.Opens) := fun y =>
     let ⟨ch, h⟩ := hchG y; ⟨ch.toAffineCoverChart, h⟩
   obtain ⟨s, d, hd0, hu⟩ := exists_uniform_exponentBounds_idealBoundedChart M₀ hchG
@@ -110,6 +115,7 @@ theorem exists_regular_blowup_into_normalizedBlowup (k : Type u) [Field k] [Desi
     by_contra fun hn => notMemSupportOfOneMemIdeal k K X₀ M₀ a y (h1 y hn) hy
   have hf := Desingularization.Blowup.blowup.isBlowupAlongIdealSheaf_proj a
   have hprop : IsProper (Desingularization.Blowup.blowup.proj a) := Desingularization.Blowup.isProper_of_isBlowupAlongIdealSheaf hf
+  have hle : a ≤ e := map_idealSheaf_normalizationMap_le hBg hMap hIA hV hJb hu
   have hsupp' : (a.support : Set X₀) ≠ Set.univ := fun h =>
     hgen (hsupp _ (by rw [← SetLike.mem_coe, h]; trivial))
   obtain ⟨hint, U0, hU0, -, hiso⟩ :=
@@ -125,7 +131,7 @@ theorem exists_regular_blowup_into_normalizedBlowup (k : Type u) [Field k] [Desi
     exact mem_normalizedBlowup_of_mem_spec_adjoin_div hRed hBlowupChartPtIsNormalized hV hPr ch.toAffineCoverChart hs hd hd0 hyc (idealOfSheaf_map_normalizationMap_eq_spanIn hBg hMap hV hJb ch.toAffineCoverChart hs hyc) hj hj0 hT
   have hGm' : Gm ⊆ effectiveCartierLocus a := by
     intro x hx
-    obtain ⟨hrx, -, hxn⟩ := hGm x hx
+    obtain ⟨hrx, hxn⟩ := hGm x hx
     obtain ⟨ch, hxc, hs, -⟩ := hu x
     have hic : IsIntegrallyClosed (M₀.stalkSubalgebra x) :=
       isIntegrallyClosed_of_regularModelPoint k K X₀ M₀ x ((stalkRegularNormalIffSubalgebra k K X₀ M₀ x).1.mp hrx)
@@ -144,17 +150,18 @@ theorem exists_regular_blowup_into_normalizedBlowup (k : Type u) [Field k] [Desi
     have hRN : M₀.stalkSubalgebra x ∈ (NormalizationModels.normalizationModel M₀ hNF).space := ⟨x', hx'⟩
     obtain ⟨g₁, hg₁⟩ := hPr _ hxn
     obtain ⟨g₂, hg₂⟩ := ((StructuralProperties.normalizedBlowupProperties k).var hV hJ).2.2.1 _ hxn
-    rw [ValuationCenters.pullback_eq_of_mem hV hJ hRN] at hg₂
+    rw [(StructuralProperties.idealSheafProperties k).pull_self hV hJ hRN] at hg₂
     have hJp : powMulIntegralClosurePowIdeal M₀ I₀ J s d (M₀.stalkSubalgebra x) = spanIn (M₀.stalkSubalgebra x) {g₁ ^ s * g₂ ^ d} :=
       mulIdeal_powIdeal_integralClosureIdeal_eq_spanIn_singleton hNor _ _ hg₁ hg₂ s d
-    have haU := hIA X₀ M₀ a ch.U ch.hη x hxc
-    rw [idealOfSheaf_map_normalizationMap_eq_spanIn hBg hMap hV hJb ch.toAffineCoverChart hs hxc, ← hE, hJp] at haU
     set g := g₁ ^ s * g₂ ^ d
     have hgR : g ∈ M₀.stalkSubalgebra x := by
       have hgE : g ∈ spanIn (M₀.stalkSubalgebra x) (ch.toAffineCoverChart.blowupCenterGenerators s d) := by
         rw [← hE, hJp]; exact Submodule.subset_span rfl
       exact NormalizedBlowupModels.spanIn_subset ((blowupCenterGenerators_subset_sectionsSubalgebra ch.toAffineCoverChart hs).trans (SectionSubalgebras.sectionsSubalgebra_le_stalkSubalgebra M₀ hxc)) hgE
-    have hst := ideal_span_germ_image_eq_span_singleton_of_spanIn_eq M₀ a ch.U hxc ch.hη hgR haU.symm
+    have hst := (model_ideal_eq_span_iff M₀ a x ((VarietyCharts.stalkEquiv M₀ x).symm ⟨g, hgR⟩)).mp (by
+      rw [RingEquiv.apply_symm_apply, idealOfSheaf_map_normalizationMap_eq_spanIn hBg hMap hV hJb ch.toAffineCoverChart hs hxc,
+        ← hE, hJp])
+    rw [StrictNormalCrossings.idealAt_eq_map_germ a x ch.U hxc] at hst
     obtain ⟨U', hU', f, hfa, -⟩ := Desingularization.LogResolution.FFiniteRings.PDegree.EmbeddedResolution.exists_affineOpen_ideal_eq_span_singleton_of_stalk a x ch.U hxc _ hst
     refine ⟨U', f, hU', ?_, hfa⟩
     have : Nonempty (U' : X₀.Opens) := ⟨⟨x, hU'⟩⟩
@@ -163,9 +170,7 @@ theorem exists_regular_blowup_into_normalizedBlowup (k : Type u) [Field k] [Desi
     have h1g := h1 (genericPoint X₀) hgen
     rw [hIA X₀ M₀ a U' hη' (genericPoint X₀) hη', hfa, hf0, Ideal.span_singleton_eq_bot.2 rfl] at h1g
     simp [spanIn] at h1g
-  refine ⟨a, Desingularization.Blowup.blowup a, hint, BlowupModels.blowupModel M₀ (Desingularization.Blowup.blowup.proj a) U0 hU0, Desingularization.Blowup.blowup.proj a,
-    hf, fun y hy => hsupp y hy, BlowupModels.isCompatible_blowupModel M₀ _ U0 hU0, hnbl, BlowupModels.dominates_blowupModel_stalkSubalgebra M₀ _ U0 hU0, fun w => ?_, hprop,
-    BlowupModels.isIso_restrict_of_one_mem_idealOfSheaf M₀ _ hDU hPL a hf (supportCompl I₀) (fun x hx => h1 x hx), isIso_restrict_effectiveCartierLocus _ a hf, hGm'⟩
-  exact (stalkRegularNormalIffSubalgebra k K _ _ w).1.mpr (hreg _ (hnbl w))
+  exact ⟨a, Desingularization.Blowup.blowup a, hint, BlowupModels.blowupModel M₀ (Desingularization.Blowup.blowup.proj a) U0 hU0, Desingularization.Blowup.blowup.proj a,
+    hf, hle, fun y hy => hsupp y hy, hnbl, BlowupModels.dominates_blowupModel_stalkSubalgebra M₀ _ U0 hU0, hGm'⟩
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LogRegularModels

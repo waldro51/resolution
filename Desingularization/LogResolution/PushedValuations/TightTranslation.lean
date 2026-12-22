@@ -72,16 +72,15 @@ theorem ringConditionsOfTightTranslation_of_flowExtends (hFormalFlowExtends : Fl
   have hα : ScaledCoeffsIntegral Ap C z :=
     hSA κg hB (adjoinTuple K u) N a Ap z jp Φ' C hFullU hGaU hΦp hFix hstab ⟨_, hBu, hA0, hDen⟩ hApSgC hzC hzn
   have hco : ∀ f e, A'.coeff e f = Ap.coeff e f := coeff_eq_of_isExtensionTo hA' hApExt
-  refine ⟨StabilizingChartTheoremCorankZero.scaledCoeffsIntegral_congr hco hα, fun _ => ?_⟩
-  obtain ⟨f, e, he, -, hfe, hfM, hcoM⟩ := hwit
+  refine ⟨StabilizingChartTheoremCorankZero.scaledCoeffsIntegral_congr hco hα, fun hcap => ?_⟩
+  obtain ⟨f, e, he, -, hfe, hfM⟩ := hwit (hz.symm.trans_lt hcap)
   have hcoe : Ap.coeff e (inclusion le_sup_left f) = A.coeff e f := hApExt.2.1 f e
-  refine StabilizingChartTheoremCorankZero.existsScaledCoeffUnit_congr hco (hUnitScaledCoeff (adjoinTuple K u) Ap C z hα (inclusion le_sup_left f) e he hfM ?_ ?_)
-  · rw [hcoe]; exact (hCz.1.pow e).mul hcoM
-  · rw [hcoe]
-    have h1 : ‖z ^ e * A.coeff e f‖₊ = ‖(f : Ω)‖₊ := by
-      rw [nnnorm_mul, nnnorm_pow, hz, mul_comm]; exact hfe
-    rw [← coe_nnnorm, ← coe_nnnorm, h1]
-    rfl
+  refine StabilizingChartTheoremCorankZero.existsScaledCoeffUnit_congr hco
+    (hUnitScaledCoeff (adjoinTuple K u) Ap C z hα (inclusion le_sup_left f) e he hfM ?_)
+  rw [hcoe]
+  have h1 : ‖z ^ e * A.coeff e f‖₊ = ‖(f : Ω)‖₊ := by
+    rw [nnnorm_mul, nnnorm_pow, hz, mul_comm]; exact hfe
+  exact congrArg NNReal.toReal h1
 
 end PushedRefinement
 end Desingularization.LogResolution.PushedBall

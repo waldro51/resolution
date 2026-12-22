@@ -20,11 +20,6 @@ theorem isPoint_of_mem {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety 
   obtain ⟨A, hA, hRA⟩ := hR
   exact ⟨A, hs A hA, hRA⟩
 
-theorem isLocalRing_of_mem {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) {R : Subalgebra k K} (hR : R ∈ W) :
-    IsLocalRing R := by
-  obtain ⟨A, -, p, hp, rfl⟩ := isPoint_of_mem hW hR
-  exact Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LocalSubalgebras.isLocalSubalgebra_iff_isLocalRing.1 (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LocalSubalgebras.isLocalSubalgebra_localizationAt hp)
-
 theorem radicalIn_eq_of_one_mem {R : Subalgebra k K} {I : Set K} (h : (1 : K) ∈ I) : radicalIn R I = (R : Set K) := by
   ext f
   refine ⟨fun hf => hf.1, fun hf => ⟨hf, 0, ?_⟩⟩
@@ -59,8 +54,4 @@ theorem goodOfRegularOfOneMem_of_sncIffRegularMonomialBoundary (k : Type u) [Fie
   obtain ⟨C, -⟩ := hsnc
   exact ⟨C⟩
 
-theorem isRegularLocalRingOfSnc_of_sncIffRegularMonomialBoundary (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (h : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.SncIffRegularMonomialBoundary k) : IsRegularLocalRingOfSnc k := by
-  intro K _ _ W π hW R hR hs
-  have := LocalRingPoints.isLocalRing_of_mem hW hR
-  exact ((h K π R (LocalRingPoints.isPoint_of_mem hW hR)).1 hs).1
 end Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels

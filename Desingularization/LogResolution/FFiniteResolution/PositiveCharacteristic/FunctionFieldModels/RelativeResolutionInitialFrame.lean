@@ -21,8 +21,4 @@ theorem effectiveDimension_toNat_le_of_trdeg_le {k K : Type u} [Field k] [Field 
     _ ≤ (n : Cardinal).toNat := Cardinal.toNat_le_toNat h hn
     _ = n := Cardinal.toNat_natCast n
 
-theorem relativeConditionOfInitialFrame_of_hasRelativeResolution (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (n : ℕ) (h : Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.HasRelativeResolutionOfEffectiveDimLE k n) : RelativeConditionOfInitialFrame k n := by
-  intro K _ _ F hp ht
-  exact h ⟨K, 0, F, trivialChain F, hp⟩ (effectiveDimension_toNat_le_of_trdeg_le F.G n ht)
-
 end Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels

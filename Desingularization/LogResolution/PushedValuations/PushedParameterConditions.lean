@@ -32,8 +32,8 @@ def ExistsTransportedFormalFlow : Prop := ∀ κg : Subfield Ω, ∀ [Desingular
   ∀ {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {n : ℕ} {FF : Fin n → AutomorphismFamily κg K a}
     {p nA : ℕ} {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} (X : ChartTower p K a FF ℓA) (Y : PushedValuationWithFamilies X) (A : FormalFlow K),
     A.IsAffineOver κg → HasLocalMonomialization Y.pushedGround (normValuation Ω) Y.Q.fieldRange → (A.Sg : Set Ω) ⊆ X.C₁.R → (A.lawc : Ω) ∈ X.C₂.R → ∀ γ : ℝ≥0, 1 < γ →
-    (A.radius < A.cap → ∃ (f : K) (e : ℕ) (t : ℝ≥0), t < A.radius * γ ∧ ‖(f : Ω)‖₊ < ‖A.coeff e f‖₊ * t ^ e ∧
-      X.C₂.IsMonomial (f : Ω) ∧ X.C₂.IsMonomial (A.coeff e f)) →
+    (A.radius < A.cap → ∃ (f : K) (e : ℕ),
+      1 < ‖A.coeff e f / (f : Ω)‖₊ * (A.radius * γ) ^ e ∧ X.C₂.IsMonomial (A.coeff e f / (f : Ω))) →
   ∃ A₁ : FormalFlow Y.Q.fieldRange, A₁.IsAffineOver Y.pushedGround ∧ A₁.cap = A.cap ∧ 0 < A₁.radius ∧ A₁.radius < A.radius * γ ∧
     (∀ (f₀ : K) (f g : adjoinTuple K ![Y.u]) (f' : Y.Q.fieldRange) (e : ℕ), (f : Ω) = f₀ → (g : Ω) = A.coeff e f₀ →
       (f' : Ω) = Y.Q f → A₁.coeff e f' = Y.Q g) ∧

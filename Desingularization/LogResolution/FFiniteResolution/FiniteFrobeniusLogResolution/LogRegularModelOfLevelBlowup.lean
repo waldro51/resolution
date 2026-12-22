@@ -22,7 +22,8 @@ theorem existsLogRegularModelContaining_of_levelBlowupProperties (k : Type u) [F
   · intro R hR
     rw [hJ''e] at hR
     have hgR := hI'g R hR
-    obtain ⟨hloc, R₁, hR₁, hd⟩ := Desingularization.LogResolution.FFiniteRings.PDegree.EmbeddedResolution.NormalizedBlowupComposition.isLocalSubalgebra_and_dominates_of_mem_normalizedBlowup hB hR
+    obtain ⟨hloc, R₁, hR₁, hd⟩ :=
+      NormalizedBlowupResolution.GlobalDomination.isLocalSubalgebra_and_exists_dominates_of_mem_normalizedBlowup hB hR
     have he := hup.2.2.2.2.2.2 R hloc ⟨R₁, hR₁, hd⟩
     unfold IsLogRegular at hgR ⊢
     rw [he] at hgR

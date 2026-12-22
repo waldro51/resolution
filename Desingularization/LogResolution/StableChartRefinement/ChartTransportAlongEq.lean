@@ -53,17 +53,7 @@ theorem apply_eq_self_of_mem_adjoinTuple (g : Ω ≃ₐ[k] Ω) {K₀ : Intermedi
     (hK : ∀ f ∈ K₀, g f = f) (hT : ∀ i, g (T i) = T i) : ∀ f ∈ adjoinTuple K₀ T, g f = f := by
   intro f hf
   let E : IntermediateField k Ω :=
-    { carrier := {x | g x = x}
-      mul_mem' := fun {x y} hx hy => by
-        simp only [Set.mem_setOf_eq] at *
-        rw [map_mul, hx, hy]
-      add_mem' := fun {x y} hx hy => by
-        simp only [Set.mem_setOf_eq] at *
-        rw [map_add, hx, hy]
-      algebraMap_mem' := fun c => by simp
-      inv_mem' := fun x hx => by
-        simp only [Set.mem_setOf_eq] at *
-        rw [map_inv₀, hx] }
+    ((g : Ω →+* Ω).eqLocusField (RingHom.id Ω)).toIntermediateField (fun c => g.commutes c)
   have hle : adjoinTuple K₀ T ≤ E := sup_le (fun x hx => hK x hx)
     (IntermediateField.adjoin_le_iff.2 (by rintro _ ⟨i, rfl⟩; exact hT i))
   exact hle hf
@@ -71,9 +61,7 @@ theorem apply_eq_self_of_mem_adjoinTuple (g : Ω ≃ₐ[k] Ω) {K₀ : Intermedi
 theorem adjoinTuple_adjoinTuple_append_single (K₀ : IntermediateField k Ω) {j s : ℕ} (T : Fin j → Ω) (u₀ : Ω)
     (u : Fin s → Ω) :
     adjoinTuple (adjoinTuple K₀ (Fin.append T ![u₀])) u = adjoinTuple (adjoinTuple K₀ T) (Fin.append ![u₀] u) := by
-  simp only [adjoinTuple]
-  rw [sup_assoc, sup_assoc, ← IntermediateField.adjoin_union, ← IntermediateField.adjoin_union,
-    range_fin_append, range_fin_append, Set.union_assoc]
+  rw [← adjoinTuple_adjoinTuple_eq_append, adjoinTuple_adjoinTuple_eq_append (adjoinTuple K₀ T)]
 
 end StabilizingChartTheoremCorankSucc
 end Desingularization.LogResolution.PushedBall

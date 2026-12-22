@@ -28,8 +28,9 @@ def ExistsLevelAtPushedValuation : Prop := ∀ κg : Subfield Ω, ∀ [Desingula
     (lA : Fin nA → Fin St.m),
     (∀ l, ((St.Ax l).Sg : Set Ω) ⊆ X.C₁.R) → (∀ l, ((St.Ax l).lawc : Ω) ∈ X.C₂.R) →
   ∀ γ : ℝ≥0, 1 < γ →
-    (∀ i, (St.Ax (lA i)).radius < (St.Ax (lA i)).cap → ∃ (f : adjoinTuple K₀ T) (e : ℕ) (t : ℝ≥0), t < (St.Ax (lA i)).radius * γ ∧
-      ‖(f : Ω)‖₊ < ‖(St.Ax (lA i)).coeff e f‖₊ * t ^ e ∧ X.C₂.IsMonomial (f : Ω) ∧ X.C₂.IsMonomial ((St.Ax (lA i)).coeff e f)) →
+    (∀ i, (St.Ax (lA i)).radius < (St.Ax (lA i)).cap → ∃ (f : adjoinTuple K₀ T) (e : ℕ),
+      1 < ‖(St.Ax (lA i)).coeff e f / (f : Ω)‖₊ * ((St.Ax (lA i)).radius * γ) ^ e ∧
+      X.C₂.IsMonomial ((St.Ax (lA i)).coeff e f / (f : Ω))) →
   ∀ M₀ : IntermediateField k Ω, IsSmall M₀ →
   ∃ (b : Fin nA → Ω) (rb : Fin nA → ℝ≥0) (K₀' : IntermediateField k Ω) (T₁ : Fin (j + 1 + nA) → Ω) (n₁ : ℕ)
     (St₁ : FlowConfiguration Y.pushedGround K₀' (j + 1 + nA) T₁ (N + X.e) (Fin.append a Y.c) n₁) (em : Fin St₁.m ≃ Fin nA),
@@ -143,7 +144,7 @@ def RingConditionsOfTightTranslation : Prop := ∀ κg : Subfield Ω, ∀ [Desin
     (u : Fin s → Ω) (r : Fin s → ℝ≥0) (C : ValuationChart (normValuation Ω) (adjoinTuple K u)) (Φ' : AutomorphismFamily κg (adjoinTuple K u) a),
     A.IsAffineOver κg → IsValuedFunctionFieldOverGround κg K → IsFull (normValuation Ω) K → IsGaussTuple (normValuation Ω) K.val a 1 → (∀ i, 0 < r i ∧ r i ≤ 1) → IsGaussTuple (normValuation Ω) (adjoinTuple K a).val u r →
     IsFlowFamily A z jp Φ → ‖z‖₊ = A.radius → (∃ f : K, (f : Ω) = z ∧ A.τ f = PowerSeries.C f) → C.IsAdaptedMonomial z →
-    (∃ (f : K) (e : ℕ), 0 < e ∧ (f : Ω) ≠ 0 ∧ ‖A.coeff e f‖₊ * A.radius ^ e = ‖(f : Ω)‖₊ ∧ C.IsMonomial (f : Ω) ∧ C.IsMonomial (A.coeff e f)) →
+    (A.radius < A.cap → ∃ (f : K) (e : ℕ), 0 < e ∧ (f : Ω) ≠ 0 ∧ ‖A.coeff e f‖₊ * A.radius ^ e = ‖(f : Ω)‖₊ ∧ C.IsMonomial (f : Ω)) →
     (∀ f ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) (adjoinTuple K a), Φ'.g f = Φ.g f) → (∀ i, Φ'.g (u i) = u i) → IsStableAt κg C a Φ'.g →
     (∀ B : Subalgebra k Ω, IsAffineModel κg (normValuation Ω) K B → (A.Sg : Set Ω) = centerLocalization (normValuation Ω) B →
       C.HasMonomialDenominators (B ⊔ Algebra.adjoin k (Set.range u))) → (∀ i, C.IsAdaptedMonomial (u i)) →
