@@ -551,8 +551,7 @@ theorem exists_sum_monomial_mul_of_mem_span_pow_add (R : Subring Ω) {m : ℕ} (
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [hbe j, Finset.sum_mul]
     refine Finset.sum_congr rfl fun α _ => ?_
-    simp only [Fin.consEquiv_apply, Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ]
-    rw [show Fin.tail ((Fin.consEquiv fun _ : Fin (N + 1) => Fin m) (j, α)) = α from rfl]
+    simp only [Fin.consEquiv_apply, Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ, Fin.tail_cons]
     ring
 
 end
@@ -602,7 +601,7 @@ theorem exists_sub_eq_sum_monomial_mul_mem_adicCompletion (hc : ThickLocalUnifor
     push_cast at this
     exact this
   have hP1 : ∀ α : Fin N → Fin m, w (∏ i, (z (α i) : Ω)) ≤ 1 := fun α => by
-    rw [map_prod]; exact Finset.prod_le_one' fun i _ => hw _
+    rw [map_prod]; exact Finset.prod_le_one fun i _ => hw _
   refine ⟨L, fun α => ⟨A α, fun M => Ideal.pow_right_mono hJI M (hAd α M), fun ε hε => ?_⟩, ?_⟩
   · obtain ⟨N1, hN1⟩ := exists_pow_lt_of_lt_one hε hc1
     exact ⟨N1, fun M hM => (hL α M).trans_lt ((pow_le_pow_right_of_le_one' hc1.le hM).trans_lt hN1)⟩

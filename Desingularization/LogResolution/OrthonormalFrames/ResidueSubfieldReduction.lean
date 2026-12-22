@@ -202,10 +202,10 @@ lemma norm_coeff_le_supNorm_eval₂_of_reduction_indep (K' : Subfield P) (hK' : 
     exact RingHom.ext fun a => by rw [MvPowerSeries.algebraMap_apply]; rfl
   have hG0 : G0 ≠ 0 := by
     intro h0
-    have := congrArg (MvPolynomial.coeff I0) hred
-    rw [h0, map_zero, MvPolynomial.coeff_zero, MvPolynomial.coeff_map] at this
+    have := congrArg (AddMonoidAlgebra.coeff · I0) hred
+    rw [h0, map_zero, MvPolynomial.coeff_zero, Finsupp.zero_apply, MvPolynomial.coeff_map] at this
     have h1 : ‖((G'.coeff I0 : Desingularization.NilpotentDerivations.Reduction.unitBall P) : P)‖ = 1 := by
-      have := congrArg (MvPolynomial.coeff I0) hmap
+      have := congrArg (AddMonoidAlgebra.coeff · I0) hmap
       rw [MvPolynomial.coeff_map] at this
       rw [show ((G'.coeff I0 : Desingularization.NilpotentDerivations.Reduction.unitBall P) : P) = G1.coeff I0 from this, hcoeff, norm_mul, hl,
         inv_mul_cancel₀ hc0.ne']

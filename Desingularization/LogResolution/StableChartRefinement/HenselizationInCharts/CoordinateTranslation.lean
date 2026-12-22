@@ -60,7 +60,7 @@ theorem exists_polynomial_approx_of_isCenterRingShift (N : ℕ) (f : C.R) : ∃ 
     · have hT : ∀ i, (T i).eval 0 = Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C i := fun i => by simp only [T]; split_ifs <;> simp
       have hF' : ∀ I, (F I).eval 0 = a I := fun I => by rw [← coeff_zero_eq_eval_zero, hF0]
       rw [coeff_zero_eq_eval_zero, ha]
-      simp [eval_finset_sum, eval_prod, hT, hF', pMonomial]
+      simp [eval_finsetSum, eval_prod, hT, hF', pMonomial]
     · have hβ0 : 0 ≤ β := (norm_nonneg _).trans (h.1 0)
       have hQ : ∀ f, ‖Q f‖ ≤ 1 := fun f => by
         have := IsUltrametricDist.norm_add_le_max (Q f - P f) (P f)
@@ -312,7 +312,7 @@ theorem norm_toField_sub_lt_of_isCenterRingShift {Q : K →ₐ[k] Ω} {b : Ω} {
   let fK := toField C f
   have hfK : fK ≠ 0 := fun e => hf (congrArg Subtype.val e)
   let q : Polynomial K := ∑ e ∈ Finset.range (m + 1), monomial e (toField C (F.coeff e) / fK)
-  have hqc : q.coeff m = toField C (F.coeff m) / fK := by simp [q, coeff_monomial]
+  have hqc : q.coeff m = toField C (F.coeff m) / fK := by simp [q, Finsupp.single_apply]
   have hqn : ‖((q.coeff m : K) : Ω)‖ * r ^ m = 1 := by
     rw [hqc]; push_cast; rw [norm_div, div_mul_eq_mul_div]; exact (div_eq_one_iff_eq hf0.ne').2 hmeq
   have hqd : q.natDegree = m := natDegree_eq_of_le_of_coeff_ne_zero
@@ -320,7 +320,7 @@ theorem norm_toField_sub_lt_of_isCenterRingShift {Q : K →ₐ[k] Ω} {b : Ω} {
     fun e => by rw [e] at hqn; simp at hqn
   have hqv : ‖Q fK / f - q.eval₂ (K.val : K →+* Ω) b‖ < 1 := by
     have : q.eval₂ (K.val : K →+* Ω) b = (∑ e ∈ Finset.range (m + 1), ((F.coeff e : C.R) : Ω) * b ^ e) / f := by
-      simp only [q, eval₂_finset_sum, eval₂_monomial, Finset.sum_div]
+      simp only [q, eval₂_finsetSum, eval₂_monomial, Finset.sum_div]
       refine Finset.sum_congr rfl fun e _ => ?_
       simp [fK, toField, div_mul_eq_mul_div]
     rw [this, ← sub_div, norm_div, div_lt_one hf0]; exact happ
@@ -374,7 +374,7 @@ theorem norm_toField_sub_lt_of_isCenterRingShift {Q : K →ₐ[k] Ω} {b : Ω} {
       rw [← hGK, eval_map]; exact (eval₂_at_apply (K.val : K →+* Ω) φ).symm
     rw [this]; exact normValuation_lt_iff.1 hGv
   have hv2 : ‖GK.eval₂ (K.val : K →+* Ω) (φ * y ^ n) - Q (GK.eval φ)‖ < 1 := by
-    simp only [GK, eval₂_finset_sum, eval₂_monomial, eval_finset_sum, eval_monomial, map_sum, map_mul, map_pow]
+    simp only [GK, eval₂_finsetSum, eval₂_monomial, eval_finsetSum, eval_monomial, map_sum, map_mul, map_pow]
     rw [← Finset.sum_sub_distrib]
     refine norm_sum_lt _ _ one_pos fun e _ => ?_
     set g : C.R := ⟨G.coeff e, hGc e⟩

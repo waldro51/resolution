@@ -241,12 +241,12 @@ theorem exists_norm_coeff_le_of_algebraicIndependent {ι : Type*} (hall : ∀ ρ
   obtain ⟨G', hG'⟩ := exists_map_subtype_eq_of_norm_coeff_le_one G₁ hcoef
   have hne : MvPolynomial.map (IsLocalRing.residue (unitBall Q)) G' ≠ 0 := by
     intro h0
-    have := congrArg (MvPolynomial.coeff J₀) h0
+    have := congrArg (AddMonoidAlgebra.coeff · J₀) h0
     rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at this
-    have h1 : ‖((MvPolynomial.coeff J₀ G' : unitBall Q) : Q)‖ = 1 := by
-      have e := congrArg (MvPolynomial.coeff J₀) hG'
+    have h1 : ‖((AddMonoidAlgebra.coeff G' J₀ : unitBall Q) : Q)‖ = 1 := by
+      have e := congrArg (AddMonoidAlgebra.coeff · J₀) hG'
       rw [MvPolynomial.coeff_map] at e
-      change ((MvPolynomial.coeff J₀ G' : unitBall Q) : Q) = _ at e
+      change ((AddMonoidAlgebra.coeff G' J₀ : unitBall Q) : Q) = _ at e
       rw [e, hG₁, MvPolynomial.coeff_C_mul, norm_mul, hc, ← hM]
       exact inv_mul_cancel₀ hMpos.ne'
     exact (residue_ne_zero_iff _).2 h1 this
@@ -280,7 +280,7 @@ theorem algebraicIndependent_reduction_of_norm_coeff_le {ι : Type*} (F : ι →
   have hlt := (reduction_eq_zero_iff hred.1).1 hP
   obtain ⟨I', hI'⟩ := h (MvPolynomial.map (unitBall Q).subtype P') J
   rw [MvPolynomial.coeff_map] at hI'
-  change ‖((MvPolynomial.coeff J P' : unitBall Q) : Q)‖ ≤ _ at hI'
+  change ‖((AddMonoidAlgebra.coeff P' J : unitBall Q) : Q)‖ ≤ _ at hI'
   rw [h1] at hI'
   exact absurd (hlt I') (not_lt.2 hI')
 
@@ -357,8 +357,9 @@ theorem isAlgebraic_reduction_of_norm_polynomial_lt_one (hR1 : ∀ (a : N) I, �
   let P : Polynomial S := ∑ n ∈ Finset.range (d + 1), Polynomial.monomial n ⟨_, hmem n⟩
   refine ⟨P, ?_, ?_⟩
   · intro h
-    have := congrArg (fun P => Polynomial.coeff P n₀) h
-    simp only [P, Polynomial.finset_sum_coeff, Polynomial.coeff_monomial, Polynomial.coeff_zero] at this
+    have := congrArg (fun P => AddMonoidAlgebra.coeff P n₀) h
+    simp only [P, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply,
+      Polynomial.coeff_zero] at this
     rw [Finset.sum_eq_single n₀ (fun b _ hb => if_neg hb)
       (fun h' => absurd (Finset.mem_range.2 (Nat.lt_succ_of_le hn₀)) h'), if_pos rfl] at this
     exact reduction_apply_ne_zero_of_norm_eq_one R hR1 hR2 (qN n₀) hq1 (congrArg Subtype.val this)

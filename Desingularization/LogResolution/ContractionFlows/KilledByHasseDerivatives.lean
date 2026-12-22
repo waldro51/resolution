@@ -430,8 +430,8 @@ lemma bernstein_coeffs_eq_zero_of_sum_eq_zero {R : Type*} [CommRing R] (n : ℕ)
   induction a using Nat.strong_induction_on with
   | _ a ih =>
     intro ha
-    have := congrArg (fun Q => Polynomial.coeff Q a) h
-    simp only [Polynomial.finset_sum_coeff, Polynomial.coeff_zero] at this
+    have := congrArg (fun Q => AddMonoidAlgebra.coeff Q a) h
+    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_zero] at this
     rw [Finset.sum_eq_single a] at this
     · rw [mul_assoc, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow_mul', if_pos le_rfl,
         Nat.sub_self, Polynomial.coeff_zero_eq_eval_zero] at this
@@ -462,7 +462,7 @@ theorem hasseDerivAlong_hasseDerivAlong {β : Fin j → Desingularization.Nonarc
     rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk] at h1
     have h2 : (∑ m ∈ Finset.range (n + 1), s ^ m * (1 - s) ^ (n - m) * (n.choose m : P)) = 1 := by
       rw [← add_pow]; simp
-    simp only [Polynomial.IsRoot, Q, Polynomial.eval_finset_sum, Polynomial.eval_mul,
+    simp only [Polynomial.IsRoot, Q, Polynomial.eval_finsetSum, Polynomial.eval_mul,
       Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_sub,
       Polynomial.eval_one, e]
     have h3 : ∀ m, (hasseDerivAlong T i m (hasseDerivAlong T i (n - m) f) - (n.choose m : P) • hasseDerivAlong T i n f) *
@@ -511,7 +511,7 @@ lemma choose_mul_charPow_add_eq_one (N a b : ℕ) (hb : b < p ^ N) : ((a * p ^ N
     simpa using this
   have h2 : (1 + Polynomial.X ^ p ^ N : Polynomial R) ^ a = 1 + Polynomial.X ^ p ^ N * G := by
     rw [← hG]; ring
-  have := congrArg (fun F => Polynomial.coeff F b) h1
+  have := congrArg (fun F => AddMonoidAlgebra.coeff F b) h1
   simp only [Polynomial.coeff_one_add_X_pow] at this
   rw [this, h2, add_mul, one_mul, Polynomial.coeff_add, Polynomial.coeff_one_add_X_pow, mul_assoc,
     Polynomial.coeff_X_pow_mul', if_neg (by omega)]
@@ -522,7 +522,7 @@ lemma choose_succ_mul_charPow_charPow (N k : ℕ) : (((k + 1) * p ^ N).choose (p
   have h1 : (1 + Polynomial.X : Polynomial R) ^ ((k + 1) * p ^ N) =
       Polynomial.expand R (p ^ N) ((1 + Polynomial.X) ^ (k + 1)) := by
     rw [mul_comm, pow_mul, one_add_X_pow_charPow]; simp
-  have := congrArg (fun F => Polynomial.coeff F (p ^ N)) h1
+  have := congrArg (fun F => AddMonoidAlgebra.coeff F (p ^ N)) h1
   simp only [Polynomial.coeff_one_add_X_pow] at this
   rw [this]
   have h3 := Polynomial.coeff_expand_mul (R := R) hq ((1 + Polynomial.X) ^ (k + 1)) 1

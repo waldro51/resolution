@@ -92,7 +92,7 @@ theorem existsToricChartWithParams : ExistsToricChartWithParams.{u} p := by
       right_inv := fun _ => rfl
       map_mul' := fun _ _ => rfl
       map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+      map_smul' := fun _ _ => rfl }
   have hreg' : IsRegularLocalRing R' := IsRegularLocalRing.of_ringEquiv e.symm
   haveI : IsLocalRing R' := inferInstance
   set Gz : Finset Ω := G ∪ Finset.univ.image z with hGz
@@ -158,7 +158,9 @@ theorem existsToricChartWithParams : ExistsToricChartWithParams.{u} p := by
       obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 h1
       refine (Submodule.mem_span_range_iff_exists_fun _).2 ⟨fun j => e.symm (a j), ?_⟩
       apply e.injective
-      rw [← ha, map_sum]
+      have hsum : ∀ b : Fin (Desingularization.rationalRank (Desingularization.restrict w l1) + c) → R',
+          e (∑ j, b j) = ∑ j, e (b j) := fun b => map_sum e.toRingHom b _
+      rw [← ha, hsum]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [smul_eq_mul, smul_eq_mul, map_mul, RingEquiv.apply_symm_apply]
       rfl

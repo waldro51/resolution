@@ -45,7 +45,7 @@ lemma coe_coordMonomialAffine (β : Fin U.M →₀ ℕ) : (coordMonomialAffine U
 
 lemma norm_coordMonomialAffine_le_one (β : Fin U.M →₀ ℕ) : ‖(coordMonomialAffine U β : P)‖ ≤ 1 := by
   rw [coe_coordMonomialAffine, Finsupp.prod, norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun a _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun a _ => by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (U.aff.1 a).2
 
@@ -63,7 +63,7 @@ lemma isReduction_sum_monomial {ι : Type*} [Fintype ι] (e : ι → (Fin U.M �
       (∑ i, monomial (e i) (residue (c i))) := by
   classical
   intro γ
-  have hn : ‖MvPolynomial.coeff γ (∑ i, monomial (e i) (c i))‖ ≤ 1 := by
+  have hn : ‖AddMonoidAlgebra.coeff (∑ i, monomial (e i) (c i)) γ‖ ≤ 1 := by
     rw [coeff_sum]
     exact norm_sum_le_one _ _ fun i _ => by
       rw [coeff_monomial]; split_ifs
@@ -71,7 +71,7 @@ lemma isReduction_sum_monomial {ι : Type*} [Fintype ι] (e : ι → (Fin U.M �
       · simp
   refine ⟨⟨_, mem_valuationSubring_iff.2 hn⟩, by rw [MvPolynomial.coeff_coe], ?_⟩
   rw [← residue_coe]
-  change residue (MvPolynomial.coeff γ (∑ i, monomial (e i) (c i))) = _
+  change residue (AddMonoidAlgebra.coeff (∑ i, monomial (e i) (c i)) γ) = _
   rw [coeff_sum, coeff_sum, residue_sum _ _ fun i _ => by
     rw [coeff_monomial]; split_ifs
     · exact hc i
@@ -151,7 +151,7 @@ lemma norm_evalCoeffField_lt_one (Gp : MvPolynomial (Fin U.M) U.K') (h : ∀ γ,
   rw [norm_mul]
   have h2 : ‖∏ i ∈ d.support, U.x i ^ d i‖ ≤ 1 := by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun a _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun a _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (U.aff.1 a).2
   calc ‖U.K'.subtype (Gp.coeff d)‖ * ‖∏ i ∈ d.support, U.x i ^ d i‖ ≤ ‖U.K'.subtype (Gp.coeff d)‖ * 1 :=
         mul_le_mul_of_nonneg_left h2 (norm_nonneg _)
@@ -184,7 +184,7 @@ theorem exists_coeffs_of_monomialClass_mem_span {ι : Type*} [Fintype ι] (e : �
       fun i _ => by rw [coeff_monomial]; split_ifs; exacts [hc1 i, by simp]
     have hm : ‖(monomial β (1 : U.K')).coeff γ‖ ≤ 1 := by rw [coeff_monomial]; split_ifs <;> simp
     have hsum := norm_sum_le_one _ _ hs
-    simp only [Gp, Gb, coeff_sub, coeff_sum] at hsum ⊢
+    simp only [Gp, Gb, MvPolynomial.coeff_sub, coeff_sum] at hsum ⊢
     refine ⟨?_, ?_⟩
     · rw [sub_eq_add_neg]
       exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hm (by rw [norm_neg]; exact hsum))
@@ -201,7 +201,7 @@ theorem exists_coeffs_of_monomialClass_mem_span {ι : Type*} [Fintype ι] (e : �
     rw [MvPolynomial.coeff_coe] at ha1 hb1
     have hab : IsLocalRing.residue _ (a - b) = 0 := by rw [map_sub, ha2, hb2, sub_self]
     rw [isLocalRing_residue_eq_zero_iff] at hab
-    rw [coeff_sub, ← ha1, ← hb1]
+    rw [MvPolynomial.coeff_sub, ← ha1, ← hb1]
     exact hab
   have hsub : evalCoeffField U.K' U.x (Gp - G₁) = evalCoeffField U.K' U.x Gp - evalCoeffField U.K' U.x G₁ := by
     simp only [evalCoeffField]; exact map_sub (eval₂Hom U.K'.subtype U.x) Gp G₁
@@ -269,7 +269,7 @@ lemma linearExtension_map (f : MvPolynomial σ κ →ₗ[κ] κ) (g : MvPolynomi
   conv_rhs => rw [g.as_sum]
   rw [map_sum, map_sum, map_sum, map_sum]
   refine Finset.sum_congr rfl fun γ _ => ?_
-  have hm : (monomial γ (coeff γ g) : MvPolynomial σ κ) = coeff γ g • monomial γ (1 : κ) := by
+  have hm : (monomial γ (AddMonoidAlgebra.coeff g γ) : MvPolynomial σ κ) = AddMonoidAlgebra.coeff g γ • monomial γ (1 : κ) := by
     rw [smul_monomial, smul_eq_mul, mul_one]
   rw [map_monomial, linearExtension_monomial, hm, map_smul, smul_eq_mul, map_mul]
 

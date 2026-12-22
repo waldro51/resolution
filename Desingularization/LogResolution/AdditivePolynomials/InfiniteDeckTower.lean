@@ -30,11 +30,11 @@ lemma exists_evalReducedFrame_eq_reduction (y : unitBall U) : ∃ Gb, evalReduce
   refine ⟨map (IsLocalRing.residue _) G', ?_⟩
   rw [evalReducedFrame_map_residue, reduction_eq_iff]
   have hev : ((evalFrameUnitBall U G' : unitBall U) : P) = ∑ I ∈ F, MvPowerSeries.coeff I c * I.prod fun m e => U.x m ^ e := by
-    simp only [G', map_sum, evalFrameUnitBall, eval₂Hom_monomial, AddSubmonoidClass.coe_finset_sum,
+    simp only [G', map_sum, evalFrameUnitBall, eval₂Hom_monomial, AddSubmonoidClass.coe_finsetSum,
       MulMemClass.coe_mul]
     refine Finset.sum_congr rfl fun I _ => ?_
     congr 1
-    simp only [Finsupp.prod, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow]
+    simp only [Finsupp.prod, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow]
     rfl
   have hmono : ∀ I : Fin U.M →₀ ℕ, ‖I.prod fun m e => U.x m ^ e‖ ≤ 1 := fun I =>
     norm_prod_pow_le_one U.x (norm_frame_le_one U) I
@@ -376,7 +376,7 @@ theorem mem_exhaustion_of_residueRingMap_reduction_eq [Infinite (Desingularizati
     rw [hy t, ht'] at e
     simp only [r, map_sum, map_mul, map_pow, residueRingMap_residueFieldToResidueRing U (A.grp.iso θ hθ) hmθ,
       residueRingMap_residueFieldToResidueRing U (isIsometry_of_mem_exhaustion U A n ε₀ ε₀.2) hmε] at e
-    rw [Polynomial.IsRoot, Polynomial.eval_finset_sum]
+    rw [Polynomial.IsRoot, Polynomial.eval_finsetSum]
     simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X, d]
     rw [← sub_eq_zero, ← Finset.sum_sub_distrib] at e
     rw [← e]
@@ -391,7 +391,7 @@ theorem mem_exhaustion_of_residueRingMap_reduction_eq [Infinite (Desingularizati
     exact hQroot t ht
   have hd : ∀ a, d a = 0 := by
     intro a
-    have := congrArg (fun q => Polynomial.coeff q (a : ℕ)) hQ
+    have := congrArg (fun q => AddMonoidAlgebra.coeff q (a : ℕ)) hQ
     simp only [Q, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow,
       Polynomial.coeff_zero] at this
     rw [Finset.sum_eq_single a] at this

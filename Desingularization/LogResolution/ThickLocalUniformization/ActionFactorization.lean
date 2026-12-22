@@ -20,14 +20,14 @@ open Desingularization.LogResolution.FFiniteRings.SharpClosureProperties Desingu
 theorem exists_isPresentedFunctionWithResidue_eq_eval_at_zero {κ : Type u} [Field κ] {A : Type u} [CommRing A] [Algebra κ A] (I : Ideal A) (F : Type u) [NormedField F]
     [IsUltrametricDist F] [CompleteSpace F] {α ρ : Type*} [Fintype α] [DecidableEq α] [Fintype ρ] [DecidableEq ρ]
     (n : ρ → ℕ) (arg : ∀ l, Fin (n l) → α) (φ : ∀ l, MvPowerSeries (Fin (n l)) κ)
-    (E : α → MvPolynomial (α ⊕ ρ) A) (hCoeffMem : ∀ j d, coeff d (E j) ∈ I) (z : MvPolynomial (α ⊕ ρ) A) (a₀ : A)
-    (hz : ∀ d, coeff d (z - C a₀) ∈ I) :
+    (E : α → MvPolynomial (α ⊕ ρ) A) (hCoeffMem : ∀ j d, AddMonoidAlgebra.coeff (E j) d ∈ I) (z : MvPolynomial (α ⊕ ρ) A) (a₀ : A)
+    (hz : ∀ d, AddMonoidAlgebra.coeff (z - C a₀) d ∈ I) :
     ∃ g : (A →+* F) → F, IsPresentedFunctionWithResidue κ I g a₀ ∧ ∀ π, IsAdmissible I π → ∀ Y : α → F, (∀ j, ‖Y j‖ < 1) →
       (∀ j, Y j + eval₂ π (Sum.elim Y (seriesValue n arg φ π Y)) (E j) = 0) →
       g π = eval₂ π (Sum.elim Y (seriesValue n arg φ π Y)) z := by
   classical
   let G : α → MvPolynomial (α ⊕ ρ) A := fun j => X (Sum.inl j) + E j
-  have hdI : ∀ j x d, coeff d (pderiv x (E j)) ∈ I := fun j x d => by
+  have hdI : ∀ j x d, AddMonoidAlgebra.coeff (pderiv x (E j)) d ∈ I := fun j x d => by
     rw [coeff_pderiv]; exact Ideal.mul_mem_right _ _ (hCoeffMem j _)
   obtain ⟨P, e, f, h1, h2, h3, h4⟩ := exists_implicitPresentation (F := F) (I := I) n arg φ G (fun _ => 0)
     (fun l i => I.zero_mem)
@@ -95,7 +95,7 @@ theorem norm_eval₂_le_of_coeffBound {R : Type*} [CommRing R] {N : ℝ≥0 → 
   rw [eval₂_eq]
   refine norm_sum_le_of_forall_norm_le _ _ r.2 fun d _ => ?_
   rw [norm_mul, norm_prod]
-  refine (mul_le_of_le_one_right (norm_nonneg _) (Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => ?_)).trans
+  refine (mul_le_of_le_one_right (norm_nonneg _) (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_)).trans
     (hπ _ _ (h d))
   rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hy i)
 
@@ -112,14 +112,14 @@ theorem gaussBound_of_norm_eval₂Hom_le {P : K →+* F} {s : Fin e → F} (h : 
   rw [h.1] at this; exact_mod_cast this
 
 theorem exists_gaussBound (x : MvPolynomial (Fin e) K) : ∃ r, gaussBound v e r x :=
-  ⟨x.support.sup fun d => v (coeff d x), fun d => by
+  ⟨x.support.sup fun d => v (AddMonoidAlgebra.coeff x d), fun d => by
     by_cases hd : d ∈ x.support
-    · exact Finset.le_sup (f := fun d => v (coeff d x)) hd
+    · exact Finset.le_sup (f := fun d => v (AddMonoidAlgebra.coeff x d)) hd
     · rw [notMem_support_iff.1 hd]; simp⟩
 
 theorem exists_integer_lift_mem_smallConstantsIdeal {r : ℝ≥0} (hr : r < 1) (x : MvPolynomial (Fin e) K) (hx : gaussBound v e r x) :
     ∃ y : MvPolynomial (Fin e) v.integer, map v.integer.subtype y = x ∧ y ∈ smallConstantsIdeal v e := by
-  refine ⟨∑ d ∈ x.support, monomial d ⟨coeff d x, (hx d).trans hr.le⟩, ?_, Ideal.sum_mem _ fun d _ => ?_⟩
+  refine ⟨∑ d ∈ x.support, monomial d ⟨AddMonoidAlgebra.coeff x d, (hx d).trans hr.le⟩, ?_, Ideal.sum_mem _ fun d _ => ?_⟩
   · rw [map_sum]; simp only [map_monomial]; exact x.as_sum.symm
   · have key : ∀ a : v.integer, v (a : K) < 1 → monomial d a ∈ smallConstantsIdeal v e := fun a ha => by
       rw [← mul_one a, ← C_mul_monomial]
@@ -128,7 +128,7 @@ theorem exists_integer_lift_mem_smallConstantsIdeal {r : ℝ≥0} (hr : r < 1) (
 
 theorem exists_integer_coeff_lift_mem_smallConstantsIdeal {τ : Type*} {r : ℝ≥0} (hr : r < 1) (Q : MvPolynomial τ (MvPolynomial (Fin e) K))
     (hQ : coeffBound (gaussBound v e) τ r Q) : ∃ Q' : MvPolynomial τ (MvPolynomial (Fin e) v.integer),
-      map (map v.integer.subtype) Q' = Q ∧ ∀ d, coeff d Q' ∈ smallConstantsIdeal v e := by
+      map (map v.integer.subtype) Q' = Q ∧ ∀ d, AddMonoidAlgebra.coeff Q' d ∈ smallConstantsIdeal v e := by
   classical
   choose y hy hm using fun d => exists_integer_lift_mem_smallConstantsIdeal hr _ (hQ d)
   refine ⟨∑ d ∈ Q.support, monomial d (y d), ?_, fun d => ?_⟩
@@ -148,7 +148,7 @@ theorem isAdmissible_smallConstantsIdeal_eval₂Hom {P : K →+* F} {s : Fin e �
     IsAdmissible (smallConstantsIdeal v e) (eval₂Hom (P.comp v.integer.subtype) s) := by
   have h1 : ∀ a, ‖eval₂Hom (P.comp v.integer.subtype) s a‖ ≤ 1 := fun a => by
     rw [← eval₂Hom_comp_map]
-    exact norm_eval₂Hom_le_of_gaussBound h 1 _ fun d => by rw [coeff_map]; exact (coeff d a).2
+    exact norm_eval₂Hom_le_of_gaussBound h 1 _ fun d => by rw [coeff_map]; exact (AddMonoidAlgebra.coeff a d).2
   refine ⟨h1, fun a ha => ?_⟩
   refine Submodule.span_induction (p := fun x _ => ‖eval₂Hom (P.comp v.integer.subtype) s x‖ < 1) ?_ (by simp)
     (fun x y _ _ hx hy => ?_) (fun r x _ hx => ?_) ha
@@ -497,7 +497,7 @@ theorem exists_act_eq_mul_isPresentedFunctionWithResidue_one (p e' : ℕ) [hp : 
     rw [e1]; exact B2.sub (coeffBound_C B1 b2) b1
   have sc : ∀ {x : K} {r' : ℝ≥0} {Q'}, x ≠ 0 → r' < v x → coeffBound (gaussBound v e) (α ⊕ ρ) r' Q' →
       ∃ Q'' : MvPolynomial (α ⊕ ρ) (MvPolynomial (Fin e) v.integer),
-        map (map v.integer.subtype) Q'' = C (C x⁻¹) * Q' ∧ ∀ d, coeff d Q'' ∈ smallConstantsIdeal v e := fun {x r' Q'} h0 h1 h2 =>
+        map (map v.integer.subtype) Q'' = C (C x⁻¹) * Q' ∧ ∀ d, AddMonoidAlgebra.coeff Q'' d ∈ smallConstantsIdeal v e := fun {x r' Q'} h0 h1 h2 =>
     exists_integer_coeff_lift_mem_smallConstantsIdeal (r := v x⁻¹ * r') (by rw [map_inv₀, inv_mul_lt_one₀ ((Valuation.pos_iff v).2 h0)]; exact h1) _
       (B2.mul (coeffBound_C B1 (coeffBound_C (isUltrametricBoundFamily_valuation_le v) le_rfl)) h2)
   choose E1 hE1 mE1 using fun j => sc hμ0 hr (bS j)

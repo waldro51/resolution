@@ -41,7 +41,7 @@ theorem isAlgebraic_adjoin_of_adjoin_eq_top {L K' : Type u} [Field L] [Field K']
   · subst hs0; simp only [div_zero]; exact isAlgebraic_zero
   refine ⟨Polynomial.C (⟨s, hs⟩ : Algebra.adjoin L S) * Polynomial.X - Polynomial.C ⟨r, hr⟩, ?_, ?_⟩
   · intro h
-    have h1 := congrArg (fun p => Polynomial.coeff p 1) h
+    have h1 := congrArg (fun p => AddMonoidAlgebra.coeff p 1) h
     simp at h1
     exact hs0 (congrArg Subtype.val h1)
   · simp

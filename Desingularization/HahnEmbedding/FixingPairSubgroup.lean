@@ -40,7 +40,7 @@ theorem exists_grTrivialAut_smul_basePoint_eq [IsAlgClosed F] (hS : SphericallyC
     rw [hσ]
     exact hQ z (by simpa using hx)
   have h3 : ∀ z, ρ (P z) = Q z := fun z => (h2 (e z)).trans (hσ z)
-  let ρ' : F ≃ₐ[k] F := AlgEquiv.ofRingEquiv (f := ρ) fun a => by
+  let ρ' : F ≃ₐ[k] F := AlgEquiv.ofCommutes (e := ρ) fun a => by
     rw [← P.commutes, h3, P.commutes, Q.commutes]
   exact ⟨ofMem P (ρ := ρ') h1, h1, Subtype.ext (congrArg embeddingClass (AlgHom.ext h3))⟩
 
@@ -160,9 +160,9 @@ theorem isSolvable_and_pow_eq_one_of_powSupCommutator_iterate_eq_bot {G : Type*}
       rintro _ ⟨h, hh, rfl⟩
       exact pow_mem hh p)) (Subgroup.commutator_le.2 fun a ha b hb =>
         mul_mem (mul_mem (mul_mem ha hb) (inv_mem ha)) (inv_mem hb))
-    refine ⟨Group.isSolvable_of_ker_le_range (Subgroup.inclusion hle) Abelianization.of ?_,
+    refine ⟨Group.isSolvable_of_ker_le_range (Subgroup.inclusion hle) Group.Abelianization.of ?_,
       fun h hh => ?_⟩
-    · rw [Abelianization.ker_of, commutator_def, Subgroup.commutator_le]
+    · rw [Group.Abelianization.ker_of, commutator_def, Subgroup.commutator_le]
       intro a _ b _
       exact ⟨⟨⁅(a : G), (b : G)⁆, (le_sup_right : ⁅H, H⁆ ≤ powSupCommutator p H)
         (Subgroup.commutator_mem_commutator a.2 b.2)⟩, rfl⟩

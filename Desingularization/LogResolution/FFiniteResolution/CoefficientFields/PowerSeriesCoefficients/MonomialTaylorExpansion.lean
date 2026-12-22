@@ -309,9 +309,9 @@ theorem algebraicIndependentResidues_of_valuation_sub_lt_one {k₁ k₂ : Subfie
   apply Valuation.map_eq_of_sub_lt
   rw [hv, ← Finset.sum_sub_distrib]
   refine Valuation.map_sum_lt w one_ne_zero (fun d _ => ?_)
-  have e : ((MvPolynomial.coeff d Q : k₂) : Ω) * ∏ i, z i ^ d i - (j (MvPolynomial.coeff d Q) : Ω) * ∏ i, (W i : Ω) ^ d i
-      = (((MvPolynomial.coeff d Q : k₂) : Ω) - j (MvPolynomial.coeff d Q)) * ∏ i, z i ^ d i
-        + (j (MvPolynomial.coeff d Q) : Ω) * (∏ i, z i ^ d i - ∏ i, (W i : Ω) ^ d i) := by ring
+  have e : ((AddMonoidAlgebra.coeff Q d : k₂) : Ω) * ∏ i, z i ^ d i - (j (AddMonoidAlgebra.coeff Q d) : Ω) * ∏ i, (W i : Ω) ^ d i
+      = (((AddMonoidAlgebra.coeff Q d : k₂) : Ω) - j (AddMonoidAlgebra.coeff Q d)) * ∏ i, z i ^ d i
+        + (j (AddMonoidAlgebra.coeff Q d) : Ω) * (∏ i, z i ^ d i - ∏ i, (W i : Ω) ^ d i) := by ring
   simp only [] at e ⊢
   rw [e]
   refine lt_of_le_of_lt (w.map_add _ _) (max_lt ?_ ?_)
@@ -466,7 +466,7 @@ theorem algebraicIndependent_of_hasPDegree_add (K : Subfield Ω) {s m : ℕ} (hK
     · let A := Algebra.adjoin K (Set.range x)
       refine ⟨Polynomial.C (⟨b', hb'⟩ : A) * Polynomial.X - Polynomial.C (⟨a', ha'⟩ : A), ?_, ?_⟩
       · intro h0
-        have h1 := congrArg (Polynomial.coeff · 1) h0
+        have h1 := congrArg (AddMonoidAlgebra.coeff · 1) h0
         simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_X_one, mul_one,
           Polynomial.coeff_C, if_neg one_ne_zero, sub_zero, Polynomial.coeff_zero] at h1
         apply hb0
@@ -521,7 +521,7 @@ theorem isPBasis_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω} (
   have hS1 : ∀ x : S.S, w (((x : S.S) : l) : Ω) ≤ 1 := fun x => hle x
   have hW1 : ∀ k, w (((S.W k : S.S) : l) : Ω) ≤ 1 := fun k => hS1 _
   have hmon1 : ∀ I : Fin S.s → Fin p, w (∏ k, (((S.W k : S.S) : l) : Ω) ^ (I k : ℕ)) ≤ 1 := fun I => by
-    rw [map_prod]; exact Finset.prod_le_one (fun _ _ => zero_le) (fun k _ => by rw [map_pow]; exact pow_le_one₀ zero_le (hW1 k))
+    rw [map_prod]; exact Finset.prod_le_one₀ (fun _ _ => zero_le) (fun k _ => by rw [map_pow]; exact pow_le_one₀ zero_le (hW1 k))
   have hK1 : ∀ x : κS, (x : Ω) ≠ 0 → w (x : Ω) = 1 := hTV
   have hzero : ∀ x : κS, w (x : Ω) < 1 → x = 0 := by
     intro x hx; by_contra h
@@ -659,7 +659,7 @@ theorem exists_eq_sum_pMonomial_residueCoord_mul_pow {κ : Subfield Ω} {l : Int
     refine Valuation.map_sum_lt w one_ne_zero (fun I _ => ?_)
     rw [map_mul, map_prod, map_pow]
     refine lt_of_le_of_lt (mul_le_of_le_one_left (by positivity)
-      (Finset.prod_le_one (fun _ _ => by positivity) (fun k _ => by rw [map_pow]; exact pow_le_one₀ (by positivity) (hWl k)))) ?_
+      (Finset.prod_le_one₀ (fun _ _ => by positivity) (fun k _ => by rw [map_pow]; exact pow_le_one₀ (by positivity) (hWl k)))) ?_
     exact pow_lt_one₀ (by positivity) (hbl I) hp.out.pos.ne'
   have hYlt : w Y < 1 := by
     rw [e]

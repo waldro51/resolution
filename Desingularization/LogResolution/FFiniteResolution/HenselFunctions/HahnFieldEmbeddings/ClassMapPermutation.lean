@@ -173,6 +173,7 @@ theorem wordClassMap_eq_of_specialization [IsAlgClosed κ] (hinf : ¬ (Desingula
     rename l.1 (MvPolynomial.map (algebraMap L κ₀) (St.reducedDenominator hc y))
   have hGl : ∀ (z : ι → κ) (l : LetterSetup.Letter ι (M * N)),
       aeval z (Gl l) = aeval (z ∘ l.1) (St.reducedDenominator hc y) := fun z l => by
+    letI : IsScalarTower L κ₀ κ := IsScalarTower.of_algebraMap_eq fun _ => rfl
     simp only [Gl, aeval_rename, aeval_map_algebraMap]
   have hτa : ∀ l : LetterSetup.Letter ι (M * N),
       aeval ((fun i => τ (x i)) ∘ l.1) (St.reducedDenominator hc y) = τ (aeval (x ∘ l.1) (St.reducedDenominator hc y)) :=
@@ -339,7 +340,7 @@ theorem isGenericOver_snoc_aeval {z : PointClassOver K v ι₀} {ι : Type} {x :
   have := isGenericOver_aeval_subst hx (fun j => Fin.lastCases q (fun i => X (e i)) j) r (fun j => by
     induction j using Fin.lastCases with
     | last => simpa using hr2
-    | cast i => simp [hr1])
+    | cast i => simp [MvPolynomial.bind₁_X_right, hr1])
   convert this using 1
   funext j
   induction j using Fin.lastCases with
@@ -366,9 +367,9 @@ theorem classMap_add (z : PointClassOver K v ι₀) (α : Fin (M * N) → κ) (h
   let rr' : ι → MvPolynomial (Fin (M * N + 1)) F :=
     Sum.elim (fun i => X (Fin.castSucc i)) ![0, X (Fin.last _)]
   have g1 := ClassMapData.isGenericOver_snoc_aeval (M := M) hx Sum.inl (X (Sum.inr 0) + X (Sum.inr 1)) rr
-    (fun i => rfl) (by simp [rr])
-  have g3 := ClassMapData.isGenericOver_snoc_aeval (M := M) hx Sum.inl (X (Sum.inr 1)) rr' (fun i => rfl) (by simp [rr'])
-  have g2 := ClassMapData.isGenericOver_snoc_aeval (M := M) hx Sum.inl (X (Sum.inr 0)) rr (fun i => rfl) (by simp [rr])
+    (fun i => rfl) (by simp [MvPolynomial.bind₁_X_right, rr])
+  have g3 := ClassMapData.isGenericOver_snoc_aeval (M := M) hx Sum.inl (X (Sum.inr 1)) rr' (fun i => rfl) (by simp [MvPolynomial.bind₁_X_right, rr'])
+  have g2 := ClassMapData.isGenericOver_snoc_aeval (M := M) hx Sum.inl (X (Sum.inr 0)) rr (fun i => rfl) (by simp [MvPolynomial.bind₁_X_right, rr])
   simp only [map_add, aeval_X] at g1 g2 g3
   have hxi3 : S.xi (S.evalShape R sh (fun i j => (x ∘ Sum.inl) (finProdFinEquiv (i, j))) (x (Sum.inr 1)) z) =
       S.xi z := ((hsh z _ (ClassMapData.isGenericFamilyOver_of_isGenericOver (M := M) z hgα)).1 _).2
@@ -401,8 +402,8 @@ theorem classMap_zero (z : PointClassOver K v ι₀) (α : Fin (M * N) → κ) (
     Sum.elim (fun i => X (Fin.castSucc i)) ![X (Fin.last _)]
   let rm : ι → MvPolynomial (Fin (M * N + 1)) F :=
     Sum.elim (fun i => X (Fin.castSucc i)) ![-X (Fin.last _)]
-  have gp := ClassMapData.isGenericOver_snoc_aeval (M := M) hx Sum.inl (X (Sum.inr 0)) rp (fun i => rfl) (by simp [rp])
-  have gm := ClassMapData.isGenericOver_snoc_aeval (M := M) hx Sum.inl (-X (Sum.inr 0)) rm (fun i => rfl) (by simp [rm])
+  have gp := ClassMapData.isGenericOver_snoc_aeval (M := M) hx Sum.inl (X (Sum.inr 0)) rp (fun i => rfl) (by simp [MvPolynomial.bind₁_X_right, rp])
+  have gm := ClassMapData.isGenericOver_snoc_aeval (M := M) hx Sum.inl (-X (Sum.inr 0)) rm (fun i => rfl) (by simp [MvPolynomial.bind₁_X_right, rm])
   simp only [map_neg, aeval_X] at gp gm
   have hxi : S.xi (S.evalShape R sh (fun i j => (x ∘ Sum.inl) (finProdFinEquiv (i, j))) (-x (Sum.inr 0)) z) =
       S.xi z := ((hsh z _ (ClassMapData.isGenericFamilyOver_of_isGenericOver (M := M) z hgα)).1 _).2
@@ -437,7 +438,7 @@ theorem classMap_eq_evalShape_of_algebraicIndependent (z : PointClassOver K v ι
   have hsm : s ∈ IntermediateField.adjoin ι₀.fieldRange ((S.L (S.xi z) : Set κ) ∪ range α ∪ {s}) :=
     IntermediateField.subset_adjoin ι₀.fieldRange _ (Or.inr rfl)
   have hw2 := isGenericOver_aeval_subst hw (fun _ : Unit => C ⟨s, hsm⟩ - X ()) (fun _ : Unit => C ⟨s, hsm⟩ - X ())
-    (fun _ => by simp)
+    (fun _ => by simp [MvPolynomial.bind₁_X_right])
   simp only [map_sub, aeval_C, aeval_X] at hw2
   have hsub : (S.L (S.xi z) : Set κ) ∪ range α ⊆ (S.L (S.xi z) : Set κ) ∪ range α ∪ {s} :=
     subset_union_left

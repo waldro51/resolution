@@ -89,7 +89,7 @@ lemma liftCoeffsToSubring_map_subtype (F : H[X]) (hF : ∀ i, F.coeff i ∈ T) :
   classical
   ext i
   rw [coeff_map, liftCoeffsToSubring, finsetSum_coeff]
-  simp only [coeff_monomial]
+  simp only [coeff_monomial_apply]
   by_cases hi : i ≤ F.natDegree
   · rw [Finset.sum_eq_single i]
     · simp [hF i]

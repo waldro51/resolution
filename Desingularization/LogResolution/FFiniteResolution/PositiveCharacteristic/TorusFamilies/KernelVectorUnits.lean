@@ -194,7 +194,7 @@ theorem ratiosAlgebraicallyIndependent_renameMap {t : ℕ} {A B : Fin t → MvPo
     by_contra hno
     simp only [not_exists, not_not] at hno
     obtain ⟨a, ha⟩ := hc
-    apply h.2 D (polynomialOnBox D c) (fun h0 => ha (by rw [← coeff_polynomialOnBox_coe c a, h0, MvPolynomial.coeff_zero])) (degreeOf_polynomialOnBox_le c)
+    apply h.2 D (polynomialOnBox D c) (fun h0 => ha (by rw [← coeff_polynomialOnBox_coe c a, h0, MvPolynomial.coeff_zero, Finsupp.zero_apply])) (degreeOf_polynomialOnBox_le c)
     ext d
     rw [coeff_homogenizedSum (support_polynomialOnBox_subset c), map_zero]
     simp only [coeff_polynomialOnBox_coe]

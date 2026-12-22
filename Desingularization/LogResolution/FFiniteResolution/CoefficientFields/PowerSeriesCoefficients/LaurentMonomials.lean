@@ -338,7 +338,7 @@ theorem residueTrdeg_eq_zero (hk : ∀ c : k, c ≠ 0 → v (algebraMap k K c) =
       exact (div_lt_one (pos_iff_ne_zero.2 hm0)).2 hlt
     have hne : (MvPolynomial.X i0 - MvPolynomial.C c : MvPolynomial (Fin m) k) ≠ 0 := by
       intro h
-      have := congrArg (MvPolynomial.coeff (Finsupp.single i0 1)) h
+      have := congrArg (AddMonoidAlgebra.coeff · (Finsupp.single i0 1)) h
       have hs : (0 : Fin m →₀ ℕ) ≠ Finsupp.single i0 1 := fun h => one_ne_zero (Finsupp.single_eq_zero.1 h.symm)
       simp [MvPolynomial.coeff_X, MvPolynomial.coeff_C, hs] at this
     have := hW _ hne

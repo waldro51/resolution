@@ -236,7 +236,7 @@ theorem isAlgebraicallyIndependentEval_laurentMonomials {L : Type*} [Field L] (�
   have hQ : Q ≠ 0 := by
     obtain ⟨β₀, hβ₀⟩ := Finset.nonempty_of_ne_empty (mt MvPolynomial.support_eq_empty.mp hq)
     intro hQ0
-    have := congrArg (MvPolynomial.coeff (E β₀)) hQ0
+    have := congrArg (AddMonoidAlgebra.coeff · (E β₀)) hQ0
     rw [hQdef, MvPolynomial.coeff_sum, Finset.sum_eq_single β₀] at this
     · rw [MvPolynomial.coeff_monomial, if_pos rfl, MvPolynomial.coeff_zero] at this
       exact (MvPolynomial.mem_support_iff.mp hβ₀) this

@@ -21,7 +21,7 @@ lemma embDomain_baseExponent {K : Fin n →₀ ℕ} (hK : IsBaseExponent (j := j
   ext x
   by_cases h : (x : ℕ) < j
   · have : x = baseEmbedding hj ⟨x, h⟩ := rfl
-    rw [this, Finsupp.embDomain_eq_mapDomain, Finsupp.mapDomain_apply (baseEmbedding hj).injective, baseExponent_apply]
+    rw [this, Finsupp.embDomain_eq_mapDomain, Finsupp.mapDomain_apply_of_injective (baseEmbedding hj).injective, baseExponent_apply]
     rfl
   · rw [Finsupp.embDomain_of_notMem_range, hK x (not_lt.1 h)]
     rintro ⟨m, hm⟩
@@ -174,7 +174,7 @@ lemma norm_det_le_one_of_norm_le_one {σ : Type} [Fintype σ] [DecidableEq σ] (
   rw [Units.smul_def, zsmul_eq_mul, norm_mul]
   refine mul_le_one₀ (IsUltrametricDist.norm_intCast_le_one Q _) (norm_nonneg _) ?_
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
 
 variable {n j : ℕ} (hj : j ≤ n)
 

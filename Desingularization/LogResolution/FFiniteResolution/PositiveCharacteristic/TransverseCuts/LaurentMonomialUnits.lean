@@ -38,7 +38,7 @@ noncomputable def toFreeCoord {R : Subalgebra k K} {πR : Set K} (C : LogCoordin
   Q := ⊤
   y := Fin.append (fun i => (C.e i : K)) C.y
   W := C.W
-  fg := ⟨∅, by
+  fg := AddSubmonoid.isAddFG_iff.mpr ⟨∅, by
     ext a
     simp only [Finset.coe_empty, AddSubmonoid.closure_empty, AddSubmonoid.mem_bot, AddSubmonoid.mem_top,
       iff_true]

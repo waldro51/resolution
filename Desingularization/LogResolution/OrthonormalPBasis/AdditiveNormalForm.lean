@@ -361,7 +361,7 @@ lemma evalAdditivePolynomial_eq_zero_of_not_variableOccurs (d : Fin s → ℕ) (
   rw [this, map_zero, zero_mul]
 
 lemma coeff_evalAdditivePolynomial_X (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (l : Fin s) (i : ℕ) (hi : i ≤ d l) :
-    coeff (Finsupp.single l (p ^ i)) (evalAdditivePolynomial p d α (X : Fin s → MvPolynomial (Fin s) κ)) = α l i := by
+    AddMonoidAlgebra.coeff (evalAdditivePolynomial p d α (X : Fin s → MvPolynomial (Fin s) κ)) (Finsupp.single l (p ^ i)) = α l i := by
   classical
   have hq : ∀ j, p ^ j ≠ 0 := fun j => pow_ne_zero _ hp.out.ne_zero
   unfold evalAdditivePolynomial
@@ -390,7 +390,7 @@ lemma evalAdditivePolynomial_X_ne_zero (d : Fin s → ℕ) (α : Fin s → ℕ �
     evalAdditivePolynomial p d α (X : Fin s → MvPolynomial (Fin s) κ) ≠ 0 := by
   obtain ⟨i, hi, hne⟩ := h
   intro h0; apply hne
-  rw [← coeff_evalAdditivePolynomial_X d α l i hi, h0, coeff_zero]
+  rw [← coeff_evalAdditivePolynomial_X d α l i hi, h0, MvPolynomial.coeff_zero, Finsupp.zero_apply]
 
 theorem hasAdditiveNormalForm_of_exists_variableOccurs : ∀ (n : ℕ) (d : Fin s → ℕ) (α : Fin s → ℕ → κ), occurringDegreeSum d α ≤ n → (∃ l, VariableOccurs d α l) →
     HasAdditiveNormalForm p (evalAdditivePolynomial p d α (X : Fin s → MvPolynomial (Fin s) κ)) := by

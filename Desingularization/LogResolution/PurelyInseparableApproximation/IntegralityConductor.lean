@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
 public import Desingularization.NoetherNormalization.WeightedMonomialSpan
 public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+public import Mathlib.LinearAlgebra.LinearPMap
 
 @[expose] public section
 

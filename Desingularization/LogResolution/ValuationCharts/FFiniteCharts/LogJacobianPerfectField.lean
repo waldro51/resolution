@@ -242,7 +242,7 @@ theorem valuation_det_le_pow_card {ι : Type} [Fintype ι] [DecidableEq ι] (B :
   have e : w (Equiv.Perm.sign σ • ∏ i, B (σ i) i) = w (∏ i, B (σ i) i) := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
   rw [e, map_prod, ← Finset.card_univ, ← Finset.prod_const]
-  exact Finset.prod_le_prod' fun i _ => h _ _
+  exact Finset.prod_le_prod fun i _ => h _ _
 
 theorem infLogJacobianNorm_pos [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)] (hS : ChartCoordsSpanPBasis k Ω w) (hD : ExistsUniqueDualDerivations k Ω w)
     (hT : IsThick w K) (C : ValuationChart w K) : 0 < C.infLogJacobianNorm := by
@@ -260,10 +260,10 @@ theorem infLogJacobianNorm_pos [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpC
     set B₀ : Matrix C.CoordinateIndex C.CoordinateIndex Ω := of fun i l => d i (coordInField C' (e l)) / C'.logNormalizer (e l)
     have hAB : A₀ᵀ * B₀ = 1 := by
       ext j l
-      simp only [mul_apply, transpose_apply, A₀, B₀, submatrix_apply, derivMatrix, of_apply, id]
+      simp only [Matrix.mul_apply, transpose_apply, A₀, B₀, submatrix_apply, derivMatrix, of_apply, id]
       have := derivation_div_eq_sum_dual_mul hD C hd (fun i => rfl : ∀ i, ((coordInField C i : K) : Ω) = C.coords i) (d' (e j))
         (coordInField C' (e l)) (C'.logNormalizer (e l))
-      rw [Finset.sum_congr rfl fun i _ => mul_comm _ _, ← this, hd' (e j) (e l) _ rfl, one_apply]
+      rw [Finset.sum_congr rfl fun i _ => mul_comm _ _, ← this, hd' (e j) (e l) _ rfl, Matrix.one_apply]
       by_cases h : j = l
       · subst h
         simp [logNormalizer_ne_zero]

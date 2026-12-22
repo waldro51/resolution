@@ -113,7 +113,7 @@ private lemma norm_coeff_mul_exp_le_norm_sum_monomial (π : Multiplicative ℝ �
         have hy' := Finset.mem_filter.1 hy
         exact hne (hinj y hy'.1 y0 hy0s hb (hy'.2.2.trans hy0m))
       · intro h; exact absurd hy0top h
-    rw [hG0, MvPolynomial.coeff_zero] at h1
+    rw [hG0, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at h1
     exact hy0f h1.symm
   have hnt : ‖∑ y ∈ s.filter (fun y => f y ≠ 0 ∧ c y = m),
       f y * (∏ l, z l ^ b y l) * ((π (Multiplicative.ofAdd (c y)) : Nˣ) : N)‖ = Real.exp m := by
@@ -153,8 +153,8 @@ private lemma norm_eval_mul_exp_le_norm_sum_section (π : Multiplicative ℝ →
   set S := ‖∑ j, MvPolynomial.eval₂Hom F'.subtype x'' (P j) * ((π (Multiplicative.ofAdd (γ j)) : Nˣ) : N)‖
     with hSdef
   have key := norm_coeff_mul_exp_le_norm_sum_monomial π hπ F' hF z hz hAI (Finset.univ.sigma fun j => (P j).support)
-    (fun x => x.2) (fun x => (∑ l, (x.2 l : ℝ) * w l) + γ x.1) (fun x => (((MvPolynomial.coeff x.2 (P x.1) : F') : N)))
-    (fun x => (MvPolynomial.coeff x.2 (P x.1)).2) (by
+    (fun x => x.2) (fun x => (∑ l, (x.2 l : ℝ) * w l) + γ x.1) (fun x => (((AddMonoidAlgebra.coeff (P x.1) x.2 : F') : N)))
+    (fun x => (AddMonoidAlgebra.coeff (P x.1) x.2).2) (by
       rintro ⟨j, d⟩ _ ⟨j', d'⟩ _ hb hc
       simp only at hb hc
       subst hb
@@ -163,7 +163,7 @@ private lemma norm_eval_mul_exp_le_norm_sum_section (π : Multiplicative ℝ →
       subst this
       rfl)
   have hsum : ∑ j, MvPolynomial.eval₂Hom F'.subtype x'' (P j) * ((π (Multiplicative.ofAdd (γ j)) : Nˣ) : N) =
-      ∑ x ∈ Finset.univ.sigma (fun j => (P j).support), ((MvPolynomial.coeff x.2 (P x.1) : F') : N) * (∏ l, z l ^ x.2 l) *
+      ∑ x ∈ Finset.univ.sigma (fun j => (P j).support), ((AddMonoidAlgebra.coeff (P x.1) x.2 : F') : N) * (∏ l, z l ^ x.2 l) *
         ((π (Multiplicative.ofAdd ((∑ l, (x.2 l : ℝ) * w l) + γ x.1)) : Nˣ) : N) := by
     rw [Finset.sum_sigma]
     refine Finset.sum_congr rfl fun j _ => ?_

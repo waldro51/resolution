@@ -634,6 +634,7 @@ lemma isPBasis_sum_elim_evalTransitionPoly [CharP K p] {T : GroundSetting p η n
       field_simp
     rw [e]
     exact S.mul_mem (S.mul_mem (hA c hc) (S.pow_mem (hA d hd) _)) (pow_mem_pCombinations p _ _)
+  have : OrzechProperty (frobeniusFieldRange p K) := CommRing.orzechProperty _
   refine (isPBasis_iff p _).2 ⟨hall, (linearIndependent_pMonomial_iff p _).1 (linearIndependent_of_top_le_span_of_card_eq_finrank
     ((top_le_span_pMonomial_iff p _).2 hall) ?_)⟩
   have := (finrank_frobeniusFieldRange_of_isPBasis p t ht).2

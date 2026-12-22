@@ -2,7 +2,7 @@ module
 
 public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
 public import Mathlib.Algebra.CharP.Lemmas
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.RingTheory.Valuation.Basic

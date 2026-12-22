@@ -288,7 +288,7 @@ private lemma polynomialC_comp_algebraMap_eq : (Polynomial.C.comp (algebraMap κ
 
 private lemma coeff_sum_monomial_coeff {R S : Type*} [CommSemiring R] [CommSemiring S] (f : R → S) (hf : f 0 = 0)
     (H : MvPolynomial (Fin m) R) (μ : Fin m →₀ ℕ) :
-    coeff μ (∑ ν ∈ H.support, MvPolynomial.monomial ν (f (coeff ν H))) = f (coeff μ H) := by
+    AddMonoidAlgebra.coeff (∑ ν ∈ H.support, MvPolynomial.monomial ν (f (AddMonoidAlgebra.coeff H ν))) μ = f (AddMonoidAlgebra.coeff H μ) := by
   rw [coeff_sum, Finset.sum_eq_single μ]
   · simp [coeff_monomial]
   · intro ν _ hν; simp [coeff_monomial, hν]
@@ -297,21 +297,21 @@ private lemma coeff_sum_monomial_coeff {R S : Type*} [CommSemiring R] [CommSemir
 variable {ι : Type*} [DecidableEq ι] (e : _root_.Module.Basis ι κ (Polynomial (SeparableClosure κ)))
 
 private noncomputable def coeffwiseBasisCoord (i : ι) : MvPolynomial (Fin m) (Polynomial (SeparableClosure κ)) →+ MvPolynomial (Fin m) κ where
-  toFun H := ∑ μ ∈ H.support, MvPolynomial.monomial μ (e.repr (coeff μ H) i)
+  toFun H := ∑ μ ∈ H.support, MvPolynomial.monomial μ (e.repr (AddMonoidAlgebra.coeff H μ) i)
   map_zero' := by simp
   map_add' H₁ H₂ := by
     ext μ
-    rw [coeff_add, coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp), coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp),
-      coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp), coeff_add, map_add, Finsupp.add_apply]
+    rw [MvPolynomial.coeff_add, coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp), coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp),
+      coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp), MvPolynomial.coeff_add, map_add, Finsupp.add_apply]
 
 private lemma coeff_basisComponent (i : ι) (H : MvPolynomial (Fin m) (Polynomial (SeparableClosure κ))) (μ : Fin m →₀ ℕ) :
-    coeff μ (coeffwiseBasisCoord e i H) = e.repr (coeff μ H) i := by
+    AddMonoidAlgebra.coeff (coeffwiseBasisCoord e i H) μ = e.repr (AddMonoidAlgebra.coeff H μ) i := by
   exact coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp) H μ
 
 private lemma basisComponent_smul_map (i : ι) (r : (Polynomial (SeparableClosure κ))) (w : MvPolynomial (Fin m) κ) :
     coeffwiseBasisCoord e i (r • map (Polynomial.C.comp (algebraMap κ (SeparableClosure κ))) w) = e.repr r i • w := by
   ext μ
-  rw [coeff_basisComponent, coeff_smul, coeff_map, polynomialC_comp_algebraMap_eq, coeff_smul, smul_eq_mul, smul_eq_mul, mul_comm r,
+  rw [coeff_basisComponent, MvPolynomial.coeff_smul, coeff_map, polynomialC_comp_algebraMap_eq, MvPolynomial.coeff_smul, smul_eq_mul, smul_eq_mul, mul_comm r,
     ← Algebra.smul_def, map_smul, Finsupp.smul_apply, smul_eq_mul]
   exact mul_comm _ _
 
@@ -325,19 +325,19 @@ private lemma totalDegree_basisComponent_le (i : ι) (H : MvPolynomial (Fin m) (
   exact Finset.sup_mono hsub
 
 private lemma eq_sum_basis_smul_map_basisComponent (H : MvPolynomial (Fin m) (Polynomial (SeparableClosure κ))) :
-    H = ∑ i ∈ H.support.biUnion (fun μ => (e.repr (coeff μ H)).support),
+    H = ∑ i ∈ H.support.biUnion (fun μ => (e.repr (AddMonoidAlgebra.coeff H μ)).support),
       e i • map (Polynomial.C.comp (algebraMap κ (SeparableClosure κ))) (coeffwiseBasisCoord e i H) := by
   refine MvPolynomial.ext _ _ fun μ => ?_
   rw [coeff_sum]
-  simp only [coeff_smul, coeff_map, coeff_basisComponent, polynomialC_comp_algebraMap_eq, smul_eq_mul]
-  have hc : ∀ i, e i * algebraMap κ (Polynomial (SeparableClosure κ)) (e.repr (coeff μ H) i) = e.repr (coeff μ H) i • e i := fun i => by
+  simp only [MvPolynomial.coeff_smul, coeff_map, coeff_basisComponent, polynomialC_comp_algebraMap_eq, smul_eq_mul]
+  have hc : ∀ i, e i * algebraMap κ (Polynomial (SeparableClosure κ)) (e.repr (AddMonoidAlgebra.coeff H μ) i) = e.repr (AddMonoidAlgebra.coeff H μ) i • e i := fun i => by
     rw [Algebra.smul_def, mul_comm]
   simp only [hc]
   by_cases hμ : μ ∈ H.support
-  · have hsub : (e.repr (coeff μ H)).support ⊆ H.support.biUnion (fun μ => (e.repr (coeff μ H)).support) :=
-      Finset.subset_biUnion_of_mem (fun μ => (e.repr (coeff μ H)).support) hμ
+  · have hsub : (e.repr (AddMonoidAlgebra.coeff H μ)).support ⊆ H.support.biUnion (fun μ => (e.repr (AddMonoidAlgebra.coeff H μ)).support) :=
+      Finset.subset_biUnion_of_mem (fun μ => (e.repr (AddMonoidAlgebra.coeff H μ)).support) hμ
     rw [← Finset.sum_subset hsub (fun i _ hi => by rw [Finsupp.notMem_support_iff.1 hi, zero_smul])]
-    have := e.linearCombination_repr (coeff μ H)
+    have := e.linearCombination_repr (AddMonoidAlgebra.coeff H μ)
     rw [Finsupp.linearCombination_apply, Finsupp.sum] at this
     exact this.symm
   · rw [notMem_support_iff.1 hμ]

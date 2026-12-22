@@ -5,6 +5,7 @@ public import Desingularization.LogResolution.UniformizationStates.TensorSpectru
 public import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation
 public import Mathlib.FieldTheory.PrimitiveElement
 public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.RingTheory.Polynomial.Vieta
 
 @[expose] public section
 
@@ -122,7 +123,7 @@ theorem norm_coeff_mul_pow_le_norm_coeff_zero (s : ι → Ω) {δ : ℝ} (hδ : 
   calc (∏ i ∈ t, ‖s i‖) * δ ^ k = (∏ i ∈ t, ‖s i‖) * ∏ i ∈ tᶜ, δ := by
         rw [prod_const, hc]
     _ ≤ (∏ i ∈ t, ‖s i‖) * ∏ i ∈ tᶜ, ‖s i‖ :=
-        mul_le_mul_of_nonneg_left (prod_le_prod (fun _ _ => hδ.le) fun i _ => hs i)
+        mul_le_mul_of_nonneg_left (prod_le_prod₀ (fun _ _ => hδ.le) fun i _ => hs i)
           (prod_nonneg fun i _ => norm_nonneg _)
     _ = ∏ i, ‖s i‖ := prod_mul_prod_compl t _
 
@@ -145,7 +146,7 @@ theorem prod_norm_lt_of_card_eq_of_ne (s : ι → Ω) {δ : ℝ} (hδ : 0 < δ) 
           have := (mem_sdiff.1 hi).2; rw [hT] at this; exact not_le.1 this⟩
     _ = ∏ i ∈ T₀ \ t, δ := by rw [prod_const, hcard]
     _ ≤ ∏ i ∈ T₀ \ t, ‖s i‖ :=
-        prod_le_prod (fun _ _ => hδ.le) fun i hi => (hT i).1 (mem_sdiff.1 hi).1
+        prod_le_prod₀ (fun _ _ => hδ.le) fun i hi => (hT i).1 (mem_sdiff.1 hi).1
 
 theorem exists_norm_coeff_zero_lt_norm_coeff_mul_pow (s : ι → Ω) {δ : ℝ} (hδ : 0 < δ) (h : ∃ i, ‖s i‖ < δ) :
     ∃ k, 0 < k ∧ k ≤ Fintype.card ι ∧ ‖(∏ i, (X + Polynomial.C (s i))).coeff 0‖ <

@@ -2,7 +2,8 @@ module
 
 public import Desingularization.HenselianFunctions.HenselianFunctionAxioms
 public import Desingularization.HenselianFunctions.HenselSystemConditions
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 public import Mathlib.RingTheory.Polynomial.Vieta
 

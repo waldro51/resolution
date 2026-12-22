@@ -27,7 +27,7 @@ theorem isReduction_linearSubst (Q : Matrix (Fin m) (Fin m) (normValuationSubrin
     rw [map_linearSubst, h2]
   rw [e1, e2]
   intro I
-  exact ⟨coeff I (linearSubst Q Gt), by rw [MvPolynomial.coeff_coe, coeff_map]; rfl, by rw [coeff_map]⟩
+  exact ⟨AddMonoidAlgebra.coeff (linearSubst Q Gt) I, by rw [MvPolynomial.coeff_coe, coeff_map]; rfl, by rw [coeff_map]⟩
 
 end
 
@@ -551,7 +551,7 @@ theorem existsAmbientFrame : ExistsAmbientFrame.{u} p := by
     intro P g hg α
     obtain ⟨gt, hgt⟩ := exists_map_subtype_eq_of_norm_coeff_le_one g hg
     rw [← hgt, ← map_linearSubst, coeff_map]
-    exact mem_normValuationSubring_iff.1 (coeff α (linearSubst P gt)).2
+    exact mem_normValuationSubring_iff.1 (AddMonoidAlgebra.coeff (linearSubst P gt) α).2
   have hV : WoundFrames.spanMap (residueFieldMap τ hτ) F.Ibar ≤ (WoundFrames.spanMap (residueFieldMap f' hf') Ib').comap (linearSubst Qb).toLinearMap := by
     refine Submodule.span_le.2 ?_
     rintro _ ⟨Gb, hGb, rfl⟩

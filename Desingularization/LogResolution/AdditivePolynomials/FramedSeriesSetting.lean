@@ -64,7 +64,7 @@ lemma norm_evalCoeffField_map_subtype_le_one (hx : ∀ a, ‖x a‖ ≤ 1) (G0 :
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun d _ => ?_
   rw [norm_mul, norm_prod]
   refine mul_le_one₀ ?_ (Finset.prod_nonneg fun _ _ => norm_nonneg _)
-    (Finset.prod_le_one (fun _ _ => norm_nonneg _)
+    (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
       fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hx i))
   have := (G0.coeff d).2
   rw [Valuation.mem_valuationSubring_iff, NormedField.valuation_apply, ← NNReal.coe_le_coe,
@@ -234,14 +234,14 @@ theorem exists_uncountable_set_norm_coeff_le_norm_eval (F : Subfield P) (hF : #F
       exact ha _
     have hc1 : G2.coeff I0 = 1 := by
       apply Subtype.ext
-      have := congrArg (MvPolynomial.coeff I0) hG2
+      have := congrArg (AddMonoidAlgebra.coeff · I0) hG2
       rw [MvPolynomial.coeff_map, hG'c] at this
       rw [show ((G2.coeff I0 : A) : P) = A.subtype (G2.coeff I0) from rfl, this,
         inv_mul_cancel₀ hI0]
       rfl
     have hne : MvPolynomial.map ρ0 G2 ≠ 0 := fun h => by
-      have := congrArg (MvPolynomial.coeff I0) h
-      rw [MvPolynomial.coeff_map, hc1, map_one, MvPolynomial.coeff_zero] at this
+      have := congrArg (AddMonoidAlgebra.coeff · I0) h
+      rw [MvPolynomial.coeff_map, hc1, map_one, MvPolynomial.coeff_zero, Finsupp.zero_apply] at this
       exact one_ne_zero this
     have hind : AlgebraicIndependent R0 (fun s => ((bs s : B) : Desingularization.NonarchimedeanAnalysis.NormResidueField P)) := hB.1.comp bs hbsinj
     unfold AlgebraicIndependent at hind

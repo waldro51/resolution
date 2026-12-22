@@ -307,7 +307,7 @@ theorem isSeparable_sup_adjoin_of_derivation_ne_zero (p : ℕ) [Fact p.Prime] [C
   have hqa : aeval (T : Ω) q = 0 := by
     simp only [q, map_sum, aeval_monomial, IntermediateField.algebraMap_apply]; exact hrsum
   have hqc : ∀ j, q.coeff j = if j < N then r j else 0 := by
-    intro j; simp [q, coeff_monomial, Finset.mem_range]
+    intro j; simp only [q, finsetSum_coeff, coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range]
   have hqdeg : q.degree < N := (degree_lt_iff_coeff_zero q N).2 fun j hj => by
     rw [hqc, if_neg (by omega)]
   have hq0 : q = 0 := by
@@ -318,7 +318,7 @@ theorem isSeparable_sup_adjoin_of_derivation_ne_zero (p : ℕ) [Fact p.Prime] [C
   have hD0 : ∀ j, D (pF.coeff j) = 0 := by
     intro j
     rcases lt_trichotomy j N with h | h | h
-    · have := congrArg (fun f => Polynomial.coeff f j) hq0
+    · have := congrArg (fun f => AddMonoidAlgebra.coeff f j) hq0
       simp only [hqc, if_pos h, coeff_zero] at this
       rw [hr j, this]; simp
     · rw [h]; exact htop
@@ -521,9 +521,9 @@ theorem eq_and_eq_of_mul_pow_eq {i i' j j' : ℕ} (hi : ¬ p ∣ i) (hi' : ¬ p 
   have h0 : i ≠ 0 := fun h0 => hi (h0 ▸ dvd_zero p)
   have h0' : i' ≠ 0 := fun h0 => hi' (h0 ▸ dvd_zero p)
   have hpp : ∀ j, p ^ j ≠ 0 := fun j => pow_ne_zero _ hp.out.ne_zero
-  have hv := congrArg (padicValNat p) h
-  rw [padicValNat.mul h0 (hpp j), padicValNat.mul h0' (hpp j'), padicValNat.prime_pow,
-    padicValNat.prime_pow, padicValNat.eq_zero_of_not_dvd hi, padicValNat.eq_zero_of_not_dvd hi'] at hv
+  have hv := congrArg (multiplicity p) h
+  rw [Nat.multiplicity_mul h0 (hpp j), Nat.multiplicity_mul h0' (hpp j'), Nat.multiplicity_prime_pow,
+    Nat.multiplicity_prime_pow, multiplicity_eq_zero_of_not_dvd hi, multiplicity_eq_zero_of_not_dvd hi'] at hv
   simp only [zero_add] at hv
   subst hv
   exact ⟨Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero (hpp j)) h, rfl⟩
@@ -552,9 +552,9 @@ theorem artinSchreierReducedForm_monomial {N i₀ j₀ : ℕ} (hi₀ : ¬ p ∣ 
       unfold reducedCoeff; rw [if_neg (by rw [not_or, not_lt]; exact ⟨hi₀, by omega⟩)]
       unfold rootSumCoeff
       rw [Finset.sum_eq_single j₀]
-      · rw [coeff_monomial, if_pos rfl]
+      · rw [coeff_monomial_apply, if_pos rfl]
       · intro j _ hj'
-        rw [coeff_monomial, if_neg, pPowRoot_zero]
+        rw [coeff_monomial_apply, if_neg, pPowRoot_zero]
         intro h
         exact hj' ((Nat.pow_right_injective hp.out.two_le)
           (Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hi0) h)).symm
@@ -566,7 +566,7 @@ theorem artinSchreierReducedForm_monomial {N i₀ j₀ : ℕ} (hi₀ : ¬ p ∣ 
       · rfl
       · rw [not_or] at h
         refine Finset.sum_eq_zero fun j _ => ?_
-        rw [coeff_monomial, if_neg, pPowRoot_zero]
+        rw [coeff_monomial_apply, if_neg, pPowRoot_zero]
         intro h'
         exact hne (eq_and_eq_of_mul_pow_eq hi₀ h.1 h').1.symm
     rw [this, map_zero, zero_mul]

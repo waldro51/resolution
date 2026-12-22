@@ -15,8 +15,8 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {κg : Subfield Ω}
 
 noncomputable def groupLawCoeff {Ω : Type u} [Field Ω] (c : Ω) (e e₁ e₂ : ℕ) : Ω :=
-  MvPolynomial.coeff (Finsupp.single 0 e₁ + Finsupp.single 1 e₂)
-    ((MvPolynomial.X 0 + MvPolynomial.X 1 + MvPolynomial.C c * MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) Ω) ^ e)
+  AddMonoidAlgebra.coeff ((MvPolynomial.X 0 + MvPolynomial.X 1 + MvPolynomial.C c * MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) Ω) ^ e)
+    (Finsupp.single 0 e₁ + Finsupp.single 1 e₂)
 
 noncomputable def axisCoeff {L : IntermediateField k Ω} (τ : L →ₐ[k] PowerSeries L) (e : ℕ) (f : L) : Ω := ((PowerSeries.coeff e (τ f) : L) : Ω)
 

@@ -35,7 +35,7 @@ namespace FunctionFieldModel
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 noncomputable def stalkImage (x : S) : Subalgebra k K :=
   Algebra.adjoin k (Set.range fun a : S.presheaf.stalk x => M.φ ((stalkToFunctionField x).hom a))
-def space : Desingularization.LogRegularModels.Model k K := Set.range M.stalkImage
+noncomputable def space : Desingularization.LogRegularModels.Model k K := Set.range M.stalkImage
 end FunctionFieldModel
 
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]

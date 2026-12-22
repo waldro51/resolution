@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Algebra.MvPolynomial.Cardinal
+public import Mathlib.RingTheory.Algebraic.Cardinality
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.GradedPointClass
 public import Desingularization.LogResolution.ThickLocalUniformization.CountableNearbyFiberDefs
 public import Desingularization.LogResolution.HahnFieldEmbeddings.SystemOfFamilies
@@ -80,7 +82,7 @@ variable {k g K κ : Type*} [Field k] [Field g] [Field K] [Field κ] [Algebra k 
 
 variable (ι₀) in
 noncomputable def residueAction : isometriesFixingResidue k κ ι₀.fieldRange →* (κ ≃ₐ[ι₀.fieldRange] κ) where
-  toFun σ := AlgEquiv.ofRingEquiv (f := (Desingularization.AbsorbingWords.GaussPointIsometries.residueAut (σ : Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ))).toRingEquiv) fun c => σ.2 c c.2
+  toFun σ := AlgEquiv.ofCommutes (e := (Desingularization.AbsorbingWords.GaussPointIsometries.residueAut (σ : Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ))).toRingEquiv) fun c => σ.2 c c.2
   map_one' := AlgEquiv.ext fun c => by
     change Desingularization.AbsorbingWords.GaussPointIsometries.residueAut ((1 : isometriesFixingResidue k κ ι₀.fieldRange) : Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ)) c = c
     rw [Subgroup.coe_one, map_one]
@@ -315,8 +317,8 @@ theorem exists_isFlat_eRk_le_of_countableNearbyFiber [IsAlgClosed κ] (hN : Nice
         rfl
       exact congrArg (fun z : PointClassOver K v ι₀ => z.1.1) (conj_smul_eq_iff.1 h1))
   refine ⟨A, h1, h2, fun σ hσ hA => ?_⟩
-  let τ : κ ≃ₐ[Desingularization.AbsorbingWords.AlgebraicClosureMatroid.closureField (residueIntermediateField (gradedClass y₀)) D] κ := AlgEquiv.ofRingEquiv
-    (f := (Desingularization.AbsorbingWords.GaussPointIsometries.residueAut (σ : Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ))).toRingEquiv) fun x => hA _ (h1.closure ▸ Desingularization.AbsorbingWords.FixingPairSubgroups.algebraMap_mem_algebraicMatroid_closure A x)
+  let τ : κ ≃ₐ[Desingularization.AbsorbingWords.AlgebraicClosureMatroid.closureField (residueIntermediateField (gradedClass y₀)) D] κ := AlgEquiv.ofCommutes
+    (e := (Desingularization.AbsorbingWords.GaussPointIsometries.residueAut (σ : Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ))).toRingEquiv) fun x => hA _ (h1.closure ▸ Desingularization.AbsorbingWords.FixingPairSubgroups.algebraMap_mem_algebraicMatroid_closure A x)
   let act : isometriesFixingResidue k κ ι₀.fieldRange := ⟨Desingularization.AbsorbingWords.RealHahnSeries.coeffAutHom k τ, fun c hc => by rw [Desingularization.AbsorbingWords.GaussPointIsometries.residueAut_coeffAutHom]; exact σ.2 c hc⟩
   have h4 : (ρ⁻¹ * act * ρ) • y = y := conj_smul_eq_iff.2 (Subtype.ext (Subtype.ext (h3 τ hA)))
   have h5 : (ρ⁻¹ * act * ρ) • y₀ = y₀ := conj_smul_eq_iff.2 (by

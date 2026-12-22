@@ -233,7 +233,7 @@ lemma exists_integral_lift_of_isReduction (G : MvPolynomial (Fin U.M) U.K') (Gb 
     map (subfieldIntegers U).subtype G' = G ∧ map (IsLocalRing.residue _) G' = Gb := by
   classical
   rw [isReduction_iff] at h
-  refine ⟨∑ β ∈ G.support, monomial β ⟨coeff β G, mem_valuationSubring_iff_norm_le_one.2 (h β).1⟩, ?_, ?_⟩
+  refine ⟨∑ β ∈ G.support, monomial β ⟨AddMonoidAlgebra.coeff G β, mem_valuationSubring_iff_norm_le_one.2 (h β).1⟩, ?_, ?_⟩
   · refine MvPolynomial.ext _ _ fun β => ?_
     rw [coeff_map, coeff_sum, Finset.sum_eq_single β]
     · rw [coeff_monomial, if_pos rfl]; rfl
@@ -253,7 +253,7 @@ lemma isReduction_map_subtype (G' : MvPolynomial (Fin U.M) (subfieldIntegers U))
   rw [isReduction_iff]
   intro β
   rw [coeff_map, coeff_map]
-  exact ⟨mem_valuationSubring_iff_norm_le_one.1 (coeff β G').2, residueOfNormLeOne_coe _⟩
+  exact ⟨mem_valuationSubring_iff_norm_le_one.1 (AddMonoidAlgebra.coeff G' β).2, residueOfNormLeOne_coe _⟩
 
 lemma mem_residueIdeal_iff (Gb : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')) : Gb ∈ U.I ↔ evalReducedFrame U Gb = 0 := by
   rw [U.I_eq]
@@ -670,7 +670,7 @@ lemma one_mem_span_residueRingMap_sub_of_isResiduallyFree {δ : U.AA ≃+* U.AA}
     rw [← map_one (reduction U), reduction_eq_iff]
     have e2 : ((1 : unitBall U) : P) - ((∑ i, a' i * (unitBallMap U δ hiso (b' i) - b' i) : unitBall U) : P) =
         -(∑ i, (a i : P) * ((δ (b i) : P) - b i) - 1) := by
-      simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, AddSubgroupClass.coe_sub,
+      simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, AddSubgroupClass.coe_sub,
         OneMemClass.coe_one, coe_unitBallMap, a', b']
       ring
     rw [e2, norm_neg]; exact hlt

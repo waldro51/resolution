@@ -85,10 +85,10 @@ lemma linearIndepOverSubfield_pow_of_minpoly_coeff_mem (a : E) (hmin : ∀ i, ((
   obtain ⟨j0, hj0⟩ := hne
   let Q : Kc[X] := ∑ j : Fin n, monomial (j : ℕ) (⟨g j, hg j⟩ : Kc)
   have hQc : ∀ j : Fin n, Q.coeff j = ⟨g j, hg j⟩ := fun j => by
-    simp only [Q, finset_sum_coeff]
+    simp only [Q, finsetSum_coeff]
     rw [Finset.sum_eq_single j]
     · simp
-    · intro b _ hb; rw [Polynomial.coeff_monomial, if_neg]; exact fun h => hb (Fin.ext h)
+    · intro b _ hb; rw [Polynomial.coeff_monomial_apply, if_neg]; exact fun h => hb (Fin.ext h)
     · simp
   have hQ0 : Q ≠ 0 := by
     intro h; have := hQc j0; rw [h, Polynomial.coeff_zero] at this

@@ -306,7 +306,7 @@ lemma evalMap_setYZero_generatorSeries_eq_enlargedGenerators (hTay : ∀ c : T.a
     {F' : WoundFrames.FFiniteGroundFrame p T.K' T.an.kst} (x' : Fin F'.m → P)
     (ψ : Fin F'.m ⊕ Fin F'.M1 → MvPolynomial (Fin F.M ⊕ Fin F.M1) T.an.kst)
     (hlast : ∀ i, evalMap T.K'.subtype x' (setYZero (generatorSeries F'.M F'.a i)) =
-        ∑ s ∈ (ψ i).support, evalMap T.K'.subtype F.x (setYZero ((fFiniteGroundFrame F).alT (MvPolynomial.coeff s (ψ i)))) *
+        ∑ s ∈ (ψ i).support, evalMap T.K'.subtype F.x (setYZero ((fFiniteGroundFrame F).alT (AddMonoidAlgebra.coeff (ψ i) s))) *
           s.prod fun j n => evalMap T.K'.subtype F.x (setYZero (generatorSeries (fFiniteGroundFrame F).M (fFiniteGroundFrame F).a j)) ^ n)
     (i : Fin F'.m ⊕ Fin F'.M1) : evalMap T.K'.subtype x' (setYZero (generatorSeries F'.M F'.a i)) = η (enlargedGenerators F ψ i) := by
   rw [hlast i, enlargedGenerators, evalGenerators, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_eq, map_sum]

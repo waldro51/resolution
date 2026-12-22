@@ -61,8 +61,8 @@ lemma isAlgebraic_of_forall_pow_mem_span (L : Subfield P) {D : ℕ} (θ : Fin D 
   obtain ⟨g, hg, i0, hi0⟩ := h
   refine ⟨∑ i : Fin (D + 1), Polynomial.monomial (i : ℕ) (g i), ?_, ?_⟩
   · intro h0
-    have hc := congrArg (Polynomial.coeff · (i0 : ℕ)) h0
-    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Polynomial.coeff_zero] at hc
+    have hc := congrArg (AddMonoidAlgebra.coeff · (i0 : ℕ)) h0
+    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Polynomial.coeff_zero] at hc
     rw [Finset.sum_eq_single i0 (fun j _ hj => if_neg (fun h => hj (Fin.ext h)))
       (fun h => absurd (Finset.mem_univ _) h), if_pos rfl] at hc
     exact hi0 hc
@@ -531,7 +531,7 @@ lemma isFFinite_residueSubfield [hp : Fact p.Prime] [CharP P p] : IsFFinite p (r
   let e := Fintype.equivFin (Fin j → Fin p)
   have hmono : ∀ I : Fin j → Fin p, ‖∏ i, ((T.u i : T.K') : P) ^ (I i : ℕ)‖ ≤ 1 := fun I => by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) ((hopb.2 (fun _ => 0) I).2 i)
   have hmK : ∀ I : Fin j → Fin p, ∏ i, ((T.u i : T.K') : P) ^ (I i : ℕ) ∈ T.K' := fun I =>
     Subfield.prod_mem _ fun i _ => Subfield.pow_mem _ (T.u i).2 _

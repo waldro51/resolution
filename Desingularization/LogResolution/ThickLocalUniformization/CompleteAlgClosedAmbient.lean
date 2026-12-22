@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.ThickLocalUniformization.SpectralValuationCompletion
 public import Desingularization.LocalUniformization.ResolutionAndUniformization
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.MvPolynomial.Tower
 
 @[expose] public section
 

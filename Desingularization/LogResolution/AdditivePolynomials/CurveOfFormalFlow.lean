@@ -38,7 +38,7 @@ lemma norm_evalFrame_le (G : MvPolynomial (Fin U.M) (Desingularization.Nonarchim
   calc _ ≤ c * 1 := by
         refine mul_le_mul (h β) ?_ (norm_nonneg _) hc
         rw [norm_prod]
-        exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun a _ => by
+        exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun a _ => by
           rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (norm_frame_le_one a)
     _ = c := mul_one c
 
@@ -50,7 +50,7 @@ lemma norm_evalFrame_lt_one (G : MvPolynomial (Fin U.M) (Desingularization.Nonar
   calc _ ≤ ‖integersToField U.K' (G.coeff β)‖ * 1 := by
         refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
         rw [norm_prod]
-        exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun a _ => by
+        exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun a _ => by
           rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (norm_frame_le_one a)
     _ < 1 := by rw [mul_one]; exact h β
 
@@ -60,8 +60,8 @@ lemma norm_evalFrame_le_one (G : MvPolynomial (Fin U.M) (Desingularization.Nonar
 lemma norm_evalFrame_lt_one_of_map_residue_eq_zero (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K'))
     (h : map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) G = 0) : ‖(evalFrame U G : P)‖ < 1 := by
   refine norm_evalFrame_lt_one G fun β => ?_
-  have := congrArg (coeff β) h
-  rw [coeff_map, coeff_zero, residue_eq_zero_iff_norm_lt_one] at this
+  have := congrArg (AddMonoidAlgebra.coeff · β) h
+  rw [coeff_map, MvPolynomial.coeff_zero, Finsupp.zero_apply, residue_eq_zero_iff_norm_lt_one] at this
   exact this
 
 variable (U) in

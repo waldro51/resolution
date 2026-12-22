@@ -26,7 +26,7 @@ noncomputable def mapCoeffsLinear (ρ : K →ₗ[κ] κ) (q : Polynomial K) : Po
 
 theorem coeff_mapCoeffsLinear (ρ : K →ₗ[κ] κ) (q : Polynomial K) (n : ℕ) :
     (mapCoeffsLinear ρ q).coeff n = ρ (q.coeff n) := by
-  simp only [mapCoeffsLinear, Polynomial.finset_sum_coeff, Polynomial.coeff_monomial]
+  simp only [mapCoeffsLinear, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
   split_ifs with h
   · rfl
@@ -64,7 +64,7 @@ theorem coeff_mvPolynomialRetraction (ρ : K →ₗ[κ] κ) (G : MvPolynomial (F
 theorem mvPolynomialRetraction_smul_map (ρ : K →ₗ[κ] κ) (h : Polynomial K) (g : MvPolynomial (Fin m) κ) :
     mvPolynomialRetraction ρ (h • map (Polynomial.C.comp (algebraMap κ K)) g) = polynomialRetraction ρ h • map Polynomial.C g := by
   apply MvPolynomial.ext; intro α
-  rw [coeff_mvPolynomialRetraction, coeff_smul, coeff_smul, coeff_map, coeff_map]
+  rw [coeff_mvPolynomialRetraction, MvPolynomial.coeff_smul, MvPolynomial.coeff_smul, coeff_map, coeff_map]
   apply Polynomial.ext; intro n
   simp only [smul_eq_mul, RingHom.coe_comp, Function.comp_apply, coeff_polynomialRetraction, Polynomial.coeff_mul_C]
   rw [mul_comm, ← Algebra.smul_def, ρ.map_smul, smul_eq_mul, mul_comm]

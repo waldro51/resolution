@@ -124,19 +124,7 @@ theorem extendedField_subset_closure_taylorSpan (E₀ : Subring D.Kb)
     (hdense : ∀ x ∈ D.E, ∀ ε : ℝ, 0 < ε → ∃ a ∈ E₀, ∃ b ∈ E₀, b ≠ 0 ∧ ‖x - a / b‖ < ε) :
     ∀ x ∈ D.EP, x ∈ closure ((Subfield.closure (taylorSpan D E₀ : Set D.KbP) : Subfield D.KbP) : Set D.KbP) := by
   set Q := Subfield.closure (taylorSpan D E₀ : Set D.KbP)
-  let C : Subfield D.KbP :=
-    { carrier := closure (Q : Set D.KbP)
-      zero_mem' := subset_closure Q.zero_mem
-      one_mem' := subset_closure Q.one_mem
-      add_mem' := fun hx hy => map_mem_closure₂ continuous_add hx hy (fun a ha b hb => Q.add_mem ha hb)
-      mul_mem' := fun hx hy => map_mem_closure₂ continuous_mul hx hy (fun a ha b hb => Q.mul_mem ha hb)
-      neg_mem' := fun hx => map_mem_closure continuous_neg hx (fun a ha => Q.neg_mem ha)
-      inv_mem' := by
-        intro x hx
-        by_cases hx0 : x = 0
-        · rw [hx0, inv_zero]; exact subset_closure Q.zero_mem
-        · have := (continuousAt_inv₀ hx0).continuousWithinAt.mem_closure_image hx
-          exact closure_mono (Set.image_subset_iff.2 (fun a ha => Q.inv_mem ha)) this }
+  let C := Q.topologicalClosure
   have hle : Subfield.closure ((D.emb '' (D.E : Set D.Kb)) ∪ Set.range D.alP) ≤ C := by
     rw [Subfield.closure_le]
     rintro _ (⟨e, he, rfl⟩ | ⟨c, rfl⟩)
@@ -322,7 +310,7 @@ theorem exists_algebraicIndependent_mem_of_isAlgebraic {K : Type u} [Field K] (k
   have hnB : ((n : ℕ) : ℕ∞) ≤ B.encard := by
     rw [hB.encard_eq_eRk]
     calc ((n : ℕ) : ℕ∞) = ENat.card (Fin n) := by simp
-      _ ≤ (Set.range y).encard := hy.injective.encard_range
+      _ ≤ (Set.range y).encard := hy.injective.encard_range.ge
       _ ≤ _ := h1
   obtain ⟨B', hB'B, hB'c⟩ := Set.exists_subset_encard_eq hnB
   have hfin : B'.Finite := Set.finite_of_encard_eq_coe hB'c
@@ -388,7 +376,7 @@ theorem existsAlgIndepReductionsCharP_of_coordQuotientIsIntegralCharP (hII : Coo
     have hP0 : P ≠ 0 := by
       intro hP0
       have h1 := congrArg (fun Q : MvPolynomial (Fin D.e'') (baseResidueField D) => ((Q.coeff I0 : baseResidueField D) : Desingularization.NonarchimedeanAnalysis.NormResidueField D.KbP)) hP0
-      simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero] at h1
+      simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at h1
       rw [Finset.sum_ite_eq' F.support I0, if_pos hI0s] at h1
       have : ‖D.emb (F.coeff I0)‖ < 1 := (residueOfNormLeOne_eq_zero_iff (hx I0 hI0s)).1 h1
       rw [D.emb_iso, hI0] at this; exact lt_irrefl _ this
@@ -1205,7 +1193,7 @@ theorem taylorSystem_solutions_finite : TaylorSystemSolutionsFinite.{u} := by
   have hQind : AlgebraicIndependent k0 Q := algebraicIndependent_of_norm_coeff_sub_lt_one D a c ξ hξ F₁ hF hΦ' Q hQ
   let P : Fin D.e'' → MvPolynomial (Fin D.e'') F₁ := fun i => MvPolynomial.map (algebraMap k0 F₁) (Q i)
   have hPind : AlgebraicIndependent F₁ P := algebraicIndependent_map_of_algebraicIndependent Q hQind
-  have hPk : ∀ i m, MvPolynomial.coeff m (P i) ∈ k0 := fun i m => by
+  have hPk : ∀ i m, AddMonoidAlgebra.coeff (P i) m ∈ k0 := fun i m => by
     simp only [P, MvPolynomial.coeff_map]; exact ((Q i).coeff m).2
   have hred : ∀ i, Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization.ReducesToPolynomial F₁ (Ψ i) (P i) := by
     intro i m

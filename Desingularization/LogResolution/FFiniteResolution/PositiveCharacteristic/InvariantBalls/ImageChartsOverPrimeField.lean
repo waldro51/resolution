@@ -23,7 +23,7 @@ def IsLinkedOnGround (k : Type u) [Field k] [Algebra k Ω] (g : Ω ≃+* Ω) : P
   ∃ ρ : ℝ, ρ < 1 ∧ ∀ c : k, ‖g (algebraMap k Ω c) - algebraMap k Ω c‖ ≤ ρ
 
 def ApproxRepresents (η : SeminormPoint k K) (P : K →ₐ[k] Ω) {σ : Type} (a : σ → Ω) (τ : K → MvPowerSeries σ K) (g : Ω ≃+* Ω) : Prop :=
-  ∀ (f : K) (ε : ℝ), 0 < ε → ∃ N Q : MvPolynomial σ K, MvPolynomial.coeff 0 Q = 1 ∧
+  ∀ (f : K) (ε : ℝ), 0 < ε → ∃ N Q : MvPolynomial σ K, AddMonoidAlgebra.coeff Q 0 = 1 ∧
     (∀ d, η.v (coeff d (τ f * (Q : MvPowerSeries σ K) - (N : MvPowerSeries σ K))) ≤ ε) ∧
     ‖g (P f) * MvPolynomial.eval₂ (P : K →+* Ω) a Q - MvPolynomial.eval₂ (P : K →+* Ω) a N‖ ≤ ε
 
@@ -37,7 +37,7 @@ section
 variable {Ω : Type u} [NormedField Ω]
 
 def primeSubfieldAlgEquiv (g : Ω ≃+* Ω) : Ω ≃ₐ[(⊥ : Subfield Ω)] Ω :=
-  AlgEquiv.ofRingEquiv (f := g) fun x =>
+  AlgEquiv.ofCommutes g fun x =>
     (bot_le : (⊥ : Subfield Ω) ≤ (g : Ω →+* Ω).eqLocusField (RingHom.id Ω)) x.2
 end
 

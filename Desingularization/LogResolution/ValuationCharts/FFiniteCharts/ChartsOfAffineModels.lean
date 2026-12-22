@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.CenterSubalgebra
 public import Desingularization.LogResolution.ValuationCharts.PositiveLatticeBasis
 public import Desingularization.LogResolution.ValuationCharts.PositiveBasisChange
+public import Mathlib.RingTheory.KrullDimension.Field
 
 @[expose] public section
 

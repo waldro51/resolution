@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TaylorTwist
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitFunctionClosure

@@ -80,7 +80,7 @@ lemma exists_eq_sum_mul_pow_with_totalDegree_le {ι : Type} [Fintype ι] (w : ι
       r = ∑ x, (C (w x.1) * ∏ k, X k ^ (x.2 k : ℕ)) * c x ^ p ∧
       ∀ x, (c x).totalDegree ≤ r.totalDegree / p := by
   classical
-  have := fun s : Fin e →₀ ℕ => exists_monomial_eq_sum_mul_pow w hspan s (coeff s r)
+  have := fun s : Fin e →₀ ℕ => exists_monomial_eq_sum_mul_pow w hspan s (r.coeff s)
   choose cc hcc hdeg using this
   refine ⟨fun x => ∑ s ∈ r.support, cc s x, ?_, ?_⟩
   · conv_lhs => rw [r.as_sum]

@@ -514,8 +514,8 @@ lemma hasPowerDecomposition_evalXYHomConst (hR : 0 < R) (hε : 0 < ε) (hT : ∀
   classical
   rw [MvPolynomial.as_sum Q, map_sum]
   refine hasPowerDecomposition_sum _ fun N _ => ?_
-  have : evalXYHomConst F (MvPolynomial.monomial N (MvPolynomial.coeff N Q)) =
-      C (MvPolynomial.coeff N Q) * evalXYHomAnchor F (MvPolynomial.monomial N 1) := by
+  have : evalXYHomConst F (MvPolynomial.monomial N (AddMonoidAlgebra.coeff Q N)) =
+      C (AddMonoidAlgebra.coeff Q N) * evalXYHomAnchor F (MvPolynomial.monomial N 1) := by
     simp only [MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_monomial, map_one, one_mul]
   rw [this]
   exact hasPowerDecomposition_C_mul hR hε _ (hasPowerDecomposition_evalXYHomAnchor hR hε hT _)

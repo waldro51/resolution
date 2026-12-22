@@ -173,7 +173,7 @@ theorem exists_extension_isGoodPoint {M D : ℕ} (x : Fin M → P) (hxA : ∀ a,
       z = ∑ J, φ (t J) * ∏ b, xA b ^ ((finFunctionFinEquiv.symm J) b : ℕ) := fun z => by
     obtain ⟨t, ht, hz⟩ := hdecA z z.2
     refine ⟨fun J => ⟨t J, (ht J).1⟩, fun J => (ht J).2, Subtype.ext ?_⟩
-    simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, SubmonoidClass.coe_finset_prod,
+    simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_finsetProd,
       SubmonoidClass.coe_pow]
     exact hz
   have hφint : φ.IsIntegral := by
@@ -210,7 +210,7 @@ theorem exists_extension_isGoodPoint {M D : ℕ} (x : Fin M → P) (hxA : ∀ a,
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun J _ => ?_
     rw [map_mul, map_prod, norm_mul, norm_prod, hgC']
     have hp : ∏ b, ‖g (xA b ^ ((finFunctionFinEquiv.symm J) b : ℕ))‖ ≤ 1 :=
-      Finset.prod_le_one (fun _ _ => norm_nonneg _) fun b _ => by
+      Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun b _ => by
         rw [map_pow, norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hgx b)
     calc ‖xg (t J)‖ * ∏ b, ‖g (xA b ^ ((finFunctionFinEquiv.symm J) b : ℕ))‖ ≤ ‖xg (t J)‖ :=
           mul_le_of_le_one_right (norm_nonneg _) hp
@@ -556,8 +556,8 @@ theorem exists_approx_of_isAffinoidGenerated [CompleteSpace P] {K' : Subfield P}
     exact (Desingularization.LogResolution.AnalyticFrames.ResidueActionPolynomial.norm_sub_le_max _ _).trans (max_le (hu a) (hz a).le)
   let yF : AA := ∑ K ∈ F, cA K * K.prod fun a e => xA a ^ e
   have hyF : (yF : P) = ∑ K ∈ F, c K * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval x K := by
-    simp only [yF, cA, xA, AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval,
-      Finsupp.prod, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow]
+    simp only [yF, cA, xA, AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval,
+      Finsupp.prod, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow]
   have hxyF : x' yF = ∑ K ∈ F, x' (cA K) * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval u K := by
     simp only [yF, map_sum, map_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, map_prod, map_pow, u]
   set θ := max (1 / 2 : ℝ) (max (max c' 0) ε)
@@ -606,7 +606,7 @@ theorem false_of_forall_eval_mem_countable {κ : Type u} [Field κ] (hκ : ℵ�
   have hfin : ∀ w ∈ T, {τ | (F - Polynomial.C w).IsRoot τ}.Finite := fun w _ =>
     Polynomial.finite_setOf_isRoot (by
       intro h0; apply hF
-      have := congrArg (fun q => Polynomial.coeff q m) h0
+      have := congrArg (fun q => AddMonoidAlgebra.coeff q m) h0
       simpa [Polynomial.coeff_C, hm.ne'] using this)
   have hU : (Set.univ : Set κ).Countable :=
     (hT.biUnion fun w hw => (hfin w hw).countable).mono fun τ _ =>
@@ -743,7 +743,7 @@ theorem constantResidueOfCountable_of_tateSubmoduleNormedGenerators {k : Type u}
         residueOfNormLeOne_eq_of_norm_sub_lt_one hF1 hsum1 (lt_of_le_of_lt htail (by norm_num))
     _ = IsLocalRing.residue _ (∑ n ∈ Finset.range N, cO n * tO ^ n) := by rw [← hsumO, residueOfNormLeOne_coe]
     _ = Fb.eval (IsLocalRing.residue _ tO) := by
-        simp [Fb, Polynomial.eval_finset_sum, map_sum, map_mul, map_pow]
+        simp [Fb, Polynomial.eval_finsetSum, map_sum, map_mul, map_pow]
 
 end Desingularization.LogResolution.AnalyticFrames
 

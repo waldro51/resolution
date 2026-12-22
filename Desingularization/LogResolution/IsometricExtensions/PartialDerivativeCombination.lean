@@ -545,7 +545,7 @@ lemma norm_det_le_one (M : Matrix σ σ K) (h : ∀ i j, ‖M i j‖ ≤ 1) : �
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun s _ => ?_
   rw [Units.smul_def, zsmul_eq_mul, norm_mul]
   refine mul_le_one₀ (IsUltrametricDist.norm_intCast_le_one K _) (norm_nonneg _) ?_
-  rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
+  rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
 
 lemma norm_inv_apply_le_one (M : Matrix σ σ K) (h : ∀ i j, ‖M i j‖ ≤ 1) (hd : ‖M.det‖ = 1) (i j : σ) :
     ‖M⁻¹ i j‖ ≤ 1 := by
@@ -633,12 +633,12 @@ variable {k L : Type u} [Field k] [Field L] [Algebra k L] {m n : ℕ} {P : Type 
   [Algebra k P]
 
 def PderivCombinationOf (ex : L →ₐ[k] MvPowerSeries (Fin m) P) (y : Fin n → L) (h : L) : Prop :=
-  ∃ e : Fin n → L, ∀ j, MvPowerSeries.pderiv P j (ex h) =
-    ∑ a, ex (e a) * MvPowerSeries.pderiv P j (ex (y a))
+  ∃ e : Fin n → L, ∀ j, MvPowerSeries.pderiv (R := P) j (ex h) =
+    ∑ a, ex (e a) * MvPowerSeries.pderiv (R := P) j (ex (y a))
 
 variable {ex : L →ₐ[k] MvPowerSeries (Fin m) P} {y : Fin n → L}
 
-lemma pderivCombinationOf_of_pderiv_eq_zero {h : L} (hc : ∀ j, MvPowerSeries.pderiv P j (ex h) = 0) : PderivCombinationOf ex y h :=
+lemma pderivCombinationOf_of_pderiv_eq_zero {h : L} (hc : ∀ j, MvPowerSeries.pderiv (R := P) j (ex h) = 0) : PderivCombinationOf ex y h :=
   ⟨0, fun j => by simp [hc]⟩
 
 lemma pderivCombinationOf_generator (a : Fin n) : PderivCombinationOf ex y (y a) := by
@@ -666,18 +666,18 @@ lemma pderivCombinationOf_inv {h : L} (g : PderivCombinationOf ex y h) : PderivC
   obtain ⟨e, he⟩ := g
   refine ⟨fun a => -(h⁻¹ * h⁻¹) * e a, fun j => ?_⟩
   have h1 : ex h⁻¹ * ex h = 1 := by rw [← map_mul, inv_mul_cancel₀ h0, map_one]
-  have h2 : ex h⁻¹ * MvPowerSeries.pderiv P j (ex h) + ex h * MvPowerSeries.pderiv P j (ex h⁻¹) = 0 := by
-    have := (MvPowerSeries.pderiv P j).leibniz (ex h⁻¹) (ex h)
+  have h2 : ex h⁻¹ * MvPowerSeries.pderiv (R := P) j (ex h) + ex h * MvPowerSeries.pderiv (R := P) j (ex h⁻¹) = 0 := by
+    have := (MvPowerSeries.pderiv (R := P) j).leibniz (ex h⁻¹) (ex h)
     rw [h1, Derivation.map_one_eq_zero, smul_eq_mul, smul_eq_mul] at this
     linear_combination -this
-  have h3 : MvPowerSeries.pderiv P j (ex h⁻¹) = -(ex h⁻¹ * ex h⁻¹) * MvPowerSeries.pderiv P j (ex h) := by
-    linear_combination (ex h⁻¹) * h2 - MvPowerSeries.pderiv P j (ex h⁻¹) * h1
+  have h3 : MvPowerSeries.pderiv (R := P) j (ex h⁻¹) = -(ex h⁻¹ * ex h⁻¹) * MvPowerSeries.pderiv (R := P) j (ex h) := by
+    linear_combination (ex h⁻¹) * h2 - MvPowerSeries.pderiv (R := P) j (ex h⁻¹) * h1
   rw [h3, he]
   simp only [map_mul, map_neg, Finset.mul_sum, mul_assoc]
 
 variable (ex y) in
 def pderivCombinationField (B : IntermediateField k L)
-    (hB : ∀ b ∈ B, ∀ j, MvPowerSeries.pderiv P j (ex b) = 0) : IntermediateField B L where
+    (hB : ∀ b ∈ B, ∀ j, MvPowerSeries.pderiv (R := P) j (ex b) = 0) : IntermediateField B L where
   carrier := {h | PderivCombinationOf ex y h}
   mul_mem' := pderivCombinationOf_mul
   add_mem' := pderivCombinationOf_add

@@ -553,7 +553,7 @@ def ExistsNormalFrameExtension : Prop :=
       (∀ Q : MvPolynomial (Fin F'.m ⊕ Fin F'.M1) κ,
         MvPolynomial.aeval ψ Q ∈ Ideal.span (Set.range F.f) ↔ Q ∈ Ideal.span (Set.range F'.f)) ∧
       ∀ i, evalMap ι x' (setYZero (generatorSeries F'.M F'.a i)) =
-        ∑ s ∈ (ψ i).support, evalMap ι x (setYZero (F.alT (MvPolynomial.coeff s (ψ i)))) *
+        ∑ s ∈ (ψ i).support, evalMap ι x (setYZero (F.alT (AddMonoidAlgebra.coeff (ψ i) s))) *
           s.prod fun j n => evalMap ι x (setYZero (generatorSeries F.M F.a j)) ^ n
 
 end Desingularization.LogResolution.DeckTransformations.OrthonormalFrames

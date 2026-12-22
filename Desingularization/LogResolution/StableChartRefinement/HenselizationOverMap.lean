@@ -196,14 +196,14 @@ theorem coeff_killCompl {σ τ R : Type*} [CommSemiring R] {f : σ → τ} (hf :
       by_cases h : s = d.mapDomain f
       · rw [if_pos (key.2 h), if_pos h]
       · rw [if_neg (mt key.1 h), if_neg h]
-    · rw [killCompl_monomial_eq_zero_of_not_subset hf c hs, coeff_zero, coeff_monomial, if_neg]
+    · rw [killCompl_monomial_eq_zero_of_not_subset hf c hs, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, coeff_monomial, if_neg]
       rintro rfl
       apply hs
       intro x hx
       have := Finsupp.mapDomain_support hx
       obtain ⟨y, -, rfl⟩ := Finset.mem_image.1 this
       exact ⟨y, rfl⟩
-  | add p q hp hq => rw [map_add, coeff_add, coeff_add, hp, hq]
+  | add p q hp hq => rw [map_add, MvPolynomial.coeff_add, MvPolynomial.coeff_add, hp, hq]
 
 end DominatingCharts
 end Desingularization.LogResolution.PushedBall

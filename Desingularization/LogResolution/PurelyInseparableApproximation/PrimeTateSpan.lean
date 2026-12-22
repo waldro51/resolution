@@ -191,7 +191,7 @@ lemma norm_le_one_of_isOrthonormalPBasis (u : Fin j → K') (hO : Desingularizat
 lemma norm_basisMonomial_le_one (u : Fin j → K') (hO : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (I : Fin j → Fin p) : ‖(basisMonomial u I : E)‖ ≤ 1 := by
   unfold basisMonomial
   rw [norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) ?_
   intro i _
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (norm_le_one_of_isOrthonormalPBasis u hO i)
@@ -201,7 +201,7 @@ lemma norm_basisVarMonomial_le_one (u : Fin j → K') (hO : Desingularization.No
   unfold basisVarMonomial
   rw [norm_mul, norm_prod]
   refine mul_le_one₀ (norm_basisMonomial_le_one u hO _) (by positivity) ?_
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) ?_
   intro k _
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (hw k)
@@ -467,11 +467,11 @@ lemma isIntegral_of_mem_span_range {Kc : Subfield E} {d : ℕ} (e : Fin d → E)
     apply hni
     let Q : Kc[X] := ∑ i : Fin (d + 1), monomial (i : ℕ) (g i)
     have hQc : Q.coeff i = g i := by
-      simp only [Q, finset_sum_coeff]
+      simp only [Q, finsetSum_coeff]
       rw [Finset.sum_eq_single i]
       · simp
       · intro b _ hb
-        rw [Polynomial.coeff_monomial, if_neg]
+        rw [Polynomial.coeff_monomial_apply, if_neg]
         exact fun h => hb (Fin.ext h)
       · simp
     have hQ0 : Q ≠ 0 := by
@@ -496,11 +496,11 @@ lemma isIntegral_of_minpoly_coeff_mem {L0 Kc : Subfield E} {a : E} (hint : IsInt
   set D := (minpoly Kc a).natDegree
   let P : L0[X] := ∑ i ∈ Finset.range (D + 1), monomial i (⟨((minpoly Kc a).coeff i : E), hmin i⟩ : L0)
   have hPc : P.coeff D = ⟨((minpoly Kc a).coeff D : E), hmin D⟩ := by
-    simp only [P, finset_sum_coeff]
+    simp only [P, finsetSum_coeff]
     rw [Finset.sum_eq_single D]
     · simp
     · intro b _ hb
-      rw [Polynomial.coeff_monomial, if_neg hb]
+      rw [Polynomial.coeff_monomial_apply, if_neg hb]
     · intro h
       exact absurd (Finset.mem_range.2 (Nat.lt_succ_self D)) h
   have hP0 : P ≠ 0 := by

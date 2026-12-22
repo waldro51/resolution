@@ -89,7 +89,7 @@ theorem mem_map_C_of_isHomogeneous_of_eval_mem_span_pow_succ : ∀ (n : ℕ) (x 
     have hx : Ideal.span (Set.range x) = ⊥ := by simp [Set.range_eq_empty]
     rw [hx] at hev ⊢
     rw [eq_C_of_isEmpty F] at hev ⊢
-    have h0 : coeff 0 F = 0 := by simpa [pow_succ] using hev
+    have h0 : AddMonoidAlgebra.coeff F 0 = 0 := by simpa [pow_succ] using hev
     simp [h0]
   | n + 1, x, hx, ν, F, hF, hev => by
     classical
@@ -130,7 +130,7 @@ theorem mem_map_C_of_isHomogeneous_of_eval_mem_span_pow_succ : ∀ (n : ℕ) (x 
     set R := F'.modMonomial s with hRdef
     set H := F'.divMonomial s with hHdef
     have hsplit : R + X (Fin.last n) * H = F' := modMonomial_add_divMonomial_single F' _
-    have hRcoeff : ∀ m, coeff m R ≠ 0 → ¬ s ≤ m ∧ coeff m R = coeff m F' := by
+    have hRcoeff : ∀ m, AddMonoidAlgebra.coeff R m ≠ 0 → ¬ s ≤ m ∧ AddMonoidAlgebra.coeff R m = AddMonoidAlgebra.coeff F' m := by
       intro m hm
       by_cases hle : s ≤ m
       · exact absurd (coeff_modMonomial_of_le _ hle) hm
@@ -152,9 +152,9 @@ theorem mem_map_C_of_isHomogeneous_of_eval_mem_span_pow_succ : ∀ (n : ℕ) (x 
       exact hF' (h.2 ▸ hm)
     have hR'h : R'.IsHomogeneous ν :=
       (IsHomogeneous.rename_isHomogeneous_iff (Fin.castSucc_injective n)).1 (hR' ▸ hRh)
-    have hHdeg : ∀ m, coeff m H ≠ 0 → Finsupp.weight 1 m + 1 = ν := by
+    have hHdeg : ∀ m, AddMonoidAlgebra.coeff H m ≠ 0 → Finsupp.weight 1 m + 1 = ν := by
       intro m hm
-      have h := hF' (show coeff (s + m) F' ≠ 0 from hm)
+      have h := hF' (show AddMonoidAlgebra.coeff F' (s + m) ≠ 0 from hm)
       rw [map_add] at h
       have hs1 : Finsupp.weight 1 s = 1 := by
         simp [hsdef, Finsupp.weight_apply, Finsupp.sum_single_index]

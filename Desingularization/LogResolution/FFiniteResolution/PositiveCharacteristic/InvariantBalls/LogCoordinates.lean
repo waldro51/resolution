@@ -85,7 +85,7 @@ theorem nonnegOrthant_eq_closure_single (r : ℕ) :
 
 theorem nonnegOrthant_fg (r : ℕ) : (nonnegOrthant r).FG := by
   classical
-  unfold AddSubmonoid.FG
+  apply AddSubmonoid.isAddFG_iff.mpr
   refine ⟨Finset.univ.image fun i : Fin r => (Pi.single i 1 : Fin r → ℤ), ?_⟩
   rw [nonnegOrthant_eq_closure_single, Finset.coe_image, Finset.coe_univ, Set.image_univ]
 

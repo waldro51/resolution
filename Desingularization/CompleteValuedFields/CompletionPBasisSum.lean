@@ -34,7 +34,7 @@ noncomputable def completionPBasisSum (a : (Fin j → Fin p) → CompletedBounde
 
 lemma norm_prod_coordInCompletion_pow_le_one (I : Fin j → Fin p) : ‖∏ m, (coordInCompletion m : CompletedBoundedSeriesField j P) ^ (I m : ℕ)‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (norm_coordInCompletion_le_one m)
 
 lemma boundedSeriesToCompletion_seriesPBasisSum (x : (Fin j → Fin p) → boundedSeries (Fin j) P) :

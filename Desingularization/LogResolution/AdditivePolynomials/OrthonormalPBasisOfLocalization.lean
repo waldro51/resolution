@@ -41,7 +41,7 @@ lemma isPowerCombinationApprox_mul_monomialEval (K' : Subfield P) (C : Subring P
   have hW : W ∈ C := C.prod_mem fun ν _ => C.pow_mem (haff.1 ν).1 _
   have hW1 : ‖W‖ ≤ 1 := by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _)
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
       (fun ν _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (haff.1 ν).2)
   rw [show evalMonomial (fun m => (u m : P)) I * (b I : P) ^ p *
       (evalMonomial a (fun ν => (⟨K ν % p, Nat.mod_lt _ hp⟩ : Fin p)) * W ^ p) =
@@ -404,7 +404,7 @@ lemma coeff_residueActionPolynomial (hD : IsLiftedGaAction K' C D) (yb : unitBal
     (residueActionPolynomial hD yb).coeff m = residueActionCoeff hD m yb := by
   classical
   rw [residueActionPolynomial, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  simp only [Polynomial.coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
   split_ifs with h
   · rfl
@@ -574,7 +574,7 @@ theorem hasOrthonormalPBasisOfLocalization_of_hasPBasis {p : ℕ} [Fact p.Prime]
     exact zero_ne_one hf1
   refine ⟨f0, closureLocalization C f0 hf, s, fun i => ((z0 i : C) : P), hf1, fun m hm => ?_, coe_closureLocalization C f0 hf,
     fun i => (z0 i : C).2, ?_⟩
-  · have h1 := congrArg (fun q => Polynomial.coeff q m) hγf
+  · have h1 := congrArg (fun q => AddMonoidAlgebra.coeff q m) hγf
     simp only [hγ] at h1
     rw [coeff_residueActionPolynomial, Polynomial.coeff_C, if_neg hm.ne', residueActionCoeff_mk, mk_eq_zero_iff_norm_lt_one, coe_actionCoeffOnBall] at h1
     exact h1
@@ -597,7 +597,5 @@ theorem hasOrthonormalPBasisOfLocalization_of_hasPBasis {p : ℕ} [Fact p.Prime]
     simp only [← hz0, ← hc0] at he
     rw [mk_sum_evalMonomial_mul_pow, ← map_pow, ← map_mul, mk_eq_mk_iff_norm_sub_lt_one, coe_sum_evalMonomial_mul_pow] at he
     convert he using 2
-    push_cast
-    rfl
 
 end Desingularization.LogResolution.AnalyticFrames

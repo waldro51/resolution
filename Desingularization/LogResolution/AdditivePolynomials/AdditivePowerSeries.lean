@@ -136,9 +136,9 @@ theorem eq_zero_of_aeval_eq_zero_of_linearIndependent {m : ℕ} (χ : Fin m → 
     refine Finset.sum_congr rfl fun j hj => ?_
     rw [hd ⟨j, Finset.mem_range.1 hj⟩]
   have hli := (hpbw J).comp _ hinj
-  have hsum : ∑ a : q.support, MvPolynomial.coeff a q • Desingularization.PolydiscAutomorphisms.FrobeniusFiltration.truncMonomial p (powPFamily p χ J) (kd a) = 0 := by
+  have hsum : ∑ a : q.support, AddMonoidAlgebra.coeff q a • Desingularization.PolydiscAutomorphisms.FrobeniusFiltration.truncMonomial p (powPFamily p χ J) (kd a) = 0 := by
     rw [← hq, MvPolynomial.aeval_def, MvPolynomial.eval₂_eq', Finset.sum_coe_sort q.support
-      (fun a => MvPolynomial.coeff a q • Desingularization.PolydiscAutomorphisms.FrobeniusFiltration.truncMonomial p (powPFamily p χ J) (kd a))]
+      (fun a => AddMonoidAlgebra.coeff q a • Desingularization.PolydiscAutomorphisms.FrobeniusFiltration.truncMonomial p (powPFamily p χ J) (kd a))]
     refine Finset.sum_congr rfl fun a ha => ?_
     rw [hmon a ha, Algebra.smul_def]
   have hc := Fintype.linearIndependent_iff.1 hli _ hsum
@@ -186,8 +186,8 @@ theorem eq_zero_of_aeval_eq_zero_of_linearIndependent_truncMonomial {S : Type*} 
     refine Finset.prod_congr rfl fun i _ => ?_
     rw [Nat.mod_eq_of_lt (hQ s hs i)]
   have hli := hβ.comp _ hinj
-  have hsum : ∑ s : Q.support, coeff s Q • Desingularization.PolydiscAutomorphisms.FrobeniusFiltration.truncMonomial p β (kt s) = 0 := by
-    rw [← h0, aeval_def, eval₂_eq', Finset.sum_coe_sort Q.support (fun s => coeff s Q • Desingularization.PolydiscAutomorphisms.FrobeniusFiltration.truncMonomial p β (kt s))]
+  have hsum : ∑ s : Q.support, AddMonoidAlgebra.coeff Q s • Desingularization.PolydiscAutomorphisms.FrobeniusFiltration.truncMonomial p β (kt s) = 0 := by
+    rw [← h0, aeval_def, eval₂_eq', Finset.sum_coe_sort Q.support (fun s => AddMonoidAlgebra.coeff Q s • Desingularization.PolydiscAutomorphisms.FrobeniusFiltration.truncMonomial p β (kt s))]
     refine Finset.sum_congr rfl fun s hs => ?_
     rw [hmon s hs, Algebra.smul_def]
   have hc := Fintype.linearIndependent_iff.1 hli _ hsum
@@ -244,13 +244,13 @@ theorem coeff_eq_zero_of_truncatedShiftPoly_eq_C {r : ℕ} (b : Fin r → E) (a 
     congr 1
     rw [monomial_eq, Finsupp.prod_fintype _ _ (by simp), C_1, one_mul]
     simp [exponentFinsupp]
-  have h2 : coeff (exponentFinsupp p k) (aeval σ (truncatedShiftPoly p b a)) = a k := by
+  have h2 : AddMonoidAlgebra.coeff (aeval σ (truncatedShiftPoly p b a)) (exponentFinsupp p k) = a k := by
     rw [h1, coeff_sum]
     simp only [coeff_C_mul, coeff_monomial]
     rw [Finset.sum_eq_single k (fun k' _ hk' => by rw [if_neg (fun h => hk' (exponentFinsupp_injective p h)), mul_zero])
       (by simp)]
     simp
-  have h3 : coeff (exponentFinsupp p k) (aeval σ (C c0 : MvPolynomial (Fin r) E)) = 0 := by
+  have h3 : AddMonoidAlgebra.coeff (aeval σ (C c0 : MvPolynomial (Fin r) E)) (exponentFinsupp p k) = 0 := by
     rw [aeval_C, algebraMap_eq, coeff_C, if_neg]
     intro h0
     apply hk
@@ -382,7 +382,7 @@ theorem exists_ne_zero_mem_additiveSpan_vanishingOn (hG : (G : Set (Fin N → E)
       simp [Qp, Polynomial.eval_finsetSum, this]
     have hQ : Qp = 0 := Polynomial.eq_zero_of_infinite_isRoot Qp
       (hi.mono (by rintro _ ⟨g, rfl⟩; exact hroot g))
-    have := congrArg (fun P => Polynomial.coeff P (p ^ (n : ℕ))) hQ
+    have := congrArg (fun P => AddMonoidAlgebra.coeff P (p ^ (n : ℕ))) hQ
     simp only [Qp, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at this
     rw [Finset.sum_eq_single n (fun b _ hb => by
       rw [if_neg]; intro h; exact hb (Fin.ext (Nat.pow_right_injective (Fact.out : p.Prime).two_le h).symm))

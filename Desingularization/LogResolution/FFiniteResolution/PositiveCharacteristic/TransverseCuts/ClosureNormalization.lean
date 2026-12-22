@@ -301,7 +301,7 @@ theorem isNormalSeparatedVariety_restrictSpace (hB : SubalgebraSpecProperties k)
   have hmem : ∀ R ∈ X, ∃ A ∈ s, R ∈ spec A := fun R hR => by
     rw [hXe] at hR
     simpa using hR
-  refine ⟨⟨(fun A => GlobalPresentations.normalization (residueImage ρ A)) '' {A | A ∈ s ∧ A ≤ ξ}, (hsf.subset (fun A h => h.1)).image _,
+  refine ⟨⟨(fun A => GlobalPresentations.normalization (residueImage ρ A)) '' {A | A ∈ s ∧ A ≤ ξ}, (hsf.subset (show {A | A ∈ s ∧ A ≤ ξ} ⊆ s from fun A h => h.1)).image _,
     ?_, ?_, ?_⟩, ?_⟩
   · obtain ⟨A, hA, hξA⟩ := hmem ξ hξX
     exact ⟨_, A, ⟨hA, Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LocalSubalgebras.le_of_mem_spec hξA⟩, rfl⟩
@@ -671,7 +671,7 @@ theorem isGeneratedOn_preimageIdeal (hB : SubalgebraSpecProperties k) (hV : Vari
       rintro z ⟨f, hf, rfl⟩
       rw [← hTe R' hR'N]
       exact (hf.2 f.2).2 R' hR'N
-    obtain ⟨_, hz⟩ := exists_residue_mem_spanIn_of_mem_spanIn hRξ hb.2.2.1 (fun f hf => hOξ hf.1) hsub hx
+    obtain ⟨_, hz⟩ := exists_residue_mem_spanIn_of_mem_spanIn hRξ hb.2.2.1 (by exact fun f hf => hOξ hf.1) hsub hx
     exact hz
 
 theorem isCoherentIdeal_preimageIdeal (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hN : NormalizationFinite k) (hρ : IsResidueMap ξ ρ)

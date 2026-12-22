@@ -218,8 +218,8 @@ lemma reduction_eq_zero_iff {f : MvPowerSeries σ E} (hf : f ∈ integralRestric
   constructor
   · intro h0
     have hlt : ∀ I, ‖coeff I f‖ < 1 := fun I => by
-      have := congrArg (MvPolynomial.coeff I) h0
-      rw [coeff_reduction hf.2, MvPolynomial.coeff_zero] at this
+      have := congrArg (AddMonoidAlgebra.coeff · I) h0
+      rw [coeff_reduction hf.2, MvPolynomial.coeff_zero, Finsupp.zero_apply] at this
       exact (residueOrZero_eq_zero_iff (hf.1 I)).1 this
     set F := (hf.2 (1 / 2) (by norm_num)).toFinset
     set t : ℝ≥0 := F.sup fun I => ‖coeff I f‖₊
@@ -236,7 +236,7 @@ lemma reduction_eq_zero_iff {f : MvPowerSeries σ E} (hf : f ∈ integralRestric
       exact le_max_of_le_right (not_le.1 this).le
   · intro h
     ext I
-    rw [coeff_reduction hf.2, MvPolynomial.coeff_zero]
+    rw [coeff_reduction hf.2, MvPolynomial.coeff_zero, Finsupp.zero_apply]
     exact residueOrZero_eq_zero_of_norm_lt_one ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (hasBoundedCoeffs_of_isRestricted hf.2) I).trans_lt h)
 
 lemma reduction_congr_of_supNorm_sub_lt_one {f g : MvPowerSeries σ E} (hf : f ∈ integralRestrictedSeries σ E) (hg : g ∈ integralRestrictedSeries σ E) (h : Desingularization.NonarchimedeanAnalysis.supNorm (f - g) < 1) :
@@ -459,8 +459,8 @@ theorem norm_evalTsum_map_eq_supNorm {f : MvPowerSeries (Fin m) E} (hf : Desingu
     rw [inv_mul_le_one₀ (norm_pos_iff.2 hI₀)]; exact hmax I
   have hrd : reduction f' ≠ 0 := by
     intro h
-    have := congrArg (MvPolynomial.coeff I₀) h
-    rw [coeff_reduction hf'.2, MvPolynomial.coeff_zero, coeff_smul, inv_mul_cancel₀ hI₀] at this
+    have := congrArg (AddMonoidAlgebra.coeff · I₀) h
+    rw [coeff_reduction hf'.2, MvPolynomial.coeff_zero, Finsupp.zero_apply, coeff_smul, inv_mul_cancel₀ hI₀] at this
     exact residueOrZero_ne_zero_of_norm_eq_one (norm_one) this
   have hQ : map i f' ∈ integralRestrictedSeries (Fin m) F := map_mem_integralRestrictedSeries i hi hf'
   obtain ⟨hle, hrc⟩ := residueOrZero_evalTsum hQ hz.1
@@ -500,7 +500,7 @@ lemma bind_sub_C_bind_add_C {R : Type u} [CommRing R] (c : Fin m → R) (G : MvP
     bind₁ (fun l => X l - C (c l)) (bind₁ (fun l => X l + C (c l)) G) = G := by
   rw [bind₁_bind₁]
   have : (fun l => bind₁ (fun l => X l - C (c l)) (X l + C (c l) : MvPolynomial (Fin m) R)) = X := by
-    funext l; simp
+    funext l; simp [bind₁_X_right]
   rw [this, bind₁_X_left]; rfl
 
 lemma eval_bind {R : Type u} [CommRing R] (w : Fin m → R) (f : Fin m → MvPolynomial (Fin m) R)
@@ -610,11 +610,11 @@ lemma coeff_mapCoeffsRetraction (F : MvPolynomial σ κ) (I : σ →₀ ℕ) : (
 
 include hadd in
 lemma mapCoeffsRetraction_add (F G : MvPolynomial σ κ) : mapCoeffsRetraction ρ (F + G) = mapCoeffsRetraction ρ F + mapCoeffsRetraction ρ G := by
-  ext I; rw [coeff_add, coeff_mapCoeffsRetraction ρ hadd, coeff_mapCoeffsRetraction ρ hadd, coeff_mapCoeffsRetraction ρ hadd, coeff_add, hadd]
+  ext I; rw [MvPolynomial.coeff_add, coeff_mapCoeffsRetraction ρ hadd, coeff_mapCoeffsRetraction ρ hadd, coeff_mapCoeffsRetraction ρ hadd, MvPolynomial.coeff_add, hadd]
 
 include hadd in
 lemma mapCoeffsRetraction_zero : mapCoeffsRetraction ρ (0 : MvPolynomial σ κ) = 0 := by
-  ext I; rw [coeff_mapCoeffsRetraction ρ hadd, coeff_zero, coeff_zero, retraction_zero ρ hadd]
+  ext I; rw [coeff_mapCoeffsRetraction ρ hadd, MvPolynomial.coeff_zero, Finsupp.zero_apply, MvPolynomial.coeff_zero, Finsupp.zero_apply, retraction_zero ρ hadd]
 
 include hadd in
 lemma mapCoeffsRetraction_sum {ι' : Type*} (s : Finset ι') (F : ι' → MvPolynomial σ κ) :
@@ -679,7 +679,7 @@ theorem isIntegral_adjoin_of_isIntegral_map {M : ℕ} (x : Fin M → MvPolynomia
     ∑ i ∈ Finset.range (d + 1), Polynomial.monomial i ⟨_, hmem i⟩
   have hcoeff : ∀ n, p'.coeff n = if n < d + 1 then ⟨_, hmem n⟩ else 0 := by
     intro n
-    simp only [p', Polynomial.finset_sum_coeff, Polynomial.coeff_monomial]
+    simp only [p', Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     split_ifs with hn
     · rw [Finset.sum_eq_single n (fun b _ hb => if_neg hb) (fun h => absurd (Finset.mem_range.2 hn) h),
         if_pos rfl]
@@ -689,7 +689,7 @@ theorem isIntegral_adjoin_of_isIntegral_map {M : ℕ} (x : Fin M → MvPolynomia
     · refine Polynomial.natDegree_le_iff_coeff_eq_zero.2 fun n hn => ?_
       rw [hcoeff, if_neg (by omega)]
     · rw [hcoeff, if_pos (by omega)]; exact Subtype.ext hd
-  · rw [Polynomial.eval₂_finset_sum, ← hR']
+  · rw [Polynomial.eval₂_finsetSum, ← hR']
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Polynomial.eval₂_monomial]; rfl
 

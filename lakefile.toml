@@ -8,8 +8,10 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+rev = "6b934b0b2183659763bd0716608b0d4dd9a81cb4"
 
 [[lean_lib]]
 name = "Desingularization"
 roots = ["Desingularization"]
+# Some proof files still use Lean's traditional import visibility.
+allowNonModules = true

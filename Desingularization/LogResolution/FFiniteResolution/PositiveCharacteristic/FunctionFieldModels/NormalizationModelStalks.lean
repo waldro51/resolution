@@ -271,7 +271,7 @@ theorem normalizationMap_app_finite (M : FunctionFieldModel S k K) (hne : generi
   letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
   letI := (sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
-    AlgEquiv.ofRingEquiv (f := sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_fromSpecFunctionField_app M hne a)
+    AlgEquiv.ofCommutes (sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_fromSpecFunctionField_app M hne a)
   have := module_finite_of_normalizationFinite M hne hNF hU
   have : Module.Finite Γ(S, U) (integralClosure Γ(S, U) Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) :=
     Module.Finite.equiv e.mapIntegralClosure.symm.toLinearEquiv
@@ -345,7 +345,7 @@ theorem mem_normalization_of_isIntegral (A : Subalgebra k K) (x : K) (hx : IsInt
       (isIntegral_algebraMap (R := A) (x := (⟨y, hy⟩ : A)))).toRingHom.toAlgebra
   haveI : IsScalarTower A (GlobalPresentations.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : Algebra.IsIntegral A (GlobalPresentations.normalization A) :=
-    ⟨fun y => (isIntegral_algebraMap_iff (B := K) Subtype.val_injective).1
+    ⟨fun y => (isIntegral_algebraMap_iff (B := K)).1
       (Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates.mem_normalization.1 y.2)⟩
   exact isIntegral_trans x hx
 
@@ -461,7 +461,7 @@ theorem isIntegral_sectionsToField_normalizationModel (hU : IsAffineOpen U) (b :
   letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
   letI := (sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
-    AlgEquiv.ofRingEquiv (f := sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_fromSpecFunctionField_app M hne a)
+    AlgEquiv.ofCommutes (sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_fromSpecFunctionField_app M hne a)
   rw [sectionsToField_normalizationModel_eq M hNF hU hne b]
   exact ((mem_integralClosure_iff _ _).1 (((fromSpecFunctionField S).normalizationObjIso hU).hom.hom b).2).map e.toAlgHom
 
@@ -470,7 +470,7 @@ theorem exists_sectionsToField_normalizationModel_eq_of_isIntegral (hU : IsAffin
   letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
   letI := (sectionsToField M hne).toAlgebra
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
-    AlgEquiv.ofRingEquiv (f := sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_fromSpecFunctionField_app M hne a)
+    AlgEquiv.ofCommutes (sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_fromSpecFunctionField_app M hne a)
   have hw : IsIntegral Γ(S, U) (e.symm z) := hz.map e.symm.toAlgHom
   refine ⟨((fromSpecFunctionField S).normalizationObjIso hU).inv.hom ⟨e.symm z, (mem_integralClosure_iff _ _).2 hw⟩, ?_⟩
   rw [sectionsToField_normalizationModel_eq M hNF hU hne]
@@ -484,7 +484,7 @@ theorem normalizationMap_app_bijective (M : FunctionFieldModel S k K) (hU : IsAf
   letI := (sectionsToField M hne).toAlgebra
   have := sectionsToField_isFractionRing M hne hU
   let e : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃ₐ[Γ(S, U)] K :=
-    AlgEquiv.ofRingEquiv (f := sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_fromSpecFunctionField_app M hne a)
+    AlgEquiv.ofCommutes (sectionsPreimageEquivField M hne) (fun a => sectionsPreimageEquivField_fromSpecFunctionField_app M hne a)
   rw [Scheme.Hom.fromNormalization_app (fromSpecFunctionField S) hU, CommRingCat.hom_comp]
   refine ((fromSpecFunctionField S).normalizationObjIso hU).commRingCatIsoToRingEquiv.symm.bijective.comp ⟨fun a b h => ?_, ?_⟩
   · apply sectionsToField_injective M hne

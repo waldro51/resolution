@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.ContractionFlows.GoodFiberSystems
+public import Mathlib.Data.Nat.Choose.Vandermonde
 
 @[expose] public section
 
@@ -393,7 +394,9 @@ lemma isClosed_setOf_forall_eq_of_lipschitz (KK : Subfield P) (hK : IsClosed (KK
     IsClosed {y : P | ∃ h : y ∈ KK, ∀ i, f i ⟨y, h⟩ = g i ⟨y, h⟩} := by
   refine isClosed_of_closure_subset fun y hy => ?_
   have hyK : y ∈ KK := by
-    have : y ∈ closure (KK : Set P) := closure_mono (fun z hz => hz.1) hy
+    have : y ∈ closure (KK : Set P) := by
+      refine closure_mono ?_ hy
+      exact fun z hz => hz.1
     rwa [hK.closure_eq] at this
   refine ⟨hyK, fun i => ?_⟩
   have key : ∀ ε : ℝ, 0 < ε → ‖f i ⟨y, hyK⟩ - g i ⟨y, hyK⟩‖ < ε := by
@@ -416,7 +419,9 @@ lemma isClosed_setOf_forall_mem_of_lipschitz (KK : Subfield P) (hK : IsClosed (K
     IsClosed {y : P | ∃ h : y ∈ KK, ∀ i, f i ⟨y, h⟩ ∈ C} := by
   refine isClosed_of_closure_subset fun y hy => ?_
   have hyK : y ∈ KK := by
-    have : y ∈ closure (KK : Set P) := closure_mono (fun z hz => hz.1) hy
+    have : y ∈ closure (KK : Set P) := by
+      refine closure_mono ?_ hy
+      exact fun z hz => hz.1
     rwa [hK.closure_eq] at this
   refine ⟨hyK, fun i => ?_⟩
   rw [← hC.closure_eq, Metric.mem_closure_iff]
@@ -459,7 +464,7 @@ lemma setInlZeroHom_subst_inl (g : α → β) (hg : Function.Injective g) (f : M
     ext s
     have := congrArg (fun F : β ⊕ Fin 1 →₀ ℕ => F (Sum.inl (g s))) he
     rw [show (Sum.inl (g s) : β ⊕ Fin 1) = (Sum.inl ∘ g) s from rfl,
-      Finsupp.mapDomain_apply (Sum.inl_injective.comp hg), Finsupp.single_apply] at this
+      Finsupp.mapDomain_apply_of_injective (Sum.inl_injective.comp hg), Finsupp.single_apply] at this
     simpa using this.symm
 
 end

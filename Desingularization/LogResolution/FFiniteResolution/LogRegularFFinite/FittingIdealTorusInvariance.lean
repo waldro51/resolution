@@ -89,7 +89,7 @@ private theorem isWeightedHomogeneous_pderiv {m : Fin j → ℤ} {f : MvPolynomi
     IsWeightedHomogeneous w (m - w i) (pderiv i f) := by
   intro d hd
   rw [mem_support_iff, coeff_pderiv] at hd
-  have h1 : coeff (d + Finsupp.single i 1) f ≠ 0 := left_ne_zero_of_mul hd
+  have h1 : AddMonoidAlgebra.coeff f (d + Finsupp.single i 1) ≠ 0 := left_ne_zero_of_mul hd
   have h2 := hf _ (mem_support_iff.2 h1)
   rw [weight_add, weight_single] at h2
   rw [← h2, add_sub_cancel_right]
@@ -102,7 +102,7 @@ private theorem isWeightedHomogeneous_coeffDeriv {m : Fin j → ℤ} {f : MvPoly
   rw [h0, map_zero]
 
 noncomputable def weightedHomogeneousComponent (m : Fin j → ℤ) (g : MvPolynomial (Fin q) k) : MvPolynomial (Fin q) k :=
-  ∑ d ∈ g.support.filter (fun d => weight w d = m), monomial d (coeff d g)
+  ∑ d ∈ g.support.filter (fun d => weight w d = m), monomial d (AddMonoidAlgebra.coeff g d)
 
 private theorem isWeightedHomogeneous_weightedHomogeneousComponent (m : Fin j → ℤ) (g : MvPolynomial (Fin q) k) : IsWeightedHomogeneous w m (weightedHomogeneousComponent w m g) := by
   classical

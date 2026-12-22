@@ -26,7 +26,7 @@ lemma norm_monomialEval_le_one {u : Fin j → H} (hu : ∀ m, ‖u m‖ ≤ 1) {
     ‖monomialEval u K‖ ≤ 1 := by
   unfold monomialEval
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => by positivity) fun m _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => by positivity) fun m _ => by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (hu m)
 
@@ -240,7 +240,7 @@ section
 variable {E : Type u} [NormedField E] {j p : ℕ} [Fact p.Prime] [CharP E p]
   (tay : E →+* MvPowerSeries (Fin j) E)
 
-noncomputable def firstHasseDeriv (m : Fin j) (x : E) : E := constantCoeff (pderiv E m (tay x))
+noncomputable def firstHasseDeriv (m : Fin j) (x : E) : E := constantCoeff (pderiv (R := E) m (tay x))
 
 lemma firstHasseDeriv_add (m : Fin j) (x y : E) : firstHasseDeriv tay m (x + y) = firstHasseDeriv tay m x + firstHasseDeriv tay m y := by simp [firstHasseDeriv]
 
@@ -253,10 +253,10 @@ lemma isDerivationOver_firstHasseDeriv (m : Fin j) : IsDerivationOver (RingHom.i
   mul x y := by simp [firstHasseDeriv, Derivation.leibniz, htc]
 
 lemma pderiv_taylor_eq_taylor_firstHasseDeriv (hu : IsOrthonormalPBasis p u) (m : Fin j) (x : E) :
-    pderiv E m (tay x) = tay (firstHasseDeriv tay m x) := by
+    pderiv (R := E) m (tay x) = tay (firstHasseDeriv tay m x) := by
   have : CharP (MvPowerSeries (Fin j) E) p :=
     charP_of_injective_ringHom (MvPowerSeries.C_injective (σ := Fin j) (R := E)) p
-  set δ : E → MvPowerSeries (Fin j) E := fun x => pderiv E m (tay x) - tay (firstHasseDeriv tay m x)
+  set δ : E → MvPowerSeries (Fin j) E := fun x => pderiv (R := E) m (tay x) - tay (firstHasseDeriv tay m x)
   have hδ : IsDerivationOver tay δ := by
     refine ⟨fun x y => ?_, fun x y => ?_⟩
     · simp only [δ, map_add, firstHasseDeriv_add]; abel
@@ -422,7 +422,7 @@ lemma prod_X_pow_eq_monomial (e : Fin j → ℕ) :
 
 lemma toExponent_eq_sum_single (K : Fin j → Fin p) : toExponent K = ∑ m, Finsupp.single m (K m : ℕ) := by
   classical
-  ext m'; simp [toExponent, Finsupp.finset_sum_apply, Finsupp.single_apply]
+  ext m'; simp [toExponent, Finsupp.finsetSum_apply, Finsupp.single_apply]
 
 end
 
@@ -432,7 +432,7 @@ variable {k : Type u} [Field k] {p j : ℕ} [Fact p.Prime] {P : Type u} [NormedF
   [IsUltrametricDist P] [CharP P p] [PerfectRing P p] (G : GaussField p j P)
 
 lemma hasBoundedCoeffs_pderiv {f : MvPowerSeries (Fin j) P} (hf : HasBoundedCoeffs f) (m : Fin j) :
-    HasBoundedCoeffs (pderiv P m f) := by
+    HasBoundedCoeffs (pderiv (R := P) m f) := by
   obtain ⟨C0, hC⟩ := hf
   refine ⟨C0, fun n => ?_⟩
   rw [coeff_pderiv, norm_mul]
@@ -442,7 +442,7 @@ lemma hasBoundedCoeffs_pderiv {f : MvPowerSeries (Fin j) P} (hf : HasBoundedCoef
     _ = C0 := mul_one _
 
 noncomputable def pderivBounded (m : Fin j) (f : G.O) : G.O :=
-  ⟨pderiv P m (f : MvPowerSeries (Fin j) P), (G.O_eq _).mpr (hasBoundedCoeffs_pderiv ((G.O_eq _).mp f.2) m)⟩
+  ⟨pderiv (R := P) m (f : MvPowerSeries (Fin j) P), (G.O_eq _).mpr (hasBoundedCoeffs_pderiv ((G.O_eq _).mp f.2) m)⟩
 
 lemma hasBoundedCoeffs_frobeniusRootComponent {f : MvPowerSeries (Fin j) P} (hf : HasBoundedCoeffs f) (K : Fin j → Fin p) : HasBoundedCoeffs (frobeniusRootComponent f K) := by
   obtain ⟨C0, hC⟩ := hf
@@ -475,8 +475,8 @@ lemma eq_sum_prod_coordinate_pow_mul_pow (f : G.O) : f = ∑ K : Fin j → Fin p
       (G.O_eq _).mpr (hasBoundedCoeffs_frobeniusRootComponent ((G.O_eq _).mp f.2) K)⟩ : G.O) ^ p := by
   apply Subtype.ext
   conv_lhs => rw [eq_sum_monomial_mul_frobeniusRootComponent_pow (f : MvPowerSeries (Fin j) P)]
-  simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
-    SubmonoidClass.coe_finset_prod, G.u_eq]
+  simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
+    SubmonoidClass.coe_finsetProd, G.u_eq]
   refine Finset.sum_congr rfl fun K _ => ?_
   rw [prod_X_pow_eq_monomial, toExponent_eq_sum_single]
 
@@ -507,7 +507,7 @@ lemma firstHasseDeriv_embedding (m : Fin j) (f : G.O) : firstHasseDeriv G.taylor
   exact sub_eq_zero.mp h0
 
 lemma formalPartialDeriv_eq_pderiv {R : Type u} [CommRing R] (m : Fin j) (f : MvPowerSeries (Fin j) R) :
-    formalPartialDeriv m f = pderiv R m f := by
+    formalPartialDeriv m f = pderiv (R := R) m f := by
   ext n
   rw [coeff_pderiv, show coeff n (formalPartialDeriv m f) = ((n m + 1 : ℕ) : R) * coeff (n + Finsupp.single m 1) f
     from rfl]
@@ -559,7 +559,7 @@ lemma coeff_rescale (π : E) (g : MvPowerSeries (Fin j) E) (I : Fin j →₀ ℕ
     coeff I (rescale π g) = π ^ I.degree * coeff I g := rfl
 
 lemma pderiv_rescale (π : E) (g : MvPowerSeries (Fin j) E) (m : Fin j) :
-    pderiv E m (rescale π g) = C π * rescale π (pderiv E m g) := by
+    pderiv (R := E) m (rescale π g) = C π * rescale π (pderiv (R := E) m g) := by
   ext n
   rw [coeff_pderiv, coeff_C_mul, coeff_rescale, coeff_rescale, coeff_pderiv, map_add]
   have : Finsupp.degree (Finsupp.single m 1) = 1 := by

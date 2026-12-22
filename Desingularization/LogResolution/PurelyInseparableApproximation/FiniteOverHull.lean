@@ -98,8 +98,9 @@ lemma apply_mem_span_lt_of_sub_mem_span {κ : Type u} [Field κ] {N : ℕ} {A : 
     have h1 : φ (a j) = (φ (a j) - a j) + a j := by abel
     rw [h1]
     refine Submodule.add_mem _ ?_ (Submodule.subset_span ⟨j, hj, rfl⟩)
-    refine Submodule.span_mono (Set.image_mono fun j' (hj' : j' < j) => ?_) (hφ j)
-    exact lt_trans hj' hj
+    refine Submodule.span_mono (Set.image_mono ?_) (hφ j)
+    intro i hi
+    exact lt_trans (show i < j from hi) (show j < s from hj)
   exact this hy
 
 include hr in
@@ -503,7 +504,7 @@ theorem exists_isometry_data_of_isGenericOver (hUE : FiberSystems.IsometryExtend
     intro c
     rw [← E.i.commutes c]
     exact hσK _ (T.le₁ (T.P₀_k c))
-  let σ' : E.Q ≃ₐ[k] E.Q := AlgEquiv.ofRingEquiv (f := σ) hcomm
+  let σ' : E.Q ≃ₐ[k] E.Q := AlgEquiv.ofCommutes (e := σ) hcomm
   let τ : E.Q ≃ₐ[k] E.Q := σ'.trans g.symm
   have hgs : ∀ y, ‖g.symm y‖ = ‖y‖ := fun y => norm_apply_eq_norm hGd.symm y
   have hτ : IsIsometryFixing (Set.range fun h' => E.i (η h')) τ := by

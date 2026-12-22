@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.BoundaryComponentIdeals
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.NonnegOrthant
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 
 @[expose] public section
 

@@ -220,7 +220,7 @@ theorem exists_frobeniusRootHom_eq_sum_mul {d : ℕ} (bas : Fin d → O)
   refine ⟨a', ?_⟩
   have : f = ∑ i, substCoord hO hc (a' i) * bas i := by
     apply Subtype.ext
-    rw [hf, AddSubmonoidClass.coe_finset_sum]
+    rw [hf, AddSubmonoidClass.coe_finsetSum]
     rfl
   rw [this, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -234,7 +234,7 @@ lemma apply_sumMonomialMulPow {q : ℕ} (h : (Fin n → Fin q) → O) (hF : sumM
     ξ ⟨sumMonomialMulPow q (fun K => (h K : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)), hF⟩ = ∑ K, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval (fun m => ξ (boundedCoeffsX hO m)) K * ξ (h K) ^ q := by
   have : (⟨sumMonomialMulPow q (fun K => (h K : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)), hF⟩ : O) = ∑ K, (∏ m, boundedCoeffsX hO m ^ (K m : ℕ)) * h K ^ q := by
     apply Subtype.ext
-    simp [sumMonomialMulPow, monomialOfFin, boundedCoeffsX, AddSubmonoidClass.coe_finset_sum, SubmonoidClass.coe_finset_prod]
+    simp [sumMonomialMulPow, monomialOfFin, boundedCoeffsX, AddSubmonoidClass.coe_finsetSum, SubmonoidClass.coe_finsetProd]
   rw [this, map_sum]
   refine Finset.sum_congr rfl fun K _ => ?_
   simp [Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval, map_prod]
@@ -324,7 +324,7 @@ theorem norm_coeff_le_norm_sum_mul_frobeniusRootHom [IsAlgClosed P] (hξ : ∀ f
     rw [hzdef]; simp only; rw [← hzX]; exact (hz.2 0 (fun _ => 0)).2 m
   have hmono : ∀ K : Fin n → Fin (p ^ e), ‖Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval z K‖ ≤ 1 := fun K => by
     unfold Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval; rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz1 m)
   let A : Fin d → (Fin n → Fin (p ^ e)) → Q := fun i K => ξ (h i K)
   let b : Fin d → Q := fun i => frobeniusRootHom hO hc e hroot ξ (bas i)
@@ -347,7 +347,7 @@ theorem norm_coeff_le_norm_sum_mul_frobeniusRootHom [IsAlgClosed P] (hξ : ∀ f
         rw [map_mul, frobeniusRootHom_eq_of_eq_subst hO hc e hroot ξ (f i') (substCoord hO hc (f i')) rfl, hf]
       rw [← hf i, hξ, h3, norm_frobeniusRootHom hO hc e hroot ξ hξ]
       convert h2 using 2
-      rw [AddSubmonoidClass.coe_finset_sum]; rfl
+      rw [AddSubmonoidClass.coe_finsetSum]; rfl
     obtain ⟨K, -, hK⟩ := IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty
       (Finset.univ_nonempty (α := Fin n → Fin (p ^ e)))
       (fun K => Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval z K * (∑ i, c' i * A i K) ^ p ^ e)
@@ -469,7 +469,7 @@ theorem isClosed_spanSet [CompleteSpace Q] (hN : IsClosed (N : Set Q))
   choose cl hcl using fun i => cauchySeq_tendsto_of_complete (hcau i)
   refine ⟨cl, fun i => hN.mem_of_tendsto (hcl i) (Filter.Eventually.of_forall fun k => hc k i), ?_⟩
   have ht : Filter.Tendsto (fun k => ∑ i, c k i * b i) Filter.atTop (nhds (∑ i, cl i * b i)) :=
-    tendsto_finset_sum _ fun i _ => (hcl i).mul_const _
+    tendsto_finsetSum _ fun i _ => (hcl i).mul_const _
   have : (fun k => ∑ i, c k i * b i) = xs := funext fun k => (hxc k).symm
   rw [this] at ht
   exact tendsto_nhds_unique hx ht
@@ -540,7 +540,7 @@ lemma norm_le_one_of_isOrthonormalPBasis (N : Subfield Q) (zN : Fin n → N) (hz
 lemma norm_monomialEval_le_one {z : Fin n → Q} (hz : ∀ m, ‖z m‖ ≤ 1) {q : ℕ} (K : Fin n → Fin q) :
     ‖Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval z K‖ ≤ 1 := by
   unfold Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval; rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz m)
 
 section

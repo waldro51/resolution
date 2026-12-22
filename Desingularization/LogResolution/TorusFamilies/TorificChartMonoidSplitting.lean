@@ -37,7 +37,7 @@ theorem exists_finite_residues_mod_closure_weight_zero (P : AddSubmonoid Λ) (hf
     ∃ G : Set Λ, G.Finite ∧ (∀ x ∈ G, x ∈ P ∧ wt x = 0) ∧ ∀ l : ℤ, ∃ S : Set Λ, S.Finite ∧
       (∀ s ∈ S, s ∈ P ∧ wt s = l) ∧ ∀ m ∈ P, wt m = l → ∃ s ∈ S, m - s ∈ AddSubmonoid.closure G := by
   classical
-  obtain ⟨s, hs⟩ := hfg
+  obtain ⟨s, hs⟩ := AddSubmonoid.isAddFG_iff.mp hfg
   have hsP : ∀ h ∈ s, h ∈ P := fun h hh => hs ▸ AddSubmonoid.subset_closure hh
   have hlam : wt ν ≠ 0 := by
     intro h0; rw [h0, mul_zero] at hq; omega
@@ -122,7 +122,7 @@ theorem exists_weight_zero_sub_eq_of_mem_closure (P : AddSubmonoid Λ) (wt : Λ 
 
 theorem exists_orderUnit_of_fg (P : AddSubmonoid Λ) (hfg : P.FG) : ∃ u ∈ P, ∀ a ∈ P, ∃ n : ℕ, n • u - a ∈ P := by
   classical
-  obtain ⟨s, rfl⟩ := hfg
+  obtain ⟨s, rfl⟩ := AddSubmonoid.isAddFG_iff.mp hfg
   refine ⟨∑ x ∈ s, x, AddSubmonoid.sum_mem _ fun x hx => AddSubmonoid.subset_closure hx, fun a ha => ?_⟩
   induction ha using AddSubmonoid.closure_induction with
   | mem x hx =>
@@ -157,7 +157,7 @@ open Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSatur
 theorem fg_comap_subtype {Λ : Type} [AddCommGroup Λ] (T : AddSubgroup Λ) (P : AddSubmonoid Λ)
     (hPT : ∀ x ∈ P, x ∈ T) (hfg : P.FG) : (P.comap T.subtype).FG := by
   classical
-  obtain ⟨s, hs⟩ := hfg
+  obtain ⟨s, hs⟩ := AddSubmonoid.isAddFG_iff.mp hfg
   rw [AddSubmonoid.fg_iff]
   refine ⟨T.subtype ⁻¹' (s : Set Λ), le_antisymm ?_ ?_,
     s.finite_toSet.preimage (fun a _ b _ h => Subtype.ext h)⟩
@@ -294,7 +294,7 @@ theorem eq_add_sum_yBasis_add_nu (x : ExponentLattice r c) (h : ∀ j, 0 ≤ x.2
 
 theorem coneVanishingOn_fg {Q : AddSubmonoid (Fin r → ℤ)} (hfg : Q.FG) (F : Set (Fin c)) : (coneVanishingOn Q c F).FG := by
   classical
-  obtain ⟨s, hs⟩ := hfg
+  obtain ⟨s, hs⟩ := AddSubmonoid.isAddFG_iff.mp hfg
   rw [AddSubmonoid.fg_iff]
   let emb : (Fin r → ℤ) → ExponentLattice r c := fun a => (a, 0, 0)
   let G : Set (ExponentLattice r c) := emb '' (s : Set (Fin r → ℤ)) ∪ (yBasis r '' {j | j ∉ F}) ∪ {nu r c, -nu r c}
@@ -618,7 +618,7 @@ theorem generatedMonoidFree_fg (hM : 0 < M) (hfg : Q.FG) (hq : q * wt (nu r c) =
   obtain ⟨G, -, hG, hS⟩ :=
     exists_finite_residues_mod_closure_weight_zero (coneVanishingOn Q c (zeroDirections g)) (coneVanishingOn_fg hfg _) wt (nu r c) (nu_mem_coneVanishingOn Q _) (neg_nu_mem_coneVanishingOn Q _) q M hq hM
   choose S hSf hSP hSm using fun l : Fin M => hS ((l : ℕ) : ℤ)
-  obtain ⟨s0, hs0⟩ := coneVanishingOn_fg (c := c) hfg (zeroDirections g : Set (Fin c))
+  obtain ⟨s0, hs0⟩ := AddSubmonoid.isAddFG_iff.mp (coneVanishingOn_fg (c := c) hfg (zeroDirections g : Set (Fin c)))
   rw [AddSubmonoid.fg_iff]
   have hcl : (coneVanishingOn Q c (zeroDirections g) : Set (ExponentLattice r c)) ⊆
       AddSubmonoid.closure ((s0 : Set (ExponentLattice r c)) ∪ ⋃ l, (fun s => s - g l) '' S l) := by

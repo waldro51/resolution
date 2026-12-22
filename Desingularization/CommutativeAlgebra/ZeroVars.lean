@@ -130,7 +130,7 @@ theorem coeff_prodOneAddXZPow_eq_zero (p : σ → ℤ) (j : σ) (hpj : p j = 0) 
   intro h; exact hN (h j rfl)
 
 theorem coeff_prod_one_add_X_pow (n : σ → ℕ) :
-    MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm n) (∏ i, (1 + MvPolynomial.X i) ^ n i : MvPolynomial σ k) = 1 := by
+    AddMonoidAlgebra.coeff (∏ i, (1 + MvPolynomial.X i) ^ n i : MvPolynomial σ k) (Finsupp.equivFunOnFinite.symm n) = 1 := by
   classical
   have h1 : ∀ i, ((1 + MvPolynomial.X i) ^ n i : MvPolynomial σ k) =
       ∑ m ∈ Finset.range (n i + 1), MvPolynomial.C ((n i).choose m : k) * MvPolynomial.X i ^ m := by

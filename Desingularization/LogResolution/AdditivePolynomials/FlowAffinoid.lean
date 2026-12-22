@@ -106,7 +106,7 @@ lemma choose_add_zmod_eq_zero {N l n : ℕ} (hl : l < p ^ N) (hn : n < p ^ N) (h
     rw [e, ← pow_add]
     congr 1
     omega
-  have h2 := congrArg (fun f => Polynomial.coeff f l) h1
+  have h2 := congrArg (fun f => AddMonoidAlgebra.coeff f l) h1
   simp only [Polynomial.coeff_X_add_one_pow, mul_add, mul_one, Polynomial.coeff_add,
     Polynomial.coeff_mul_X_pow'] at h2
   rw [h2, if_neg (by omega), zero_add, Nat.choose_eq_zero_of_lt (by omega), Nat.cast_zero]

@@ -31,8 +31,8 @@ theorem norm_proj_apply_le_one_of_unitriangularTransportIntegral {p : ℕ} [Fact
     {d : ℕ} (G : Fin d → MvPolynomial (Fin F.m) E) (Gt : Fin d → MvPolynomial (Fin F.m) (normValuationSubring E))
     (β : Fin d → Fin F.m →₀ ℕ) (hGt : ∀ s, map (normValuationSubring E).subtype (Gt s) = G s)
     (hGV : ∀ s, linearSubst F.M (G s) ∈ Submodule.span E F.I)
-    (hGp : ∀ s s', coeff (β s') (G s) = if s = s' then 1 else 0)
-    (hGsp : ∀ Q, linearSubst F.M Q ∈ Submodule.span E F.I → Q = ∑ s, coeff (β s) Q • G s)
+    (hGp : ∀ s s', AddMonoidAlgebra.coeff (G s) (β s') = if s = s' then 1 else 0)
+    (hGsp : ∀ Q, linearSubst F.M Q ∈ Submodule.span E F.I → Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • G s)
     (τR τ'R : Matrix (Fin F.m) (Fin F.m) Rg)
     (hτ : ∀ n, τR.map (evalRingHom Rg n) = F.M.map (T₁ n) * (F.M.map (T₂ n))⁻¹)
     (hτ' : ∀ n, τ'R.map (evalRingHom Rg n) = F.M.map (T₂ n) * (F.M.map (T₁ n))⁻¹) :
@@ -166,7 +166,7 @@ theorem false_of_isFrameDistLE_of_not_isFrameDistLE {p : ℕ} [Fact p.Prime] (hC
   obtain ⟨d, G, β, hGV, hGle, hGp, hGsp⟩ := hasPivotBasis_of_finrank_le _ _ hfd le_rfl
   choose Gt hGt using fun s => exists_map_subtype_eq_of_norm_coeff_le_one (G s) (hGle s)
   have hGV' : ∀ s, linearSubst F.M (G s) ∈ Submodule.span E F.I := fun s => hGV s
-  have hGsp' : ∀ Q, linearSubst F.M Q ∈ Submodule.span E F.I → Q = ∑ s, coeff (β s) Q • G s :=
+  have hGsp' : ∀ Q, linearSubst F.M Q ∈ Submodule.span E F.I → Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • G s :=
     fun Q hQ => hGsp Q hQ
   have side1 := norm_proj_apply_le_one_of_unitriangularTransportIntegral hP F hW hc T₁ T₂ b₁ μ hT₁ hT₂ hag hμt hμl ha₁ G Gt β hGt hGV' hGp hGsp'
     τR τ'R hτ hτ'

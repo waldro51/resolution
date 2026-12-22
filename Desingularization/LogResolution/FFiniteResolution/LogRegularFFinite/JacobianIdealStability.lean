@@ -152,7 +152,7 @@ section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {e q : ℕ} (δ : Fin e → Derivation ℤ k k)
   (θ : Fin q → K) (B : Subalgebra k K)
 
-def relationSpan : Submodule B (Fin q ⊕ Fin e → K) := Submodule.span B (relationRows δ θ)
+noncomputable def relationSpan : Submodule B (Fin q ⊕ Fin e → K) := Submodule.span B (relationRows δ θ)
 
 def IsQuotientRepresentation (a b : MvPolynomial (Fin q) k) (x : K) : Prop :=
   aeval θ b ≠ 0 ∧ (aeval θ b)⁻¹ ∈ B ∧ x * aeval θ b = aeval θ a
@@ -264,7 +264,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {e q : ℕ} (δ : Fin 
 
 def RelationQuotient : Type u := (Fin q ⊕ Fin e → K) ⧸ relationSpan δ θ B
 
-instance instAddCommGroupRelationQuotient : AddCommGroup (RelationQuotient δ θ B) := Submodule.Quotient.addCommGroup _
+noncomputable instance instAddCommGroupRelationQuotient : AddCommGroup (RelationQuotient δ θ B) := Submodule.Quotient.addCommGroup _
 
 noncomputable instance instModuleSubtypeMemSubalgebraRelationQuotient : Module ↥B (RelationQuotient δ θ B) := Submodule.Quotient.module _
 

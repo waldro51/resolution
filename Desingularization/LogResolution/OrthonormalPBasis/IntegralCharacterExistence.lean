@@ -74,7 +74,7 @@ theorem sub_mem_supportedLT {δ : mo.syn} {x y : MvPolynomial (Fin m) R} (hx : x
     rcases Finset.mem_of_subset (support_sub (Fin m) x y) hα |> Finset.mem_union.1 with h | h
     · exact mem_supportedLE_iff.1 hx α h
     · exact mem_supportedLE_iff.1 hy α h
-  · rw [mem_support_iff, coeff_sub, hc α he, sub_self] at hα; exact hα rfl
+  · rw [mem_support_iff, MvPolynomial.coeff_sub, hc α he, sub_self] at hα; exact hα rfl
 
 def IsTriangularAt (mo : MonomialOrder (Fin m)) (g : Matrix (Fin m) (Fin m) R) (δ : mo.syn) (x : MvPolynomial (Fin m) R) : Prop :=
   x ∈ supportedLE mo R δ ∧ linearSubst g x - x ∈ supportedLT mo R δ
@@ -138,7 +138,7 @@ theorem coeff_linearSubst_of_mem_supportedLE {g : Matrix (Fin m) (Fin m) R} (hg 
     {β : Fin m →₀ ℕ} {x : MvPolynomial (Fin m) R} (hx : x ∈ supportedLE mo R (mo.toSyn β)) :
     (linearSubst g x).coeff β = x.coeff β := by
   have := coeff_eq_zero_of_mem_supportedLT (linearSubst_sub_self_mem_supportedLT hg hmo hx) (le_refl (mo.toSyn β))
-  rwa [coeff_sub, sub_eq_zero] at this
+  rwa [MvPolynomial.coeff_sub, sub_eq_zero] at this
 
 theorem linearSubst_mul (g g' : Matrix (Fin m) (Fin m) R) :
     linearSubst (g * g') = (linearSubst g').comp (linearSubst g) := by
@@ -200,9 +200,9 @@ theorem exists_isReducedEchelon_span_insert {r : ℕ} {G : Fin r → MvPolynomia
   set lc := (echelonReduce G π f).coeff δ with hlc
   have hlc0 : lc ≠ 0 := mo.coeff_degree_ne_zero_iff.2 hz
   set Gn := lc⁻¹ • echelonReduce G π f with hGn
-  have hGnδ : Gn.coeff δ = 1 := by rw [hGn, coeff_smul, smul_eq_mul, ← hlc, inv_mul_cancel₀ hlc0]
+  have hGnδ : Gn.coeff δ = 1 := by rw [hGn, MvPolynomial.coeff_smul, smul_eq_mul, ← hlc, inv_mul_cancel₀ hlc0]
   have hGnπ : ∀ t, Gn.coeff (π t) = 0 := fun t => by
-    rw [hGn, coeff_smul, coeff_echelonReduce_eq_zero h, smul_zero]
+    rw [hGn, MvPolynomial.coeff_smul, coeff_echelonReduce_eq_zero h, smul_zero]
   have hGnle : Gn ∈ supportedLE mo κ (mo.toSyn δ) :=
     Submodule.smul_mem _ _ (mem_supportedLE_iff.2 fun α hα => mo.le_degree hα)
   have hδπ : ∀ t, δ ≠ π t := fun t he => by rw [he, hGnπ t] at hGnδ; exact zero_ne_one hGnδ
@@ -441,7 +441,7 @@ theorem coeff_reducedSubstitution_mul (hmo : IsVariableOrderMonotone mo) (h : Is
     rw [map_sub, hw0, reducedSubstitution, reductionMap_reductionMap h]; abel
   have h4 : (q (linearSubst g' w - w)).coeff β0 = 0 :=
     coeff_eq_zero_of_mem_supportedLT (reductionMap_mem_supportedLT h (linearSubst_sub_self_mem_supportedLT hg' hmo hc)) le_rfl
-  rw [e1, h2, add_zero, h3, coeff_add, coeff_add, h4, add_zero, add_comm]
+  rw [e1, h2, add_zero, h3, MvPolynomial.coeff_add, MvPolynomial.coeff_add, h4, add_zero, add_comm]
 
 theorem coeff_mem_subring_of_hasIntegralMonicTriangularBasis {R : Type u} [Field R] [Algebra κ R] (hmo : IsVariableOrderMonotone mo) (h : IsReducedEchelon mo G π)
     {J : Set (MvPolynomial (Fin m) κ)} (hs : Submodule.span κ (Set.range G) = Submodule.span κ J)
@@ -469,21 +469,21 @@ theorem coeff_mem_subring_of_hasIntegralMonicTriangularBasis {R : Type u} [Field
     have : f = 0 := by
       rw [← ha]
       exact Finset.sum_eq_zero fun t _ => by rw [not_not.1 (hc (Finset.mem_univ t)), zero_smul]
-    rw [this, coeff_zero] at hf1; exact zero_ne_one hf1
+    rw [this, MvPolynomial.coeff_zero, Finsupp.zero_apply] at hf1; exact zero_ne_one hf1
   obtain ⟨t0, ht0, hmax⟩ := Finset.exists_max_image _ (fun t => mo.toSyn (mo.degree (G' t))) hne
   have hG'le : ∀ t, G' t ∈ supportedLE mo R (mo.toSyn (mo.degree (G' t))) := fun t =>
     mem_supportedLE_iff.2 fun α hα => mo.le_degree hα
   have hG'1 : ∀ t, (G' t).coeff (mo.degree (G' t)) = 1 := fun t => hmon t
   have hfd : f.coeff (mo.degree (G' t0)) = a t0 := by
     rw [← ha, coeff_sum, Finset.sum_eq_single t0]
-    · rw [coeff_smul, hG'1, smul_eq_mul, mul_one]
+    · rw [MvPolynomial.coeff_smul, hG'1, smul_eq_mul, mul_one]
     · intro t _ htt
       by_cases hat : a t = 0
-      · rw [hat, zero_smul, coeff_zero]
+      · rw [hat, zero_smul, MvPolynomial.coeff_zero, Finsupp.zero_apply]
       · have hle := hmax t (Finset.mem_filter.2 ⟨Finset.mem_univ t, hat⟩)
         have hlt : mo.toSyn (mo.degree (G' t)) < mo.toSyn (mo.degree (G' t0)) :=
           lt_of_le_of_ne hle fun he => htt (hinj (mo.toSyn.injective he))
-        rw [coeff_smul, coeff_eq_zero_of_mem_supportedLT (mem_supportedLT_of_mem_supportedLE_of_lt hlt (hG'le t)) le_rfl, smul_zero]
+        rw [MvPolynomial.coeff_smul, coeff_eq_zero_of_mem_supportedLT (mem_supportedLT_of_mem_supportedLE_of_lt hlt (hG'le t)) le_rfl, smul_zero]
     · intro hn; exact absurd (Finset.mem_univ t0) hn
   have hfLe : f ∈ supportedLE mo R (mo.toSyn (mo.degree (G' t0))) := by
     rw [← ha]
@@ -523,9 +523,9 @@ theorem coeff_mem_subring_of_hasIntegralMonicTriangularBasis {R : Type u} [Field
   have hW : reducedSubstitution G π R g s0 = q (G' t0) := by
     rw [hv', map_sub, sub_eq_zero] at hqv
     exact hqv.symm
-  rw [hW, reductionMap_apply, coeff_sub, coeff_sum]
+  rw [hW, reductionMap_apply, MvPolynomial.coeff_sub, coeff_sum]
   refine O.sub_mem (hO' t0 β) (O.sum_mem fun s _ => ?_)
-  rw [coeff_smul, smul_eq_mul, coeff_map]
+  rw [MvPolynomial.coeff_smul, smul_eq_mul, coeff_map]
   exact O.mul_mem (hO' t0 _) (hO _)
 
 end Desingularization.LogResolution.AdditivePolynomials.TriangularSubstitution
@@ -675,7 +675,7 @@ theorem existsIntegralCharacterVanishingOnStabilizer : ExistsIntegralCharacterVa
     exact mo.coeff_degree_ne_zero_iff.2 hWS0
   · intro R _ _ g hg hst
     obtain ⟨x, rfl⟩ := hg
-    rw [aeval_entries_candidateCharacter, (memUnitriangularStabilizer_iff_reducedSubstitution_eq_zero h hs (unipotentCoordinateTower_isLowerUnitriangular T x)).1 hst s0, coeff_zero]
+    rw [aeval_entries_candidateCharacter, (memUnitriangularStabilizer_iff_reducedSubstitution_eq_zero h hs (unipotentCoordinateTower_isLowerUnitriangular T x)).1 hst s0, MvPolynomial.coeff_zero, Finsupp.zero_apply]
   · intro R _ _ O hO g hg hI
     obtain ⟨x, rfl⟩ := hg
     rw [aeval_entries_candidateCharacter]

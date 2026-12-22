@@ -451,7 +451,7 @@ theorem radiusPow_nonneg (hc0 : ∀ a, 0 ≤ c a) (d : Fin s →₀ ℕ) : 0 ≤
   Finset.prod_nonneg fun a _ => pow_nonneg (hc0 a) _
 
 theorem radiusPow_le_one (hc0 : ∀ a, 0 ≤ c a) (hc1 : ∀ a, c a ≤ 1) (d : Fin s →₀ ℕ) : radiusPow c d ≤ 1 :=
-  Finset.prod_le_one (fun a _ => pow_nonneg (hc0 a) _) fun a _ => pow_le_one₀ (hc0 a) (hc1 a)
+  Finset.prod_le_one₀ (fun a _ => pow_nonneg (hc0 a) _) fun a _ => pow_le_one₀ (hc0 a) (hc1 a)
 
 theorem exists_bound_of_lt_one {α : Type*} (t : Finset α) (g : α → ℝ) : ∃ m < 1, 0 ≤ m ∧ ∀ a ∈ t, g a < 1 → g a ≤ m := by
   classical
@@ -481,7 +481,7 @@ theorem radiusPow_le_of_lt_one {c₁ : ℝ} (hc0 : ∀ a, 0 ≤ c a) (hc1 : ∀ 
     apply hne
     rw [← Finset.mul_prod_erase _ _ ha]
     have hp : ∏ x ∈ d.support.erase a, c x ^ d x ≤ 1 :=
-      Finset.prod_le_one (fun x _ => pow_nonneg (hc0 x) _) fun x _ => pow_le_one₀ (hc0 x) (hc1 x)
+      Finset.prod_le_one₀ (fun x _ => pow_nonneg (hc0 x) _) fun x _ => pow_le_one₀ (hc0 x) (hc1 x)
     have hda : d a ≠ 0 := Finsupp.mem_support_iff.1 ha
     calc c a ^ d a * ∏ x ∈ d.support.erase a, c x ^ d x ≤ c a ^ d a * 1 :=
           mul_le_mul_of_nonneg_left hp (pow_nonneg (hc0 a) _)

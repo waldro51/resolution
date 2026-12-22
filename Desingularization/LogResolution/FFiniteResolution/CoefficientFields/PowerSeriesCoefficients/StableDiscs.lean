@@ -1,7 +1,7 @@
 module
 
 public import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.FrobeniusApproximation
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Data.Nat.Choose.Lucas
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.RingTheory.Polynomial.Vieta

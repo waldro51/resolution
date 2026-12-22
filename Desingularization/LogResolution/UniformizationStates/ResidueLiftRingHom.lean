@@ -96,7 +96,7 @@ theorem apply_ringMonomial_le_evalMonomial {ν : A → ℝ≥0} (hν : IsUltrame
     (I : Fin n → Fin p) : ν (ringMonomial p (ℓ ∘ u) I) ≤ vH (evalMonomial u I) := by
   refine (hν.apply_prod_le _ _).trans ?_
   rw [evalMonomial, map_prod]
-  exact Finset.prod_le_prod' fun i _ => (hν.apply_pow_le _ _).trans
+  exact Finset.prod_le_prod fun i _ => (hν.apply_pow_le _ _).trans
     (by rw [map_pow]; exact pow_le_pow_left₀ zero_le (hνℓ _) _)
 
 end
@@ -268,7 +268,7 @@ theorem TeichmullerLimitData.teichmullerLift_eq_sum (J : TeichmullerLimitData �
   have h2 : Tendsto (fun N => σ (teichmullerApprox ℓ p u e (N + 1) y)) atTop
       (𝓝 (∑ I, σ (ringMonomial p (ℓ ∘ u) I) * teichmullerLift ℓ p u e σ (e y I) ^ p)) := by
     simp only [teichmullerApprox_succ, map_sum, map_mul, map_pow]
-    exact tendsto_finset_sum _ fun I _ => ((J.tendsto_teichmullerLift _).pow p).const_mul _
+    exact tendsto_finsetSum _ fun I _ => ((J.tendsto_teichmullerLift _).pow p).const_mul _
   exact tendsto_nhds_unique h1 h2
 
 theorem TeichmullerLimitData.nnnorm_teichmullerLift_sub_le (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (y : H) :

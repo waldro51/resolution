@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacte
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.LogCharts
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
 public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.KrullAndValuativeTopologyProperties
+public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 
 @[expose] public section
 
@@ -37,7 +38,7 @@ theorem height_eq_one_of_mul_mem_span (P : Ideal R) [hP : P.IsPrime] (g u : R) (
     rw [isField_iff_maximalIdeal_eq, hmax, Ideal.span_singleton_eq_bot]
     exact (map_ne_zero_iff _ (IsLocalization.injective Rp P.primeCompl_le_nonZeroDivisors)).mpr hg0
   have hdvr : IsDiscreteValuationRing Rp :=
-    ((IsDiscreteValuationRing.TFAE Rp hnf).out 0 4).mpr (⟨⟨_, hmax⟩⟩ : (maximalIdeal Rp).IsPrincipal)
+    ((IsDiscreteValuationRing.TFAE Rp hnf).out 1 5).mpr (⟨⟨_, hmax⟩⟩ : (maximalIdeal Rp).IsPrincipal)
   have h1 := IsLocalization.AtPrime.ringKrullDim_eq_height P Rp
   rw [IsDiscreteValuationRing.ringKrullDim_eq_one] at h1
   exact_mod_cast h1.symm
@@ -217,7 +218,7 @@ theorem exists_dvr_mem_spec_not_isUnitIn {R : Subalgebra k K} {f : K} (hR : IsPo
 theorem isValuationSubalgebra_of_isDiscreteValuationRing {ξ : Subalgebra k K} (hF : IsFractionSubalgebra ξ) (hD : IsDiscreteValuationRing ξ) :
     IsValuationSubalgebra ξ := by
   have hV : ValuationRing ξ :=
-    ((IsDiscreteValuationRing.TFAE ξ (IsDiscreteValuationRing.not_isField ξ)).out 0 1).1 hD
+    ((IsDiscreteValuationRing.TFAE ξ (IsDiscreteValuationRing.not_isField ξ)).out 1 2).1 hD
   intro x
   obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hF x
   obtain ⟨c, hc | hc⟩ := ValuationRing.cond (⟨a, ha⟩ : ξ) ⟨b, hb⟩

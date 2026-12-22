@@ -31,7 +31,7 @@ lemma coeff_subst_eq_of_coeff_eq_of_degree_le [Finite σ] [Finite τ] {a : σ �
   have h1 := truncTotal_subst (k := d + 1) (f := f) h0
   have h2 := truncTotal_subst (k := d + 1) (f := g) h0
   rw [ht, ← h2] at h1
-  have := congrArg (MvPolynomial.coeff I) h1
+  have := congrArg (AddMonoidAlgebra.coeff · I) h1
   rwa [coeff_truncTotal _ (by omega), coeff_truncTotal _ (by omega)] at this
 
 end

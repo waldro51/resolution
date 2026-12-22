@@ -171,13 +171,13 @@ theorem isAlgebraic_residue_of_algebraicIndependent [Fact p.Prime] [CharP P p] (
     exact Finset.sum_congr rfl fun I _ => rfl
   have hI₁s : I₁ ∈ Gp.support := MvPolynomial.mem_support_iff.2 fun h => by
     rw [h, norm_zero] at hI₁; exact zero_ne_one hI₁
-  have hcoef : MvPolynomial.coeff I₁ Fb = ⟨residue T.toUltrametricSetting E (cK I₁), hmemc I₁⟩ := by
+  have hcoef : AddMonoidAlgebra.coeff Fb I₁ = ⟨residue T.toUltrametricSetting E (cK I₁), hmemc I₁⟩ := by
     rw [hFb, MvPolynomial.coeff_sum, Finset.sum_eq_single I₁
       (fun b _ hb => by rw [MvPolynomial.coeff_monomial, if_neg hb])
       (fun h => absurd hI₁s h), MvPolynomial.coeff_monomial, if_pos rfl]
   have hFbne : Fb ≠ 0 := by
     intro h
-    rw [h, MvPolynomial.coeff_zero] at hcoef
+    rw [h, MvPolynomial.coeff_zero, Finsupp.zero_apply] at hcoef
     have h3 : (0 : ResidueFractionField (Fin n ⊕ Fin n') E.Q) = residue T.toUltrametricSetting E (cK I₁) := congrArg Subtype.val hcoef
     have h4 := (residue_eq_zero_iff T.toUltrametricSetting E (hc1 I₁)).1 h3.symm
     have h5 : ‖(cK I₁ : P)‖ = 1 := hI₁
@@ -365,7 +365,7 @@ theorem supNorm_le_supNorm_sum_mul_prod_taylor_pow (hp : 0 < p) (hTP : TaylorPoi
   set yQ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m E.Q := fun l => map ι (y l) with hyQ
   have hyQI : ∀ l, IsIntegralSeries (yQ l) := fun l I => by rw [hyQ, coeff_map, hι]; exact hyI l I
   set Gd : MvPolynomial (Fin m) E.Q := ∑ J ∈ s, MvPolynomial.monomial J (d J) with hGd
-  have hGd0 : MvPolynomial.coeff I₀ Gd = d I₀ := by
+  have hGd0 : AddMonoidAlgebra.coeff Gd I₀ = d I₀ := by
     simp only [hGd, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq',
       if_pos hI₀]
   have hind' := norm_coeff_le_supNorm_aeval_map ι hι y (fun l => isRestricted_of_mem_span_expansion T (hyS l)) hyI hind Gd I₀
@@ -497,10 +497,10 @@ theorem eq_zero_of_aeval_residue_eq_zero (hp : 0 < p) (hTP : TaylorPointsDetermi
   classical
   set s := pB.support
   obtain ⟨d, hdS, hd0, hd⟩ := exists_mul_mem_of_mem_subfieldClosure (substResidueSubring T.toUltrametricSetting E hp) s
-    (fun I => ((MvPolynomial.coeff I pB : substResidueClosure T.toUltrametricSetting E hp) : ResidueFractionField (Fin n ⊕ Fin n') E.Q))
-    (fun I _ => (MvPolynomial.coeff I pB).2)
+    (fun I => ((AddMonoidAlgebra.coeff pB I : substResidueClosure T.toUltrametricSetting E hp) : ResidueFractionField (Fin n ⊕ Fin n') E.Q))
+    (fun I _ => (AddMonoidAlgebra.coeff pB I).2)
   have hch : ∀ I, ∃ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E.Q, IsIntegralSeries f ∧ (I ∈ s → ∃ hf : IsIntegralSeries f,
-      reduction _ _ ⟨subst (extendedSubstSeries T.toUltrametricSetting E) f, isIntegralSeries_subst_extendedSubstSeries _ _ hp hf⟩ = d * ((MvPolynomial.coeff I pB : substResidueClosure T.toUltrametricSetting E hp) : ResidueFractionField (Fin n ⊕ Fin n') E.Q)) := by
+      reduction _ _ ⟨subst (extendedSubstSeries T.toUltrametricSetting E) f, isIntegralSeries_subst_extendedSubstSeries _ _ hp hf⟩ = d * ((AddMonoidAlgebra.coeff pB I : substResidueClosure T.toUltrametricSetting E hp) : ResidueFractionField (Fin n ⊕ Fin n') E.Q)) := by
     intro I
     by_cases hI : I ∈ s
     · obtain ⟨f, hf, he⟩ := hd I hI
@@ -521,7 +521,7 @@ theorem eq_zero_of_aeval_residue_eq_zero (hp : 0 < p) (hTP : TaylorPointsDetermi
     rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq', Finset.mul_sum, hGi, map_sum]
     refine Finset.sum_congr rfl fun I hI => ?_
     rw [map_mul, map_prod, ← mul_assoc]
-    have e1 : reduction _ _ ⟨subst (extendedSubstSeries T.toUltrametricSetting E) (c I), hsqI I⟩ = d * ((MvPolynomial.coeff I pB : substResidueClosure T.toUltrametricSetting E hp) : ResidueFractionField (Fin n ⊕ Fin n') E.Q) := by
+    have e1 : reduction _ _ ⟨subst (extendedSubstSeries T.toUltrametricSetting E) (c I), hsqI I⟩ = d * ((AddMonoidAlgebra.coeff pB I : substResidueClosure T.toUltrametricSetting E hp) : ResidueFractionField (Fin n ⊕ Fin n') E.Q) := by
       obtain ⟨hf, he⟩ := hce I hI; exact he
     refine congrArg₂ (· * ·) (e1.trans rfl) (Finset.prod_congr rfl fun l _ => ?_)
     rw [map_pow, residue_eq_reduction _ _ (hYn l)]
@@ -529,13 +529,13 @@ theorem eq_zero_of_aeval_residue_eq_zero (hp : 0 < p) (hTP : TaylorPointsDetermi
   have hsmall : ∀ I ∈ s, Desingularization.NonarchimedeanAnalysis.supNorm (c I) < 1 := fun I hI =>
     lt_of_le_of_lt (supNorm_le_supNorm_sum_mul_prod_taylor_pow hp hTP hRF T y hyS hyI hind Y hY E s c hc I hI) key
   refine MvPolynomial.ext _ _ fun I => ?_
-  rw [MvPolynomial.coeff_zero]
+  rw [MvPolynomial.coeff_zero, Finsupp.zero_apply]
   by_cases hI : I ∈ s
   · obtain ⟨hf, he⟩ := hce I hI
     have hz : reduction _ _ ⟨subst (extendedSubstSeries T.toUltrametricSetting E) (c I), isIntegralSeries_subst_extendedSubstSeries _ _ hp hf⟩ = 0 := by
       rw [reduction_eq_zero_iff]
       exact lt_of_le_of_lt (supNorm_subst_le _ (constantCoeff_extendedSubstSeries _ _) (isIntegralSeries_extendedSubstSeries _ _ hp) (hc I)) (hsmall I hI)
-    have h2 : d * ((MvPolynomial.coeff I pB : substResidueClosure T.toUltrametricSetting E hp) : ResidueFractionField (Fin n ⊕ Fin n') E.Q) = 0 :=
+    have h2 : d * ((AddMonoidAlgebra.coeff pB I : substResidueClosure T.toUltrametricSetting E hp) : ResidueFractionField (Fin n ⊕ Fin n') E.Q) = 0 :=
       he.symm.trans hz
     have h3 := (mul_eq_zero.1 h2).resolve_left hd0
     exact_mod_cast h3

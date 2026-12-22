@@ -132,7 +132,7 @@ theorem exists_reducedEchelonBasis_of_finset {κ : Type u} [Field κ] (S : Finse
     set P' := P - ∑ i, P.coeff (β i) • G i with hP'
     have hP'β : ∀ j, P'.coeff (β j) = 0 := by
       intro j
-      simp only [hP', coeff_sub, coeff_sum, coeff_smul, hpiv, smul_eq_mul, mul_ite, mul_one,
+      simp only [hP', MvPolynomial.coeff_sub, coeff_sum, MvPolynomial.coeff_smul, hpiv, smul_eq_mul, mul_ite, mul_one,
         mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, sub_self]
     have hP'mem : P' ∈ Submodule.span κ ((insert P S : Finset _) : Set (MvPolynomial (Fin m) κ)) :=
       Submodule.sub_mem _ hPmem
@@ -266,7 +266,7 @@ theorem ReducedEchelonBasis.spanMap_eq_span_map_polys (E : ReducedEchelonBasis J
 theorem ReducedEchelonBasis.linearIndependent_map_polys (E : ReducedEchelonBasis J) {R : Type u} [CommRing R] (ψ : κ →+* R) :
     LinearIndependent R (fun i => map ψ (E.G i)) := by
   rw [Fintype.linearIndependent_iff]; intro g hg j
-  have := congrArg (coeff (E.β j)) hg
+  have := congrArg (AddMonoidAlgebra.coeff · (E.β j)) hg
   rw [coeff_sum, Finset.sum_eq_single j] at this
   · simpa [coeff_map, E.piv] using this
   · intro b _ hb; simp [coeff_map, E.piv, hb]

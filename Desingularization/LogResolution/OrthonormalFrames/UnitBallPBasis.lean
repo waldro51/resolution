@@ -136,8 +136,8 @@ theorem exists_degree_bound_of_norm_eval_lt_one (K' : Subfield P) {M : ℕ} (x :
   · have e1 : ι G' - ∑ i, ι (H' i) * R i = ι (G' - ∑ i, H' i * Gl (e i)) := by
       simp only [R, map_sub, map_sum, map_mul]
     rw [e1]
-    have h0 := congrArg (MvPolynomial.coeff I) hzero
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, Ideal.Quotient.eq_zero_iff_mem] at h0
+    have h0 := congrArg (AddMonoidAlgebra.coeff · I) hzero
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, Finsupp.zero_apply, Ideal.Quotient.eq_zero_iff_mem] at h0
     simp only [ι, MvPolynomial.coeff_map]
     exact h0
 

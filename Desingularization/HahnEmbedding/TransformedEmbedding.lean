@@ -41,7 +41,7 @@ theorem exists_isometricAut_coeff_eq_mul {c : ℝ → κ} (h0 : c 0 = 1) (hc : �
     ∃ g : isometricAut k (RealHahnSeries κ), ∀ x γ, ((g : RealHahnSeries κ ≃ₐ[k] RealHahnSeries κ) x).coeff γ = c γ * x.coeff γ := by
   have h1 : ∀ a, c (-a) * c a = 1 := fun a => by rw [← hc, neg_add_cancel, h0]
   have h : ∀ a, c a ≠ 0 := fun a => right_ne_zero_of_mul_eq_one (h1 a)
-  let e : RealHahnSeries κ ≃ₐ[k] RealHahnSeries κ :=
+  let e : RealHahnSeries κ ≃ₐ[k] RealHahnSeries κ := AlgEquiv.ofCommutes
     { toFun := twistByCoeff c
       invFun := twistByCoeff fun γ => c (-γ)
       left_inv := fun x => RealHahnSeries.ext fun γ => by
@@ -49,12 +49,13 @@ theorem exists_isometricAut_coeff_eq_mul {c : ℝ → κ} (h0 : c 0 = 1) (hc : �
       right_inv := fun x => RealHahnSeries.ext fun γ => by
         rw [twistByCoeff_coeff, twistByCoeff_coeff, ← mul_assoc, mul_comm (c γ), h1, one_mul]
       map_mul' := twistByCoeff_mul hc h
-      map_add' := fun x y => RealHahnSeries.ext fun γ => by simp only [twistByCoeff_coeff, RealHahnSeries.coeff_add, mul_add]
-      commutes' := fun a => RealHahnSeries.ext fun γ => by
-        rw [twistByCoeff_coeff, RealHahnSeries.algebraMap_eq_C]
-        by_cases hγ : γ = 0
-        · rw [hγ, h0, one_mul]
-        · rw [RealHahnSeries.coeff_C_of_ne_zero hγ, mul_zero] }
+      map_add' := fun x y => RealHahnSeries.ext fun γ => by simp only [twistByCoeff_coeff, RealHahnSeries.coeff_add, mul_add] }
+    fun a => RealHahnSeries.ext fun γ => by
+      change (twistByCoeff c (algebraMap k (RealHahnSeries κ) a)).coeff γ = _
+      rw [twistByCoeff_coeff, RealHahnSeries.algebraMap_eq_C]
+      by_cases hγ : γ = 0
+      · rw [hγ, h0, one_mul]
+      · rw [RealHahnSeries.coeff_C_of_ne_zero hγ, mul_zero]
   refine ⟨⟨e, fun x => le_antisymm (RealHahnSeries.norm_le_norm_of_support_subset fun γ hγ => ?_)
     (RealHahnSeries.norm_le_norm_of_support_subset fun γ hγ => ?_)⟩, fun _ _ => rfl⟩
   · change c γ * x.coeff γ = 0
@@ -199,8 +200,9 @@ theorem isGaussPoint_of_algebraicIndependent {Q : K →ₐ[k] RealHahnSeries κ}
     have h5 := algebraicIndependent_iff.1 h
       (∑ n ∈ g.support, monomial n (⟨(Q (g.coeff n)).coeff 0, _, h1 n, rfl⟩ : residueIntermediateField Q))
       ((aeval_sum_monomial _ _ _).trans h4)
-    have h6 := congrArg (coeff m) h5
-    simp only [coeff_sum, coeff_monomial, Finset.sum_ite_eq', mem_support_iff, coeff_zero] at h6
+    have h6 := congrArg (AddMonoidAlgebra.coeff · m) h5
+    simp only [coeff_sum, coeff_monomial, Finset.sum_ite_eq', mem_support_iff,
+      AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at h6
     rw [if_pos (by rw [h2]; exact one_ne_zero)] at h6
     have h7 : (Q (g.coeff m)).coeff 0 = 0 := congrArg Subtype.val h6
     rw [h2, map_one, coeff_zero_one] at h7

@@ -83,7 +83,7 @@ lemma exists_norm_sub_fstHom_lt_one_of_residue_isRoot {A : Subfield P} {G : Subr
     rw [natDegree_add_eq_left_of_degree_lt (by rwa [degree_X_pow]), natDegree_X_pow]
   refine exists_norm_sub_fstHom_lt_one_of_norm_eval₂_lt_one hG hroot u n f hf hfn ?_
   have hev : f.eval₂ (fstHom G) u = u ^ n + ∑ i : Fin n, fstHom G (c i) * u ^ (i : ℕ) := by
-    simp [f, eval₂_finset_sum]
+    simp [f, eval₂_finsetSum]
   have hpow : ∀ i : ℕ, ‖u ^ i‖ ≤ 1 := fun i => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hu
   have hterm : ∀ i : Fin n, ‖fstHom G (c i) * u ^ (i : ℕ)‖ ≤ 1 := fun i =>
@@ -95,7 +95,7 @@ lemma exists_norm_sub_fstHom_lt_one_of_residue_isRoot {A : Subfield P} {G : Subr
     residue_sum _ _ hterm]
   simp only [fun i : Fin n => residue_mul (hc1 i) (hpow (i : ℕ)), residue_pow hu, hc2]
   have := hq.as_sum
-  rw [this, eval_add, eval_pow, eval_X, eval_finset_sum] at hqu
+  rw [this, eval_add, eval_pow, eval_X, eval_finsetSum] at hqu
   simp only [eval_mul, eval_C, eval_pow, eval_X] at hqu
   rw [← hqu, Fin.sum_univ_eq_sum_range (fun i => q.coeff i * residue u ^ i)]
 
@@ -129,7 +129,7 @@ noncomputable def toValuationSubring {K : Type*} [Field K] (φ : K →+* P) :
 
 lemma norm_eval₂_eq_one_of_coeff_eq_one {K : Type*} [Field K] (φ : K →+* P) {ι : Type*} (t : ι → P)
     (ht : ∀ i, ‖t i‖ ≤ 1) (hind : AlgebraicIndependent (residueFieldOfImage φ) (fun i => residue (t i)))
-    (g : MvPolynomial ι (normLeOneSubring φ)) (I : ι →₀ ℕ) (hI : coeff I g = 1) :
+    (g : MvPolynomial ι (normLeOneSubring φ)) (I : ι →₀ ℕ) (hI : AddMonoidAlgebra.coeff g I = 1) :
     ‖eval₂ (φ.comp (normLeOneSubring φ).subtype) t g‖ = 1 := by
   let O := (NormedField.valuation (K := P)).valuationSubring
   let tO : ι → O := fun i => ⟨t i, mem_valuationSubring_iff.2 (ht i)⟩
@@ -150,8 +150,8 @@ lemma norm_eval₂_eq_one_of_coeff_eq_one {K : Type*} [Field K] (φ : K →+* P)
     rw [h1, h2, h3, ← eval₂_map]
     intro h0
     have := hind.eq_zero_of_aeval_eq_zero (map ρ g) h0
-    have hc := congrArg (coeff I) this
-    rw [coeff_map, hI, map_one, coeff_zero] at hc
+    have hc := congrArg (AddMonoidAlgebra.coeff · I) this
+    rw [coeff_map, hI, map_one, MvPolynomial.coeff_zero, Finsupp.zero_apply] at hc
     exact one_ne_zero hc
   rw [← he]
   have hle := mem_valuationSubring_iff.1 e.2
@@ -161,31 +161,31 @@ lemma norm_eval₂_eq_one_of_coeff_eq_one {K : Type*} [Field K] (φ : K →+* P)
 lemma exists_norm_eval₂_eq_max_norm_coeff {K : Type*} [Field K] (φ : K →+* P) {ι : Type*} (t : ι → P)
     (ht : ∀ i, ‖t i‖ ≤ 1) (hind : AlgebraicIndependent (residueFieldOfImage φ) (fun i => residue (t i)))
     (f : MvPolynomial ι K) (hf : f ≠ 0) :
-    ∃ I, ‖eval₂ φ t f‖ = ‖φ (coeff I f)‖ ∧ ∀ J, ‖φ (coeff J f)‖ ≤ ‖φ (coeff I f)‖ := by
+    ∃ I, ‖eval₂ φ t f‖ = ‖φ (AddMonoidAlgebra.coeff f I)‖ ∧ ∀ J, ‖φ (AddMonoidAlgebra.coeff f J)‖ ≤ ‖φ (AddMonoidAlgebra.coeff f I)‖ := by
   classical
-  obtain ⟨I, hI, hmax⟩ := Finset.exists_max_image f.support (fun J => ‖φ (coeff J f)‖)
+  obtain ⟨I, hI, hmax⟩ := Finset.exists_max_image f.support (fun J => ‖φ (AddMonoidAlgebra.coeff f J)‖)
     (Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, support_eq_empty]))
-  have hmax' : ∀ J, ‖φ (coeff J f)‖ ≤ ‖φ (coeff I f)‖ := fun J => by
+  have hmax' : ∀ J, ‖φ (AddMonoidAlgebra.coeff f J)‖ ≤ ‖φ (AddMonoidAlgebra.coeff f I)‖ := fun J => by
     by_cases hJ : J ∈ f.support
     · exact hmax J hJ
     · rw [notMem_support_iff.1 hJ, map_zero, norm_zero]; exact norm_nonneg _
   refine ⟨I, ?_, hmax'⟩
-  set c := coeff I f
+  set c := AddMonoidAlgebra.coeff f I
   have hc : c ≠ 0 := mem_support_iff.1 hI
   have hpos : 0 < ‖φ c‖ := norm_pos_iff.2 ((map_ne_zero φ).2 hc)
   let h := C c⁻¹ * f
-  have hb : ∀ J, ‖φ (coeff J h)‖ ≤ 1 := fun J => by
+  have hb : ∀ J, ‖φ (AddMonoidAlgebra.coeff h J)‖ ≤ 1 := fun J => by
     rw [coeff_C_mul, map_mul, norm_mul, map_inv₀, norm_inv]
     exact inv_mul_le_one_of_le₀ (hmax' J) hpos.le
-  let g : MvPolynomial ι (normLeOneSubring φ) := ∑ J ∈ h.support, monomial J (⟨coeff J h, hb J⟩ : normLeOneSubring φ)
+  let g : MvPolynomial ι (normLeOneSubring φ) := ∑ J ∈ h.support, monomial J (⟨AddMonoidAlgebra.coeff h J, hb J⟩ : normLeOneSubring φ)
   have hmap : map (normLeOneSubring φ).subtype g = h := by
     simp only [g, map_sum, map_monomial]
     conv_rhs => rw [h.as_sum]
     rfl
-  have hgI : coeff I g = 1 := Subtype.ext (by
-    have := congrArg (coeff I) hmap
+  have hgI : AddMonoidAlgebra.coeff g I = 1 := Subtype.ext (by
+    have := congrArg (AddMonoidAlgebra.coeff · I) hmap
     rw [coeff_map] at this
-    change ((coeff I g : normLeOneSubring φ) : K) = 1
+    change ((AddMonoidAlgebra.coeff g I : normLeOneSubring φ) : K) = 1
     rw [← Subring.coe_subtype, this]
     simp only [h, coeff_C_mul]
     exact inv_mul_cancel₀ hc)

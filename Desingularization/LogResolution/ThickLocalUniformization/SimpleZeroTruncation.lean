@@ -135,14 +135,14 @@ open Desingularization.LogResolution.FFiniteRings.SharpClosureProperties Desingu
 
 variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
 
-theorem exists_map_subtype_eq_of_coeff_mem {τ : Type} (B : Subring Ω) (P : MvPolynomial τ Ω) (h : ∀ d, coeff d P ∈ B) :
+theorem exists_map_subtype_eq_of_coeff_mem {τ : Type} (B : Subring Ω) (P : MvPolynomial τ Ω) (h : ∀ d, AddMonoidAlgebra.coeff P d ∈ B) :
     ∃ Q : MvPolynomial τ B, map B.subtype Q = P := by
-  refine ⟨∑ d ∈ P.support, monomial d ⟨coeff d P, h d⟩, ?_⟩
+  refine ⟨∑ d ∈ P.support, monomial d ⟨AddMonoidAlgebra.coeff P d, h d⟩, ?_⟩
   rw [map_sum]
   simp only [map_monomial, Subring.coe_subtype]
   exact (as_sum P).symm
 
-theorem aeval_mem_of_forall_coeff_mem {τ A : Type*} [CommRing A] (I : Ideal A) (x : τ → A) (P : MvPolynomial τ A) (h : ∀ d, coeff d P ∈ I) :
+theorem aeval_mem_of_forall_coeff_mem {τ A : Type*} [CommRing A] (I : Ideal A) (x : τ → A) (P : MvPolynomial τ A) (h : ∀ d, AddMonoidAlgebra.coeff P d ∈ I) :
     aeval x P ∈ I := by
   rw [as_sum P, map_sum]
   refine I.sum_mem fun d _ => ?_
@@ -163,7 +163,7 @@ theorem isPresentedFunctionValue_add_mul_of_solution (κ : Subfield Ω) (hsol : 
     {α ρ : Type} [Fintype α] [DecidableEq α] [Fintype ρ] [DecidableEq ρ]
     (n : ρ → ℕ) (arg : ∀ l, Fin (n l) → α) (φ : ∀ l, MvPowerSeries (Fin (n l)) κ)
     (E : α → MvPolynomial (α ⊕ ρ) Ω) (c Y : α → Ω) (ε : ℝ) (hε : ε < 1) (hE : ∀ j, CoeffNormLe ε (E j))
-    (hEB : ∀ j d, coeff d (E j) ∈ B) (hcB : ∀ j, c j ∈ B) (harg : ∀ l i, ‖c (arg l i)‖ < 1)
+    (hEB : ∀ j d, AddMonoidAlgebra.coeff (E j) d ∈ B) (hcB : ∀ j, c j ∈ B) (harg : ∀ l i, ‖c (arg l i)‖ < 1)
     (hY : ∀ j, ‖Y j - c j‖ < 1)
     (hz : ∀ j, Y j - c j + eval (Sum.elim Y fun l => ∑' d : Fin (n l) →₀ ℕ, (φ l d : Ω) * ∏ i, Y (arg l i) ^ d i) (E j) = 0)
     (z₀ lam : Ω) (hz₀ : z₀ ∈ B) (hlam : lam ∈ B) (j₀ : α) (hj₀ : c j₀ = 0) : IsPresentedFunctionValue κ B (z₀ + lam * Y j₀) := by
@@ -171,11 +171,11 @@ theorem isPresentedFunctionValue_add_mul_of_solution (κ : Subfield Ω) (hsol : 
   choose E' hE' using fun j => exists_map_subtype_eq_of_coeff_mem B (E j) (hEB j)
   let c' : α → B := fun j => ⟨c j, hcB j⟩
   let G : α → MvPolynomial (α ⊕ ρ) B := fun j => X (Sum.inl j) - C (c' j) + E' j
-  have hCoeffMemNormLtOne : ∀ j d, coeff d (E' j) ∈ normLtOneIdeal B := fun j d => Ideal.subset_span (by
+  have hCoeffMemNormLtOne : ∀ j d, AddMonoidAlgebra.coeff (E' j) d ∈ normLtOneIdeal B := fun j d => Ideal.subset_span (by
     have := hE j d
     rw [← hE' j, coeff_map] at this
     exact lt_of_le_of_lt this hε)
-  have hdI : ∀ j x d, coeff d (pderiv x (E' j)) ∈ normLtOneIdeal B := fun j x d => by
+  have hdI : ∀ j x d, AddMonoidAlgebra.coeff (pderiv x (E' j)) d ∈ normLtOneIdeal B := fun j x d => by
     rw [coeff_pderiv]; exact Ideal.mul_mem_right _ _ (hCoeffMemNormLtOne j _)
   obtain ⟨P, e, f, h1, h2, h3, h4⟩ := exists_implicitPresentation (F := Ω) (I := normLtOneIdeal B) n arg φ G c'
     (fun l i => Ideal.subset_span (harg l i))
@@ -242,8 +242,8 @@ noncomputable def mvPolynomialWithCoeffsIn (L : Subfield Ω) (τ : Type) : Subri
 
 theorem C_mem_mvPolynomialWithCoeffsIn {τ : Type} {x : Ω} (h : x ∈ L) : (C x : MvPolynomial τ Ω) ∈ mvPolynomialWithCoeffsIn L τ := ⟨C ⟨x, h⟩, by simp⟩
 theorem X_mem_mvPolynomialWithCoeffsIn {τ : Type} (i : τ) : (X i : MvPolynomial τ Ω) ∈ mvPolynomialWithCoeffsIn L τ := ⟨X i, by simp⟩
-theorem coeff_mem_of_mem_mvPolynomialWithCoeffsIn {τ : Type} {P : MvPolynomial τ Ω} (h : P ∈ mvPolynomialWithCoeffsIn L τ) (d) : coeff d P ∈ L := by
-  obtain ⟨Q, rfl⟩ := h; rw [coeff_map]; exact (coeff d Q).2
+theorem coeff_mem_of_mem_mvPolynomialWithCoeffsIn {τ : Type} {P : MvPolynomial τ Ω} (h : P ∈ mvPolynomialWithCoeffsIn L τ) (d) : AddMonoidAlgebra.coeff P d ∈ L := by
+  obtain ⟨Q, rfl⟩ := h; rw [coeff_map]; exact (AddMonoidAlgebra.coeff Q d).2
 theorem pderiv_mem_mvPolynomialWithCoeffsIn {τ : Type} {P : MvPolynomial τ Ω} (h : P ∈ mvPolynomialWithCoeffsIn L τ) (i : τ) : pderiv i P ∈ mvPolynomialWithCoeffsIn L τ := by
   obtain ⟨Q, rfl⟩ := h; exact ⟨pderiv i Q, (pderiv_map).symm⟩
 theorem aeval_mem_mvPolynomialWithCoeffsIn {τ τ' : Type} {P : MvPolynomial τ Ω} (h : P ∈ mvPolynomialWithCoeffsIn L τ) (u : τ → MvPolynomial τ' Ω)
@@ -311,12 +311,12 @@ theorem continuous_truncatedValues (M : ℕ) : Continuous (truncatedValues S M) 
 theorem continuous_truncatedJacobian (M : ℕ) : Continuous (truncatedJacobian S M) := by
   refine continuous_pi fun k => continuous_pi fun a => ?_
   show Continuous fun t => ∑ x, eval (truncatedValues S M t) (pderiv x (mappedEquation S k)) * truncatedLinearTerms S M t x a
-  refine continuous_finset_sum _ fun x _ => (continuous_eval_comp _ (continuous_truncatedValues S M)).mul ?_
+  refine continuous_finsetSum _ fun x _ => (continuous_eval_comp _ (continuous_truncatedValues S M)).mul ?_
   rcases x with i | l
   · exact continuous_const
   · show Continuous fun t : Fin S.m → Ω => ∑ i, eval (t ∘ S.arg l) (pderiv i (truncatedSeries S M l)) *
       (Pi.single (S.arg l i) (1 : Ω) : Fin S.m → Ω) a
-    exact continuous_finset_sum _ fun i _ =>
+    exact continuous_finsetSum _ fun i _ =>
       (continuous_eval_comp _ (continuous_pi fun i => continuous_apply _)).mul continuous_const
 
 theorem eval_truncatedSeries (M : ℕ) (l : Fin S.r) (z : Fin (S.n l) → Ω) :
@@ -350,7 +350,7 @@ theorem tendsto_truncatedJacobian (hc : ∀ c : κ, ‖(c : Ω)‖ ≤ 1) {θ : 
   simp only [truncatedJacobian, Matrix.of_apply, PowerSeriesSystem.jacobian, mappedEquation]
   conv => arg 1; ext M; rw [chainRuleValue, Fintype.sum_sum_type]
   simp only [pderiv_map, ← eval_map]
-  refine Tendsto.add ?_ (tendsto_finset_sum _ fun l _ => (he _).mul ?_)
+  refine Tendsto.add ?_ (tendsto_finsetSum _ fun l _ => (he _).mul ?_)
   · have : ∀ M, ∑ i : Fin S.m, eval (truncatedValues S M y) (map L.subtype (pderiv (Sum.inl i) (S.G k))) * truncatedLinearTerms S M y (Sum.inl i) a =
         eval (truncatedValues S M y) (map L.subtype (pderiv (Sum.inl a) (S.G k))) := fun M => by
       rw [Finset.sum_eq_single a]
@@ -360,7 +360,7 @@ theorem tendsto_truncatedJacobian (hc : ∀ c : κ, ‖(c : Ω)‖ ≤ 1) {θ : 
     simp only [this]
     exact he _
   · simp only [truncatedLinearTerms, Sum.elim_inr, chainRuleValue]
-    refine tendsto_finset_sum _ fun i _ => ?_
+    refine tendsto_finsetSum _ fun i _ => ?_
     by_cases h : S.arg l i = a
     · simp only [if_pos h, h, Pi.single_eq_same, mul_one, eval_pderiv_truncatedSeries]
       exact (summable_coeff_mul_prod_pow_sub_single h0 h1 (fun d => (S.φ l d : Ω)) (fun d => hc _) (y ∘ S.arg l) (hy l) i).hasSum.comp (tendsto_box_atTop _)

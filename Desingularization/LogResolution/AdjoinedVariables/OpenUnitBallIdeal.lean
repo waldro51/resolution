@@ -48,9 +48,9 @@ theorem exists_mem_norm_eval_eq_one_of_infinite {e : ℕ} {ι : Type*} (S : Fins
   have hfac : ∀ j ∈ S, map mk (q' j) ≠ 0 := by
     intro j hj h0
     obtain ⟨d, hd⟩ := hq1 j hj
-    have h1 := congrArg (coeff d) h0
-    rw [coeff_map, coeff_zero, Ideal.Quotient.eq_zero_iff_mem, mem_openUnitBallIdeal] at h1
-    have h2 : ((coeff d (q' j) : unitBallSubring F) : F) = (q j).coeff d := by
+    have h1 := congrArg (AddMonoidAlgebra.coeff · d) h0
+    rw [coeff_map, MvPolynomial.coeff_zero, Finsupp.zero_apply, Ideal.Quotient.eq_zero_iff_mem, mem_openUnitBallIdeal] at h1
+    have h2 : ((AddMonoidAlgebra.coeff (q' j) d : unitBallSubring F) : F) = (q j).coeff d := by
       rw [← hq' j hj, coeff_map]; rfl
     rw [h2, hd] at h1
     exact lt_irrefl _ h1

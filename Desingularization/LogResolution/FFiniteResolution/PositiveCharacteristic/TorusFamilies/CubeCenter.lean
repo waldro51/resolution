@@ -130,21 +130,21 @@ theorem algebraicIndependent_of_le_fieldRange (i : K →ₐ[k] L) (S : Subalgebr
   have h2 : p.map (inclusionFieldRange i S hS) = 0 := (injective_iff_map_eq_zero _).1
     (algebraicIndependent_iff_injective_aeval.1 hv) _ (by rw [aeval_map_inclusionFieldRange]; exact hp)
   ext d
-  have := congrArg (fun q => ((MvPolynomial.coeff d q : i.fieldRange) : L)) h2
+  have := congrArg (fun q => ((AddMonoidAlgebra.coeff q d : i.fieldRange) : L)) h2
   simpa [MvPolynomial.coeff_map, inclusionFieldRange] using this
 
 theorem mul_coeff_eq_of_mul_aeval_eq (i : K →ₐ[k] L) (S : Subalgebra k L) (hS : ∀ x ∈ S, x ∈ i.fieldRange) {ι : Type} (v : ι → L)
     (hv : AlgebraicIndependent i.fieldRange v) (x : L) (hx : x ∈ i.fieldRange) (P Q : MvPolynomial ι S)
     (h : x * MvPolynomial.aeval v P = MvPolynomial.aeval v Q) (d : ι →₀ ℕ) :
-    x * ((MvPolynomial.coeff d P : S) : L) = ((MvPolynomial.coeff d Q : S) : L) := by
+    x * ((AddMonoidAlgebra.coeff P d : S) : L) = ((AddMonoidAlgebra.coeff Q d : S) : L) := by
   have h2 := (algebraicIndependent_iff_injective_aeval.1 hv)
     (a₁ := MvPolynomial.C ⟨x, hx⟩ * P.map (inclusionFieldRange i S hS)) (a₂ := Q.map (inclusionFieldRange i S hS))
     (by rw [map_mul, MvPolynomial.aeval_C, aeval_map_inclusionFieldRange, aeval_map_inclusionFieldRange]; exact h)
-  have := congrArg (fun q => ((MvPolynomial.coeff d q : i.fieldRange) : L)) h2
+  have := congrArg (fun q => ((AddMonoidAlgebra.coeff q d : i.fieldRange) : L)) h2
   simpa [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map, inclusionFieldRange] using this
 
 theorem aeval_mem_nonUnitsIn (hB : SubalgebraSpecProperties k) {R' : Subalgebra k L} (hl : BirationalSubalgebras.IsLocalSubalgebra R') (S : Subalgebra k L) {ι : Type}
-    (v : ι → L) (hv : ∀ a, v a ∈ R') (P : MvPolynomial ι S) (hP : ∀ d, ((MvPolynomial.coeff d P : S) : L) ∈ nonUnitsIn R') :
+    (v : ι → L) (hv : ∀ a, v a ∈ R') (P : MvPolynomial ι S) (hP : ∀ d, ((AddMonoidAlgebra.coeff P d : S) : L) ∈ nonUnitsIn R') :
     MvPolynomial.aeval v P ∈ nonUnitsIn R' := by
   rw [← hB.nonU_add hl, MvPolynomial.aeval_def, MvPolynomial.eval₂_eq]
   unfold spanIn
@@ -210,15 +210,15 @@ theorem comap_mem_spec_of_mem_spec_localizationAway (hB : SubalgebraSpecProperti
   have hU : IsUnitIn R' (m ^ (n1 + n2) * s) := by
     refine ⟨mul_mem (pow_mem (hle (hDa hm)) _) hsu.1, mul_ne_zero (pow_ne_zero _ hm0) hs0, ?_⟩
     rw [mul_inv, ← inv_pow]; exact mul_mem (pow_mem hinv _) hsu.2.2
-  obtain ⟨d, hd⟩ : ∃ d, IsUnitIn R' ((MvPolynomial.coeff d P : R.map i) : L) := by
+  obtain ⟨d, hd⟩ : ∃ d, IsUnitIn R' ((AddMonoidAlgebra.coeff P d : R.map i) : L) := by
     by_contra hall
     push Not at hall
-    have := aeval_mem_nonUnitsIn hB hl' (R.map i) v hvR P fun d => ⟨hSR _ (MvPolynomial.coeff d P).2, hall d⟩
+    have := aeval_mem_nonUnitsIn hB hl' (R.map i) v hvR P fun d => ⟨hSR _ (AddMonoidAlgebra.coeff P d).2, hall d⟩
     rw [hP] at this
     exact this.2 hU
   have hce := mul_coeff_eq_of_mul_aeval_eq i (R.map i) hS v hv (i x) ⟨x, rfl⟩ P Q key d
-  obtain ⟨b, hb, hbe⟩ := Subalgebra.mem_map.1 (MvPolynomial.coeff d P).2
-  obtain ⟨a, ha, hae⟩ := Subalgebra.mem_map.1 (MvPolynomial.coeff d Q).2
+  obtain ⟨b, hb, hbe⟩ := Subalgebra.mem_map.1 (AddMonoidAlgebra.coeff P d).2
+  obtain ⟨a, ha, hae⟩ := Subalgebra.mem_map.1 (AddMonoidAlgebra.coeff Q d).2
   rw [← hbe, ← hae, ← map_mul] at hce
   rw [← hbe] at hd
   have hxb : x * b = a := i.toRingHom.injective hce

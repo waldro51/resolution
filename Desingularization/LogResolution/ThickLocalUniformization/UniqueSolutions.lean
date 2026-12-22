@@ -129,7 +129,7 @@ theorem sharpClosureValueFromFiniteSet : SharpClosureValueFromFiniteSet.{u} := b
   let cc : Fin S.m ⊕ ρ → Ω := Sum.elim (fun _ => 0) fun p => t (S.arg p.1 p.2)
   let Y : Fin S.m ⊕ ρ → Ω := Sum.elim (fun a => (y a - t a) / lam) fun p => y (S.arg p.1 p.2)
   have hε : max (1 / 2 : ℝ) θ < 1 := max_lt (by norm_num) h1
-  refine ⟨(Finset.univ.biUnion fun j => (E j).support.image fun d => coeff d (E j)) ∪
+  refine ⟨(Finset.univ.biUnion fun j => (E j).support.image fun d => AddMonoidAlgebra.coeff (E j) d) ∪
     (Finset.univ.image cc ∪ {t j₀, lam}), fun w hw => ?_, fun B _ hκ hB hT => ?_⟩
   · simp only [Finset.mem_union, Finset.mem_biUnion, Finset.mem_image, Finset.mem_insert, Finset.mem_singleton] at hw
     rcases hw with ⟨j, -, d, -, rfl⟩ | ⟨j, -, rfl⟩ | rfl | rfl
@@ -262,7 +262,7 @@ theorem exists_finset_mem_localizationAtNormOne (K : Subfield Ω) {N : ℕ} (a :
     · rw [eval₂_eq]
       refine norm_sum_le_of_forall_norm_le _ _ zero_le_one fun d _ => ?_
       have : ‖∏ i ∈ d.support, a i ^ d i‖ ≤ 1 := by
-        rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+        rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
           rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i)
       simpa using norm_mul_le_mul_of_norm_le (hQ'c d) this
     · have := hG Q' d₀

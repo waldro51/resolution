@@ -42,7 +42,7 @@ noncomputable def monomialValue {e : ℕ} (σ : Fin e → F) (d : Fin e →₀ �
 theorem norm_monomialValue_le_one {e : ℕ} (σ : Fin e → F) (hσ : ∀ i, ‖σ i‖ ≤ 1) (d : Fin e →₀ ℕ) : ‖monomialValue σ d‖ ≤ 1 := by
   unfold monomialValue
   rw [norm_prod]
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hσ i)
 
 variable [CompleteSpace F]
@@ -97,7 +97,7 @@ theorem norm_eval₂Hom_le_of_norm_coeff_le {A : Type u} [CommRing A] {e : ℕ} 
   rw [norm_mul]
   refine mul_le_of_le_one_right (norm_nonneg _) ?_ |>.trans (hb d)
   rw [norm_prod]
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hσ i)
 
 theorem coeff_mem_pow_of_mem_map_C_pow {A : Type u} [CommRing A] {e : ℕ} (I₀ : Ideal A) (n : ℕ) (b : MvPolynomial (Fin e) A)
@@ -226,7 +226,7 @@ noncomputable def coeffCauchySeq (s : AdicCauchySequence (I₀.map (C : A →+* 
     (d : Fin e →₀ ℕ) : AdicCauchySequence I₀ A :=
   ⟨fun n => (s n).coeff d, fun {m n} hmn => by
     apply smodEq_of_sub_mem_pow
-    rw [← coeff_sub]
+    rw [← MvPolynomial.coeff_sub]
     exact TateExpansion.coeff_mem_pow_of_mem_map_C_pow I₀ m _ (sub_mem_pow_of_smodEq _ m _ _ (s.property hmn)) d⟩
 
 noncomputable def coeffCompletion (x : AdicCompletion (I₀.map (C : A →+* MvPolynomial (Fin e) A)) (MvPolynomial (Fin e) A))
@@ -250,7 +250,7 @@ theorem coeffCompletion_mk (s : AdicCauchySequence (I₀.map (C : A →+* MvPoly
   simp only [AdicCompletion.mk_apply_coe, Submodule.mkQ_apply]
   rw [Submodule.Quotient.eq]
   have := TateExpansion.coeff_mem_pow_of_mem_map_C_pow I₀ n _ (hdiff n) d
-  rw [coeff_sub] at this
+  rw [MvPolynomial.coeff_sub] at this
   simpa [coeffCauchySeq] using this
 
 noncomputable def evalAddHom {R : Type u} [CommRing R] (J : Ideal R) (n : ℕ) : AdicCauchySequence J R →+ R :=
@@ -263,7 +263,7 @@ theorem coeffCauchySeq_mul (s t : AdicCauchySequence (I₀.map (C : A →+* MvPo
   intro n
   change ((s * t) n).coeff d = evalAddHom I₀ n (∑ p ∈ Finset.HasAntidiagonal.antidiagonal d, coeffCauchySeq I₀ s p.1 * coeffCauchySeq I₀ t p.2)
   rw [map_sum]
-  show coeff d (s n * t n) = _
+  show AddMonoidAlgebra.coeff (s n * t n) d = _
   rw [coeff_mul]
   refine Finset.sum_congr rfl fun p _ => ?_
   rfl
@@ -273,7 +273,7 @@ theorem coeffCauchySeq_add (s t : AdicCauchySequence (I₀.map (C : A →+* MvPo
   apply AdicCauchySequence.ext
   intro n
   simp only [coeffCauchySeq, AdicCauchySequence.add_apply]
-  exact coeff_add d _ _
+  exact MvPolynomial.coeff_add d _ _
 
 theorem coeffCompletion_add (x y : AdicCompletion (I₀.map (C : A →+* MvPolynomial (Fin e) A)) (MvPolynomial (Fin e) A))
     (d : Fin e →₀ ℕ) : coeffCompletion I₀ (x + y) d = coeffCompletion I₀ x d + coeffCompletion I₀ y d := by
@@ -515,7 +515,7 @@ theorem exists_tateExpansion_eq_extendToCompletion (A : Type u) [CommRing A] [Al
   obtain ⟨θ, h0, h1, hb⟩ := ExtensionToCompletion.exists_norm_le_pow_of_mem_pow I₀ hfg₀ π hπ₀
   have hstep : ∀ n d, ‖π ((s n).coeff d) - π ((s (n + 1)).coeff d)‖ ≤ θ ^ n := by
     intro n d
-    rw [← map_sub, ← coeff_sub]
+    rw [← map_sub, ← MvPolynomial.coeff_sub]
     exact hb n _ (coeff_mem_pow_of_mem_map_C_pow I₀ n _ (ExtensionToCompletion.sub_succ_mem_pow J₀ s n) d)
   have hlim : ∀ d, Tendsto (fun n => π ((s n).coeff d)) atTop
       (𝓝 (limUnder atTop fun n => π ((s n).coeff d))) := fun d =>

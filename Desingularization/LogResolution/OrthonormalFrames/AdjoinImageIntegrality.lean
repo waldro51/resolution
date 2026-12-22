@@ -162,7 +162,7 @@ theorem isAlgebraic_residue_of_isIntegral (hv : ∀ r : ℝ, 0 < r → ∃ c ∈
   let Pa : (Algebra.adjoin (residueSubfield L) s')[X] := ∑ i : Fin (d + 1), C ⟨residue (u i), hmem i⟩ * X ^ (i : ℕ)
   have hPa : Pa ≠ 0 := by
     intro h0
-    have := congrArg (fun f => Polynomial.coeff f (i0 : ℕ)) h0
+    have := congrArg (fun f => AddMonoidAlgebra.coeff f (i0 : ℕ)) h0
     simp only [Pa, finsetSum_coeff, coeff_C_mul_X_pow, coeff_zero] at this
     rw [Finset.sum_eq_single i0 (fun k _ hk => if_neg (fun h => hk (Fin.ext h.symm)))
       (fun h => absurd (Finset.mem_univ _) h), if_pos rfl] at this

@@ -36,7 +36,7 @@ lemma monomialValue_add {ι : Type*} [Fintype ι] (y : ι → Ω) (n n' : ι →
 lemma norm_monomialValue_le_pow_degree {ι : Type*} [Fintype ι] (y : ι → Ω) {ρ : ℝ} (_hρ : 0 ≤ ρ) (hy : ∀ i, ‖y i‖ ≤ ρ)
     (n : ι →₀ ℕ) : ‖monomialValue y n‖ ≤ ρ ^ Finsupp.degree n := by
   rw [monomialValue, norm_prod, Finsupp.degree_eq_sum, ← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_le_prod (fun i _ => by positivity)
+  exact Finset.prod_le_prod₀ (fun i _ => by positivity)
     (fun i _ => by rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (hy i) _)
 
 lemma exists_norm_le_lt_one {ι : Type*} [Fintype ι] (y : ι → Ω) (hy : ∀ i, ‖y i‖ < 1) :
@@ -162,7 +162,7 @@ lemma prodLinearFormsPow_map {R S : Type*} [CommSemiring R] [CommSemiring S] (f 
   simp [prodLinearFormsPow, map_prod, map_pow, map_sum]
 
 lemma coeff_prodLinearFormsPow_eq_zero_of_degree_ne {R : Type*} [CommSemiring R] {a : ℕ} (A : Matrix (Fin a) (Fin a) R)
-    {d n : Fin a →₀ ℕ} (h : d.degree ≠ n.degree) : MvPolynomial.coeff n (prodLinearFormsPow A d) = 0 :=
+    {d n : Fin a →₀ ℕ} (h : d.degree ≠ n.degree) : AddMonoidAlgebra.coeff (prodLinearFormsPow A d) n = 0 :=
   (isHomogeneous_prodLinearFormsPow A d).coeff_eq_zero (Ne.symm h)
 
 noncomputable def degreeLE {a : ℕ} (N : ℕ) : Finset (Fin a →₀ ℕ) := (Finsupp.finite_of_degree_le N).toFinset
@@ -181,7 +181,7 @@ lemma coe_prodLinearFormsPow {a : ℕ} (A : Matrix (Fin a) (Fin a) Ω) (d : Fin 
 
 lemma coeff_linearSubst {a : ℕ} (A : Matrix (Fin a) (Fin a) Ω) (f : MvPowerSeries (Fin a) Ω)
     (n : Fin a →₀ ℕ) :
-    coeff n (linearSubst A f) = ∑ d ∈ degreeLE n.degree, coeff d f * MvPolynomial.coeff n (prodLinearFormsPow A d) := by
+    coeff n (linearSubst A f) = ∑ d ∈ degreeLE n.degree, coeff d f * AddMonoidAlgebra.coeff (prodLinearFormsPow A d) n := by
   classical
   rw [linearSubst, coe_substAlgHom,
     coeff_subst (MvPowerSeries.hasSubst_of_constantCoeff_zero fun i => by simp)]
@@ -206,7 +206,7 @@ lemma prodLinearFormsPow_map_subtype {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁)
 
 lemma norm_coeff_prodLinearFormsPow_le_one (hF : IsCoefficientField F₁) {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁)
     (d n : Fin a →₀ ℕ) :
-    ‖MvPolynomial.coeff n (prodLinearFormsPow (A.map (↑) : Matrix (Fin a) (Fin a) Ω) d)‖ ≤ 1 := by
+    ‖AddMonoidAlgebra.coeff (prodLinearFormsPow (A.map (↑) : Matrix (Fin a) (Fin a) Ω) d) n‖ ≤ 1 := by
   rw [prodLinearFormsPow_map_subtype, MvPolynomial.coeff_map]
   exact norm_coe_le_one hF _
 
@@ -214,13 +214,13 @@ noncomputable def linearChangeInr {ι : Type*} {a : ℕ} (A : Matrix (Fin a) (Fi
     (G : MvPowerSeries (ι ⊕ Fin a) F₁) : MvPowerSeries (ι ⊕ Fin a) F₁ :=
   fun p => ∑ d ∈ degreeLE (Finsupp.sumFinsuppEquivProdFinsupp p).2.degree,
     coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm ((Finsupp.sumFinsuppEquivProdFinsupp p).1, d)) G *
-      MvPolynomial.coeff (Finsupp.sumFinsuppEquivProdFinsupp p).2 (prodLinearFormsPow A d)
+      (prodLinearFormsPow A d).coeff (Finsupp.sumFinsuppEquivProdFinsupp p).2
 
 lemma coeff_linearChangeInr {ι : Type*} {a : ℕ} (A : Matrix (Fin a) (Fin a) F₁) (G : MvPowerSeries (ι ⊕ Fin a) F₁)
     (ν : ι →₀ ℕ) (m : Fin a →₀ ℕ) :
     coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (ν, m)) (linearChangeInr A G) =
       ∑ d ∈ degreeLE m.degree, coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (ν, d)) G *
-        MvPolynomial.coeff m (prodLinearFormsPow A d) := by
+        AddMonoidAlgebra.coeff (prodLinearFormsPow A d) m := by
   unfold linearChangeInr
   rw [coeff_mk, Equiv.apply_symm_apply]
 
@@ -241,7 +241,7 @@ lemma linearSubst_substInl (hF : IsCoefficientField F₁) {ι : Type*} [Fintype 
   · simp_rw [mul_assoc]
     have := summable_mul_monomialValue_of_norm_le y hy
       (fun n => ((coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (n, d)) G : F₁) : Ω) *
-        ((MvPolynomial.coeff m (prodLinearFormsPow A d) : F₁) : Ω)) (C := 1)
+        ((AddMonoidAlgebra.coeff (prodLinearFormsPow A d) m : F₁) : Ω)) (C := 1)
       (fun n => by rw [norm_mul]; exact mul_le_one₀ (norm_coe_le_one hF _) (norm_nonneg _) (norm_coe_le_one hF _))
     refine this.congr (fun n => ?_)
     ring
@@ -255,7 +255,7 @@ lemma eval_linearSubst (hF : IsCoefficientField F₁) {a : ℕ} (A : Matrix (Fin
   classical
   set A' : Matrix (Fin a) (Fin a) Ω := A.map (↑)
   set F : (Fin a →₀ ℕ) × (Fin a →₀ ℕ) → Ω :=
-    fun x => coeff x.1 f * MvPolynomial.coeff x.2 (prodLinearFormsPow A' x.1) * monomialValue z x.2 with hFdef
+    fun x => coeff x.1 f * AddMonoidAlgebra.coeff (prodLinearFormsPow A' x.1) x.2 * monomialValue z x.2 with hFdef
   obtain ⟨ρ, h0, h1, hle⟩ := exists_norm_le_lt_one z hz
   have hsum : Summable F := by
     apply NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero
@@ -271,7 +271,7 @@ lemma eval_linearSubst (hF : IsCoefficientField F₁) {a : ℕ} (A : Matrix (Fin
     · simp only [hFdef, norm_mul]
       have := norm_coeff_prodLinearFormsPow_le_one (Ω := Ω) hF A x.1 x.2
       have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC 0)
-      calc ‖coeff x.1 f‖ * ‖MvPolynomial.coeff x.2 (prodLinearFormsPow A' x.1)‖ * ‖monomialValue z x.2‖
+      calc ‖coeff x.1 f‖ * ‖AddMonoidAlgebra.coeff (prodLinearFormsPow A' x.1) x.2‖ * ‖monomialValue z x.2‖
           ≤ C * 1 * ρ ^ x.2.degree :=
             mul_le_mul (mul_le_mul (hC _) this (norm_nonneg _) hC0) (norm_monomialValue_le_pow_degree z h0 hle _)
               (norm_nonneg _) (by positivity)
@@ -429,7 +429,7 @@ lemma evalSeries_sum (hF : IsCoefficientField F₁) {ι α : Type*} [Fintype ι]
   exact Summable.tsum_finsetSum (fun j _ => summable_coeff_mul_monomialValue hF y hy (P j))
 
 lemma tsum_coeff_mul_monomialValue_eq_eval₂ {κ : Type*} [Fintype κ] (w : κ → Ω) (p : MvPolynomial κ F₁) :
-    ∑' ξ, ((MvPolynomial.coeff ξ p : F₁) : Ω) * monomialValue w ξ = MvPolynomial.eval₂ F₁.subtype w p := by
+    ∑' ξ, ((AddMonoidAlgebra.coeff p ξ : F₁) : Ω) * monomialValue w ξ = MvPolynomial.eval₂ F₁.subtype w p := by
   classical
   rw [MvPolynomial.eval₂_eq', tsum_eq_sum (s := p.support)]
   · rfl
@@ -473,8 +473,8 @@ noncomputable def normalizedSeries {ι J : Type*} [Fintype J] {a : ℕ} (b : (Fi
     (lam : J → F₁) : MvPowerSeries ((ι ⊕ J) ⊕ Fin a) F₁ :=
   fun p => ∑ j, coeff (Finsupp.sumFinsuppEquivProdFinsupp (Finsupp.sumFinsuppEquivProdFinsupp p).1).1
       (b (Finsupp.sumFinsuppEquivProdFinsupp p).2 j) *
-    MvPolynomial.coeff (Finsupp.sumFinsuppEquivProdFinsupp (Finsupp.sumFinsuppEquivProdFinsupp p).1).2
-      (MvPolynomial.C (lam j) + MvPolynomial.X j)
+    (MvPolynomial.C (lam j) + MvPolynomial.X j).coeff
+      (Finsupp.sumFinsuppEquivProdFinsupp (Finsupp.sumFinsuppEquivProdFinsupp p).1).2
 
 lemma coeff_substInl_normalizedSeries (hF : IsCoefficientField F₁) {ι J : Type*} [Fintype ι] [Fintype J] {a : ℕ}
     (y : ι → Ω) (hy : ∀ i, ‖y i‖ < 1) (w : J → Ω) (hw : ∀ j, ‖w j‖ < 1)
@@ -486,7 +486,7 @@ lemma coeff_substInl_normalizedSeries (hF : IsCoefficientField F₁) {ι J : Typ
       ((coeff (Finsupp.sumFinsuppEquivProdFinsupp.symm (Finsupp.sumFinsuppEquivProdFinsupp.symm x, m))
         (normalizedSeries b lam) : F₁) : Ω) * monomialValue (Sum.elim y w) (Finsupp.sumFinsuppEquivProdFinsupp.symm x) =
       ∑ j, (((coeff x.1 (b m j) : F₁) : Ω) * monomialValue y x.1) *
-        (((MvPolynomial.coeff x.2 (MvPolynomial.C (lam j) + MvPolynomial.X j) : F₁) : Ω) * monomialValue w x.2) := by
+        (((AddMonoidAlgebra.coeff (MvPolynomial.C (lam j) + MvPolynomial.X j) x.2 : F₁) : Ω) * monomialValue w x.2) := by
     intro x
     have hmono : monomialValue (Sum.elim y w) (Finsupp.sumFinsuppEquivProdFinsupp.symm x) =
         monomialValue y x.1 * monomialValue w x.2 := by
@@ -498,13 +498,13 @@ lemma coeff_substInl_normalizedSeries (hF : IsCoefficientField F₁) {ι J : Typ
     rw [Finset.sum_mul]
     exact Finset.sum_congr rfl (fun j _ => by ring)
   have hB : ∀ j, Summable fun ξ : J →₀ ℕ =>
-      ((MvPolynomial.coeff ξ (MvPolynomial.C (lam j) + MvPolynomial.X j) : F₁) : Ω) * monomialValue w ξ :=
+      ((AddMonoidAlgebra.coeff (MvPolynomial.C (lam j) + MvPolynomial.X j) ξ : F₁) : Ω) * monomialValue w ξ :=
     fun j => summable_mul_monomialValue_of_norm_le w hw _ (C := 1) (fun n => norm_coe_le_one hF _)
   have hP : ∀ j, Summable fun x : (ι →₀ ℕ) × (J →₀ ℕ) =>
       (((coeff x.1 (b m j) : F₁) : Ω) * monomialValue y x.1) *
-        (((MvPolynomial.coeff x.2 (MvPolynomial.C (lam j) + MvPolynomial.X j) : F₁) : Ω) * monomialValue w x.2) :=
+        (((AddMonoidAlgebra.coeff (MvPolynomial.C (lam j) + MvPolynomial.X j) x.2 : F₁) : Ω) * monomialValue w x.2) :=
     fun j => summable_prod_mul_monomialValue y hy w hw (fun n => ((coeff n (b m j) : F₁) : Ω))
-      (fun n => ((MvPolynomial.coeff n (MvPolynomial.C (lam j) + MvPolynomial.X j) : F₁) : Ω))
+      (fun n => ((AddMonoidAlgebra.coeff (MvPolynomial.C (lam j) + MvPolynomial.X j) n : F₁) : Ω))
       (fun n => norm_coe_le_one hF _) (fun n => norm_coe_le_one hF _)
   rw [tsum_congr hterm, Summable.tsum_finsetSum (fun j _ => hP j)]
   refine Finset.sum_congr rfl (fun j _ => ?_)
@@ -637,7 +637,7 @@ noncomputable def aevalLastVar {K : Type*} [Field K] (a : ℕ) : MvPolynomial (F
   MvPolynomial.aeval fun k => if k = Fin.last a then Polynomial.X else 0
 
 lemma coeff_aevalLastVar {K : Type*} [Field K] {a : ℕ} (p : MvPolynomial (Fin (a + 1)) K) (j : ℕ) :
-    (aevalLastVar a p).coeff j = MvPolynomial.coeff (Finsupp.single (Fin.last a) j) p := by
+    (aevalLastVar a p).coeff j = AddMonoidAlgebra.coeff p (Finsupp.single (Fin.last a) j) := by
   classical
   induction p using MvPolynomial.induction_on' with
   | monomial u c =>
@@ -689,13 +689,13 @@ lemma aevalLastVar_prodLinearFormsPow {K : Type*} [Field K] {a : ℕ} (A : Matri
 
 lemma coeff_single_last_prodLinearFormsPow {K : Type*} [Field K] {a : ℕ} (A : Matrix (Fin (a + 1)) (Fin (a + 1)) K)
     (d : Fin (a + 1) →₀ ℕ) (j : ℕ) :
-    MvPolynomial.coeff (Finsupp.single (Fin.last a) j) (prodLinearFormsPow A d) =
+    AddMonoidAlgebra.coeff (prodLinearFormsPow A d) (Finsupp.single (Fin.last a) j) =
       if j = d.degree then ∏ i, A i (Fin.last a) ^ d i else 0 := by
   rw [← coeff_aevalLastVar, aevalLastVar_prodLinearFormsPow, Polynomial.coeff_C_mul_X_pow]
 
 noncomputable def linearChangeSeries {K : Type*} [Field K] {a : ℕ} (A : Matrix (Fin a) (Fin a) K)
     (H : MvPowerSeries (Fin a) K) : MvPowerSeries (Fin a) K :=
-  fun n => ∑ d ∈ degreeLE n.degree, coeff d H * MvPolynomial.coeff n (prodLinearFormsPow A d)
+  fun n => ∑ d ∈ degreeLE n.degree, coeff d H * AddMonoidAlgebra.coeff (prodLinearFormsPow A d) n
 
 lemma exists_isRegularInLastVar_linearChangeSeries {K : Type u} [Field K] [Infinite K] {a : ℕ} (H : MvPowerSeries (Fin (a + 1)) K)
     (hH : H ≠ 0) : ∃ A : Matrix (Fin (a + 1)) (Fin (a + 1)) K, IsUnit A ∧ ∃ D, IsRegularInLastVar (linearChangeSeries A H) D := by
@@ -716,7 +716,7 @@ lemma exists_isRegularInLastVar_linearChangeSeries {K : Type u} [Field K] [Infin
   set P : MvPolynomial (Fin (a + 1)) K := ∑ d ∈ S, MvPolynomial.monomial d (coeff d H) with hPdef
   have hP : P ≠ 0 := by
     intro h0
-    have h1 : MvPolynomial.coeff m₀ P = coeff m₀ H := by
+    have h1 : AddMonoidAlgebra.coeff P m₀ = coeff m₀ H := by
       simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
       rw [Finset.sum_ite_eq']
       rw [if_pos]

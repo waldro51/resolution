@@ -34,7 +34,7 @@ theorem rename_lawPolynomialFinTwo (c : R) : MvPolynomial.rename finTwoToOptionU
   simp [lawPolynomialFinTwo, lawPolynomialOption, finTwoToOptionUnit]
 
 theorem groupLawCoeff_eq {F : Type*} [Field F] (c : F) (e e₁ e₂ : ℕ) : groupLawCoeff c e e₁ e₂ =
-    MvPolynomial.coeff ((Finsupp.single () e₂).optionElim e₁) (lawPolynomialOption c ^ e) := by
+    AddMonoidAlgebra.coeff (lawPolynomialOption c ^ e) ((Finsupp.single () e₂).optionElim e₁) := by
   have hy : (Finsupp.single () e₂).optionElim e₁ =
       (Finsupp.single (0 : Fin 2) e₁ + Finsupp.single (1 : Fin 2) e₂).mapDomain finTwoToOptionUnit := by
     ext i
@@ -53,7 +53,7 @@ theorem hasSubst_lawPowerSeries (c : R) : PowerSeries.HasSubst (lawPowerSeries c
   PowerSeries.HasSubst.of_constantCoeff_zero (constantCoeff_lawPowerSeries c)
 
 theorem coeff_lawPowerSeries_pow (c : R) (d : ℕ) (y : Option Unit →₀ ℕ) :
-    MvPowerSeries.coeff y (lawPowerSeries c ^ d) = MvPolynomial.coeff y (lawPolynomialOption c ^ d) := by
+    MvPowerSeries.coeff y (lawPowerSeries c ^ d) = AddMonoidAlgebra.coeff (lawPolynomialOption c ^ d) y := by
   rw [lawPowerSeries, ← MvPolynomial.coe_pow, MvPolynomial.coeff_coe]
 
 theorem coeff_lawPowerSeries_pow_eq_zero (c : R) {d : ℕ} {y : Option Unit →₀ ℕ} (h : y.degree < d) :
@@ -68,7 +68,7 @@ theorem degree_optionElim_single (e₁ e₂ : ℕ) : ((Finsupp.single () e₂).o
 end
 
 theorem map_coeff_lawPolynomialOption {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (c : R) (d : ℕ) (y : Option Unit →₀ ℕ) :
-    φ (MvPolynomial.coeff y (lawPolynomialOption c ^ d)) = MvPolynomial.coeff y (lawPolynomialOption (φ c) ^ d) := by
+    φ (AddMonoidAlgebra.coeff (lawPolynomialOption c ^ d) y) = AddMonoidAlgebra.coeff (lawPolynomialOption (φ c) ^ d) y := by
   rw [← MvPolynomial.coeff_map, map_pow]
   congr 2
   simp [lawPolynomialOption]

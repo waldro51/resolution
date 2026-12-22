@@ -32,7 +32,7 @@ lemma prod_X_pow_eq_monomial (e : Fin j → ℕ) :
       rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, X_pow_eq, monomial_mul_monomial, mul_one]
   have hs : (∑ m, Finsupp.single m (e m)) = Finsupp.equivFunOnFinite.symm e := by
     ext i
-    rw [Finsupp.finset_sum_apply, Finset.sum_eq_single i]
+    rw [Finsupp.finsetSum_apply, Finset.sum_eq_single i]
     · simp
     · intro b _ hb; simp [Finsupp.single_apply, hb]
     · intro hi; exact absurd (Finset.mem_univ i) hi
@@ -208,7 +208,7 @@ lemma exists_eq_sum_mul_of_approx (hF : IsComplete (F : Set E)) {θ : ℝ} (hθ 
     cauchySeq_tendsto_of_isComplete hF (fun n => hl'F n k) (hcauchy k)
   refine ⟨μ, hμF, ?_⟩
   have h1 : Tendsto (fun n => ∑ k, π k * l' n k) atTop (𝓝 (∑ k, π k * μ k)) :=
-    tendsto_finset_sum _ fun k _ => (hμ k).const_mul (π k)
+    tendsto_finsetSum _ fun k _ => (hμ k).const_mul (π k)
   have h2 : Tendsto (fun n => ∑ k, π k * l' n k) atTop (𝓝 v) := by
     simp only [hsum]
     rw [tendsto_iff_norm_sub_tendsto_zero]

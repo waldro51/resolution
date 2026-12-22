@@ -675,14 +675,14 @@ theorem norm_coeff_le_supNorm_aeval {τ : Fin m → Desingularization.Nonarchime
   obtain ⟨GO, hGO⟩ := exists_map_subtype_eq_of_norm_coeff_le_one hG'c
   have hGO1 : GO.coeff I0 = 1 := by
     apply Subtype.ext
-    have := congrArg (MvPolynomial.coeff I0) hGO
+    have := congrArg (AddMonoidAlgebra.coeff · I0) hGO
     rw [MvPolynomial.coeff_map] at this
     change ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers F).subtype (GO.coeff I0)) = _
     rw [this, hG', MvPolynomial.coeff_smul, smul_eq_mul, inv_mul_cancel₀ ha]; rfl
   have hGne : MvPolynomial.map (residueHom F) GO ≠ 0 := by
     intro h0
-    have := congrArg (MvPolynomial.coeff I0) h0
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, hGO1, map_one] at this
+    have := congrArg (AddMonoidAlgebra.coeff · I0) h0
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, Finsupp.zero_apply, hGO1, map_one] at this
     exact one_ne_zero this
   have hne : reduction (MvPolynomial.aeval τ G') ≠ 0 := by
     rw [reduction_aeval hτ hw GO hGO]

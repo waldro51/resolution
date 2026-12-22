@@ -37,7 +37,7 @@ theorem exists_norm_aeval_le_norm_coeff (hy : ∀ a, ‖y a‖ ≤ 1) (G : MvPol
   rw [norm_mul, norm_algebraMap']
   refine mul_le_of_le_one_right (norm_nonneg _) ?_
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun j _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun j _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hy j)
 
 theorem norm_aeval_le_of_norm_coeff_le (hy : ∀ a, ‖y a‖ ≤ 1) (G : MvPolynomial (Fin m) P) {t : ℝ}
@@ -281,7 +281,7 @@ theorem false_of_norm_mul_aeval_sub_lt {P E : Type u} [NormedField P] [IsUltrame
   let b₂ : MvPolynomial (Fin m) P := b - b₁
   have hbb : b = b₁ + b₂ := by simp [b₂]
   have hb₂ : ∀ I, ‖b₂.coeff I‖ < 1 := fun I => by
-    simp only [b₂, coeff_sub, hc1]
+    simp only [b₂, MvPolynomial.coeff_sub, hc1]
     split_ifs with h
     · simp
     · simpa using lt_of_le_of_ne (hb I) h
@@ -292,7 +292,7 @@ theorem false_of_norm_mul_aeval_sub_lt {P E : Type u} [NormedField P] [IsUltrame
     · simp
   have hb₁0 : b₁ ≠ 0 := fun h => by
     have := hc1 K
-    rw [h, coeff_zero, if_pos hK] at this
+    rw [h, MvPolynomial.coeff_zero, Finsupp.zero_apply, if_pos hK] at this
     rw [← this, norm_zero] at hK; exact zero_ne_one hK
   have hμb : ‖b.coeff (mo.degree b₁)‖ = 1 := by
     by_contra h
@@ -341,7 +341,7 @@ theorem false_of_norm_mul_aeval_sub_lt {P E : Type u} [NormedField P] [IsUltrame
     exact ⟨I, le_antisymm (hNG ▸ hG G I) (hNG ▸ hI)⟩
   obtain ⟨K', hK'μ, hK'⟩ := exists_le_norm_coeff_mul_eq mo hb hμb hμmax hρ0 (fun I => hNG ▸ hG G I) hGe
   have hR0 : Rr.coeff K' = 0 := notMem_support_iff.1 (fun h => hRr K' h hK'μ)
-  have : ‖(Rr - G * b).coeff K'‖ = ‖X'‖ := by rw [coeff_sub, hR0, zero_sub, norm_neg, hK']
+  have : ‖(Rr - G * b).coeff K'‖ = ‖X'‖ := by rw [MvPolynomial.coeff_sub, hR0, zero_sub, norm_neg, hK']
   exact lt_irrefl _ ((this.symm.trans_le (hG _ K')).trans_lt key2)
 
 end Desingularization.LogResolution.FiberSystems.PolynomialDivisionNorm

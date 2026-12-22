@@ -94,7 +94,7 @@ lemma coeff_expandPreimage (f : MvPowerSeries σ R) (d : σ →₀ ℕ) : coeff 
 
 variable [CharP R p]
 
-lemma exists_eq_subst_expandSubst_of_pderiv_eq_zero (f : MvPowerSeries σ R) (hf : pderiv R i f = 0) :
+lemma exists_eq_subst_expandSubst_of_pderiv_eq_zero (f : MvPowerSeries σ R) (hf : pderiv (R := R) i f = 0) :
     ∃ g : MvPowerSeries σ R, f = subst (expandSubst (R := R) p i) g := by
   refine ⟨expandPreimage p i f, ?_⟩
   ext e
@@ -126,9 +126,9 @@ lemma exists_eq_subst_expandSubst_of_pderiv_eq_zero (f : MvPowerSeries σ R) (hf
       exact isUnit_natCast_of_not_dvd p _ hpi
     exact hu.mul_left_eq_zero.mp this
 
-lemma pderiv_subst_expandSubst (g : MvPowerSeries σ R) : pderiv R i (subst (expandSubst (R := R) p i) g) = 0 := by
+lemma pderiv_subst_expandSubst (g : MvPowerSeries σ R) : pderiv (R := R) i (subst (expandSubst (R := R) p i) g) = 0 := by
   let Φ := substAlgHom (R := R) (hasSubst_expandSubst (R := R) p i)
-  let E : MvPowerSeries σ R →ₗ[R] MvPowerSeries σ R := (pderiv R i).toLinearMap ∘ₗ Φ.toLinearMap
+  let E : MvPowerSeries σ R →ₗ[R] MvPowerSeries σ R := (pderiv (R := R) i).toLinearMap ∘ₗ Φ.toLinearMap
   have hE : ∀ f g, E (f * g) = Φ f * E g + Φ g * E f := by
     intro f g
     simp only [E, LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply, map_mul,
@@ -412,11 +412,11 @@ theorem exists_kernel_eq_range_subst_of_iterate_eq_zero (hnil : ∀ f, (⇑v)^[p
       simp only [Function.comp_apply]
       rw [subst_comp_subst_apply hsL hsT, show (fun s => subst T (L s)) = F from funext hTL]
     rw [this]; exact hTbij.comp hLbij
-  have hder : ∀ g, v (subst F g) = subst F (pderiv O i g) := by
+  have hder : ∀ g, v (subst F g) = subst F (pderiv (R := O) i g) := by
     let Φ := substAlgHom (R := O) hsF
     let E : MvPowerSeries σ O →ₗ[O] MvPowerSeries σ O :=
       (v : MvPowerSeries σ O →ₗ[O] MvPowerSeries σ O) ∘ₗ Φ.toLinearMap -
-        Φ.toLinearMap ∘ₗ (pderiv O i : MvPowerSeries σ O →ₗ[O] MvPowerSeries σ O)
+        Φ.toLinearMap ∘ₗ (pderiv (R := O) i : MvPowerSeries σ O →ₗ[O] MvPowerSeries σ O)
     have hE : ∀ f g, E (f * g) = Φ f * E g + Φ g * E f := by
       intro f g
       simp only [E, LinearMap.sub_apply, LinearMap.coe_comp, Function.comp_apply,
@@ -457,9 +457,9 @@ theorem exists_kernel_eq_range_subst_of_iterate_eq_zero (hnil : ∀ f, (⇑v)^[p
   · intro f; constructor
     · intro hf
       obtain ⟨g0, rfl⟩ := hFbij.2 f
-      have h1 : subst F (pderiv O i g0) = subst F (0 : MvPowerSeries σ O) := by
+      have h1 : subst F (pderiv (R := O) i g0) = subst F (0 : MvPowerSeries σ O) := by
         rw [← hder, subst_zero_of_hasSubst hsF]; exact hf
-      have h2 : pderiv O i g0 = 0 := hFbij.1 h1
+      have h2 : pderiv (R := O) i g0 = 0 := hFbij.1 h1
       obtain ⟨g, hg⟩ := exists_eq_subst_expandSubst_of_pderiv_eq_zero p i g0 h2
       exact ⟨g, by rw [hSubstExpandComp, ← hg]⟩
     · rintro ⟨g, rfl⟩

@@ -43,7 +43,7 @@ theorem norm_sub_le_of_mem_closure {j : Ω →+* Ω} (hj : ∀ z, ‖j z‖ = �
   have hcl : IsClosed {x | ‖j x - x‖ ≤ θ * ‖x‖} :=
     isClosed_le ((hc.sub continuous_id).norm) (continuous_const.mul continuous_norm)
   intro x hx
-  exact closure_minimal hS hcl hx
+  exact closure_minimal (fun _ hy => hS _ hy) hcl hx
 
 end PushedPoint
 end Desingularization.LogResolution.PushedBall

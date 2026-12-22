@@ -141,6 +141,7 @@ lemma reductionHom_apply (c : integralSubring U) : reductionHom hred c = red c :
 lemma reductionHom_eq_zero_iff (c : integralSubring U) : reductionHom hred c = 0 ↔ Desingularization.NonarchimedeanAnalysis.supNorm ((c : U.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) < 1 :=
   (hred c c c.2 c.2).2.2
 
+set_option synthInstance.maxHeartbeats 80000 in
 lemma constantCoeffResidueHom_eq_of_reductionHom_eq {a b : integralSubring U} (h : reductionHom hred a = reductionHom hred b) : constantCoeffResidueHom U a = constantCoeffResidueHom U b := by
   have h0 : reductionHom hred (a - b) = 0 := by rw [map_sub, h, sub_self]
   have h1 := (reductionHom_eq_zero_iff hred _).1 h0
@@ -496,6 +497,7 @@ noncomputable def liftedMatrixEntry (i i' : Fin F.m) : integralSubring U :=
 
 include hred hL hφ
 
+set_option synthInstance.maxHeartbeats 80000 in
 lemma reductionHom_liftedMatrixEntry (hY : ∀ i, reduceCoeffs U.K' (Yx i) = F.y i) (i i' : Fin F.m) :
     reductionHom hred (liftedMatrixEntry Dh F l Yx i i') = coeffPairing φ₁ (l i') (linearSubst Dh.residueMatrix (map φ₂ (F.y i))) := by
   rw [liftedMatrixEntry, coeffPairing, map_finsuppSum, ← hY i, ← Dh.map_reductionHom_eq_linearSubst_residueMatrix hred φ₁ hL]

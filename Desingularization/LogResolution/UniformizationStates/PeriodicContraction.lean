@@ -129,11 +129,11 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (τ : Fin 
 noncomputable def derivCoeff (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := C π⁻¹ * (τ m - X m)
 
 noncomputable def derivation : Derivation P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
-  ∑ c, derivCoeff τ π c • MvPowerSeries.pderiv P c
+  ∑ c, derivCoeff τ π c • MvPowerSeries.pderiv (R := P) c
 
-lemma derivation_apply (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : derivation τ π f = ∑ c, derivCoeff τ π c * MvPowerSeries.pderiv P c f := by
+lemma derivation_apply (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : derivation τ π f = ∑ c, derivCoeff τ π c * MvPowerSeries.pderiv (R := P) c f := by
   have h := congrFun (map_sum (Derivation.coeFnAddMonoidHom (R := P) (A := Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
-    (M := Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (fun c => derivCoeff τ π c • MvPowerSeries.pderiv P c) Finset.univ) f
+    (M := Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (fun c => derivCoeff τ π c • MvPowerSeries.pderiv (R := P) c) Finset.univ) f
   simp only [Derivation.coeFnAddMonoidHom_apply, Finset.sum_apply, Derivation.smul_apply,
     smul_eq_mul] at h
   exact h
@@ -286,22 +286,22 @@ lemma differenceError_C_mul (a : P) (f : Desingularization.NonarchimedeanAnalysi
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C_mul, Derivation.leibniz, derivation_C, smul_eq_mul, smul_eq_mul, mul_zero, add_zero]; ring
 
 lemma norm_coeff_differenceError_polynomial_le (q : MvPolynomial (Fin j) P) {M : ℝ} (hM : 0 ≤ M)
-    (hq : ∀ I, ‖MvPolynomial.coeff I q‖ ≤ M) (J : Fin j →₀ ℕ) :
+    (hq : ∀ I, ‖AddMonoidAlgebra.coeff q I‖ ≤ M) (J : Fin j →₀ ℕ) :
     ‖coeff J (differenceError τ π (q : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))‖ ≤ ‖π‖ * M := by
   classical
-  have hq' : (q : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = ∑ I ∈ q.support, C (MvPolynomial.coeff I q) *
+  have hq' : (q : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = ∑ I ∈ q.support, C (AddMonoidAlgebra.coeff q I) *
       Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) I := by
     conv_lhs => rw [q.as_sum]
     rw [← MvPolynomial.coeToMvPowerSeries.ringHom_apply, map_sum]
     refine Finset.sum_congr rfl (fun I _ => ?_)
     rw [MvPolynomial.coeToMvPowerSeries.ringHom_apply, monomialSubst_X_eq_monomial, ← MvPolynomial.coe_C,
       ← MvPolynomial.coe_mul, MvPolynomial.C_mul_monomial, mul_one]
-  have hb : ∀ I, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (C (MvPolynomial.coeff I q) * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) I) :=
+  have hb : ∀ I, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (C (AddMonoidAlgebra.coeff q I) * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) I) :=
     fun I => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (by rw [monomialSubst_X_eq_monomial]; exact ⟨1, fun K => by
       rw [MvPolynomial.coeff_coe, MvPolynomial.coeff_monomial]; split_ifs <;> simp⟩)
-  have hsum : ∀ s : Finset (Fin j →₀ ℕ), differenceError τ π (∑ I ∈ s, C (MvPolynomial.coeff I q) *
+  have hsum : ∀ s : Finset (Fin j →₀ ℕ), differenceError τ π (∑ I ∈ s, C (AddMonoidAlgebra.coeff q I) *
       Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) I) =
-      ∑ I ∈ s, C (MvPolynomial.coeff I q) * differenceError τ π (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => X m) I) := by
+      ∑ I ∈ s, C (AddMonoidAlgebra.coeff q I) * differenceError τ π (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => X m) I) := by
     intro s
     induction s using Finset.induction_on with
     | empty => simp [differenceError, differenceQuotient, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_zero]
@@ -341,7 +341,7 @@ lemma norm_coeff_differenceError_sub_truncBox_le {f : Desingularization.Nonarchi
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (mul_nonneg hA (pow_nonneg hρ0 _))
       (fun c _ => ?_)
     have hc : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ 1 0 (derivCoeff τ π c) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isCoeffBoundedPow_exponent_zero_of_norm_coeff_le (hasIntegralCoeffs_derivCoeff τ π hπ0 (fun m => (hτ m).1) hd c)
-    have hp : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ (Desingularization.NonarchimedeanAnalysis.supNorm f) N (MvPowerSeries.pderiv P c t) := by
+    have hp : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ (Desingularization.NonarchimedeanAnalysis.supNorm f) N (MvPowerSeries.pderiv (R := P) c t) := by
       rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow.formalPartialDeriv (by simpa using hFt) c
     have := (hc.mul hp hρ0 hρ1.le zero_le_one hA) J
     rw [one_mul, zero_add, show N - J.degree = K by omega] at this

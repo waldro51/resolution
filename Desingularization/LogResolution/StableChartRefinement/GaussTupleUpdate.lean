@@ -324,7 +324,7 @@ theorem good_add {q : ℕ} {P Q : MvPolynomial (Fin e) (MvPolynomial (Fin M) R)}
     · rw [MvPolynomial.notMem_support_iff.1 h, totalDegree_zero]
       omega
   refine ⟨hdeg, ?_⟩
-  rw [coeff_add]
+  rw [MvPolynomial.coeff_add]
   have := totalDegree_add (P.coeff d) (Q.coeff d)
   have : max (P.coeff d).totalDegree (Q.coeff d).totalDegree + d.degree ≤ q := by
     rcases le_total (P.coeff d).totalDegree (Q.coeff d).totalDegree with h | h

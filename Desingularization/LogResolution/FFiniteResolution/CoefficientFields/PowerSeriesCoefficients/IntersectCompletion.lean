@@ -194,12 +194,12 @@ theorem valuation_aeval_eq_one_of_subfield_residues_approx (κ κ'' : Subfield �
     have ha1 : w (a : Ω) = 1 := hκ a (by exact_mod_cast ha)
     have e : ((g' a : κ'') : Ω) = (a : Ω) - ((a : Ω) - g' a) := by ring
     rw [e, Valuation.map_sub_eq_of_lt_left _ (by rw [ha1]; exact hg' a ha), ha1]
-  let P'' : MvPolynomial (Fin m) κ'' := ∑ s ∈ P.support, MvPolynomial.monomial s (g' (MvPolynomial.coeff s P))
+  let P'' : MvPolynomial (Fin m) κ'' := ∑ s ∈ P.support, MvPolynomial.monomial s (g' (AddMonoidAlgebra.coeff P s))
   have hM : ∀ s : Fin m →₀ ℕ, w (s.prod fun n e => W n ^ e) ≤ 1 := by
     intro s
     rw [Finsupp.prod, map_prod]
-    exact Finset.prod_le_one' fun i _ => by rw [map_pow]; exact pow_le_one' (hW i) _
-  have hcoef : ∀ s ∈ P.support, MvPolynomial.coeff s P'' = g' (MvPolynomial.coeff s P) := by
+    exact Finset.prod_le_one fun i _ => by rw [map_pow]; exact pow_le_one' (hW i) _
+  have hcoef : ∀ s ∈ P.support, AddMonoidAlgebra.coeff P'' s = g' (AddMonoidAlgebra.coeff P s) := by
     intro s hs
     simp only [P'', MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
     rw [Finset.sum_ite_eq' P.support s, if_pos hs]
@@ -211,13 +211,13 @@ theorem valuation_aeval_eq_one_of_subfield_residues_approx (κ κ'' : Subfield �
     rw [← hcoef s hs', h0, MvPolynomial.coeff_zero] at h1
     simp at h1
   have eP : MvPolynomial.aeval W P =
-      ∑ s ∈ P.support, ((MvPolynomial.coeff s P : κ) : Ω) * s.prod fun n e => W n ^ e := by
+      ∑ s ∈ P.support, ((AddMonoidAlgebra.coeff P s : κ) : Ω) * s.prod fun n e => W n ^ e := by
     conv_lhs => rw [MvPolynomial.as_sum P]
     rw [map_sum]
     refine Finset.sum_congr rfl fun s _ => ?_
     rw [MvPolynomial.aeval_monomial]; rfl
   have eP'' : MvPolynomial.aeval W P'' =
-      ∑ s ∈ P.support, ((g' (MvPolynomial.coeff s P) : κ'') : Ω) * s.prod fun n e => W n ^ e := by
+      ∑ s ∈ P.support, ((g' (AddMonoidAlgebra.coeff P s) : κ'') : Ω) * s.prod fun n e => W n ^ e := by
     simp only [P'', map_sum]
     refine Finset.sum_congr rfl fun s _ => ?_
     rw [MvPolynomial.aeval_monomial]; rfl
@@ -225,8 +225,8 @@ theorem valuation_aeval_eq_one_of_subfield_residues_approx (κ κ'' : Subfield �
     rw [eP, eP'', ← Finset.sum_sub_distrib]
     refine Valuation.map_sum_lt _ one_ne_zero fun s hs => ?_
     rw [← sub_mul, map_mul]
-    calc w (((MvPolynomial.coeff s P : κ) : Ω) - g' (MvPolynomial.coeff s P)) * w (s.prod fun n e => W n ^ e) ≤
-        w (((MvPolynomial.coeff s P : κ) : Ω) - g' (MvPolynomial.coeff s P)) * 1 := by
+    calc w (((AddMonoidAlgebra.coeff P s : κ) : Ω) - g' (AddMonoidAlgebra.coeff P s)) * w (s.prod fun n e => W n ^ e) ≤
+        w (((AddMonoidAlgebra.coeff P s : κ) : Ω) - g' (AddMonoidAlgebra.coeff P s)) * 1 := by
           gcongr; exact hM s
       _ < 1 := by rw [mul_one]; exact hg' _ (MvPolynomial.mem_support_iff.mp hs)
   have e2 : MvPolynomial.aeval W P =

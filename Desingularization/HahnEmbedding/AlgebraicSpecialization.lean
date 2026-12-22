@@ -2,6 +2,7 @@ module
 
 public import Desingularization.HahnEmbedding.LinearDisjointClosure
 public import Mathlib.RingTheory.Ideal.GoingDown
+public import Mathlib.RingTheory.MvPolynomial.Tower
 
 @[expose] public section
 

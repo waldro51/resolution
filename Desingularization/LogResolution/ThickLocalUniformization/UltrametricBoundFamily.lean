@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.MvPolynomial.CommRing
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.RingTheory.Valuation.Basic
 
 @[expose] public section
@@ -42,7 +42,7 @@ theorem IsUltrametricBoundFamily.pow (h : IsUltrametricBoundFamily N) {r x} (hx 
     rw [pow_succ, pow_succ]
     exact h.mul ih hx
 
-def coeffBound (N : ℝ≥0 → R → Prop) (τ : Type*) : ℝ≥0 → MvPolynomial τ R → Prop := fun r P => ∀ d, N r (coeff d P)
+def coeffBound (N : ℝ≥0 → R → Prop) (τ : Type*) : ℝ≥0 → MvPolynomial τ R → Prop := fun r P => ∀ d, N r (AddMonoidAlgebra.coeff P d)
 
 theorem coeffBound_C (h : IsUltrametricBoundFamily N) {τ : Type*} {r x} (hx : N r x) : coeffBound N τ r (C x) := fun d => by
   classical
@@ -62,10 +62,10 @@ theorem IsUltrametricBoundFamily.coeffBound (h : IsUltrametricBoundFamily N) (τ
   zero r d := by simpa using h.zero r
   one := by simpa using coeffBound_C (τ := τ) h h.one
   add hx hy d := by
-    rw [coeff_add]
+    rw [MvPolynomial.coeff_add]
     exact h.add (hx d) (hy d)
   neg hx d := by
-    rw [coeff_neg]
+    rw [MvPolynomial.coeff_neg]
     exact h.neg (hx d)
   mul hx hy d := by
     classical
@@ -126,14 +126,14 @@ theorem BoundedWithCloseDifference.prod_pow (h : IsUltrametricBoundFamily N) {ι
 variable {κ : Type*} [CommRing κ] {M : ℕ}
 
 noncomputable def evalWithConstants (cst : κ → R) (x : Fin M → R) (G : MvPolynomial (Fin M) κ) : R :=
-  ∑ d ∈ G.support, cst (coeff d G) * ∏ i, x i ^ d i
+  ∑ d ∈ G.support, cst (AddMonoidAlgebra.coeff G d) * ∏ i, x i ^ d i
 
 theorem map_evalWithConstants {S : Type*} [CommRing S] (φ : R →+* S) (cst : κ → R) (x : Fin M → R) (G : MvPolynomial (Fin M) κ) :
     φ (evalWithConstants cst x G) = evalWithConstants (φ ∘ cst) (φ ∘ x) G := by
   simp [evalWithConstants, map_sum, map_mul, map_prod, map_pow]
 
 theorem evalWithConstants_congr {cst cst' : κ → R} (x : Fin M → R) (G : MvPolynomial (Fin M) κ)
-    (h : ∀ d ∈ G.support, cst (coeff d G) = cst' (coeff d G)) : evalWithConstants cst x G = evalWithConstants cst' x G :=
+    (h : ∀ d ∈ G.support, cst (AddMonoidAlgebra.coeff G d) = cst' (AddMonoidAlgebra.coeff G d)) : evalWithConstants cst x G = evalWithConstants cst' x G :=
   Finset.sum_congr rfl fun d hd => by rw [h d hd]
 
 theorem aeval_eq_evalWithConstants [Algebra κ R] (x : Fin M → R) (G : MvPolynomial (Fin M) κ) : aeval x G = evalWithConstants (algebraMap κ R) x G := by
@@ -141,7 +141,7 @@ theorem aeval_eq_evalWithConstants [Algebra κ R] (x : Fin M → R) (G : MvPolyn
   rfl
 
 theorem BoundedWithCloseDifference.evalWithConstants (h : IsUltrametricBoundFamily N) {c η : ℝ≥0} (hc : 1 ≤ c) (cst cst' : κ → R) (x y : Fin M → R) (G : MvPolynomial (Fin M) κ)
-    (a : ∀ i, BoundedWithCloseDifference N c η (x i) (y i)) (b : ∀ d ∈ G.support, BoundedWithCloseDifference N 1 η (cst (coeff d G)) (cst' (coeff d G))) {n : ℕ}
+    (a : ∀ i, BoundedWithCloseDifference N c η (x i) (y i)) (b : ∀ d ∈ G.support, BoundedWithCloseDifference N 1 η (cst (AddMonoidAlgebra.coeff G d)) (cst' (AddMonoidAlgebra.coeff G d))) {n : ℕ}
     (hn : G.totalDegree ≤ n) : BoundedWithCloseDifference N (c ^ n) η (Desingularization.LogResolution.ThickLocalUniformization.GaussBounds.evalWithConstants cst x G) (Desingularization.LogResolution.ThickLocalUniformization.GaussBounds.evalWithConstants cst' y G) :=
   BoundedWithCloseDifference.sum h _ _ _ fun d hd => ((b d hd).mul h (BoundedWithCloseDifference.prod_pow h _ x y d a)).mono h (by
     rw [one_mul]

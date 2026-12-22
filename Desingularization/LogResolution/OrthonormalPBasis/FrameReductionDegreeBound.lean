@@ -67,7 +67,7 @@ lemma exists_eq_sum_smul_of_mem_frameReduction (M : Matrix (Fin m) (Fin m) E)
     (I : Set (MvPolynomial (Fin m) E)) {d : ℕ} (G : Fin d → MvPolynomial (Fin m) E)
     (Gt : Fin d → MvPolynomial (Fin m) (normValuationSubring E)) (β : Fin d → Fin m →₀ ℕ)
     (hGt : ∀ s, map (normValuationSubring E).subtype (Gt s) = G s)
-    (hGsp : ∀ Q, linearSubst M Q ∈ Submodule.span E I → Q = ∑ s, coeff (β s) Q • G s)
+    (hGsp : ∀ Q, linearSubst M Q ∈ Submodule.span E I → Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • G s)
     (Gb : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E)) (hGb : Gb ∈ frameReduction M I) :
     ∃ c : Fin d → Desingularization.NonarchimedeanAnalysis.NormResidueField E, Gb = ∑ s, c s • map (IsLocalRing.residue (normValuationSubring E)) (Gt s) := by
   obtain ⟨G0, hG0, hRed⟩ := hGb
@@ -88,7 +88,7 @@ lemma totalDegreeBounded_frameReduction (M : Matrix (Fin m) (Fin m) E)
     (I : Set (MvPolynomial (Fin m) E)) {d : ℕ} (G : Fin d → MvPolynomial (Fin m) E)
     (Gt : Fin d → MvPolynomial (Fin m) (normValuationSubring E)) (β : Fin d → Fin m →₀ ℕ)
     (hGt : ∀ s, map (normValuationSubring E).subtype (Gt s) = G s)
-    (hGsp : ∀ Q, linearSubst M Q ∈ Submodule.span E I → Q = ∑ s, coeff (β s) Q • G s) :
+    (hGsp : ∀ Q, linearSubst M Q ∈ Submodule.span E I → Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • G s) :
     TotalDegreeBounded (frameReduction M I) := by
   refine ⟨Finset.univ.sup fun s => (map (IsLocalRing.residue (normValuationSubring E)) (Gt s)).totalDegree,
     fun Gb hGb => ?_⟩

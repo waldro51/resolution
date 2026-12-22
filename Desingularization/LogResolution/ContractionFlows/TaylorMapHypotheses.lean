@@ -28,7 +28,7 @@ lemma coeff_coeff_map_congr (T : Desingularization.NonarchimedeanAnalysis.Polydi
 lemma coeff_subst_eq_coeff_aeval_truncTotal (e : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (he0 : ∀ m, constantCoeff (e m) = 0) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (d : ℕ) (I : Fin j →₀ ℕ) (hI : I.degree < d) :
     coeff I (subst e G) = coeff I (MvPolynomial.aeval e (truncTotal d G)) := by
-  have h := congrArg (fun Q => MvPolynomial.coeff I Q)
+  have h := congrArg (fun Q => AddMonoidAlgebra.coeff Q I)
     (truncTotal_subst_eq_truncTotal_truncTotal_subst (k := d) (f := G) he0)
   simp only [coeff_truncTotal _ hI] at h
   rw [h, subst_coe]
@@ -80,7 +80,7 @@ theorem isKilledByHasseDerivatives_subst {j : ℕ} {P : Type u} [NormedField P] 
 theorem hasseDerivAlong_subst {j : ℕ} {P : Type u} [NormedField P] (T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
     (hT : ∀ f, constantCoeff (T f) = f) (i : Fin j) (q : ℕ) (hq : 0 < q) (e : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (he0 : ∀ m, constantCoeff (e m) = 0) (he : ∀ m, Desingularization.LogResolution.ArtinSchreierFlows.IsKilledByHasseDerivatives T i q (e m)) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
-    hasseDerivAlong T i q (subst e G) = ∑ m, subst e (pderiv P m G) * hasseDerivAlong T i q (e m) := by
+    hasseDerivAlong T i q (subst e G) = ∑ m, subst e (pderiv (R := P) m G) * hasseDerivAlong T i q (e m) := by
   ext I
   have hL : coeff I (hasseDerivAlong T i q (subst e G)) =
       coeff I (hasseDerivAlong T i q (MvPolynomial.aeval e (truncTotal (I.degree + q + 2) G))) :=
@@ -97,7 +97,7 @@ theorem hasseDerivAlong_subst {j : ℕ} {P : Type u} [NormedField P] (T : Desing
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
     rw [← hx, map_add]; omega
   rw [show MvPolynomial.aeval e (MvPolynomial.pderiv m (truncTotal (I.degree + q + 2) G)) =
-      subst e (pderiv P m ((truncTotal (I.degree + q + 2) G : MvPolynomial (Fin j) P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) by
+      subst e (pderiv (R := P) m ((truncTotal (I.degree + q + 2) G : MvPolynomial (Fin j) P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) by
     rw [pderiv_coe, subst_coe]]
   rw [coeff_subst_eq_coeff_aeval_truncTotal e he0 _ (I.degree + 1) x.1 (by omega),
     coeff_subst_eq_coeff_aeval_truncTotal e he0 _ (I.degree + 1) x.1 (by omega)]
@@ -187,10 +187,10 @@ theorem exists_norm_hasseDerivAlong_le_of_isIntegralCoordinates (H : TaylorMapHy
     rw [hasseDerivAlong_subst T H.isTaylorMap.1 i (p ^ N) hq c hc0 hcK G, map_sum]
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) (fun m _ => ?_)
     rw [map_mul, constantCoeff_subst_of_constantCoeff_eq_zero hc0, norm_mul]
-    have h1 : ‖constantCoeff (pderiv P m G)‖ ≤ 1 := by
+    have h1 : ‖constantCoeff (pderiv (R := P) m G)‖ ≤ 1 := by
       rw [← coeff_zero_eq_constantCoeff_apply, coeff_pderiv, norm_mul]
       exact mul_le_one₀ (by simpa using hG _) (norm_nonneg _) (by simp)
-    calc ‖constantCoeff (pderiv P m G)‖ * ‖constantCoeff (hasseDerivAlong T i (p ^ N) (c m))‖
+    calc ‖constantCoeff (pderiv (R := P) m G)‖ * ‖constantCoeff (hasseDerivAlong T i (p ^ N) (c m))‖
         ≤ 1 * ‖κ‖ := mul_le_mul h1 (hm₀ m (Finset.mem_univ _)) (norm_nonneg _) zero_le_one
       _ = ‖κ‖ := one_mul _
   have hbd : ∀ f, IsIntegralOfLevel T i p N f → ∀ I, ‖coeff I (hasseDerivAlong T i (p ^ N) f)‖ ≤ ‖κ‖ := by

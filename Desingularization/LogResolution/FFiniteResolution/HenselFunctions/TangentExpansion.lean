@@ -47,7 +47,7 @@ theorem expansionCoeffSeries_zero (φ : MvPowerSeries (Fin n) κ) (d' : Fin e �
   · rw [if_neg (Ne.symm h), if_neg h]; simp
 
 theorem coeff_sum_monomial_X_eq_dite {V R : Type*} [CommRing R] (v : V) (b : Fin e →₀ ℕ) :
-    coeff b (∑ t : Finset.Iic d, monomial (t : Fin e →₀ ℕ) (X (v, t) : MvPolynomial (V × Finset.Iic d) R)) =
+    AddMonoidAlgebra.coeff (∑ t : Finset.Iic d, monomial (t : Fin e →₀ ℕ) (X (v, t) : MvPolynomial (V × Finset.Iic d) R)) b =
       if hb : b ∈ Finset.Iic d then X (v, ⟨b, hb⟩) else 0 := by
   classical
   rw [coeff_sum]
@@ -189,7 +189,7 @@ theorem coeffCompletion_eval₂_eq_expansionHom {V : Type*} (Q : MvPolynomial V 
     exact coeffCompletion_of I₀ c d'
   | add p q hp hq =>
     intro d' hd'
-    rw [eval₂_add, coeffCompletion_add, hp d' hd', hq d' hd', map_add, coeff_add, eval₂_add]
+    rw [eval₂_add, coeffCompletion_add, hp d' hd', hq d' hd', map_add, MvPolynomial.coeff_add, eval₂_add]
   | mul_X p v hp =>
     intro d' hd'
     rw [eval₂_mul, eval₂_X, coeffCompletion_mul, map_mul, coeff_mul, eval₂_sum]
@@ -455,7 +455,7 @@ theorem coeff_eval₂_eq_eval₂_coeff_expansionHom {V : Type*} {B : Type*} [Com
     rw [eval₂_C, expansionHom, eval₂Hom_C, coeff_map, coeff_map, eval₂_C]
   | add p q hp hq =>
     intro d' hd'
-    rw [eval₂_add, coeff_add, hp d' hd', hq d' hd', map_add, coeff_add, eval₂_add]
+    rw [eval₂_add, MvPolynomial.coeff_add, hp d' hd', hq d' hd', map_add, MvPolynomial.coeff_add, eval₂_add]
   | mul_X p v hp =>
     intro d' hd'
     rw [eval₂_mul, eval₂_X, coeff_mul, map_mul, coeff_mul, eval₂_sum]
@@ -543,7 +543,7 @@ theorem dualNumberPolynomialHom_comp_algebraMap : (dualNumberPolynomialHom (e :=
 theorem coeff_dualNumberPolynomialHom (z : DualNumber (MvPolynomial (Fin e) A)) (t : Fin e →₀ ℕ) :
     (dualNumberPolynomialHom z).coeff t = TrivSqZeroExt.inl (z.fst.coeff t) + TrivSqZeroExt.inr (z.snd.coeff t) := by
   show (MvPolynomial.map (algebraMap A (DualNumber A)) z.fst + C DualNumber.eps * MvPolynomial.map (algebraMap A (DualNumber A)) z.snd).coeff t = _
-  rw [coeff_add, coeff_C_mul, coeff_map, coeff_map, TrivSqZeroExt.algebraMap_eq_inl]
+  rw [MvPolynomial.coeff_add, coeff_C_mul, coeff_map, coeff_map, TrivSqZeroExt.algebraMap_eq_inl]
   congr 1
   rw [DualNumber.eps, TrivSqZeroExt.inr_mul_inl, op_smul_eq_mul, one_mul]
 
@@ -553,7 +553,7 @@ noncomputable def tangentExpansion (v : TruncatedUnknownIndex d I₀ P → A) : 
       ∑ t : Finset.Iic d, monomial (t : Fin e →₀ ℕ) (v (P.arg l i, t)))
 
 theorem coeff_sum_monomial_of_mem (g : Finset.Iic d → A) (t : Finset.Iic d) :
-    coeff (t : Fin e →₀ ℕ) (∑ t' : Finset.Iic d, monomial (t' : Fin e →₀ ℕ) (g t')) = g t := by
+    AddMonoidAlgebra.coeff (∑ t' : Finset.Iic d, monomial (t' : Fin e →₀ ℕ) (g t')) (t : Fin e →₀ ℕ) = g t := by
   classical
   rw [coeff_sum]
   simp only [coeff_monomial]
@@ -629,7 +629,7 @@ noncomputable def tangentDirectionDegreeZero (w : Fin P.m → A) : Fin P.m ⊕ F
   Sum.elim w fun l => ∑ i, algebraMap κ A (P.φ l (Finsupp.single i 1)) * w (P.arg l i)
 
 theorem coeff_sum_monomial_of_not_mem (g : Finset.Iic d → A) (q : Fin e →₀ ℕ) (hq : q ∉ Finset.Iic d) :
-    coeff q (∑ t' : Finset.Iic d, monomial (t' : Fin e →₀ ℕ) (g t')) = 0 := by
+    AddMonoidAlgebra.coeff (∑ t' : Finset.Iic d, monomial (t' : Fin e →₀ ℕ) (g t')) q = 0 := by
   classical
   rw [coeff_sum]
   refine Finset.sum_eq_zero fun t _ => ?_
@@ -780,7 +780,7 @@ theorem hasRestrictedPowerSeriesExpansion (κ : Type u) [Field κ] : HenselianFu
     have hz := hyQ (truncatedSystemEquation d I₀ P z d)
     refine HenselianFunctions.RingOperations.isPresentedFunctionWithResidue_congr (HenselianFunctions.RingOperations.isPresentedFunctionWithResidue_of_sub_mem hz ?_) (fun π hπ => ?_)
     · rw [show (Sum.elim (fun q => (P.y₀ q.1).coeff q.2) fun l => algebraMap κ A (truncatedSeries d I₀ P l 0)) = truncatedResiduePoint d I₀ P from rfl,
-        aeval_truncatedResiduePoint_truncatedSystemEquation d I₀ P z d hd, ← coeff_sub]
+        aeval_truncatedResiduePoint_truncatedSystemEquation d I₀ P z d hd, ← MvPolynomial.coeff_sub]
       exact mem_map_C_iff.1 hres d
     · simp only [c, dif_pos (hadm π hπ)]
       obtain ⟨-, -, huniq⟩ := hy π hπ

@@ -21,7 +21,7 @@ private lemma sum_C_diagonal_mul_X {R : Type u} [CommRing R] {m : ℕ} (w : Fin 
 
 private lemma coeff_linearSubst_diagonal {R : Type u} [CommRing R] {m : ℕ} (w : Fin m → R) (G : MvPolynomial (Fin m) R)
     (e : Fin m →₀ ℕ) :
-    MvPolynomial.coeff e (linearSubst (Matrix.diagonal w) G) = (∏ a, w a ^ e a) * MvPolynomial.coeff e G := by
+    AddMonoidAlgebra.coeff (linearSubst (Matrix.diagonal w) G) e = (∏ a, w a ^ e a) * AddMonoidAlgebra.coeff G e := by
   have hs : linearSubst (Matrix.diagonal w) = MvPolynomial.aeval fun a => MvPolynomial.C (w a) * MvPolynomial.X a := by
     unfold linearSubst; congr 1; funext a; exact sum_C_diagonal_mul_X w a
   rw [hs]
@@ -531,7 +531,7 @@ lemma pow_orthogonal_normalizedCoord_evalAlongSection (hπ : ∀ a, ‖((π a : 
     simp only [Fs, Finsupp.finsetSum_apply]
     push_cast
     refine Finset.sum_congr rfl fun I _ => ?_
-    have h1 := Finsupp.mapDomain_apply (hginj I)
+    have h1 := Finsupp.mapDomain_apply_of_injective (hginj I)
       (Finsupp.mapRange (fun c : N => mt I * c ^ p) (by simp [zero_pow hp0]) (f I)) ((δ + logNormMonomial p t I) / p)
     have h2 : g I ((δ + logNormMonomial p t I) / p) = δ := by simp only [g]; field_simp; ring
     rw [h2, Finsupp.mapRange_apply] at h1

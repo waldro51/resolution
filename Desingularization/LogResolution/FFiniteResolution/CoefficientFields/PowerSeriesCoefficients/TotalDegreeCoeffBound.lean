@@ -128,9 +128,10 @@ theorem isTotalDegreeCoeffBound_totalDegreeCoeffSup (p : ℕ) [Fact p.Prime] [Ch
     rw [map_mul]
     have hmem : (t.1 + r.1, t.2 + r.2) ∈ Finset.HasAntidiagonal.antidiagonal n :=
       Finset.HasAntidiagonal.mem_antidiagonal.2 (by simp only; omega)
-    calc v (PowerSeries.coeff t.1 (PowerSeries.coeff r.1 (Φ x))) * v (PowerSeries.coeff t.2 (PowerSeries.coeff r.2 (Φ y)))
-        ≤ totalDegreeCoeffSup v (Φ x) (t.1 + r.1) * totalDegreeCoeffSup v (Φ y) (t.2 + r.2) := mul_le_mul' (coeff_coeff_le_totalDegreeCoeffSup v _ _ _) (coeff_coeff_le_totalDegreeCoeffSup v _ _ _)
-      _ ≤ _ := Finset.le_sup (f := fun q => totalDegreeCoeffSup v (Φ x) q.1 * totalDegreeCoeffSup v (Φ y) q.2) hmem
+    have hle := Finset.le_sup (f := fun q : ℕ × ℕ =>
+      totalDegreeCoeffSup v (Φ x) q.1 * totalDegreeCoeffSup v (Φ y) q.2) hmem
+    exact (mul_le_mul' (coeff_coeff_le_totalDegreeCoeffSup v (Φ x) t.1 r.1)
+      (coeff_coeff_le_totalDegreeCoeffSup v (Φ y) t.2 r.2)).trans hle
   · rw [map_pow]
     split_ifs with hd
     · refine Finset.sup_le fun q hq => ?_

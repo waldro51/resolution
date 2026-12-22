@@ -4,6 +4,7 @@ public import Desingularization.CompleteValuedFields.NormIntegralElements
 public import Mathlib.FieldTheory.IsAlgClosed.Classification
 public import Mathlib.FieldTheory.PrimitiveElement
 public import Mathlib.FieldTheory.SeparableClosure
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Desingularization.CompleteValuedFields.PolynomialApprox
 
 @[expose] public section
@@ -39,7 +40,7 @@ theorem exists_algEquiv_restrict_algebraicClosure_eq (τ : algebraicClosure E P 
       rw [AlgEquiv.symm_apply_apply]
       simp [MvPolynomial.mapEquiv_apply, MvPolynomial.map_C]
     rw [he]
-  refine ⟨{ g0 with commutes' := ?_ }, hg0⟩
+  refine ⟨AlgEquiv.ofCommutes g0 ?_, hg0⟩
   intro c
   have h := hg0 (algebraMap E A c)
   rw [τ.commutes] at h
@@ -261,15 +262,15 @@ theorem exists_one_le_norm_det_monomial_of_separated {T : Type*} [Fintype T] [De
       rw [dif_neg hst, sub_self, zero_mul]
   let s : Finset (Fin N →₀ ℕ) := Finset.univ.biUnion fun τ => (Q τ).support
   let A : Matrix T s P := fun σ a => ∏ i, y σ i ^ (a : Fin N →₀ ℕ) i
-  let B : Matrix s T P := fun a τ => ((MvPolynomial.coeff (a : Fin N →₀ ℕ) (Q τ) : O) : P)
-  have hB : ∀ a τ, ‖B a τ‖ ≤ 1 := fun a τ => (MvPolynomial.coeff (a : Fin N →₀ ℕ) (Q τ)).2
+  let B : Matrix s T P := fun a τ => ((AddMonoidAlgebra.coeff (Q τ) (a : Fin N →₀ ℕ) : O) : P)
+  have hB : ∀ a τ, ‖B a τ‖ ≤ 1 := fun a τ => (AddMonoidAlgebra.coeff (Q τ) (a : Fin N →₀ ℕ)).2
   have hAB : A * B = 1 := by
     ext σ τ
     rw [Matrix.mul_apply, Matrix.one_apply, ← hQ σ τ, MvPolynomial.eval₂_eq']
     change ∑ a : s, (fun a : Fin N →₀ ℕ =>
-      (∏ i, y σ i ^ a i) * ((MvPolynomial.coeff a (Q τ) : O) : P)) a = _
+      (∏ i, y σ i ^ a i) * ((AddMonoidAlgebra.coeff (Q τ) a : O) : P)) a = _
     rw [Finset.sum_coe_sort s (fun a : Fin N →₀ ℕ =>
-      (∏ i, y σ i ^ a i) * ((MvPolynomial.coeff a (Q τ) : O) : P))]
+      (∏ i, y σ i ^ a i) * ((AddMonoidAlgebra.coeff (Q τ) a : O) : P))]
     have hsub : (Q τ).support ⊆ s := fun a ha =>
       Finset.mem_biUnion.2 ⟨τ, Finset.mem_univ _, ha⟩
     rw [← Finset.sum_subset hsub]
@@ -506,7 +507,7 @@ theorem isClosed_of_finiteDimensional {E P : Type*} [NormedField E] [IsUltrametr
     letI : NontriviallyNormedField E := NontriviallyNormedField.ofNormNeOne ⟨e, he0, he1⟩
     haveI : FiniteDimensional E K.toSubalgebra.toSubmodule := by
       change FiniteDimensional E K; infer_instance
-    exact Submodule.closed_of_finiteDimensional K.toSubalgebra.toSubmodule
+    exact Submodule.isClosed_of_finiteDimensional K.toSubalgebra.toSubmodule
 
 end Desingularization.NonarchimedeanAnalysis.SmoothCommonZeros
 

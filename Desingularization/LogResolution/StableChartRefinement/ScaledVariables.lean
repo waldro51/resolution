@@ -87,7 +87,7 @@ theorem injective_evalPoint_restrictPoint_smul {P : K →ₐ[k] Ω} {e : ℕ} {s
   have h3 : P ((ν : K) ^ d.degree * ((p.coeff d : R) : K)) = 0 := by
     simpa [restrictPoint, ν'] using h0
   rw [map_eq_zero_iff P (fun a b h => (P : K →+* Ω).injective h)] at h3
-  have h4 : coeff d p = 0 := by simpa [hν] using h3
-  rw [h4, coeff_zero]
+  have h4 : AddMonoidAlgebra.coeff p d = 0 := by simpa [hν] using h3
+  rw [h4, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
 
 end Desingularization.LogResolution.PushedBall.ChartDynamics.ChartCompatibility

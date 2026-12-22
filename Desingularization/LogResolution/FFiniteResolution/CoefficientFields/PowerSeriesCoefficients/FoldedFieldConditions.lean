@@ -290,7 +290,7 @@ theorem exists_pBasis_expansion_residueCoord (σ : ThickUniformizationState p w 
     refine Valuation.map_sum_lt w one_ne_zero (fun I _ => ?_)
     rw [map_mul, map_prod, map_pow]
     refine lt_of_le_of_lt (mul_le_of_le_one_left (by positivity)
-      (Finset.prod_le_one (fun _ _ => by positivity) (fun k _ => by rw [map_pow]; exact pow_le_one₀ (by positivity) (hWl k)))) ?_
+      (Finset.prod_le_one₀ (fun _ _ => by positivity) (fun k _ => by rw [map_pow]; exact pow_le_one₀ (by positivity) (hWl k)))) ?_
     exact pow_lt_one₀ (by positivity) (hbl I) hp.out.pos.ne'
   have hYlt : w Y < 1 := by
     rw [e]
@@ -862,7 +862,7 @@ theorem mem_valuationClosure_of_mem_ambientSubring (σ : ThickUniformizationStat
       have hm : w (PBasisAndFrobeniusFiniteness.pMonomial p (rc.Sp.absoluteCoords p w) I) ≤ 1 := by
         unfold PBasisAndFrobeniusFiniteness.pMonomial
         rw [map_prod]
-        exact Finset.prod_le_one (fun _ _ => zero_le) (fun i _ => by
+        exact Finset.prod_le_one₀ (fun _ _ => zero_le) (fun i _ => by
           rw [map_pow]; exact pow_le_one₀ zero_le (hS1 _ (AbsoluteCoordinatePBasis.absoluteCoords_mem_ambientSubring rc.Sp i)))
       calc w (PBasisAndFrobeniusFiniteness.pMonomial p (rc.Sp.absoluteCoords p w) I) * w (aa I - hh I) ^ p
           ≤ 1 * (ρ₀ ^ (p ^ k)) ^ p := mul_le_mul' hm (pow_le_pow_left₀ zero_le (hhl I) p)

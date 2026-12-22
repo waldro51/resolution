@@ -23,7 +23,7 @@ theorem eval₂_eq_sum_coeff_mul_prod (Q : K →ₐ[k] E) (a : Fin N → E) (f :
 theorem norm_prod_pow_le_one {a : Fin N → E} (ha : ∀ j, ‖a j‖ ≤ 1) (m : Fin N →₀ ℕ) :
     ‖∏ i, a i ^ m i‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (ha i)
 
@@ -121,7 +121,7 @@ theorem exists_isometry_extension_of_isGaussPoint [IsUltrametricDist E] [IsUltra
     rw [← hα, ← hβ, ← hσ, ← hj]
     rfl
   have h1 : ∀ f, j (T.ι f) = Q f := fun f => by simpa [R] using hp (C f)
-  refine ⟨⟨j, fun c => ?_⟩, fun x => ?_, h1, fun i => by simpa [R] using hp (X i)⟩
+  refine ⟨{ j with commutes' := fun c => ?_ }, fun x => ?_, h1, fun i => by simpa [R] using hp (X i)⟩
   · change j _ = _
     rw [← T.ι.commutes, h1, Q.commutes]
   · refine hd.induction_on (p := fun x => ‖j x‖ = ‖x‖) x

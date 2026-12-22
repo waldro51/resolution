@@ -70,10 +70,10 @@ theorem not_algebraicIndependent_succ_of_existsReductionRelation [Fact p.Prime] 
     rw [this, ZeroMemClass.coe_zero]
     exact h1
   have h5 : W₀ = 0 := (algebraicIndependent_iff.1 hind) W₀ h2
-  have h6 := congrArg (MvPolynomial.coeff I₁) hW₀
-  rw [h5, map_zero, MvPolynomial.coeff_zero, MvPolynomial.coeff_map] at h6
+  have h6 := congrArg (AddMonoidAlgebra.coeff · I₁) hW₀
+  rw [h5, map_zero, MvPolynomial.coeff_zero, Finsupp.zero_apply, MvPolynomial.coeff_map] at h6
   have h7 : ‖((W'.coeff I₁ : Desingularization.NilpotentDerivations.Reduction.unitBall P) : P)‖ = 1 := by
-    have := congrArg (MvPolynomial.coeff I₁) hW'
+    have := congrArg (AddMonoidAlgebra.coeff · I₁) hW'
     rw [MvPolynomial.coeff_map] at this
     rw [show ((W'.coeff I₁ : Desingularization.NilpotentDerivations.Reduction.unitBall P) : P) = W.coeff I₁ from this, hWdef, MvPolynomial.coeff_map]
     exact hI₁

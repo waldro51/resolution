@@ -144,9 +144,15 @@ theorem isRationalAt_of_mem_powExpCharClosure (hp : 1 < ringExpChar K) (τ : Pow
     rw [e]; exact isUnitIn_mul hu (isUnitIn_mono hle hu')
 
 theorem isRationalAt_of_isMonomialLocalizationOver (τ : PowerSeriesHom k K σ) (hτ : IsConstantCoeffSection τ) {π π' : IdealSheaf k K} {R₀ : Subalgebra k K} (hle : R₀ ≤ R)
-    (h : IsRationalAt π R₀ τ) (hM : IsMonomialLocalizationOver π R₀ R) (hπ : monomials π' R ⊆ monomials π R) : IsRationalAt π' R τ :=
-  isRationalAt_of_mem_powExpCharClosure h.1.1 τ hτ hle (fun x hx => powExpCharClosure_mono hle (fun y hy => mem_powExpCharClosure_of_mem (Set.mem_setOf.2 (And.intro (hle hy.1) (mono hle hy.2)))) (h.1.2.2 x hx))
-    (fun m hm => by obtain ⟨m', a, b⟩ := h.2 m hm; exact ⟨m', a, mono hle b⟩) hM hπ
+    (h : IsRationalAt π R₀ τ) (hM : IsMonomialLocalizationOver π R₀ R) (hπ : monomials π' R ⊆ monomials π R) : IsRationalAt π' R τ := by
+  refine isRationalAt_of_mem_powExpCharClosure h.1.1 τ hτ hle ?_ ?_ hM hπ
+  · intro x hx
+    refine powExpCharClosure_mono hle ?_ (h.1.2.2 x hx)
+    intro y hy
+    exact mem_powExpCharClosure_of_mem ⟨hle hy.1, mono hle hy.2⟩
+  · intro m hm
+    obtain ⟨m', a, b⟩ := h.2 m hm
+    exact ⟨m', a, mono hle b⟩
 
 theorem isRationalAt_of_monomials_subset {π π' : IdealSheaf k K} {τ : K → MvPowerSeries σ K} (h : IsRationalAt π R τ) (hπ : monomials π' R ⊆ monomials π R) :
     IsRationalAt π' R τ := ⟨h.1, fun m hm => h.2 m (hπ hm)⟩

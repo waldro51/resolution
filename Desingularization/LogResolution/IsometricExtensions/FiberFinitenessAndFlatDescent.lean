@@ -172,7 +172,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n m' : ℕ}
   (hX : ∀ l, X l ∈ O) {E : Type u} [NormedField E] (ψ : O →+* E)
 
 lemma hasBoundedCoeffs_pderiv {f : MvPowerSeries (Fin n) P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (m : Fin n) :
-    Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (pderiv P m f) := by
+    Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (pderiv (R := P) m f) := by
   obtain ⟨C0, hC⟩ := hf
   refine ⟨C0, fun n => ?_⟩
   rw [coeff_pderiv, norm_mul]
@@ -199,7 +199,7 @@ lemma hasBoundedCoeffs_frobeniusRootComponent {p : ℕ} [Fact p.Prime] [CharP P 
 
 include hO in
 noncomputable def pderivBounded (m : Fin n) (f : O) : O :=
-  ⟨pderiv P m (f : MvPowerSeries (Fin n) P), (hO _).mpr (hasBoundedCoeffs_pderiv ((hO _).mp f.2) m)⟩
+  ⟨pderiv (R := P) m (f : MvPowerSeries (Fin n) P), (hO _).mpr (hasBoundedCoeffs_pderiv ((hO _).mp f.2) m)⟩
 
 include hO hX in
 lemma eq_sum_prod_X_pow_mul_frobeniusRootComponent_pow {p : ℕ} [Fact p.Prime] [CharP P p] [PerfectRing P p] (f : O) : f = ∑ K : Fin n → Fin p, (∏ m, (⟨X m, hX m⟩ : O) ^ (K m : ℕ)) *

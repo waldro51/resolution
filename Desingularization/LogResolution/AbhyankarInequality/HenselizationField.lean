@@ -1,7 +1,7 @@
 module
 
 public import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.FieldTheory.SeparableClosure
 
 @[expose] public section

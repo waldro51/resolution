@@ -123,7 +123,7 @@ theorem valuation_monomial_le_pow {r : ℕ} (x : Fin r → R) (hx1 : ∀ i, w (x
     w ((monomial x α : R) : Ω) ≤ w (x i : Ω) ^ α i := by
   classical
   rw [coe_monomial, monomial, map_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ i), map_pow]
-  refine mul_le_of_le_one_right' (Finset.prod_le_one (fun _ _ => zero_le) fun j _ => ?_)
+  refine mul_le_of_le_one_right' (Finset.prod_le_one₀ (fun _ _ => zero_le) fun j _ => ?_)
   rw [map_pow]; exact pow_le_one₀ zero_le (hx1 j)
 
 theorem finite_setOf_le_valuation_monomial {r : ℕ} (x : Fin r → R) (hx1 : ∀ i, w (x i : Ω) < 1) {c : ℝ≥0} (hc : 0 < c) :
@@ -364,10 +364,10 @@ theorem valuation_eq_one_of_isLogJacobian (hw : ∀ c : k, c ≠ 0 → w (algebr
   set B₀ : Matrix C.CoordinateIndex C.CoordinateIndex Ω := of fun i l => d i (LogJacobian.coordInField C' (e l)) / C'.logNormalizer (e l)
   have hAB : A₀ᵀ * B₀ = 1 := by
     ext j l
-    simp only [mul_apply, transpose_apply, A₀, B₀, of_apply]
+    simp only [Matrix.mul_apply, transpose_apply, A₀, B₀, of_apply]
     have := derivation_div_eq_sum_dual_mul hD C hd (fun i => rfl : ∀ i, ((LogJacobian.coordInField C i : K) : Ω) = C.coords i) (d' (e j))
       (LogJacobian.coordInField C' (e l)) (C'.logNormalizer (e l))
-    rw [Finset.sum_congr rfl fun i _ => mul_comm _ _, ← this, hd' (e j) (e l) _ rfl, one_apply]
+    rw [Finset.sum_congr rfl fun i _ => mul_comm _ _, ← this, hd' (e j) (e l) _ rfl, Matrix.one_apply]
     by_cases h : j = l
     · subst h
       simp [Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian.logNormalizer_ne_zero]

@@ -166,15 +166,15 @@ theorem mem_of_apply_mem_of_mem_spec (hB : SubalgebraSpecProperties k) (i : K �
   have hU : IsUnitIn R' (m ^ (n1 + n2) * s) := by
     refine ⟨mul_mem (pow_mem (hle (hDa hm)) _) hsu.1, mul_ne_zero (pow_ne_zero _ hm0) hs0, ?_⟩
     rw [mul_inv, ← inv_pow]; exact mul_mem (pow_mem hinv _) hsu.2.2
-  obtain ⟨d, hd⟩ : ∃ d, IsUnitIn R' ((MvPolynomial.coeff d P : W.map i) : L) := by
+  obtain ⟨d, hd⟩ : ∃ d, IsUnitIn R' ((AddMonoidAlgebra.coeff P d : W.map i) : L) := by
     by_contra hall
     push Not at hall
-    have := aeval_mem_nonUnitsIn hB hl' (W.map i) v hvR P fun d => ⟨hSR _ (MvPolynomial.coeff d P).2, hall d⟩
+    have := aeval_mem_nonUnitsIn hB hl' (W.map i) v hvR P fun d => ⟨hSR _ (AddMonoidAlgebra.coeff P d).2, hall d⟩
     rw [hP] at this
     exact this.2 hU
   have hce := mul_coeff_eq_of_mul_aeval_eq i (W.map i) hS v hv (i x) ⟨x, rfl⟩ P Q key d
-  obtain ⟨b, hb, hbe⟩ := Subalgebra.mem_map.1 (MvPolynomial.coeff d P).2
-  obtain ⟨a, ha, hae⟩ := Subalgebra.mem_map.1 (MvPolynomial.coeff d Q).2
+  obtain ⟨b, hb, hbe⟩ := Subalgebra.mem_map.1 (AddMonoidAlgebra.coeff P d).2
+  obtain ⟨a, ha, hae⟩ := Subalgebra.mem_map.1 (AddMonoidAlgebra.coeff Q d).2
   rw [← hbe, ← hae, ← map_mul] at hce
   rw [← hbe] at hd
   have hxb : x * b = a := i.toRingHom.injective hce

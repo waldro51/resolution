@@ -23,12 +23,12 @@ lemma formalPartialDeriv_eq_aeval_pderiv_frobeniusDecomposition (N : ℕ) (f : D
   haveI := charP (σ := Fin j) (R := P) p
   conv_lhs => rw [← (isEvalWithPowCoeffs_frobeniusDecomposition (p := p) (N + 1) f).2]
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, derivation_aeval_eq_sum_pderiv_add]
-  have h0 : mapCoeffsAdd (MvPowerSeries.pderiv P i).toLinearMap.toAddMonoidHom (frobeniusDecomposition p (N + 1) f) = 0 := by
+  have h0 : mapCoeffsAdd (MvPowerSeries.pderiv (R := P) i).toLinearMap.toAddMonoidHom (frobeniusDecomposition p (N + 1) f) = 0 := by
     refine MvPolynomial.ext _ _ fun K => ?_
-    rw [coeff_mapCoeffsAdd, MvPolynomial.coeff_zero]
+    rw [coeff_mapCoeffsAdd, MvPolynomial.coeff_zero, Finsupp.zero_apply]
     obtain ⟨b, hb⟩ := (isEvalWithPowCoeffs_frobeniusDecomposition (p := p) (N + 1) f).1 K
     rw [hb]
-    have hz : MvPowerSeries.pderiv P i (b ^ p ^ (N + 1)) = 0 := by
+    have hz : MvPowerSeries.pderiv (R := P) i (b ^ p ^ (N + 1)) = 0 := by
       rw [Derivation.leibniz_pow, nsmul_eq_mul,
         (CharP.cast_eq_zero_iff (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p _).2 (dvd_pow_self p (Nat.succ_ne_zero N)), zero_mul]
     exact hz
@@ -193,8 +193,8 @@ lemma coeff_sumElim_prod_X_add_X_pow (d I K : Fin j →₀ ℕ) :
     have hA : (∑ s, (Finsupp.single (Sum.inl s) (κ s) + Finsupp.single (Sum.inr s) (d s - κ s))) =
         Finsupp.sumElim (Finsupp.equivFunOnFinite.symm κ) (d - Finsupp.equivFunOnFinite.symm κ) := by
       ext (x | x)
-      · simp [Finsupp.finset_sum_apply, Finsupp.single_apply]
-      · simp only [Finsupp.finset_sum_apply, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply,
+      · simp [Finsupp.finsetSum_apply, Finsupp.single_apply]
+      · simp only [Finsupp.finsetSum_apply, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply,
           Sum.inl.injEq, reduceCtorEq, if_false, zero_add, Sum.inr.injEq, Finsupp.sumElim_inr,
           Finsupp.coe_tsub, Pi.sub_apply, Finsupp.equivFunOnFinite_symm_apply_apply]
         rw [Finset.sum_eq_single x]
@@ -329,7 +329,7 @@ lemma norm_coeff_coeff_taylorRingHom_le (f : Desingularization.NonarchimedeanAna
     ‖coeff I (coeff K (taylorRingHom f))‖ ≤ ‖coeff (I + K) f‖ := by
   rw [coeff_coeff_taylorRingHom, norm_mul, norm_prod]
   exact mul_le_of_le_one_left (norm_nonneg _)
-    (Finset.prod_le_one (fun _ _ => norm_nonneg _) fun _ _ =>
+    (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun _ _ =>
       IsUltrametricDist.norm_natCast_le_one P _)
 
 lemma hasBoundedCoeffs_coeff_taylorRingHom {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (K : Fin j →₀ ℕ) :

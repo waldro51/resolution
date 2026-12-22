@@ -21,7 +21,8 @@ noncomputable def triangularSolution (G : MvPowerSeries σ K) : MvPowerSeries σ
 
 theorem coeff_triangularSolution (G : MvPowerSeries σ K) (d : σ →₀ ℕ) :
     coeff d (triangularSolution t g φ hg G) = coeff d G - ∑ i ∈ t d, φ d i (coeff (g d i) (triangularSolution t g φ hg G)) := by
-  show WellFounded.fix (measure (Finsupp.degree : (σ →₀ ℕ) → ℕ)).wf _ d = _
+  rw [MvPowerSeries.coeff_apply]
+  unfold triangularSolution
   rw [WellFounded.fix_eq]
   congr 1
   rw [← Finset.sum_attach (t d)]
@@ -147,7 +148,7 @@ theorem exists_algEquiv_eq_coeffLinearExtension_of_isConstantCoeffSection (τ : 
   classical
   let T0 := evalCoeffsHom (τ : K →+* MvPowerSeries σ K)
   let θa : MvPowerSeries σ K →ₐ[(⊥ : Subfield k)] MvPowerSeries σ K :=
-    AlgHom.mk T0 (Desingularization.LogResolution.FFiniteRings.PDegree.map_algebraMap_bot T0)
+    { T0 with commutes' := Desingularization.LogResolution.FFiniteRings.PDegree.map_algebraMap_bot T0 }
   let t : (σ →₀ ℕ) → Finset ((σ →₀ ℕ) × (σ →₀ ℕ)) := fun d =>
     (Finset.HasAntidiagonal.antidiagonal d).erase (0, d)
   let φ : (σ →₀ ℕ) → ((σ →₀ ℕ) × (σ →₀ ℕ)) → K →+ K := fun _ p =>

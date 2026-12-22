@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesEvaluation
 public import Mathlib.Algebra.AlgebraicCard
+public import Mathlib.Algebra.MvPolynomial.Cardinal
 
 @[expose] public section
 
@@ -109,9 +110,9 @@ lemma reduction_eq_zero_iff {f : MvPowerSeries (Fin m) P} (hf : Desingularizatio
   constructor
   · intro h I
     have := coeff_reduction hf I
-    rw [h, MvPolynomial.coeff_zero, eq_comm, residue_eq_zero_iff (hf1 I)] at this
+    rw [h, MvPolynomial.coeff_zero, Finsupp.zero_apply, eq_comm, residue_eq_zero_iff (hf1 I)] at this
     exact this
-  · intro h; ext I; rw [coeff_reduction hf, MvPolynomial.coeff_zero]; exact residue_eq_zero_of_norm_lt_one (h I)
+  · intro h; ext I; rw [coeff_reduction hf, MvPolynomial.coeff_zero, Finsupp.zero_apply]; exact residue_eq_zero_of_norm_lt_one (h I)
 
 lemma residue_monomialEval {a : Fin m → P} (ha : ∀ l, ‖a l‖ ≤ 1) (I : Fin m →₀ ℕ) :
     residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I) = ∏ l, residue (a l) ^ I l := by
@@ -234,7 +235,7 @@ lemma mk_adjoin_range_le (F : Subfield κ) {m : ℕ} (u : Fin m → κ) :
       (AlgHom.rangeRestrict_surjective _)
   refine h1.trans ((MvPolynomial.cardinalMk_le_max_lift).trans ?_)
   rw [Cardinal.lift_uzero, Cardinal.mk_fin, Cardinal.lift_natCast]
-  exact max_le (max_le (le_max_left _ _) ((Cardinal.nat_lt_aleph0 m).le.trans (le_max_right _ _)))
+  exact max_le (max_le (le_max_left _ _) (Cardinal.natCast_le_aleph0.trans (le_max_right _ _)))
     (le_max_right _ _)
 
 lemma exists_transcendental_adjoin (F : Subfield κ) {m : ℕ} (u : Fin m → κ) (hF : max #F ℵ₀ < #κ) :
@@ -341,7 +342,7 @@ theorem norm_evalTsum_of_isGeneric {A : Subfield P} {f : MvPowerSeries (Fin m) P
   have hne : reduction g ≠ 0 := by
     intro h
     have := coeff_reduction hgr I₀
-    rw [h, MvPolynomial.coeff_zero, hgdef, map_smul, smul_eq_mul, ← hc, inv_mul_cancel₀ hc0, residue_one] at this
+    rw [h, MvPolynomial.coeff_zero, Finsupp.zero_apply, hgdef, map_smul, smul_eq_mul, ← hc, inv_mul_cancel₀ hc0, residue_one] at this
     exact zero_ne_one this
   have hev : MvPolynomial.eval (fun l => residue (z l)) (reduction g) ≠ 0 := fun h => hne (hg _ hgA h)
   rw [← residue_evalTsum hgr hgi hz] at hev

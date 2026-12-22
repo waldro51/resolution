@@ -82,7 +82,7 @@ theorem mem_span_C_X_Iio_of_mul_C_X_mem (k' : Fin e) (r : MvPolynomial (Fin e) (
   rw [mul_comm, coeff_C_mul, mul_comm] at h
   rw [mem_ideal_span_X_image] at h ⊢
   intro n hn
-  have : n + Finsupp.single k' 1 ∈ (coeff m r * X k').support := by
+  have : n + Finsupp.single k' 1 ∈ (AddMonoidAlgebra.coeff r m * X k').support := by
     rw [mem_support_iff, coeff_mul_X]; exact mem_support_iff.mp hn
   obtain ⟨i, hi, hne⟩ := h _ this
   refine ⟨i, hi, ?_⟩
@@ -174,9 +174,9 @@ theorem exists_koszul_relation_polySubVarFractionRing (P0 : Fin e → MvPolynomi
     rw [Finset.mem_coe, mem_coeffs_iff] at hx
     obtain ⟨n, hn, rfl⟩ := hx
     rw [coeff_C_mul]
-    have hn' : coeff n (q i) ≠ 0 := by
+    have hn' : AddMonoidAlgebra.coeff (q i) n ≠ 0 := by
       intro h0; rw [mem_support_iff, coeff_C_mul, h0, mul_zero] at hn; exact hn rfl
-    have hmem : coeff n (q i) ∈ Finset.univ.biUnion fun i => (q i).coeffs :=
+    have hmem : AddMonoidAlgebra.coeff (q i) n ∈ Finset.univ.biUnion fun i => (q i).coeffs :=
       Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ _, coeff_mem_coeffs _ hn'⟩
     obtain ⟨r, hr⟩ := hDint _ hmem
     exact ⟨r, by rw [hr, Algebra.smul_def]⟩
@@ -210,10 +210,10 @@ section
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] {e : ℕ}
 
 noncomputable def basisCoordPoly {ι : Type*} (β : Module.Basis ι K F) (l : ι) (p : MvPolynomial (Fin e) F) : MvPolynomial (Fin e) K :=
-  ∑ m ∈ p.support, monomial m (β.coord l (coeff m p))
+  ∑ m ∈ p.support, monomial m (β.coord l (AddMonoidAlgebra.coeff p m))
 
 theorem coeff_basisCoordPoly {ι : Type*} (β : Module.Basis ι K F) (l : ι) (p : MvPolynomial (Fin e) F) (n : Fin e →₀ ℕ) :
-    coeff n (basisCoordPoly β l p) = β.coord l (coeff n p) := by
+    AddMonoidAlgebra.coeff (basisCoordPoly β l p) n = β.coord l (AddMonoidAlgebra.coeff p n) := by
   classical
   rw [basisCoordPoly, coeff_sum]
   simp only [coeff_monomial]
@@ -236,15 +236,15 @@ theorem basisCoordPoly_sum {ι : Type*} (β : Module.Basis ι K F) (l : ι) (f :
   exact Finset.sum_congr rfl fun i _ => (coeff_basisCoordPoly _ _ _ _).symm
 
 theorem basisCoordPoly_zero {ι : Type*} (β : Module.Basis ι K F) (l : ι) : basisCoordPoly β l (0 : MvPolynomial (Fin e) F) = 0 := by
-  ext n; rw [coeff_basisCoordPoly, coeff_zero, coeff_zero, map_zero]
+  ext n; simp [coeff_basisCoordPoly]
 
 theorem eq_sum_C_mul_map_basisCoordPoly {ι : Type*} (β : Module.Basis ι K F) (p : MvPolynomial (Fin e) F) (S : Finset ι)
-    (hS : ∀ m, (β.repr (coeff m p)).support ⊆ S) :
+    (hS : ∀ m, (β.repr (AddMonoidAlgebra.coeff p m)).support ⊆ S) :
     p = ∑ l ∈ S, C (β l) * map (algebraMap K F) (basisCoordPoly β l p) := by
   ext m
   rw [coeff_sum]
   simp only [coeff_C_mul, coeff_map, coeff_basisCoordPoly, Module.Basis.coord_apply]
-  conv_lhs => rw [← β.linearCombination_repr (coeff m p), Finsupp.linearCombination_apply]
+  conv_lhs => rw [← β.linearCombination_repr (AddMonoidAlgebra.coeff p m), Finsupp.linearCombination_apply]
   rw [Finsupp.sum_of_support_subset _ (hS m) (fun i a => a • β i) (fun i _ => zero_smul K _)]
   exact Finset.sum_congr rfl fun l _ => by rw [Algebra.smul_def, mul_comm]
 
@@ -261,8 +261,8 @@ theorem exists_koszul_relation_map_algebraMap (g : Fin e → MvPolynomial (Fin e
     rw [basisCoordPoly_sum, basisCoordPoly_zero] at this
     simpa only [basisCoordPoly_mul_map_algebraMap] using this
   choose A hA using fun l => hK _ (hl l)
-  let S := Finset.univ.biUnion fun i => (q i).support.biUnion fun m => (β.repr (coeff m (q i))).support
-  have hS : ∀ i m, (β.repr (coeff m (q i))).support ⊆ S := by
+  let S := Finset.univ.biUnion fun i => (q i).support.biUnion fun m => (β.repr (AddMonoidAlgebra.coeff (q i) m)).support
+  have hS : ∀ i m, (β.repr (AddMonoidAlgebra.coeff (q i) m)).support ⊆ S := by
     intro i m
     by_cases hm : m ∈ (q i).support
     · intro l hl'
@@ -309,9 +309,9 @@ theorem exists_sum_mul_polySubVar_eq_C_of_fractionRing (P0 : Fin e → MvPolynom
     rw [Finset.mem_coe, mem_coeffs_iff] at hx
     obtain ⟨n, hn, rfl⟩ := hx
     rw [coeff_C_mul]
-    have hn' : coeff n (q i) ≠ 0 := by
+    have hn' : AddMonoidAlgebra.coeff (q i) n ≠ 0 := by
       intro h0; rw [mem_support_iff, coeff_C_mul, h0, mul_zero] at hn; exact hn rfl
-    have hmem : coeff n (q i) ∈ insert u (Finset.univ.biUnion fun i => (q i).coeffs) :=
+    have hmem : AddMonoidAlgebra.coeff (q i) n ∈ insert u (Finset.univ.biUnion fun i => (q i).coeffs) :=
       Finset.mem_insert_of_mem (Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ _, coeff_mem_coeffs _ hn'⟩)
     obtain ⟨r, hr⟩ := hDint _ hmem
     exact ⟨r, by rw [hr, Algebra.smul_def]⟩
@@ -353,7 +353,7 @@ end
 section
 variable {F : Type*} [Field F] {e : ℕ}
 
-theorem exists_map_subtype_eq_of_coeff_mem (k0 : Subfield F) (P : Fin e → MvPolynomial (Fin e) F) (hk : ∀ i m, coeff m (P i) ∈ k0) :
+theorem exists_map_subtype_eq_of_coeff_mem (k0 : Subfield F) (P : Fin e → MvPolynomial (Fin e) F) (hk : ∀ i m, AddMonoidAlgebra.coeff (P i) m ∈ k0) :
     ∃ P0 : Fin e → MvPolynomial (Fin e) k0, ∀ i, map k0.subtype (P0 i) = P i := by
   have : ∀ i, P i ∈ Set.range (map (σ := Fin e) k0.subtype) := by
     intro i
@@ -409,7 +409,7 @@ noncomputable def fiberIdeal (P : Fin e → MvPolynomial (Fin e) F) (ybar : Fin 
   Ideal.span (Set.range fun i => P i - C (ybar i))
 
 theorem exists_koszul_relation_sub_C_of_algebraicIndependent (k0 : Subfield F) (P : Fin e → MvPolynomial (Fin e) F) (ybar : Fin e → F)
-    (hk : ∀ i m, coeff m (P i) ∈ k0) (hy : AlgebraicIndependent k0 ybar)
+    (hk : ∀ i m, AddMonoidAlgebra.coeff (P i) m ∈ k0) (hy : AlgebraicIndependent k0 ybar)
     (q : Fin e → MvPolynomial (Fin e) F) (hq : ∑ i, q i * (P i - C (ybar i)) = 0) :
     ∃ a : Fin e → Fin e → MvPolynomial (Fin e) F, ∀ i, q i = ∑ j, (a i j - a j i) * (P j - C (ybar j)) := by
   obtain ⟨P0, hP0⟩ := exists_map_subtype_eq_of_coeff_mem k0 P hk
@@ -424,7 +424,7 @@ theorem exists_koszul_relation_sub_C_of_algebraicIndependent (k0 : Subfield F) (
   exact ⟨a, fun i => by rw [ha i]; simp only [hg]⟩
 
 theorem one_notMem_fiberIdeal (k0 : Subfield F) (P : Fin e → MvPolynomial (Fin e) F) (ybar : Fin e → F)
-    (hk : ∀ i m, coeff m (P i) ∈ k0) (hP : AlgebraicIndependent F P) (hy : AlgebraicIndependent k0 ybar) :
+    (hk : ∀ i m, AddMonoidAlgebra.coeff (P i) m ∈ k0) (hP : AlgebraicIndependent F P) (hy : AlgebraicIndependent k0 ybar) :
     (1 : MvPolynomial (Fin e) F) ∉ fiberIdeal P ybar := by
   classical
   intro h1
@@ -464,7 +464,7 @@ open MvPolynomial
 variable {F : Type*} [Field F] {e : ℕ}
 
 theorem finite_quotient_fiberIdeal (k0 : Subfield F) (P : Fin e → MvPolynomial (Fin e) F) (ybar : Fin e → F)
-    (hk : ∀ i m, coeff m (P i) ∈ k0) (hP : AlgebraicIndependent F P) (hy : AlgebraicIndependent k0 ybar) :
+    (hk : ∀ i m, AddMonoidAlgebra.coeff (P i) m ∈ k0) (hP : AlgebraicIndependent F P) (hy : AlgebraicIndependent k0 ybar) :
     Module.Finite F (MvPolynomial (Fin e) F ⧸ fiberIdeal P ybar) := by
   classical
   obtain ⟨P0, hP0⟩ := exists_map_subtype_eq_of_coeff_mem k0 P hk
@@ -505,8 +505,8 @@ theorem finite_quotient_fiberIdeal (k0 : Subfield F) (P : Fin e → MvPolynomial
     let p' : Polynomial F := ∑ j ∈ Finset.range (p.natDegree + 1), Polynomial.monomial j (aeval ybar (cc j))
     refine IsAlgebraic.isIntegral ⟨p', ?_, ?_⟩
     · intro h0
-      have hd := congrArg (fun r => Polynomial.coeff r p.natDegree) h0
-      simp only [p', Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finset.sum_ite_eq',
+      have hd := congrArg (fun r => AddMonoidAlgebra.coeff r p.natDegree) h0
+      simp only [p', Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq',
         Finset.mem_range, Nat.lt_succ_self, if_true, Polynomial.coeff_zero] at hd
       have h1 : cc p.natDegree = 0 := hι (by rw [hd, map_zero])
       have h2 : (p.coeff p.natDegree : MvPolynomial (Fin e) k0) = 0 := by rw [← hcc, h1, map_zero]
@@ -670,7 +670,7 @@ variable {Ω : Type*} [NontriviallyNormedField Ω] [IsUltrametricDist Ω]
 
 def CoeffBoundedSeries {e : ℕ} (r : ℝ) (f : MvPowerSeries (Fin e) Ω) : Prop := ∀ m, ‖MvPowerSeries.coeff m f‖ ≤ r
 
-def CoeffBoundedPoly {e : ℕ} (r : ℝ) (p : MvPolynomial (Fin e) Ω) : Prop := ∀ m, ‖coeff m p‖ ≤ r
+def CoeffBoundedPoly {e : ℕ} (r : ℝ) (p : MvPolynomial (Fin e) Ω) : Prop := ∀ m, ‖AddMonoidAlgebra.coeff p m‖ ≤ r
 
 def CoeffBoundedProd {e N : ℕ} (r : ℝ) (x : PolyVecProd Ω e N) : Prop := (∀ i, CoeffBoundedPoly r (x.1 i)) ∧ ∀ j, ‖x.2 j‖ ≤ r
 
@@ -705,9 +705,9 @@ lemma coeffBoundedPoly_iff_coeffBoundedSeries {p : MvPolynomial (Fin e) Ω} : Co
 
 lemma CoeffBoundedPoly.mono {p : MvPolynomial (Fin e) Ω} (h : CoeffBoundedPoly r p) (hrs : r ≤ s) : CoeffBoundedPoly s p := fun m => (h m).trans hrs
 lemma CoeffBoundedPoly.add {p q : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) (hq : CoeffBoundedPoly r q) : CoeffBoundedPoly r (p + q) := fun m => by
-  rw [coeff_add]; exact (norm_add_le_max _ _).trans (max_le (hp m) (hq m))
+  rw [MvPolynomial.coeff_add]; exact (norm_add_le_max _ _).trans (max_le (hp m) (hq m))
 lemma CoeffBoundedPoly.neg {p : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) : CoeffBoundedPoly r (-p) := fun m => by
-  rw [coeff_neg, norm_neg]; exact hp m
+  rw [MvPolynomial.coeff_neg, norm_neg]; exact hp m
 lemma CoeffBoundedPoly.sub {p q : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) (hq : CoeffBoundedPoly r q) : CoeffBoundedPoly r (p - q) := by
   rw [sub_eq_add_neg]; exact hp.add hq.neg
 lemma CoeffBoundedPoly.sum {ι : Type*} (t : Finset ι) (hr : 0 ≤ r) {f : ι → MvPolynomial (Fin e) Ω}
@@ -718,7 +718,7 @@ lemma CoeffBoundedPoly.mul (hr : 0 ≤ r) (hs : 0 ≤ s) {p q : MvPolynomial (Fi
   rw [coeffBoundedPoly_iff_coeffBoundedSeries, MvPolynomial.coe_mul]; exact (coeffBoundedPoly_iff_coeffBoundedSeries.mp hp).mul hr hs (coeffBoundedPoly_iff_coeffBoundedSeries.mp hq)
 lemma CoeffBoundedPoly.smul (hr : 0 ≤ r) {c : Ω} (hc : ‖c‖ ≤ s) {p : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) :
     CoeffBoundedPoly (s * r) (c • p) := fun m => by
-  rw [coeff_smul, smul_eq_mul, norm_mul]; exact mul_le_mul hc (hp m) (norm_nonneg _) ((norm_nonneg _).trans hc)
+  rw [MvPolynomial.coeff_smul, smul_eq_mul, norm_mul]; exact mul_le_mul hc (hp m) (norm_nonneg _) ((norm_nonneg _).trans hc)
 lemma CoeffBoundedPoly.zero (hr : 0 ≤ r) : CoeffBoundedPoly r (0 : MvPolynomial (Fin e) Ω) := fun m => by simpa using hr
 
 lemma CoeffBoundedProd.mono {x : PolyVecProd Ω e N} (h : CoeffBoundedProd r x) (hrs : r ≤ s) : CoeffBoundedProd s x :=
@@ -776,7 +776,7 @@ def mapSubfieldMatrix (a : PolyMatrix F₁ e) : PolyMatrix Ω e := fun i j => ma
 variable {F₁}
 
 lemma coeffBoundedPoly_mapSubfieldPoly (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) (p : MvPolynomial (Fin e) F₁) : CoeffBoundedPoly 1 (mapSubfieldPoly F₁ p) := fun m => by
-  rw [mapSubfieldPoly, coeff_map]; exact hF _ (coeff m p).2
+  rw [mapSubfieldPoly, coeff_map]; exact hF _ (AddMonoidAlgebra.coeff p m).2
 lemma coeffBoundedProd_mapSubfieldProd (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) (x : PolyVecProd F₁ e N) : CoeffBoundedProd 1 (mapSubfieldProd F₁ x) :=
   ⟨fun i => coeffBoundedPoly_mapSubfieldPoly hF _, fun j => hF _ (x.2 j).2⟩
 lemma coeffBoundedMatrix_mapSubfieldMatrix (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) (a : PolyMatrix F₁ e) : CoeffBoundedMatrix 1 (mapSubfieldMatrix F₁ a) := fun i j => coeffBoundedPoly_mapSubfieldPoly hF _
@@ -820,7 +820,7 @@ section
 variable {Ω : Type*} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] {e N : ℕ} {F₁ : Subfield Ω}
 
 lemma linearMap_apply_eq_sum_monomial {V : Type*} [AddCommGroup V] [Module Ω V] (f : MvPolynomial (Fin e) Ω →ₗ[Ω] V)
-    (p : MvPolynomial (Fin e) Ω) : f p = ∑ v ∈ p.support, coeff v p • f (monomial v 1) := by
+    (p : MvPolynomial (Fin e) Ω) : f p = ∑ v ∈ p.support, AddMonoidAlgebra.coeff p v • f (monomial v 1) := by
   conv_lhs => rw [p.as_sum]
   rw [map_sum]
   refine Finset.sum_congr rfl fun v _ => ?_
@@ -845,7 +845,7 @@ lemma baseChangeLinearMapPoly_monomial (s0 : MvPolynomial (Fin e) F₁ →ₗ[F�
     baseChangeLinearMapPoly F₁ s0 (monomial m 1) = mapSubfieldProd F₁ (s0 (monomial m 1)) := basisMonomials_constr_monomial _ m
 
 lemma baseChangeLinearMapPoly_eq_sum (s0 : MvPolynomial (Fin e) F₁ →ₗ[F₁] PolyVecProd F₁ e N) (p : MvPolynomial (Fin e) Ω) :
-    baseChangeLinearMapPoly F₁ s0 p = ∑ v ∈ p.support, coeff v p • mapSubfieldProd F₁ (s0 (monomial v 1)) := by
+    baseChangeLinearMapPoly F₁ s0 p = ∑ v ∈ p.support, AddMonoidAlgebra.coeff p v • mapSubfieldProd F₁ (s0 (monomial v 1)) := by
   rw [linearMap_apply_eq_sum_monomial]; simp only [baseChangeLinearMapPoly_monomial]
 
 lemma coeffBoundedProd_baseChangeLinearMapPoly (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) (s0 : MvPolynomial (Fin e) F₁ →ₗ[F₁] PolyVecProd F₁ e N) {r : ℝ} (hr : 0 ≤ r)
@@ -864,7 +864,7 @@ lemma baseChangeLinearMapPoly_mapSubfieldPoly (s0 : MvPolynomial (Fin e) F₁ �
   · rw [mapSubfieldPoly_add, map_add, hp, hq, map_add, mapSubfieldProd_add]
 
 lemma baseChangeLinearMapProd_eq_sum (s1 : PolyVecProd F₁ e N →ₗ[F₁] PolyMatrix F₁ e) (x : PolyVecProd Ω e N) :
-    baseChangeLinearMapProd F₁ s1 x = ∑ i, ∑ v ∈ (x.1 i).support, coeff v (x.1 i) • mapSubfieldMatrix F₁ (s1 (Pi.single i (monomial v 1), 0)) +
+    baseChangeLinearMapProd F₁ s1 x = ∑ i, ∑ v ∈ (x.1 i).support, AddMonoidAlgebra.coeff (x.1 i) v • mapSubfieldMatrix F₁ (s1 (Pi.single i (monomial v 1), 0)) +
       ∑ j, x.2 j • mapSubfieldMatrix F₁ (s1 (0, Pi.single j 1)) := by
   rw [baseChangeLinearMapProd, LinearMap.coprod_apply]
   congr 1
@@ -1080,7 +1080,7 @@ lemma exists_pos_coeffBoundedSeries_of_coeffTendsToZero {f : MvPowerSeries (Fin 
     linarith
 
 lemma exists_mvPolynomial_coeffBoundedSeries_sub {f : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ p : MvPolynomial (Fin e) Ω, CoeffBoundedSeries δ (f - (p : MvPowerSeries (Fin e) Ω)) ∧ ∀ m, ‖coeff m p‖ ≤ ‖MvPowerSeries.coeff m f‖ := by
+    ∃ p : MvPolynomial (Fin e) Ω, CoeffBoundedSeries δ (f - (p : MvPowerSeries (Fin e) Ω)) ∧ ∀ m, ‖AddMonoidAlgebra.coeff p m‖ ≤ ‖MvPowerSeries.coeff m f‖ := by
   classical
   have hev : ∀ᶠ m in cofinite, ‖MvPowerSeries.coeff m f‖ < δ := hf.eventually (eventually_lt_nhds hδ)
   have hS := eventually_cofinite.mp hev
@@ -1131,7 +1131,7 @@ lemma hasSum_sub_succ_of_tendsto_zero {d : ℕ → Ω} (hd : Tendsto d atTop (�
 
 lemma mvPolynomial_coe_smul (c : Ω) (p : MvPolynomial (Fin e) Ω) :
     ((c • p : MvPolynomial (Fin e) Ω) : MvPowerSeries (Fin e) Ω) = c • (p : MvPowerSeries (Fin e) Ω) := by
-  ext m; simp [MvPolynomial.coeff_coe, coeff_smul]
+  ext m; simp [MvPolynomial.coeff_coe, MvPolynomial.coeff_smul]
 
 lemma mvPolynomial_coe_sum {ι : Type*} (t : Finset ι) (f : ι → MvPolynomial (Fin e) Ω) :
     ((∑ k ∈ t, f k : MvPolynomial (Fin e) Ω) : MvPowerSeries (Fin e) Ω) = ∑ k ∈ t, (f k : MvPowerSeries (Fin e) Ω) :=
@@ -1180,15 +1180,15 @@ lemma exists_eq_sum_mul_add_sum_smul_of_coeffTendsToZero (Fo : Fin e → MvPolyn
     | succ n ih => rw [hrs_succ]; exact ⟨(hX n _ ih.1 ih.2).2.2, (hX n _ ih.1 ih.2).2.1⟩
   set xs : ℕ → PolyVecProd Ω e N := fun n => X n (rs n) with hxs_def
   have hxs : ∀ n, CoeffBoundedProd (ε ^ n * b) (xs n) := fun n => (hX n _ (hrs n).1 (hrs n).2).1
-  have hsumq : ∀ i m, Summable (fun n => coeff m ((xs n).1 i)) := fun i m =>
+  have hsumq : ∀ i m, Summable (fun n => AddMonoidAlgebra.coeff ((xs n).1 i) m) := fun i m =>
     summable_of_norm_le_geometric hε0.le hε1 (fun n => (hxs n).1 i m)
   have hsumμ : ∀ j, Summable (fun n => (xs n).2 j) := fun j =>
     summable_of_norm_le_geometric hε0.le hε1 (fun n => (hxs n).2 j)
   obtain ⟨q, hq⟩ : ∃ q : Fin e → MvPowerSeries (Fin e) Ω,
-      ∀ i m, MvPowerSeries.coeff m (q i) = ∑' n, coeff m ((xs n).1 i) :=
-    ⟨fun i m => ∑' n, coeff m ((xs n).1 i), fun i m => rfl⟩
+      ∀ i m, MvPowerSeries.coeff m (q i) = ∑' n, AddMonoidAlgebra.coeff ((xs n).1 i) m :=
+    ⟨fun i m => ∑' n, AddMonoidAlgebra.coeff ((xs n).1 i) m, fun i m => rfl⟩
   refine ⟨q, fun j => ∑' n, (xs n).2 j, fun i => ?_, ?_⟩
-  · rw [CoeffTendsToZero, NormedAddCommGroup.tendsto_nhds_zero]
+  · rw [CoeffTendsToZero, NormedAddGroup.tendsto_nhds_zero]
     intro δ hδ
     obtain ⟨n0, hn0⟩ := exists_pow_lt_of_lt_one (show 0 < δ / b by positivity) hε1
     refine eventually_cofinite.mpr
@@ -1284,7 +1284,7 @@ theorem exists_finite_complement_and_ne_top_of_reducesToPolynomial (F₁ : Subfi
   have hGFo : ∀ i m, ‖MvPowerSeries.coeff m (G i - (Fo i : MvPowerSeries (Fin e) Ω))‖ < 1 := by
     intro i m
     have key : MvPowerSeries.coeff m (G i - (Fo i : MvPowerSeries (Fin e) Ω)) =
-        (MvPowerSeries.coeff m (Φ i) - ((MvPolynomial.coeff m (P i) : F₁) : Ω)) -
+        (MvPowerSeries.coeff m (Φ i) - ((AddMonoidAlgebra.coeff (P i) m : F₁) : Ω)) -
           (if m = 0 then y i - ybar i else 0) := by
       simp only [hGdef, hFo, hFdef, mapSubfieldPoly, map_sub, MvPolynomial.coeff_coe, MvPolynomial.coeff_map,
         MvPolynomial.coeff_sub, MvPowerSeries.coeff_C, MvPolynomial.coeff_C, MvPolynomial.map_C,
@@ -1492,7 +1492,7 @@ theorem exists_inv_one_sub_of_norm_coeff_lt_one {g : MvPowerSeries (Fin e) Ω} (
 
 theorem norm_prod_pow_le_one {Y : Fin e → Ω} (hY : ∀ i, ‖Y i‖ ≤ 1) (m : Fin e →₀ ℕ) : ‖∏ i, Y i ^ m i‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hY i)
 
 theorem summable_coeff_mul_prod_pow {f : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) {Y : Fin e → Ω} (hY : ∀ i, ‖Y i‖ ≤ 1) :
@@ -1758,7 +1758,7 @@ theorem restrictedSystemFiberFiniteNonempty_of_isAlgClosed_complete {Ω : Type u
     by_cases h0 : x = 0
     · simp [h0]
     · exact (hF.1 x hx h0).le
-  have hk' : ∀ i m, MvPolynomial.coeff m (P i) ∈ k0 := hk
+  have hk' : ∀ i m, AddMonoidAlgebra.coeff (P i) m ∈ k0 := hk
   obtain ⟨h1, h2⟩ := exists_finite_complement_and_ne_top_of_reducesToPolynomial F₁ hF1 Φ P y ybar hΦ hred hy (finite_quotient_fiberIdeal k0 P ybar hk' hP hyi)
     (one_notMem_fiberIdeal k0 P ybar hk' hP hyi) (fun q hq => exists_koszul_relation_sub_C_of_algebraicIndependent k0 P ybar hk' hyi q hq)
   exact setOf_evalRestricted_eq_finite_and_nonempty Φ y hΦ h1 h2

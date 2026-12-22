@@ -1,7 +1,7 @@
 module
 
 public import Desingularization.LocalUniformization.ResolutionAndUniformization
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Desingularization.LogResolution.ThickLocalUniformization.ThickPBasisRing
 
 @[expose] public section

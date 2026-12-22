@@ -842,7 +842,7 @@ theorem residueNormSubstEqZeroXZeroEqOne (p : ℕ) : ResidueNormSubstEqZeroXZero
   have hres : ∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (-evalSubst (MvPowerSeries.map T₁ (q i)) (frameChangePoint F T₁ T₂)) := fun i δ hδ => by
     simpa only [map_neg, norm_neg] using isRestricted_evalSubst hz hzd (hqN i) δ hδ
   have hres0 : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries (Fin F.m) H) := fun δ hδ => by
-    convert Set.finite_empty
+    convert Set.finite_empty using 1
     ext I
     simp [not_le.mpr hδ]
   have hsup0 : ∀ f : MvPowerSeries (Fin F.m) H, 0 ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := fun f => Real.iSup_nonneg fun _ => norm_nonneg _

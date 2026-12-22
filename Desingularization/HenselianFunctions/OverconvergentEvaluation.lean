@@ -21,7 +21,7 @@ noncomputable def presOfNearDiagonal {A : Type u} [CommRing A] (I : Ideal A) {m 
   y₀ := 0
   hG := fun i => by
     have := hH i 0
-    simpa [aeval_zero, constantCoeff_eq, coeff_sub] using this
+    simpa [aeval_zero, constantCoeff_eq, AddMonoidAlgebra.coeff_sub_apply] using this
   hJ := by
     refine ⟨u ^ m, ?_⟩
     have h := det_sub_det_mem I (Matrix.diagonal fun _ : Fin m => c) (jacobian H (0 : Fin m → A)) fun i j => by
@@ -73,7 +73,7 @@ theorem exists_isUnit_hasSmallCoeffs_sub_C {e : ℕ} (D u : MvPolynomial (Fin e)
       HasSmallCoeffs v q ↔ MvPolynomial.map (Ideal.Quotient.mk (integerMaximalIdeal v)) q = 0 := fun q => by
     rw [MvPolynomial.ext_iff]
     exact forall_congr' fun d => by
-      rw [coeff_map, coeff_zero, Ideal.Quotient.eq_zero_iff_mem]; rfl
+      rw [coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, Ideal.Quotient.eq_zero_iff_mem]; rfl
   have hu : IsUnit (MvPolynomial.map (Ideal.Quotient.mk (integerMaximalIdeal v)) D) := by
     rw [hz, map_sub, map_mul, map_one, sub_eq_zero] at h
     exact IsUnit.of_mul_eq_one_right _ h
@@ -82,8 +82,8 @@ theorem exists_isUnit_hasSmallCoeffs_sub_C {e : ℕ} (D u : MvPolynomial (Fin e)
   refine ⟨c, ?_, by rw [hz, map_sub, hD, map_C, sub_self]⟩
   rw [(Valuation.integer.integers v).isUnit_iff_valuation_eq_one]
   by_contra hne
-  have hx : c ∈ integerMaximalIdeal v := lt_of_le_of_ne c.2 hne
-  rw [Ideal.Quotient.eq_zero_iff_mem.2 hx] at hc
+  have hx : v (c : K) < 1 := lt_of_le_of_ne (α := ℝ≥0) c.2 hne
+  rw [Ideal.Quotient.eq_zero_iff_mem (I := integerMaximalIdeal v) |>.2 hx] at hc
   exact not_isUnit_zero hc
 
 theorem exists_map_eq_of_coeff_mem_range {B B' σ : Type*} [CommRing B] [CommRing B'] (φ : B' →+* B) (p : MvPolynomial σ B)

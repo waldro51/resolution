@@ -155,7 +155,7 @@ lemma totalDegree_translate_sub_le {n : ℕ} (b : Fin n → κ) (f : MvPolynomia
   rw [translate, map_sum, ← Finset.sum_sub_distrib]
   apply totalDegree_sum_le
   intro s hs
-  refine (totalDegree_translate_monomial_sub_le b s (MvPolynomial.coeff s f)).trans ?_
+  refine (totalDegree_translate_monomial_sub_le b s (AddMonoidAlgebra.coeff f s)).trans ?_
   apply Nat.sub_le_sub_right
   exact (MvPolynomial.totalDegree_monomial_le _ _).trans (MvPolynomial.le_totalDegree hs)
 

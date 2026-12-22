@@ -91,7 +91,7 @@ lemma exists_norm_eval_eq_one {σ : Type} [Infinite (IsLocalRing.ResidueField (r
     rw [if_pos rfl]
   have hQb : Qb ≠ 0 := by
     intro h0
-    have := congrArg (MvPolynomial.coeff I₀) h0
+    have := congrArg (AddMonoidAlgebra.coeff · I₀) h0
     rw [MvPolynomial.coeff_map, hcoeff, MvPolynomial.coeff_zero] at this
     exact (residue_ne_zero_iff_norm_eq_one (c I₀)).2 hI₀ this
   obtain ⟨ub, hub⟩ : ∃ ub : σ → κ, MvPolynomial.eval ub Qb ≠ 0 := by

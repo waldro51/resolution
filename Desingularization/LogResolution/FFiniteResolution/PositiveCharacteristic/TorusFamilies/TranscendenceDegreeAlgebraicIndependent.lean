@@ -203,7 +203,7 @@ theorem isAlgebraic_of_adjoin_range_union_eq_top (i : K →ₐ[k] K') (v : ι �
   obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hle (IntermediateField.mem_top (x := x))
   refine ⟨Polynomial.C (⟨b, hb⟩ : A) * Polynomial.X - Polynomial.C (⟨a, ha⟩ : A), ?_, ?_⟩
   · intro h
-    have h1 := congrArg (fun p => Polynomial.coeff p 1) h
+    have h1 := congrArg (fun p => AddMonoidAlgebra.coeff p 1) h
     simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul_X, Polynomial.coeff_C,
       Polynomial.coeff_zero] at h1
     simp at h1

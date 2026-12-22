@@ -52,7 +52,7 @@ theorem eq_zero_of_sum_mul_prod_zpow_eq_zero (v : ι → K') (hv : AlgebraicInde
   have hinj : Function.Injective (MvPolynomial.aeval v : MvPolynomial ι L →ₐ[L] K') := hv
   have hp0 : p = 0 := hinj (by rw [hp, map_zero])
   intro e he
-  have h0 := congrArg (MvPolynomial.coeff (d e)) hp0
+  have h0 := congrArg (AddMonoidAlgebra.coeff · (d e)) hp0
   rw [MvPolynomial.coeff_zero] at h0
   simp only [p, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial] at h0
   rw [Finset.sum_eq_single e (fun e' he' hne => if_neg (fun h => hne (hd e' he' e he h)))

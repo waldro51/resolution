@@ -344,19 +344,19 @@ theorem isWound_frameReduction_iff_map (hWoundInvariance : WoundnessInvariance.{
   obtain ⟨d, G, β, hGV, hGle, hGp, hGsp⟩ := hasPivotBasis_of_finrank_le _ _ (finiteDimensional_comap_linearSubst_span M hM hMd I hI) le_rfl
   choose Gt hGt using fun s => exists_map_subtype_eq_of_norm_coeff_le_one (G s) (hGle s)
   have hGV' : ∀ s, linearSubst M (G s) ∈ Submodule.span E I := fun s => hGV s
-  have hGsp' : ∀ Q, linearSubst M Q ∈ Submodule.span E I → Q = ∑ s, coeff (β s) Q • G s :=
+  have hGsp' : ∀ Q, linearSubst M Q ∈ Submodule.span E I → Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • G s :=
     fun Q hQ => hGsp Q hQ
   set G' : Fin d → MvPolynomial (Fin m) S := fun s => map T (G s) with hG'
-  have hGle' : ∀ s α, ‖coeff α (G' s)‖ ≤ 1 := fun s α => by
+  have hGle' : ∀ s α, ‖AddMonoidAlgebra.coeff (G' s) α‖ ≤ 1 := fun s α => by
     rw [hG']; dsimp only; rw [coeff_map, hT]; exact hGle s α
   choose Gt' hGt' using fun s => exists_map_subtype_eq_of_norm_coeff_le_one (G' s) (hGle' s)
   have hGV'' : ∀ s, linearSubst (M.map T) (G' s) ∈ Submodule.span S (map T '' I) := fun s => by
     rw [hG']; dsimp only; rw [← map_linearSubst]; exact map_mem_span_image T (hGV' s)
-  have hGp' : ∀ s s', coeff (β s') (G' s) = if s = s' then 1 else 0 := fun s s' => by
+  have hGp' : ∀ s s', AddMonoidAlgebra.coeff (G' s) (β s') = if s = s' then 1 else 0 := fun s s' => by
     rw [hG']; dsimp only; rw [coeff_map, hGp]; split_ifs <;> simp
   have huM : IsUnit M.det := isUnit_iff_ne_zero.2 (det_ne_zero_of_isLowerTriangular hM hMd)
   have hGsp'' : ∀ Q, linearSubst (M.map T) Q ∈ Submodule.span S (map T '' I) →
-      Q = ∑ s, coeff (β s) Q • G' s := by
+      Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • G' s := by
     intro Q hQ
     have h1 := linearSubst_inv_map_mem_span T I M huM G β hGsp' _ hQ
     rw [linearSubst_linearSubst, map_mul_map_inv_eq_one T M huM, linearSubst_one] at h1
@@ -371,8 +371,8 @@ theorem isWound_frameReduction_iff_map (hWoundInvariance : WoundnessInvariance.{
     congr 1
     apply Subtype.ext
     rw [coe_valuationSubringMap]
-    have h1 := congrArg (coeff α) (hGt' s)
-    have h2 := congrArg (coeff α) (hGt s)
+    have h1 := congrArg (AddMonoidAlgebra.coeff · α) (hGt' s)
+    have h2 := congrArg (AddMonoidAlgebra.coeff · α) (hGt s)
     rw [coeff_map] at h1 h2
     rw [hG'] at h1; dsimp only at h1; rw [coeff_map, ← h2] at h1
     exact h1

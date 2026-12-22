@@ -32,7 +32,7 @@ theorem eval₂Hom_injective_of_isGaussTuple {L : IntermediateField k Ω} {m : �
     by_contra hne
     have := mul_pos (lt_of_le_of_ne (norm_nonneg _) (Ne.symm hne)) hpos
     linarith
-  rw [coeff_zero]
+  rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
   simpa using h0
 
 def toFieldRange (Q₀ : K →ₐ[k] Ω) : K →ₐ[k] Q₀.fieldRange where

@@ -19,12 +19,12 @@ noncomputable def basisComponent (B : Module.Basis ι κ R) (b : ι) : MvPolynom
   map_zero' := by ext m; exact (coeff_addMonoidAlgebraMap _ _ m).trans (by simp)
   map_add' := by
     intro x y; ext m
-    rw [coeff_add]
+    rw [MvPolynomial.coeff_add]
     refine (coeff_addMonoidAlgebraMap _ _ m).trans ?_
-    rw [coeff_addMonoidAlgebraMap, coeff_addMonoidAlgebraMap, coeff_add, map_add]
+    rw [coeff_addMonoidAlgebraMap, coeff_addMonoidAlgebraMap, MvPolynomial.coeff_add, map_add]
 
 lemma coeff_basisComponent (B : Module.Basis ι κ R) (b : ι) (G : MvPolynomial σ R) (β : σ →₀ ℕ) :
-    coeff β (basisComponent B b G) = B.repr (coeff β G) b := rfl
+    AddMonoidAlgebra.coeff (basisComponent B b G) β = B.repr (AddMonoidAlgebra.coeff G β) b := rfl
 
 lemma support_basisComponent_subset (B : Module.Basis ι κ R) (b : ι) (G : MvPolynomial σ R) :
     (basisComponent B b G).support ⊆ G.support := by
@@ -39,7 +39,7 @@ include hs
 lemma basisComponent_C_mul_map (B : Module.Basis ι κ R) (b : ι) (r : R) (H : MvPolynomial σ κ) :
     basisComponent B b (C r * map φ H) = B.repr r b • H := by
   ext β
-  rw [coeff_basisComponent, coeff_C_mul, coeff_map, coeff_smul, mul_comm, ← hs, map_smul,
+  rw [coeff_basisComponent, coeff_C_mul, coeff_map, MvPolynomial.coeff_smul, mul_comm, ← hs, map_smul,
     Finsupp.smul_apply, smul_eq_mul, smul_eq_mul, mul_comm]
 
 lemma basisComponent_mem_of_mem_span (B : Module.Basis ι κ R) (b : ι) (S : Submodule κ (MvPolynomial σ κ))
@@ -64,7 +64,7 @@ lemma basisComponent_mem_of_mem_map (B : Module.Basis ι κ R) (b : ι) (I : Ide
   | mem x hx =>
     obtain ⟨s, hs', rfl⟩ := hx
     intro h
-    have e : h * map φ s = ∑ β ∈ h.support, C (coeff β h) * map φ (monomial β 1 * s) := by
+    have e : h * map φ s = ∑ β ∈ h.support, C (AddMonoidAlgebra.coeff h β) * map φ (monomial β 1 * s) := by
       conv_lhs => rw [h.as_sum]
       rw [Finset.sum_mul]
       refine Finset.sum_congr rfl fun β _ => ?_
@@ -80,15 +80,15 @@ lemma basisComponent_mem_of_mem_map (B : Module.Basis ι κ R) (b : ι) (I : Ide
 lemma exists_eq_sum_C_mul_map_basisComponent (B : Module.Basis ι κ R) (G : MvPolynomial σ R) :
     ∃ T : Finset ι, G = ∑ b ∈ T, C (B b) * map φ (basisComponent B b G) := by
   classical
-  refine ⟨G.support.biUnion fun β => (B.repr (coeff β G)).support, ?_⟩
+  refine ⟨G.support.biUnion fun β => (B.repr (AddMonoidAlgebra.coeff G β)).support, ?_⟩
   ext β
   rw [coeff_sum]
   simp only [coeff_C_mul, coeff_map, coeff_basisComponent]
-  have hsub : (B.repr (coeff β G)).support ⊆ G.support.biUnion fun β => (B.repr (coeff β G)).support := by
+  have hsub : (B.repr (AddMonoidAlgebra.coeff G β)).support ⊆ G.support.biUnion fun β => (B.repr (AddMonoidAlgebra.coeff G β)).support := by
     by_cases hb : β ∈ G.support
-    · exact Finset.subset_biUnion_of_mem (fun β => (B.repr (coeff β G)).support) hb
+    · exact Finset.subset_biUnion_of_mem (fun β => (B.repr (AddMonoidAlgebra.coeff G β)).support) hb
     · rw [notMem_support_iff.mp hb]; simp
-  have h2 := B.linearCombination_repr (coeff β G)
+  have h2 := B.linearCombination_repr (AddMonoidAlgebra.coeff G β)
   rw [Finsupp.linearCombination_apply, Finsupp.sum] at h2
   rw [← Finset.sum_subset hsub] at *
   · conv_lhs => rw [← h2]
@@ -262,11 +262,11 @@ lemma exists_mem_support_of_mem_support_linearSubst (g : Matrix (Fin M) (Fin M) 
     ∀ γ ∈ (linearSubst g G).support, ∃ β ∈ G.support, γ ∈ (linearSubst g (monomial β 1)).support := by
   classical
   intro γ hγ
-  have e : linearSubst g G = ∑ β ∈ G.support, C (coeff β G) * linearSubst g (monomial β 1) := by
+  have e : linearSubst g G = ∑ β ∈ G.support, C (AddMonoidAlgebra.coeff G β) * linearSubst g (monomial β 1) := by
     conv_lhs => rw [G.as_sum]
     rw [map_sum]
     refine Finset.sum_congr rfl fun β _ => ?_
-    rw [← mul_one (coeff β G), ← C_mul_monomial, map_mul, mul_one]
+    rw [← mul_one (AddMonoidAlgebra.coeff G β), ← C_mul_monomial, map_mul, mul_one]
     simp [linearSubst]
   rw [mem_support_iff, e, coeff_sum] at hγ
   obtain ⟨β, hβ, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hγ
@@ -318,7 +318,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames Desingula
 variable {M : ℕ} {κ : Type u} [Field κ]
 
 noncomputable def coeffFunctional (l : (Fin M →₀ ℕ) →₀ κ) (G : MvPolynomial (Fin M) κ) : κ :=
-  l.sum fun β c => c * coeff β G
+  l.sum fun β c => c * AddMonoidAlgebra.coeff G β
 
 lemma basis_mem_restrictSupport_of_monomialWeight_lt {I : Ideal (MvPolynomial (Fin M) κ)} {Cb : Subalgebra κ (MvPolynomial (Fin M) κ)}
     (F : WeightEchelonBasis I Cb) {j : Fin F.m} {w : ℕ} (hw : monomialWeight F.N (F.α j) < w) :
@@ -406,7 +406,7 @@ lemma exists_coeffFunctional_eq_of_totalDegree_le (N : ℕ) (f : MvPolynomial (F
     rw [notMem_support_iff.mp hβ, monomial_zero])]
   rw [map_sum]
   refine Finset.sum_congr rfl fun β hβ => ?_
-  rw [if_pos hβ, ← mul_one (coeff β G), ← smul_eq_mul (coeff β G), ← smul_monomial, map_smul,
+  rw [if_pos hβ, ← mul_one (AddMonoidAlgebra.coeff G β), ← smul_eq_mul (AddMonoidAlgebra.coeff G β), ← smul_monomial, map_smul,
     smul_eq_mul, mul_comm, mul_one]
   exact (smul_eq_mul _ _).symm
 
@@ -444,7 +444,7 @@ lemma repr_coeffPairing (φ : κ →+* R) (hs : ∀ (c : κ) (r : R), c • r = 
 
 lemma coeffFunctional_add (l : (Fin M →₀ ℕ) →₀ κ) (G H : MvPolynomial (Fin M) κ) :
     coeffFunctional l (G + H) = coeffFunctional l G + coeffFunctional l H := by
-  simp only [coeffFunctional, coeff_add, mul_add]; exact Finsupp.sum_add
+  simp only [coeffFunctional, MvPolynomial.coeff_add, mul_add]; exact Finsupp.sum_add
 
 lemma coeffFunctional_sum_C_mul (l : (Fin M →₀ ℕ) →₀ κ) {m : ℕ} (e : Fin m → κ) (y : Fin m → MvPolynomial (Fin M) κ) :
     coeffFunctional l (∑ j, C (e j) * y j) = ∑ j, e j * coeffFunctional l (y j) := by
@@ -455,7 +455,9 @@ lemma coeffFunctional_sum_C_mul (l : (Fin M →₀ ℕ) →₀ κ) {m : ℕ} (e 
 
 lemma mem_restrictSupport_degree_le_of_mem_lowWeightMonomials {N w : ℕ} {G : MvPolynomial (Fin M) κ} (h : G ∈ restrictSupport κ (lowWeightMonomials (M := M) N w)) :
     G ∈ restrictSupport κ {s : Fin M →₀ ℕ | s.degree ≤ N} :=
-  (restrictSupport_mono κ (fun s hs => hs.1)) h
+  by
+    refine restrictSupport_mono κ ?_ h
+    exact fun s hs => hs.1
 
 lemma exists_triangular_coeffs_basisComponent_linearSubst {I : Ideal (MvPolynomial (Fin M) κ)} {Cb : Subalgebra κ (MvPolynomial (Fin M) κ)}
     (F : WeightEchelonBasis I Cb) (l : Fin F.m → (Fin M →₀ ℕ) →₀ κ)

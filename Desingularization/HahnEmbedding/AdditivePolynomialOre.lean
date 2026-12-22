@@ -69,7 +69,7 @@ variable [hp : Fact p.Prime]
 
 lemma coeff_additivePolyToPoly_pow (a : κ[X]) (i : ℕ) : (additivePolyToPoly p a).coeff (p ^ i) = a.coeff i := by
   have hi := Nat.pow_right_injective hp.out.two_le
-  simp only [additivePolyToPoly, Polynomial.sum, finsetSum_coeff, coeff_monomial, hi.eq_iff]
+  simp only [additivePolyToPoly, Polynomial.sum, finsetSum_coeff, coeff_monomial, Finsupp.single_apply, hi.eq_iff]
   rw [Finset.sum_ite_eq']
   split_ifs with h
   · rfl
@@ -209,7 +209,7 @@ lemma CoeffsMem.mono {A B : Set κ} (h : CoeffsMem A a) (hAB : A ⊆ B) : Coeffs
 lemma coeffsMem_zero : CoeffsMem (E : Set κ) 0 := fun _ => by simp
 
 lemma coeffsMem_monomial (i : ℕ) {c : κ} (h : c ∈ E) : CoeffsMem (E : Set κ) (monomial i c) :=
-  fun j => by rw [coeff_monomial]; split_ifs <;> simp [h]
+  fun j => by rw [coeff_monomial, Finsupp.single_apply]; split_ifs <;> simp [h]
 
 lemma coeffsMem_C {c : κ} (h : c ∈ E) : CoeffsMem (E : Set κ) (C c) := coeffsMem_monomial 0 h
 

@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.Tactic.Positivity
+public import Mathlib.Algebra.MvPolynomial.CommRing
 
 @[expose] public section
 
@@ -25,7 +26,7 @@ theorem norm_sum_le_of_forall_norm_le {ι : Type*} (s : Finset ι) (f : ι → �
 theorem norm_mul_le_mul_of_norm_le {x y : Ω} {r s : ℝ} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ s) : ‖x * y‖ ≤ r * s := by
   rw [norm_mul]; exact mul_le_mul hx hy (norm_nonneg _) ((norm_nonneg _).trans hx)
 
-def CoeffNormLe (c : ℝ) (P : MvPolynomial σ Ω) : Prop := ∀ d, ‖coeff d P‖ ≤ c
+def CoeffNormLe (c : ℝ) (P : MvPolynomial σ Ω) : Prop := ∀ d, ‖AddMonoidAlgebra.coeff P d‖ ≤ c
 
 theorem CoeffNormLe.nonneg {c : ℝ} {P : MvPolynomial σ Ω} (h : CoeffNormLe c P) : 0 ≤ c := (norm_nonneg _).trans (h 0)
 
@@ -45,10 +46,10 @@ theorem coeffNormLe_X (i : σ) : CoeffNormLe 1 (X i : MvPolynomial σ Ω) := fun
   rw [coeff_X']; split_ifs <;> simp
 
 theorem CoeffNormLe.add {c : ℝ} {P Q : MvPolynomial σ Ω} (h : CoeffNormLe c P) (h' : CoeffNormLe c Q) : CoeffNormLe c (P + Q) := fun d => by
-  rw [coeff_add]; exact norm_add_le_of_norm_le (h d) (h' d)
+  rw [MvPolynomial.coeff_add]; exact norm_add_le_of_norm_le (h d) (h' d)
 
 theorem CoeffNormLe.neg {c : ℝ} {P : MvPolynomial σ Ω} (h : CoeffNormLe c P) : CoeffNormLe c (-P) := fun d => by
-  rw [coeff_neg, norm_neg]; exact h d
+  rw [MvPolynomial.coeff_neg, norm_neg]; exact h d
 
 theorem CoeffNormLe.mul {c c' : ℝ} {P Q : MvPolynomial σ Ω} (h : CoeffNormLe c P) (h' : CoeffNormLe c' Q) :
     CoeffNormLe (c * c') (P * Q) := fun d => by
@@ -236,7 +237,7 @@ theorem norm_det_le {c : ℝ} (hc : 0 ≤ c) (A : Matrix (Fin m) (Fin m) Ω) (h 
   refine norm_sum_le_of_forall_norm_le _ _ (by positivity) fun s _ => ?_
   have hp : ‖∏ i, A (s i) i‖ ≤ c ^ m := by
     rw [norm_prod]
-    calc _ ≤ ∏ _i : Fin m, c := Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun i _ => h _ _
+    calc _ ≤ ∏ _i : Fin m, c := Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i _ => h _ _
       _ = c ^ m := by simp
   rcases Int.units_eq_one_or (Equiv.Perm.sign s) with hs | hs <;> simpa [hs] using hp
 

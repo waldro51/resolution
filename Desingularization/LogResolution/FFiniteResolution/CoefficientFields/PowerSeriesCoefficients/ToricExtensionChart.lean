@@ -172,7 +172,7 @@ theorem existsToricExtensionChart : ExistsToricExtensionChart.{u} p := by
       right_inv := fun _ => rfl
       map_mul' := fun _ _ => rfl
       map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+      map_smul' := fun _ _ => rfl }
   have hEss2 : Algebra.EssFiniteType κ R2 := Desingularization.LogResolution.LocalUniformizationCharts.CenterSubalgebraMonomials.essFiniteType_centerSubalgebra hBfg
   have hEss : Algebra.EssFiniteType κ R' := (Algebra.EssFiniteType.iff_of_algEquiv e2).2 hEss2
   have hle' : ∀ f : R', Desingularization.restrict w L (f : L) ≤ 1 := fun f => h1 _ f.2

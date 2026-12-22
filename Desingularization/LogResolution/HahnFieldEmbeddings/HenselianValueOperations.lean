@@ -114,10 +114,10 @@ theorem exists_mul_pow_mk_eq_mk_rename (U : MvPolynomial (Fin n) v'.integer)
       ring
 
 theorem rename_mem_residueIdealAway (U : MvPolynomial (Fin n) v'.integer) (p : MvPolynomial (Fin n) v'.integer)
-    (hp : ∀ m, v' ((coeff m p : v'.integer) : K) < 1) : rename some p ∈ residueIdealAway v' U := by
+    (hp : ∀ m, v' ((AddMonoidAlgebra.coeff p m : v'.integer) : K) < 1) : rename some p ∈ residueIdealAway v' U := by
   rw [p.as_sum, map_sum]
   refine Ideal.sum_mem _ fun m _ => ?_
-  rw [show monomial m (coeff m p) = C (coeff m p) * monomial m 1 by rw [C_mul_monomial, mul_one],
+  rw [show monomial m (AddMonoidAlgebra.coeff p m) = C (AddMonoidAlgebra.coeff p m) * monomial m 1 by rw [C_mul_monomial, mul_one],
     map_mul, rename_C]
   exact Ideal.mul_mem_right _ _ (Ideal.subset_span (Or.inl ⟨_, hp m, rfl⟩))
 
@@ -140,7 +140,7 @@ theorem mem_residueIdealAway_of_norm_lt_one {U : MvPolynomial (Fin n) v'.integer
     rw [sub_eq_add_neg]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ (by rw [norm_neg]; exact hA.2 _ hb))
     rw [norm_mul, norm_pow, hUn, one_pow, mul_one]; exact ha
-  have hcoef : ∀ m, v' ((coeff m p : v'.integer) : K) < 1 := fun m => by
+  have hcoef : ∀ m, v' ((AddMonoidAlgebra.coeff p m : v'.integer) : K) < 1 := fun m => by
     have h1 := g₀.2 (map v'.integer.subtype p) m
     rw [coeff_map, hP] at h1
     have h2 : ‖eval₂ (P₀ : K →+* Desingularization.AbsorbingWords.RealHahnSeries κ) c₀ (map v'.integer.subtype p)‖ < 1 := by

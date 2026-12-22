@@ -64,7 +64,7 @@ lemma norm_prod_sub_prod_le {ι : Type*} (s : Finset ι) {A B : ι → P} {δ : 
     refine norm_mul_sub_mul_le ?_ ?_
     · refine le_trans (mul_le_of_le_one_right (norm_nonneg _) ?_) (hAB a)
       rw [norm_prod]
-      exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hA i
+      exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => hA i
     · exact le_trans (mul_le_of_le_one_left (norm_nonneg _) (hB a)) ih
 
 lemma norm_finsuppProd_pow_sub_le {r : ℕ} {u w : Fin r → P} {δ : ℝ} (hδ : 0 ≤ δ) (hu : ∀ ν, ‖u ν‖ ≤ 1)
@@ -80,7 +80,7 @@ lemma norm_finsuppProd_pow_le_one {r : ℕ} {u : Fin r → P} (hu : ∀ ν, ‖u
     ‖I.prod fun m e => u m ^ e‖ ≤ 1 := by
   unfold Finsupp.prod
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (hu i)
 
@@ -354,7 +354,7 @@ lemma norm_coeff_le_norm_evalSeries {S : Set P} {z : P} (hz : IsGaussPointOver k
   let G : Polynomial P := ∑ m ∈ Finset.range M, Polynomial.monomial m (PowerSeries.coeff m f)
   have hGc : ∀ j, G.coeff j = if j < M then PowerSeries.coeff j f else 0 := by
     intro j
-    simp only [G, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
+    simp only [G, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     split_ifs with hj
     · rw [Finset.sum_eq_single j (fun b _ hb => if_neg hb) (fun h => absurd (Finset.mem_range.2 hj) h),
         if_pos rfl]

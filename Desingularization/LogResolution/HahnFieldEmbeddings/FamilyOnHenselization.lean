@@ -46,7 +46,7 @@ noncomputable def restrictAlgEquiv (E : IntermediateField k (Desingularization.A
   right_inv x := Subtype.ext (Φ.g.apply_symm_apply x)
   map_mul' x y := Subtype.ext (map_mul Φ.g (x : Desingularization.AbsorbingWords.RealHahnSeries κ) (y : Desingularization.AbsorbingWords.RealHahnSeries κ))
   map_add' x y := Subtype.ext (map_add Φ.g (x : Desingularization.AbsorbingWords.RealHahnSeries κ) (y : Desingularization.AbsorbingWords.RealHahnSeries κ))
-  commutes' c := Subtype.ext (Φ.g.commutes c)
+  map_smul' c x := Subtype.ext (map_smul Φ.g c (x : Desingularization.AbsorbingWords.RealHahnSeries κ))
 
 theorem mem_adjoin_of_mem_adjoinTuple {E : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)} (hKE : adjoinTuple K a ≤ E) (z : E)
     (hz : (z : Desingularization.AbsorbingWords.RealHahnSeries κ) ∈ adjoinTuple K a) :

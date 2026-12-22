@@ -401,7 +401,7 @@ theorem localizedPolynomialChart : LocalizedPolynomialChart.{u} p := by
       right_inv := fun _ => rfl
       map_mul' := fun _ _ => rfl
       map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+      map_smul' := fun _ _ => rfl }
   have hBTfg : BT.FG := ⟨Gz, hBT.symm⟩
   have hEss : Algebra.EssFiniteType κ S2 :=
     (Algebra.EssFiniteType.iff_of_algEquiv e2).2 (Desingularization.LogResolution.LocalUniformizationCharts.CenterSubalgebraMonomials.essFiniteType_centerSubalgebra hBTfg)

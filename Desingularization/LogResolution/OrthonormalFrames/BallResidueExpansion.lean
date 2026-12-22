@@ -179,7 +179,7 @@ theorem eval₂_ne_zero_of_transcendental (K' : Subfield P) (y : Fin m → MvPow
   have hFt0 : Ft ≠ 0 := by
     intro h
     have := hFt J₁
-    rw [h, MvPolynomial.coeff_zero, ZeroMemClass.coe_zero] at this
+    rw [h, MvPolynomial.coeff_zero, Finsupp.zero_apply, ZeroMemClass.coe_zero] at this
     exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.residue_ne_zero_iff_norm_eq_one _).2 hF1 this.symm
   have hGb0 : Gb ≠ 0 := by
     rw [hGbFt]
@@ -236,7 +236,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 lemma norm_finsuppProd_pow_le_one {M : ℕ} {x : Fin M → P} (hx : ∀ a, ‖x a‖ ≤ 1) (I : Fin M →₀ ℕ) :
     ‖I.prod fun a e => x a ^ e‖ ≤ 1 := by
   rw [Finsupp.prod, norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) fun a _ => ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun a _ => ?_
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (hx a)
 

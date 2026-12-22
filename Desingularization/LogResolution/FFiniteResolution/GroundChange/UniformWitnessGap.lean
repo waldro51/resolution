@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 public import Desingularization.LogResolution.FFiniteResolution.GroundChange.GenericAnchor
 public import Desingularization.LogResolution.IsometricExtensions.DistanceGap
 public import Desingularization.LogResolution.IsometricExtensions.GraphPointExistence

@@ -90,7 +90,7 @@ theorem exists_isometry_ringEquiv_of_norm_eq (hX : Desingularization.LogResoluti
     (h0 : ℵ₀ < #(Desingularization.NonarchimedeanAnalysis.NormResidueField P)) (hD : #D < #(Desingularization.NonarchimedeanAnalysis.NormResidueField P)) :
     ∃ g : P ≃+* P, (∀ x, ‖g x‖ = ‖x‖) ∧ ∀ d, g (gA d) = gY d := by
   have hY : Function.Injective gY := by
-    rw [injective_iff_map_eq_zero]
+    apply (injective_iff_map_eq_zero gY).2
     intro d hd
     have := hgn d
     rw [hd, norm_zero, eq_comm, norm_eq_zero] at this
@@ -146,7 +146,7 @@ theorem exists_isIsometryFixing_of_norm_eval_eq (hX : Desingularization.LogResol
     obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective d
     exact hn r
   have hinj : Function.Injective gA := by
-    rw [injective_iff_map_eq_zero]
+    apply (injective_iff_map_eq_zero gA).2
     intro d hd
     obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective d
     rw [Ideal.Quotient.eq_zero_iff_mem]
@@ -158,7 +158,7 @@ theorem exists_isIsometryFixing_of_norm_eval_eq (hX : Desingularization.LogResol
   have hM' : ∀ m ∈ M, g m = m := fun m hm => by
     have := key' (MvPolynomial.C ⟨m, hm⟩)
     simpa [evA, evY, ψ] using this
-  let h : P ≃ₐ[k] P := AlgEquiv.ofRingEquiv (f := g) (fun c => hM' _ (M.algebraMap_mem c))
+  let h : P ≃ₐ[k] P := AlgEquiv.ofCommutes (e := g) (fun c => hM' _ (M.algebraMap_mem c))
   refine ⟨h, ⟨fun x => hgi x, fun x hx => hM' x hx⟩, fun j => ?_⟩
   show g (a j) = y j
   have := key' (MvPolynomial.X j)

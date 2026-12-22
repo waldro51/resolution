@@ -32,13 +32,13 @@ theorem coeff_mem_of_coeff_mul_mem_of_coeff_notMem {N : ℕ} (m I : Ideal R) (hm
       simp [h1, this]
   have hz : ∀ p : MvPolynomial (Fin N) R, map q p = 0 ↔ ∀ d, p.coeff d ∈ I := fun p => by
     rw [MvPolynomial.ext_iff]
-    simp only [coeff_map, coeff_zero, q, Ideal.Quotient.eq_zero_iff_mem]
+    simp only [coeff_map, MvPolynomial.coeff_zero, Finsupp.zero_apply, q, Ideal.Quotient.eq_zero_iff_mem]
   have hnil : map q ((Hu - H) ^ n) = 0 := by
     rw [hz, ← mem_map_C_iff]
     refine Ideal.map_mono hI ?_
     rw [Ideal.map_pow]
     refine Ideal.pow_mem_pow (mem_map_C_iff.2 fun c => ?_) n
-    rw [coeff_sub, hu]
+    rw [MvPolynomial.coeff_sub, hu]
     by_cases h1 : H.coeff c ∈ m
     · simpa [h1] using h1
     · simp [h1]
@@ -55,8 +55,8 @@ theorem coeff_mem_of_coeff_mul_mem_of_coeff_notMem {N : ℕ} (m I : Ideal R) (hm
   · exact Subsingleton.elim _ _
   let o : MonomialOrder (Fin N) := MonomialOrder.lex
   have hne : map q Hu ≠ 0 := fun e => by
-    have := congrArg (coeff d₀) e
-    rw [coeff_map, hu, if_pos h0, coeff_zero] at this
+    have := congrArg (AddMonoidAlgebra.coeff · d₀) e
+    rw [coeff_map, hu, if_pos h0, MvPolynomial.coeff_zero, Finsupp.zero_apply] at this
     exact ((hm _ h0).map q).ne_zero this
   have hlc : IsUnit (o.leadingCoeff (map q Hu)) := by
     have h4 := MonomialOrder.leadingCoeff_ne_zero_iff (m := o) |>.2 hne
@@ -107,7 +107,7 @@ theorem norm_eval₂_le_of_norm_coeff_le {σ : Type} (ψ : A →+* Ω) (a : σ �
   rw [norm_mul]
   refine (mul_le_of_le_one_right (norm_nonneg _) ?_).trans (h d)
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i)
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i)
 
 theorem norm_coeff_mul_le_mul {σ : Type} (ψ : A →+* Ω) (F G : MvPowerSeries σ A) {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β)
     (hF : ∀ d, ‖ψ (MvPowerSeries.coeff d F)‖ ≤ α) (hG : ∀ d, ‖ψ (MvPowerSeries.coeff d G)‖ ≤ β) (d : σ →₀ ℕ) :
@@ -180,7 +180,7 @@ theorem dvd_coeff_of_forall_approximation [IsNoetherianRing A] [IsLocalRing A] {
     have h2 : (C b * (B * rename e Q)).coeff c ∈ I := by
       rw [coeff_C_mul]; exact Ideal.mem_sup_left (Ideal.mem_span_singleton.2 (dvd_mul_right _ _))
     have := I.add_mem h1 h2
-    rwa [coeff_sub, sub_add_cancel] at this
+    rwa [MvPolynomial.coeff_sub, sub_add_cancel] at this
   have hU := MvPowerSeries.mul_invOfUnit (Q : MvPowerSeries σ A) 1 (by
     rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, MvPolynomial.coeff_coe, hQ]; rfl)
   have hFe : F = MvPowerSeries.invOfUnit (Q : MvPowerSeries σ A) 1 *

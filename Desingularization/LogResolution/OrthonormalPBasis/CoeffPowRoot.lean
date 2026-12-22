@@ -23,7 +23,7 @@ lemma smul_divExponents_of_dvd (q : ℕ) {σ : Type} (m : σ →₀ ℕ) (h : �
 open Classical in
 noncomputable def coeffPowRoot (p k : ℕ) {σ : Type} {κ : Type u} [Field κ] (g : MvPolynomial σ κ)
     (m : σ →₀ ℕ) : κ :=
-  if ∀ i, p ^ k ∣ m i then coeff (divExponents (p ^ k) m) g else 0
+  if ∀ i, p ^ k ∣ m i then AddMonoidAlgebra.coeff g (divExponents (p ^ k) m) else 0
 
 lemma pow_prime_pow_eq_map_iterateFrobenius_expand {σ : Type} {κ : Type u} [Field κ] [CharP κ p] (g : MvPolynomial σ κ) (k : ℕ) :
     g ^ p ^ k = map (iterateFrobenius κ p k) (expand (p ^ k) g) := by
@@ -31,7 +31,7 @@ lemma pow_prime_pow_eq_map_iterateFrobenius_expand {σ : Type} {κ : Type u} [Fi
   rw [map_iterateFrobenius_expand]
 
 lemma coeffPowRoot_pow {σ : Type} {κ : Type u} [Field κ] [CharP κ p] (g : MvPolynomial σ κ) (k : ℕ)
-    (m : σ →₀ ℕ) : coeffPowRoot p k g m ^ p ^ k = coeff m (g ^ p ^ k) := by
+    (m : σ →₀ ℕ) : coeffPowRoot p k g m ^ p ^ k = AddMonoidAlgebra.coeff (g ^ p ^ k) m := by
   classical
   have hq : p ^ k ≠ 0 := pow_ne_zero _ hp.out.ne_zero
   rw [pow_prime_pow_eq_map_iterateFrobenius_expand, coeff_map, iterateFrobenius_def]
@@ -44,7 +44,7 @@ lemma coeffPowRoot_pow {σ : Type} {κ : Type u} [Field κ] [CharP κ p] (g : Mv
     rw [coeff_expand_of_not_dvd (p := p ^ k) (φ := g) hi, zero_pow hq]
 
 lemma coeffPowRoot_prime_pow_smul {σ : Type} {κ : Type u} [Field κ] (g : MvPolynomial σ κ) (k : ℕ) (n : σ →₀ ℕ) :
-    coeffPowRoot p k g (p ^ k • n) = coeff n g := by
+    coeffPowRoot p k g (p ^ k • n) = AddMonoidAlgebra.coeff g n := by
   unfold coeffPowRoot
   rw [if_pos (fun i => by simp), divExponents_smul _ (pow_pos hp.out.pos _)]
 
@@ -57,9 +57,9 @@ lemma totalDegree_pos_of_constantCoeff_eq_zero {σ : Type} {κ : Type u} [Field 
 
 lemma coeff_pow_prime_pow_eq_zero_of_lt {σ : Type} {κ : Type u} [Field κ] (g : MvPolynomial σ κ)
     (h0 : constantCoeff g = 0) (i k N : ℕ) (hik : i < k) (hN : p ^ k * g.totalDegree ≤ N)
-    (m : σ →₀ ℕ) (hm : N ≤ m.degree) : coeff m (g ^ p ^ i) = 0 := by
+    (m : σ →₀ ℕ) (hm : N ≤ m.degree) : AddMonoidAlgebra.coeff (g ^ p ^ i) m = 0 := by
   by_cases hg : g = 0
-  · rw [hg, zero_pow (pow_ne_zero _ hp.out.ne_zero), coeff_zero]
+  · rw [hg, zero_pow (pow_ne_zero _ hp.out.ne_zero), MvPolynomial.coeff_zero, Finsupp.zero_apply]
   apply coeff_eq_zero_of_totalDegree_lt
   have h1 := totalDegree_pow g (p ^ i)
   have h2 := totalDegree_pos_of_constantCoeff_eq_zero g h0 hg
@@ -71,7 +71,7 @@ lemma coeff_pow_prime_pow_eq_zero_of_lt {σ : Type} {κ : Type u} [Field κ] (g 
 lemma coeff_evalAdditivePolynomial_of_le_degree {σ : Type} {κ : Type u} [Field κ] [CharP κ p] {r : ℕ} (d : Fin r → ℕ)
     (α : Fin r → ℕ → κ) (f : Fin r → MvPolynomial σ κ) (h0 : ∀ l, constantCoeff (f l) = 0) (N : ℕ)
     (hN : ∀ l, p ^ d l * (f l).totalDegree ≤ N) (m : σ →₀ ℕ) (hm : N ≤ m.degree) :
-    coeff m (evalAdditivePolynomial p d α f) = ∑ l, α l (d l) * coeffPowRoot p (d l) (f l) m ^ p ^ d l := by
+    AddMonoidAlgebra.coeff (evalAdditivePolynomial p d α f) m = ∑ l, α l (d l) * coeffPowRoot p (d l) (f l) m ^ p ^ d l := by
   unfold evalAdditivePolynomial
   rw [coeff_sum]
   refine Finset.sum_congr rfl fun l _ => ?_

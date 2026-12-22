@@ -118,7 +118,7 @@ theorem isRationalMod_pow_of_mul_eq {R : Type*} [CommRing R] [IsDomain R] [IsNoe
     linear_combination (hn : MvPowerSeries σ R) * ((u : MvPowerSeries σ R) * X - (y : MvPowerSeries σ R)) * ed
       - (u : MvPowerSeries σ R) * hW + euz')
   refine ⟨hn * hd * u, hn * hd * y, a, ?_, ?_⟩
-  · have e0 : ∀ p : MvPolynomial σ R, MvPolynomial.coeff 0 p = MvPolynomial.constantCoeff p := fun p => by
+  · have e0 : ∀ p : MvPolynomial σ R, AddMonoidAlgebra.coeff p 0 = MvPolynomial.constantCoeff p := fun p => by
       rw [MvPolynomial.constantCoeff_eq]
     rw [e0, map_mul, map_mul, ← e0, ← e0, ← e0, hn0, hd0, hu0, one_mul, one_mul]
   · simp only [MvPolynomial.coe_mul, map_pow]
@@ -188,7 +188,7 @@ lemma isRationalMod_restrictCoeffs_of_isRationalModulo (t : A) (F : MvPowerSerie
   obtain ⟨h, P, G, hh, hP, h0, hG, e⟩ := hr
   refine ⟨restrictPolyCoeffs A h hh, restrictPolyCoeffs A P hP, restrictCoeffs A G hG, ?_, ?_⟩
   · apply Subtype.val_injective
-    have := congrArg (fun q => MvPolynomial.coeff 0 q) (map_val_restrictPolyCoeffs A h hh)
+    have := congrArg (fun q => AddMonoidAlgebra.coeff q 0) (map_val_restrictPolyCoeffs A h hh)
     simp only [MvPolynomial.coeff_map] at this
     show _ = ((1 : A) : K)
     rw [OneMemClass.coe_one]

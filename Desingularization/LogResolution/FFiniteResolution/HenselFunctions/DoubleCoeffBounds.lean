@@ -52,7 +52,7 @@ theorem doubleCoeffBounded_mono {τ σ : Type*} {θ θ' : ℝ≥0} (h : θ ≤ �
 
 theorem doubleCoeffBounded_add {τ σ : Type*} {θ : ℝ≥0} {p q : MvPolynomial τ (MvPolynomial σ v.integer)}
     (hp : DoubleCoeffBounded v θ p) (hq : DoubleCoeffBounded v θ q) : DoubleCoeffBounded v θ (p + q) := fun d d' => by
-  rw [coeff_add, coeff_add, Subring.coe_add]
+  rw [MvPolynomial.coeff_add, MvPolynomial.coeff_add, Subring.coe_add]
   exact (v.map_add _ _).trans (max_le (hp d d') (hq d d'))
 
 theorem doubleCoeffBounded_zero {τ σ : Type*} (θ : ℝ≥0) : DoubleCoeffBounded v θ (0 : MvPolynomial τ (MvPolynomial σ v.integer)) :=
@@ -169,7 +169,7 @@ theorem exists_pow_add_sq_mul_eq_sq_mul {τ : Type*} {e : ℕ} (p : MvPolynomial
     refine doubleCoeffBounded_add v ?_ (doubleCoeffBounded_X_mul v k ?_)
     · refine doubleCoeffBounded_C v _ fun d => ?_
       rw [coeff_C_mul, Subring.coe_mul, map_mul]
-      exact (mul_le_of_le_one_right bot_le (q.coeff d).2).trans (le_max_right _ _)
+      exact (mul_le_of_le_one_right (show (0 : ℝ≥0) ≤ v (μ : K) from bot_le) (q.coeff d).2).trans (le_max_right _ _)
     · have hab : DoubleCoeffBounded v l' (a + b) := by
         refine doubleCoeffBounded_add v (doubleCoeffBounded_C v p fun d => (hp d).trans (le_max_left _ _)) ?_
         have := doubleCoeffBounded_mul v (doubleCoeffBounded_C_C v (τ := τ) (σ := Fin e) (μ ^ 2)) (doubleCoeffBounded_one_of_integer v (X k))
@@ -386,12 +386,12 @@ def DoubleCoeffSmall {τ σ : Type*} (q : MvPolynomial τ (MvPolynomial σ v.int
 
 theorem doubleCoeffSmall_add {τ σ : Type*} {p q : MvPolynomial τ (MvPolynomial σ v.integer)} (hp : DoubleCoeffSmall v p) (hq : DoubleCoeffSmall v q) :
     DoubleCoeffSmall v (p + q) := fun d d' => by
-  rw [coeff_add, coeff_add, Subring.coe_add]
+  rw [MvPolynomial.coeff_add, MvPolynomial.coeff_add, Subring.coe_add]
   exact (v.map_add _ _).trans_lt (max_lt (hp d d') (hq d d'))
 
 theorem doubleCoeffSmall_neg {τ σ : Type*} {p : MvPolynomial τ (MvPolynomial σ v.integer)} (hp : DoubleCoeffSmall v p) :
     DoubleCoeffSmall v (-p) := fun d d' => by
-  rw [coeff_neg, coeff_neg, Subring.coe_neg, Valuation.map_neg]; exact hp d d'
+  rw [MvPolynomial.coeff_neg, MvPolynomial.coeff_neg, Subring.coe_neg, Valuation.map_neg]; exact hp d d'
 
 theorem doubleCoeffSmall_zero {τ σ : Type*} : DoubleCoeffSmall v (0 : MvPolynomial τ (MvPolynomial σ v.integer)) := fun d d' => by simp
 

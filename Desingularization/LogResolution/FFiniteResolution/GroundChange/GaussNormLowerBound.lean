@@ -268,7 +268,6 @@ theorem gaussNormLowerBoundOverSubground [CharP k p] : GaussNormLowerBoundOverSu
   have hcI : c (ψ I) = ((Q.coeff I : Y.T.an.kst) : K) := by
     simp only [c, Finsupp.mapRange_apply]
     rw [Finsupp.mapDomain_apply' S _ hQS' hψ (hQS hI)]
-    rfl
   have hc0 : c ≠ 0 := by
     intro h
     apply MvPolynomial.mem_support_iff.1 hI

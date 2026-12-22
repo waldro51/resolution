@@ -323,7 +323,7 @@ theorem exists_norm_eq_one_norm_sub_eq_one [IsAlgClosed Ω] (S : Finset Ω) (hS 
     have hlt : ‖c - s‖ < 1 := lt_of_le_of_ne (hle s hs) hne
     rw [← Finset.mul_prod_erase T _ hs] at hprod
     have h2 : ∏ x ∈ T.erase s, ‖c - x‖ ≤ 1 :=
-      Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun x hx => hle x (Finset.mem_of_mem_erase hx))
+      Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun x hx => hle x (Finset.mem_of_mem_erase hx))
     have : ‖c - s‖ * ∏ x ∈ T.erase s, ‖c - x‖ < 1 :=
       mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) hlt h2
     exact absurd hprod this.ne
@@ -372,7 +372,7 @@ theorem exists_norm_eq_one_norm_tsum_eq_one [IsAlgClosed Ω] (β : ℕ → Ω) (
   have hGc : ∀ i, G.coeff i = if i < N + 1 then β i else 0 := by
     intro i
     simp only [G]
-    rw [finset_sum_coeff]
+    rw [finsetSum_coeff]
     simp only [coeff_C_mul_X_pow]
     rw [Finset.sum_ite_eq]
     simp [Finset.mem_range]
@@ -394,7 +394,7 @@ theorem exists_norm_eq_one_norm_tsum_eq_one [IsAlgClosed Ω] (β : ℕ → Ω) (
   have hGe : G.eval γ = ∑' e, f2 e := by
     rw [tsum_eq_sum (s := Finset.range (N + 1))
       (fun e he => by simp only [f2, Finset.mem_range] at he ⊢; rw [if_neg he])]
-    simp only [G, eval_finset_sum, eval_mul, eval_C, eval_pow, eval_X]
+    simp only [G, eval_finsetSum, eval_mul, eval_C, eval_pow, eval_X]
     exact Finset.sum_congr rfl (fun e he => by simp only [f2, if_pos (Finset.mem_range.1 he)])
   have hdiff : ‖∑' e, β e * γ ^ e - G.eval γ‖ ≤ max θ 0 := by
     rw [hGe, ← (hs γ hγ).tsum_sub hf2s]

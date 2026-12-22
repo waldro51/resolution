@@ -115,7 +115,7 @@ theorem splitVarsRingHom_monomial (m : ι'' →₀ ℕ) (r : K) :
   rw [MvPolynomial.C_mul_monomial, MvPolynomial.C_mul_monomial, mul_one]
 
 theorem coeff_coeff_splitVarsRingHom (P : MvPolynomial ι'' K) (d : ι →₀ ℕ) (d' : ι' →₀ ℕ) :
-    MvPolynomial.coeff d (MvPolynomial.coeff d' (splitVarsRingHom e K P)) = MvPolynomial.coeff (joinExponents e d d') P := by
+    AddMonoidAlgebra.coeff (AddMonoidAlgebra.coeff (splitVarsRingHom e K P) d') d = AddMonoidAlgebra.coeff P (joinExponents e d d') := by
   classical
   induction P using MvPolynomial.induction_on' with
   | monomial m r =>
@@ -127,14 +127,14 @@ theorem coeff_coeff_splitVarsRingHom (P : MvPolynomial ι'' K) (d : ι →₀ �
       by_cases h1 : leftExponent e m = d
       · rw [if_pos h1, if_pos (key.2 ⟨h1, h2⟩)]
       · rw [if_neg h1, if_neg (fun h => h1 (key.1 h).1)]
-    · rw [if_neg h2, MvPolynomial.coeff_zero, if_neg (fun h => h2 (key.1 h).2)]
+    · rw [if_neg h2, MvPolynomial.coeff_zero, Finsupp.zero_apply, if_neg (fun h => h2 (key.1 h).2)]
   | add p q hp hq => rw [map_add, MvPolynomial.coeff_add, MvPolynomial.coeff_add, hp, hq, MvPolynomial.coeff_add]
 
 theorem splitVarsRingHom_injective : Function.Injective (splitVarsRingHom e K) := by
   rw [injective_iff_map_eq_zero]
   intro P hP; ext m
   have := coeff_coeff_splitVarsRingHom e K P (leftExponent e m) (rightExponent e m)
-  rw [hP, MvPolynomial.coeff_zero, MvPolynomial.coeff_zero, joinExponents_leftExponent_rightExponent] at this
+  rw [hP, MvPolynomial.coeff_zero, Finsupp.zero_apply, MvPolynomial.coeff_zero, joinExponents_leftExponent_rightExponent] at this
   rw [MvPolynomial.coeff_zero]; exact this.symm
 
 theorem splitVarsRingHom_rename_inl (Q : MvPolynomial ι K) : splitVarsRingHom e K (MvPolynomial.rename (e ∘ Sum.inl) Q) = MvPolynomial.C Q := by
@@ -185,7 +185,7 @@ variable {ι ι' ι'' : Type} (e : ι ⊕ ι' ≃ ι'') (i : K →ₐ[k] K') (i'
 noncomputable def evalSplitRingHom : MvPolynomial ι'' K →+* MvPolynomial ι' K' := (MvPolynomial.map (evalAt i v)).comp (splitVarsRingHom e K)
 
 theorem coeff_evalSplitRingHom (P : MvPolynomial ι'' K) (d' : ι' →₀ ℕ) :
-    MvPolynomial.coeff d' (evalSplitRingHom e i v P) = evalAt i v (MvPolynomial.coeff d' (splitVarsRingHom e K P)) :=
+    AddMonoidAlgebra.coeff (evalSplitRingHom e i v P) d' = evalAt i v (AddMonoidAlgebra.coeff (splitVarsRingHom e K P) d') :=
   MvPolynomial.coeff_map _ _ _
 
 theorem evalSplitRingHom_rename_inl (Q : MvPolynomial ι K) : evalSplitRingHom e i v (MvPolynomial.rename (e ∘ Sum.inl) Q) = MvPolynomial.C (evalAt i v Q) := by
@@ -217,7 +217,7 @@ theorem eval₂_comp_eq_eval₂_evalSplitRingHom (hv1 : ∀ a, v'' (e (Sum.inl a
 variable {S : Subalgebra k K}
 
 theorem coeffsIn_coeff_splitVarsRingHom {P : MvPolynomial ι'' K} (hP : CoeffsIn S P) (d' : ι' →₀ ℕ) :
-    CoeffsIn S (MvPolynomial.coeff d' (splitVarsRingHom e K P)) := fun d => by
+    CoeffsIn S (AddMonoidAlgebra.coeff (splitVarsRingHom e K P) d') := fun d => by
   rw [coeff_coeff_splitVarsRingHom]
   exact hP _
 
@@ -231,15 +231,15 @@ theorem coeffsIn_rename_inl {Q : MvPolynomial ι K} (hQ : CoeffsIn S Q) : Coeffs
 theorem coeffsIn_evalSplitRingHom_and_gaussNorm_eq {c : ι'' → ℝ} (hc : ∀ b, 0 ≤ c b) {η : SeminormPoint k K} {η' : SeminormPoint k K'}
     (hG1 : IsGaussExtension i v (fun a => c (e (Sum.inl a))) η η') {P : MvPolynomial ι'' K} (hP : CoeffsIn η.R P) :
     CoeffsIn η'.R (evalSplitRingHom e i v P) ∧ gaussNorm (fun a => c (e (Sum.inr a))) η' (evalSplitRingHom e i v P) = gaussNorm c η P := by
-  have hQ : ∀ d', CoeffsIn η.R (MvPolynomial.coeff d' (splitVarsRingHom e K P)) := fun d' => coeffsIn_coeff_splitVarsRingHom e hP d'
-  have hval : ∀ d', MvPolynomial.coeff d' (evalSplitRingHom e i v P) ∈ η'.R ∧ η'.v (MvPolynomial.coeff d' (evalSplitRingHom e i v P)) =
-      gaussNorm (fun a => c (e (Sum.inl a))) η (MvPolynomial.coeff d' (splitVarsRingHom e K P)) := fun d' => by
+  have hQ : ∀ d', CoeffsIn η.R (AddMonoidAlgebra.coeff (splitVarsRingHom e K P) d') := fun d' => coeffsIn_coeff_splitVarsRingHom e hP d'
+  have hval : ∀ d', AddMonoidAlgebra.coeff (evalSplitRingHom e i v P) d' ∈ η'.R ∧ η'.v (AddMonoidAlgebra.coeff (evalSplitRingHom e i v P) d') =
+      gaussNorm (fun a => c (e (Sum.inl a))) η (AddMonoidAlgebra.coeff (splitVarsRingHom e K P) d') := fun d' => by
     rw [coeff_evalSplitRingHom]
     exact toFun_eval₂_eq_gaussNorm_of_isGaussExtension hG1 (hQ d')
   refine ⟨fun d' => (hval d').1, le_antisymm ?_ ?_⟩
   · refine (gaussNorm_le_iff _ η' _).2 ⟨gaussNorm_nonneg c η P, fun d' => ?_⟩
     rw [(hval d').2]
-    obtain ⟨d, hd⟩ := exists_gaussNorm_eq_coeff (fun a => c (e (Sum.inl a))) η (fun a => hc _) (MvPolynomial.coeff d' (splitVarsRingHom e K P))
+    obtain ⟨d, hd⟩ := exists_gaussNorm_eq_coeff (fun a => c (e (Sum.inl a))) η (fun a => hc _) (AddMonoidAlgebra.coeff (splitVarsRingHom e K P) d')
     rw [hd, coeff_coeff_splitVarsRingHom, mul_assoc]
     have := le_gaussNorm c η P (joinExponents e d d')
     rwa [radiusPow_eq_mul_leftExponent_rightExponent e c (joinExponents e d d'), leftExponent_joinExponents, rightExponent_joinExponents] at this
@@ -535,12 +535,12 @@ theorem isGaussExtension_of_comp (hc : ∀ b, 0 ≤ c b) (hV' : IsPureTranscende
       have hgb : gaussNorm (fun a => c (e (Sum.inr a))) η' (evalSplitRingHom e i v Pb) ≠ 0 := by
         rw [hGNb.2, ← (toFun_eval₂_eq_gaussNorm_of_isGaussExtension G3 hPb).2]; exact toFun_ne_zero_of_isUnitIn η'' hu
       obtain ⟨d', hd'⟩ := exists_gaussNorm_eq_coeff _ η' (fun a => hc _) (evalSplitRingHom e i v Pb)
-      have hqd : η'.v (MvPolynomial.coeff d' (evalSplitRingHom e i v Pb)) ≠ 0 := by
+      have hqd : η'.v (AddMonoidAlgebra.coeff (evalSplitRingHom e i v Pb) d') ≠ 0 := by
         intro h0; apply hgb; rw [hd', h0, zero_mul]
       have hq := isUnitIn_of_toFun_ne_zero η' (hGNb.1 d') hqd
-      have h3 : y * MvPolynomial.coeff d' (evalSplitRingHom e i v Pb) = MvPolynomial.coeff d' (evalSplitRingHom e i v Pa) := by
+      have h3 : y * AddMonoidAlgebra.coeff (evalSplitRingHom e i v Pb) d' = AddMonoidAlgebra.coeff (evalSplitRingHom e i v Pa) d' := by
         rw [← h2, MvPolynomial.coeff_C_mul]
-      have : y = MvPolynomial.coeff d' (evalSplitRingHom e i v Pa) * (MvPolynomial.coeff d' (evalSplitRingHom e i v Pb))⁻¹ := by
+      have : y = AddMonoidAlgebra.coeff (evalSplitRingHom e i v Pa) d' * (AddMonoidAlgebra.coeff (evalSplitRingHom e i v Pb) d')⁻¹ := by
         rw [← h3, mul_inv_cancel_right₀ hq.2.1]
       rw [this]; exact η'.R.mul_mem (hGNa.1 d') hq.2.2
   have hv : ∀ y, η'.v y = η''.v (i' y) := by

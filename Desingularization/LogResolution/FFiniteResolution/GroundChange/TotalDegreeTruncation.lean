@@ -16,7 +16,7 @@ noncomputable def truncTotalDegree (d : ℕ) (G : MvPowerSeries (Fin m) E) : MvP
   ∑ α ∈ (Finsupp.finite_of_degree_le (σ := Fin m) d).toFinset, MvPolynomial.monomial α (MvPowerSeries.coeff α G)
 
 lemma coeff_truncTotalDegree (d : ℕ) (G : MvPowerSeries (Fin m) E) (α : Fin m →₀ ℕ) :
-    MvPolynomial.coeff α (truncTotalDegree d G) = if α.degree ≤ d then MvPowerSeries.coeff α G else 0 := by
+    AddMonoidAlgebra.coeff (truncTotalDegree d G) α = if α.degree ≤ d then MvPowerSeries.coeff α G else 0 := by
   classical
   rw [truncTotalDegree, MvPolynomial.coeff_sum]
   simp only [MvPolynomial.coeff_monomial]
@@ -62,7 +62,7 @@ variable {p : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E] {κ : Type
 theorem exists_lift_totalDegree_le_of_mem_reducedIdeal (hI : F.ReducedIdealEqWithUnit) {Gb : MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E)} (hGb : Gb ∈ F.Ibar) :
     ∃ (G0 : MvPolynomial (Fin F.m) E) (q : Fin F.nf → MvPowerSeries (Fin F.m) E) (q0 : MvPowerSeries (Fin F.m) E)
       (c : ℝ), (∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (q i)) ∧ Desingularization.NonarchimedeanAnalysis.IsRestricted q0 ∧ 0 ≤ c ∧ c < 1 ∧
-      (∀ α, ‖MvPolynomial.coeff α G0‖ ≤ 1) ∧ G0.totalDegree ≤ F.dg ∧
+      (∀ α, ‖AddMonoidAlgebra.coeff G0 α‖ ≤ 1) ∧ G0.totalDegree ≤ F.dg ∧
       Desingularization.NonarchimedeanAnalysis.IsReduction (G0 : MvPowerSeries (Fin F.m) E) Gb ∧
       ∀ J, ‖MvPowerSeries.coeff J ((G0 : MvPowerSeries (Fin F.m) E) -
         (∑ i, q i * F.relationsAtZero i + q0 * (MvPowerSeries.X ⟨0, F.m_pos⟩ - 1)))‖ ≤ c := by
@@ -245,14 +245,14 @@ theorem mem_spanMap_reducedIdeal_of_residueNorm_lt_one [CompleteSpace H] (hI : F
         (G0' s : MvPowerSeries (Fin F.m) E)) =
         -MvPowerSeries.coeff J ((G0 s : MvPowerSeries (Fin F.m) E) -
           (∑ i, q s i * F.relationsAtZero i + q0 s * (MvPowerSeries.X ⟨0, F.m_pos⟩ - 1))) +
-        MvPolynomial.coeff J (G0 s - G0' s) := by
+        AddMonoidAlgebra.coeff (G0 s - G0' s) J := by
       rw [MvPolynomial.coeff_sub, map_sub, map_sub, ← MvPolynomial.coeff_coe, ← MvPolynomial.coeff_coe]
       ring
     rw [h1]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
     · rw [norm_neg]; exact ((hG0c s J).trans (hcm s)).trans ((le_max_left _ _).trans (le_max_right _ _))
     · exact (hdiff s J).trans ((le_max_right _ _).trans (le_max_right _ _))
-  have hpivrem : ∀ t, MvPolynomial.coeff (β t) rem = 0 := by
+  have hpivrem : ∀ t, AddMonoidAlgebra.coeff rem (β t) = 0 := by
     intro t
     rw [hremcoeff]
     simp only [hpiv', apply_ite τ, map_one, map_zero, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
@@ -281,7 +281,7 @@ theorem mem_spanMap_reducedIdeal_of_residueNorm_lt_one [CompleteSpace H] (hI : F
     have hc : ∀ r, CoeffNormLeOne (MvPowerSeries.monomial (a r) (1 : E)) ∧ Desingularization.NonarchimedeanAnalysis.IsRestricted (MvPowerSeries.monomial (a r) (1 : E)) :=
       fun r => ⟨fun I => by rw [MvPowerSeries.coeff_monomial]; split_ifs <;> simp, isRestricted_monomial _ _⟩
     have hON' := hON S.card (fun r => MvPowerSeries.monomial (a r) (1 : E)) hc
-      (fun b r => norm_le_residueNormModXZeroSubOne_of_not_pivot F hI Gbs β hsp a ha_inj hnp hdegA b r) (fun r => MvPolynomial.coeff (a r) rem)
+      (fun b r => norm_le_residueNormModXZeroSubOne_of_not_pivot F hI Gbs β hsp a ha_inj hnp hdegA b r) (fun r => AddMonoidAlgebra.coeff rem (a r))
       (e ⟨α, hα⟩)
     have hae : a (e ⟨α, hα⟩) = α := by simp [a]
     rw [hae] at hON'
@@ -291,15 +291,15 @@ theorem mem_spanMap_reducedIdeal_of_residueNorm_lt_one [CompleteSpace H] (hI : F
       rw [MvPowerSeries.coeff_C_mul, MvPowerSeries.coeff_map, MvPowerSeries.coeff_monomial,
         MvPowerSeries.coeff_monomial]
       split_ifs <;> simp
-    have hsum : ∑ r, MvPowerSeries.C (MvPolynomial.coeff (a r) rem) * MvPowerSeries.map τ
+    have hsum : ∑ r, MvPowerSeries.C (AddMonoidAlgebra.coeff rem (a r)) * MvPowerSeries.map τ
         (MvPowerSeries.monomial (a r) (1 : E)) = (rem : MvPowerSeries (Fin F.m) H) := by
       simp only [hmono]
-      rw [Equiv.sum_comp e.symm (fun x : S => MvPowerSeries.monomial x.1 (MvPolynomial.coeff x.1 rem)),
-        Finset.sum_coe_sort S (fun x => MvPowerSeries.monomial x (MvPolynomial.coeff x rem))]
+      rw [Equiv.sum_comp e.symm (fun x : S => MvPowerSeries.monomial x.1 (AddMonoidAlgebra.coeff rem x.1)),
+        Finset.sum_coe_sort S (fun x => MvPowerSeries.monomial x (AddMonoidAlgebra.coeff rem x))]
       conv_rhs => rw [rem.as_sum]
-      rw [show ((∑ v ∈ rem.support, MvPolynomial.monomial v (MvPolynomial.coeff v rem) :
+      rw [show ((∑ v ∈ rem.support, MvPolynomial.monomial v (AddMonoidAlgebra.coeff rem v) :
           MvPolynomial (Fin F.m) H) : MvPowerSeries (Fin F.m) H) = MvPolynomial.coeToMvPowerSeries.ringHom
-          (∑ v ∈ rem.support, MvPolynomial.monomial v (MvPolynomial.coeff v rem)) from rfl, map_sum]
+          (∑ v ∈ rem.support, MvPolynomial.monomial v (AddMonoidAlgebra.coeff rem v)) from rfl, map_sum]
       exact Finset.sum_congr rfl fun v _ => (MvPolynomial.coe_monomial _ _).symm
     rw [hsum] at hON'
     exact lt_of_le_of_lt hON' (lt_of_le_of_lt hremres hBd1)

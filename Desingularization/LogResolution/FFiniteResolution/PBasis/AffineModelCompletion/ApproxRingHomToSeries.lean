@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Noetherian.Nilpotent
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.AffineModelCompletion.AdicSeries
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
 public import Mathlib.Algebra.CharP.Quotient

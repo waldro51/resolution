@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
 public import Desingularization.LogResolution.ValuationCharts.Monomials
+public import Mathlib.SetTheory.Cardinal.Subfield
 
 @[expose] public section
 

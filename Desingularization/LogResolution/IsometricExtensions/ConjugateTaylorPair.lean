@@ -145,7 +145,7 @@ lemma coeff_flatten (f : fiberCoeffSubring hj R) (K : Fin n →₀ ℕ) :
 lemma fiberCoeff_mul (f g : fiberCoeffSubring hj R) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     fiberCoeff hj (f * g) I = ∑ x ∈ Finset.HasAntidiagonal.antidiagonal I, fiberCoeff hj f x.1 * fiberCoeff hj g x.2 := by
   apply Subtype.ext
-  rw [AddSubmonoidClass.coe_finset_sum]
+  rw [AddSubmonoidClass.coe_finsetSum]
   simp only [fiberCoeff, Subring.coe_mul]
   rw [fiberCoeff_mul_eq_sum_antidiagonal]
 
@@ -620,7 +620,7 @@ theorem exists_isConjugatePair_taylor_of_isFiberSystem [Desingularization.Perfec
       rw [AlgHom.commutes]; exact (hξk c).symm
     conv_lhs => rw [h1]
     rw [hgη, AlgHom.commutes]
-  let gA : Q ≃ₐ[k] Q := { g with commutes' := hgk }
+  let gA : Q ≃ₐ[k] Q := AlgEquiv.ofCommutes g hgk
   let i' : P →ₐ[k] Q := (gA : Q →ₐ[k] Q).comp iA
   have hi' : IsIsometric (i' : P → Q) := fun x => by
     show ‖g (i x)‖ = ‖x‖

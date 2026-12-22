@@ -42,7 +42,7 @@ theorem norm_eval₂_le_of_coeff_le {η : SeminormPoint k K} {P : K →ₐ[k] Ω
   rw [MvPolynomial.eval₂_eq]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hε fun d _ => ?_
   rw [norm_mul, norm_prod]
-  refine (mul_le_of_le_one_right (norm_nonneg _) (Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => ?_)).trans ?_
+  refine (mul_le_of_le_one_right (norm_nonneg _) (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_)).trans ?_
   · rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i)
   · exact (hP.2 _).trans_le (h d)
 
@@ -62,7 +62,7 @@ theorem apply_eq_eval₂_of_approxRepresents {η : SeminormPoint k K} {P : K →
   have hQ : 1 ≤ ‖MvPolynomial.eval₂ (P : K →+* Ω) (fun i => a (e i)) Q‖ := by
     let ρ : K →+* P.fieldRange := (P : K →+* Ω).codRestrict P.fieldRange.toSubfield fun x => ⟨x, rfl⟩
     have h0 := ha.2 (MvPolynomial.rename e (MvPolynomial.map ρ Q)) 0
-    have e0 : MvPolynomial.coeff 0 (MvPolynomial.rename e (MvPolynomial.map ρ Q)) = 1 := by
+    have e0 : AddMonoidAlgebra.coeff (MvPolynomial.rename e (MvPolynomial.map ρ Q)) 0 = 1 := by
       have := MvPolynomial.constantCoeff_rename e (MvPolynomial.map ρ Q)
       rw [MvPolynomial.constantCoeff_eq, MvPolynomial.constantCoeff_eq] at this
       rw [this, MvPolynomial.coeff_map, hQ0, map_one]

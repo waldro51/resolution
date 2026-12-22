@@ -1,7 +1,7 @@
 module
 
 public import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 @[expose] public section
@@ -175,7 +175,7 @@ theorem isAlgebraic_residueMap_of_isIntegral (hw : IsTrivialOn k Ω w) (l : Inte
   let p : A[X] := ∑ j ∈ Finset.range (d+1), Polynomial.C (b j) * Polynomial.X ^ j
   refine ⟨p, ?_, ?_⟩
   · intro hp
-    have hco := congrArg (fun p => Polynomial.coeff p j0) hp
+    have hco := congrArg (fun p => AddMonoidAlgebra.coeff p j0) hp
     simp only [p, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow,
       Polynomial.coeff_zero] at hco
     have hb : b j0 = 0 := by simpa [hj0] using hco

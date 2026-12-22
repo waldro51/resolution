@@ -55,7 +55,7 @@ theorem HasLeadingMonomial.mul {d d' : Fin e →₀ ℕ} {p r : MvPolynomial (Fi
 theorem hasLeadingMonomial_one : HasLeadingMonomial (0 : Fin e →₀ ℕ) (1 : MvPolynomial (Fin e) T) := by
   intro d _
   have h : monomial (0 : Fin e →₀ ℕ) (1 : T) = 1 := by rw [monomial_zero']; exact C_1
-  rw [h, sub_self, coeff_zero]
+  rw [h, sub_self, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
 
 theorem HasLeadingMonomial.pow {d : Fin e →₀ ℕ} {p : MvPolynomial (Fin e) T} (h : HasLeadingMonomial d p) (n : ℕ) :
     HasLeadingMonomial (n • d) (p ^ n) := by
@@ -89,8 +89,8 @@ theorem top_le_span_of_hasLeadingMonomial (b : (Fin e →₀ ℕ) → MvPolynomi
         have hx' : x.degree < n := by
           by_contra hc
           exact (mem_support_iff.mp hx) (hb d x (by omega))
-        have : monomial x (coeff x (b d - monomial d 1)) =
-            coeff x (b d - monomial d (1 : T)) • monomial x (1 : T) := by
+        have : monomial x ((b d - monomial d 1).coeff x) =
+            (b d - monomial d (1 : T)).coeff x • monomial x (1 : T) := by
           rw [smul_monomial]; simp
         rw [this]
         exact Submodule.smul_mem _ _ (ih _ hx' x rfl)
@@ -99,7 +99,7 @@ theorem top_le_span_of_hasLeadingMonomial (b : (Fin e →₀ ℕ) → MvPolynomi
   intro p _
   rw [as_sum p]
   refine Submodule.sum_mem _ fun x _ => ?_
-  have : monomial x (coeff x p) = coeff x p • monomial x (1 : T) := by
+  have : monomial x (p.coeff x) = p.coeff x • monomial x (1 : T) := by
     rw [smul_monomial]; simp
   rw [this]
   exact Submodule.smul_mem _ _ (key _ x rfl)
@@ -112,15 +112,15 @@ theorem linearIndependent_of_hasLeadingMonomial (b : (Fin e →₀ ℕ) → MvPo
   by_contra hne
   have hs : l.support.Nonempty := Finsupp.support_nonempty_iff.mpr hne
   obtain ⟨K, hK, hmax⟩ := Finset.exists_max_image l.support (fun d => d.degree) hs
-  have hc : coeff K (Finsupp.linearCombination T b l) = l K := by
+  have hc : (Finsupp.linearCombination T b l).coeff K = l K := by
     rw [Finsupp.linearCombination_apply, Finsupp.sum, coeff_sum, Finset.sum_eq_single K]
     · have := hb K K le_rfl
-      rw [coeff_sub, coeff_monomial, if_pos rfl, sub_eq_zero] at this
-      simp [coeff_smul, this]
+      rw [AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, if_pos rfl, sub_eq_zero] at this
+      simp [AddMonoidAlgebra.coeff_smul_apply, this]
     · intro d hd hdK
       have := hb d K (hmax d hd)
-      rw [coeff_sub, coeff_monomial, if_neg hdK, sub_zero] at this
-      simp [coeff_smul, this]
+      rw [AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, if_neg hdK, sub_zero] at this
+      simp [AddMonoidAlgebra.coeff_smul_apply, this]
     · intro h; exact absurd hK h
   rw [hl] at hc
   exact (Finsupp.mem_support_iff.mp hK) (by simpa using hc.symm)
@@ -217,7 +217,7 @@ theorem free_and_finite_quotient_span (hq : 0 < q) (hf : ∀ i, HasLeadingMonomi
     ext J
     have h3 := repr_boxExponent_eq_zero_of_mem_span q f hq B hB h2 J
     rw [← Finsupp.linearCombination_mapDomain, Module.Basis.repr_linearCombination,
-      Finsupp.mapDomain_apply (boxExponent_injective q)] at h3
+      Finsupp.mapDomain_apply_of_injective (boxExponent_injective q)] at h3
     simpa using h3
   have hsp : ⊤ ≤ Submodule.span T (Set.range c) := by
     intro y _

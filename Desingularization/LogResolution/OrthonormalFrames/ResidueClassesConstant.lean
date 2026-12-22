@@ -148,7 +148,7 @@ theorem false_of_forall_norm_coeff_eval₂_lt_one (K' : Subfield P) (y : Fin m �
   have hFt0 : Ft ≠ 0 := by
     intro h
     have := hFt J₁
-    rw [h, MvPolynomial.coeff_zero, ZeroMemClass.coe_zero] at this
+    rw [h, MvPolynomial.coeff_zero, Finsupp.zero_apply, ZeroMemClass.coe_zero] at this
     exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.residue_ne_zero_iff_norm_eq_one _).2 hF1' this.symm
   have hGb0 : Gb ≠ 0 := by
     rw [hGbFt]

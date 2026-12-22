@@ -296,7 +296,7 @@ lemma algebraicIndependent_reduction_of_norm_coeff_le {ι : Type*} {z : ι → M
   have hlt := (reduction_eq_zero_iff hint).1 hGb
   ext I
   obtain ⟨J, hJ⟩ := hc (G0.map (normValuationSubring P).subtype) I
-  rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, residue_eq_zero_iff_norm_lt_one]
+  rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, Finsupp.zero_apply, residue_eq_zero_iff_norm_lt_one]
   rw [MvPolynomial.coeff_map] at hJ
   exact lt_of_le_of_lt hJ (hlt J)
 
@@ -315,10 +315,10 @@ lemma exists_norm_coeff_le_of_algebraicIndependent_reduction {ι : Type*} {z : �
   obtain ⟨hint, hred⟩ := reduction_aeval hz G0
   have hne : G0.map (IsLocalRing.residue (normValuationSubring P)) ≠ 0 := by
     intro h0
-    have h1 := congrArg (MvPolynomial.coeff I0) h0
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, residue_eq_zero_iff_norm_lt_one] at h1
+    have h1 := congrArg (AddMonoidAlgebra.coeff · I0) h0
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, Finsupp.zero_apply, residue_eq_zero_iff_norm_lt_one] at h1
     have e : ((G0.coeff I0 : normValuationSubring P) : P) = 1 := by
-      have h2 := congrArg (MvPolynomial.coeff I0) hG0
+      have h2 := congrArg (AddMonoidAlgebra.coeff · I0) hG0
       rw [MvPolynomial.coeff_map, MvPolynomial.coeff_smul, smul_eq_mul, inv_mul_cancel₀ hI0] at h2
       exact h2
     rw [e, norm_one] at h1; exact lt_irrefl _ h1

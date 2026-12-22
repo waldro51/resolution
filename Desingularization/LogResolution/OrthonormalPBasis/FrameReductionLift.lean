@@ -161,9 +161,9 @@ lemma map_smul_eq_apply_smul_map {R S : Type*} [CommRing R] [CommRing S] {σ : T
 section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] {m : ℕ}
 
-lemma exists_map_subtype_eq_of_norm_coeff_le_one (G : MvPolynomial (Fin m) E) (h : ∀ α, ‖coeff α G‖ ≤ 1) :
+lemma exists_map_subtype_eq_of_norm_coeff_le_one (G : MvPolynomial (Fin m) E) (h : ∀ α, ‖AddMonoidAlgebra.coeff G α‖ ≤ 1) :
     ∃ Gt : MvPolynomial (Fin m) (normValuationSubring E), map (normValuationSubring E).subtype Gt = G := by
-  refine ⟨∑ α ∈ G.support, monomial α ⟨coeff α G, mem_normValuationSubring_iff.2 (h α)⟩, ?_⟩
+  refine ⟨∑ α ∈ G.support, monomial α ⟨AddMonoidAlgebra.coeff G α, mem_normValuationSubring_iff.2 (h α)⟩, ?_⟩
   rw [map_sum]
   conv_rhs => rw [G.as_sum]
   refine Finset.sum_congr rfl fun α _ => ?_
@@ -174,7 +174,7 @@ lemma exists_lift_of_isReduction {G : MvPolynomial (Fin m) E} {Gb : MvPolynomial
     ∃ Gt : MvPolynomial (Fin m) (normValuationSubring E), map (normValuationSubring E).subtype Gt = G ∧
       map (IsLocalRing.residue (normValuationSubring E)) Gt = Gb := by
   choose a ha hb using h
-  have hint : ∀ α, ‖coeff α G‖ ≤ 1 := fun α => by
+  have hint : ∀ α, ‖AddMonoidAlgebra.coeff G α‖ ≤ 1 := fun α => by
     have := (ha α).symm ▸ mem_normValuationSubring_iff.1 (a α).2
     simpa [MvPolynomial.coeff_coe] using this
   obtain ⟨Gt, hGt⟩ := exists_map_subtype_eq_of_norm_coeff_le_one G hint
@@ -183,7 +183,7 @@ lemma exists_lift_of_isReduction {G : MvPolynomial (Fin m) E} {Gb : MvPolynomial
   rw [coeff_map, ← hb α]
   congr 1
   apply Subtype.ext
-  have := congrArg (coeff α) hGt
+  have := congrArg (AddMonoidAlgebra.coeff · α) hGt
   rw [coeff_map] at this
   rw [ha α, MvPolynomial.coeff_coe, ← this]; rfl
 
@@ -197,7 +197,7 @@ theorem spanMap_frameReduction_eq_span {K : Type u} [Field K] (φ : Desingulariz
     (Gt : Fin d → MvPolynomial (Fin m) (normValuationSubring E)) (β : Fin d → Fin m →₀ ℕ)
     (hGt : ∀ s, map (normValuationSubring E).subtype (Gt s) = G s)
     (hGV : ∀ s, linearSubst M (G s) ∈ Submodule.span E I)
-    (hGsp : ∀ Q, linearSubst M Q ∈ Submodule.span E I → Q = ∑ s, coeff (β s) Q • G s) :
+    (hGsp : ∀ Q, linearSubst M Q ∈ Submodule.span E I → Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • G s) :
     spanMap φ (frameReduction M I) = Submodule.span K
       (Set.range fun s => map φ (map (IsLocalRing.residue (normValuationSubring E)) (Gt s))) := by
   apply le_antisymm
@@ -231,7 +231,7 @@ lemma mvPolynomial_ext_of_map_evalRingHom {P Q : MvPolynomial (Fin m) Rg} (h : �
     P = Q := by
   refine MvPolynomial.ext _ _ fun α => ?_
   refine ext_evalRingHom (Rg := Rg) fun n => ?_
-  have := congrArg (coeff α) (h n)
+  have := congrArg (AddMonoidAlgebra.coeff · α) (h n)
   simpa [coeff_map] using this
 
 lemma map_evalRingHom_map_valuationSubringHom (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
@@ -252,15 +252,15 @@ theorem linearSubst_map_residueFieldHom_mem_span (hc : ScaledUltralimitData H t 
     (G : Fin d → MvPolynomial (Fin m) E) (Gt : Fin d → MvPolynomial (Fin m) (normValuationSubring E))
     (β : Fin d → Fin m →₀ ℕ) (hGt : ∀ s, map (normValuationSubring E).subtype (Gt s) = G s)
     (hGV : ∀ s, linearSubst M (G s) ∈ Submodule.span E I)
-    (hGp : ∀ s s', coeff (β s') (G s) = if s = s' then 1 else 0)
-    (hGsp : ∀ Q, linearSubst M Q ∈ Submodule.span E I → Q = ∑ s, coeff (β s) Q • G s)
+    (hGp : ∀ s s', AddMonoidAlgebra.coeff (G s) (β s') = if s = s' then 1 else 0)
+    (hGsp : ∀ Q, linearSubst M Q ∈ Submodule.span E I → Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • G s)
     (τR : Matrix (Fin m) (Fin m) Rg)
     (hτ : ∀ n, τR.map (evalRingHom Rg n) = M.map (T₁ n) * (M.map (T₂ n))⁻¹) (s : Fin d) :
     linearSubst (τR.map π) (map (residueFieldHom hc T₁ hT₁) (map (IsLocalRing.residue (normValuationSubring E)) (Gt s))) ∈
       Submodule.span K (Set.range fun s' =>
         map (residueFieldHom hc T₂ hT₂) (map (IsLocalRing.residue (normValuationSubring E)) (Gt s'))) := by
   set L₁ := map (valuationSubringHom hc T₁ hT₁) (Gt s)
-  have key : linearSubst τR L₁ = ∑ s', coeff (β s') (linearSubst τR L₁) • map (valuationSubringHom hc T₂ hT₂) (Gt s') := by
+  have key : linearSubst τR L₁ = ∑ s', AddMonoidAlgebra.coeff (linearSubst τR L₁) (β s') • map (valuationSubringHom hc T₂ hT₂) (Gt s') := by
     refine mvPolynomial_ext_of_map_evalRingHom fun n => ?_
     have e1 : map (evalRingHom Rg n) (linearSubst τR L₁) =
         linearSubst (M.map (T₁ n) * (M.map (T₂ n))⁻¹) (map (T₁ n) (G s)) := by

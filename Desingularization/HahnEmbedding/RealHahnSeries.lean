@@ -217,9 +217,10 @@ noncomputable def RealHahnSeries.coeffAutEquiv (k : Type*) {κ₀ : Type*} [Fiel
   right_inv x := RealHahnSeries.ext fun γ => σ.apply_symm_apply _
   map_mul' := map_mul _
   map_add' := map_add _
-  commutes' a := by
-    rw [RealHahnSeries.algebraMap_eq_C, RealHahnSeries.map_C, IsScalarTower.algebraMap_apply k κ₀ κ]
-    exact congrArg RealHahnSeries.C (σ.commutes _)
+  map_smul' a x := by
+    rw [Algebra.smul_def, Algebra.smul_def, map_mul, RealHahnSeries.algebraMap_eq_C,
+      RealHahnSeries.map_C, IsScalarTower.algebraMap_apply k κ₀ κ]
+    exact congrArg (fun c => RealHahnSeries.C c * RealHahnSeries.map (σ : κ →+* κ) x) (σ.commutes _)
 
 noncomputable def RealHahnSeries.coeffAutHom (k : Type*) {κ₀ : Type*} [Field k] [Field κ₀] [Algebra k κ₀]
     [Algebra κ₀ κ] [Algebra k κ] [IsScalarTower k κ₀ κ] : (κ ≃ₐ[κ₀] κ) →* isometricAut k (RealHahnSeries κ) where

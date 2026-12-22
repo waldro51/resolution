@@ -149,7 +149,7 @@ theorem isAlgebraic_adjoin_homogeneousBasisElement (G : TorusGrading k K j) :
   · rw [h0, div_zero]; exact isAlgebraic_zero
   refine ⟨Polynomial.C ⟨s, hs⟩ * Polynomial.X - Polynomial.C ⟨r, hr⟩, ?_, ?_⟩
   · intro h
-    have h1 := congrArg (fun p => Polynomial.coeff p 1) h
+    have h1 := congrArg (fun p => AddMonoidAlgebra.coeff p 1) h
     simp at h1
     exact h0 (congrArg Subtype.val h1)
   · simp only [map_sub, map_mul, Polynomial.aeval_C, Polynomial.aeval_X]

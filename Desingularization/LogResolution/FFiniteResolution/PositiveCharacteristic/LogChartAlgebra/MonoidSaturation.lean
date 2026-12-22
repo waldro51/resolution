@@ -34,11 +34,11 @@ theorem mem_saturation_of_nsmul_mem_saturation (M : AddSubmonoid (Fin r → ℤ)
 
 theorem saturation_fg (M : AddSubmonoid (Fin r → ℤ)) (hM : M.FG) : (saturation M).FG := by
   classical
-  obtain ⟨G, hG⟩ := hM
+  obtain ⟨G, hG⟩ := AddSubmonoid.isAddFG_iff.mp hM
   set B : ℤ := ∑ g ∈ G, ∑ i, |g i| with hBdef
   let box : Finset (Fin r → ℤ) := Fintype.piFinset fun _ => Finset.Icc (-B) B
   have hGenMem : ∀ g ∈ G, g ∈ M := fun g hg => hG ▸ AddSubmonoid.subset_closure hg
-  refine ⟨G ∪ box.filter (· ∈ saturation M), le_antisymm ?_ ?_⟩
+  refine AddSubmonoid.isAddFG_iff.mpr ⟨G ∪ box.filter (· ∈ saturation M), le_antisymm ?_ ?_⟩
   · rw [AddSubmonoid.closure_le]
     intro x hx
     rcases Finset.mem_union.1 (Finset.mem_coe.1 hx) with h | h

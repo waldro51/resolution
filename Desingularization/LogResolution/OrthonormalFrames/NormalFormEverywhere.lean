@@ -224,11 +224,11 @@ theorem algebraicIndependent_of_multiplicativelyIndependentValues (htr : ∀ c �
   by_contra hne
   have hS : P.support.Nonempty :=
     Finset.nonempty_iff_ne_empty.2 fun h => hne (MvPolynomial.support_eq_empty.1 h)
-  have h1 : MvPolynomial.aeval x P = ∑ β ∈ P.support, ((MvPolynomial.coeff β P : kap) : K) * ∏ i, x i ^ β i := by
+  have h1 : MvPolynomial.aeval x P = ∑ β ∈ P.support, ((AddMonoidAlgebra.coeff P β : kap) : K) * ∏ i, x i ^ β i := by
     rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq']
     rfl
-  have h2 := valuation_sum_value_monomials_eq_sup hx P.support hS (fun β => ((MvPolynomial.coeff β P : kap) : K)) fun β hβ =>
-    htr _ (MvPolynomial.coeff β P).2 (by
+  have h2 := valuation_sum_value_monomials_eq_sup hx P.support hS (fun β => ((AddMonoidAlgebra.coeff P β : kap) : K)) fun β hβ =>
+    htr _ (AddMonoidAlgebra.coeff P β).2 (by
       have := (MvPolynomial.mem_support_iff.1 hβ)
       exact_mod_cast this)
   rw [← h1, hP, map_zero] at h2
@@ -271,8 +271,8 @@ theorem valuation_sum_residue_value_monomials_eq_sup (htr : ∀ c ∈ kap, c ≠
   have hne : ∀ β ∈ B, Pβ β ≠ 0 := by
     intro β hβ h0
     obtain ⟨ab0, hab0, rfl⟩ := Finset.mem_image.1 hβ
-    have h1 := congrArg (MvPolynomial.coeff ab0.1) h0
-    rw [MvPolynomial.coeff_zero, MvPolynomial.coeff_sum, Finset.sum_eq_single ab0] at h1
+    have h1 := congrArg (AddMonoidAlgebra.coeff · ab0.1) h0
+    rw [MvPolynomial.coeff_zero, Finsupp.zero_apply, MvPolynomial.coeff_sum, Finset.sum_eq_single ab0] at h1
     · rw [MvPolynomial.coeff_monomial, if_pos rfl] at h1
       have h2 : c ab0 = 0 := congrArg Subtype.val h1
       exact (Finsupp.mem_support_iff.1 hab0) h2

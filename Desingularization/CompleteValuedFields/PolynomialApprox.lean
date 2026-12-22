@@ -217,8 +217,8 @@ section
 variable {E : Type*} [NormedField E] [IsUltrametricDist E] {j : ℕ}
 
 theorem exists_mvPolynomial_coeff_approx (f : MvPowerSeries (Fin j) E) (hf : IsRestricted f) {ε : ℝ} (hε : 0 < ε) :
-    ∃ g : MvPolynomial (Fin j) E, ∀ I, ‖MvPolynomial.coeff I g‖ ≤ ‖coeff I f‖ ∧
-      ‖coeff I f - MvPolynomial.coeff I g‖ < ε := by
+    ∃ g : MvPolynomial (Fin j) E, ∀ I, ‖AddMonoidAlgebra.coeff g I‖ ≤ ‖coeff I f‖ ∧
+      ‖coeff I f - AddMonoidAlgebra.coeff g I‖ < ε := by
   classical
   let S := (hf ε hε).toFinset
   refine ⟨∑ I ∈ S, MvPolynomial.monomial I (coeff I f), fun I => ?_⟩
@@ -251,7 +251,7 @@ theorem norm_prod_sub_prod_le {ι : Type*} (s : Finset ι) (x y : ι → P) {M �
     have hM0 : 0 ≤ M := zero_le_one.trans hM
     have hpy : ‖∏ i ∈ s, y i‖ ≤ M ^ s.card := by
       rw [norm_prod]
-      calc ∏ i ∈ s, ‖y i‖ ≤ ∏ _i ∈ s, M := Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+      calc ∏ i ∈ s, ‖y i‖ ≤ ∏ _i ∈ s, M := Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
             fun i _ => hy i
         _ = M ^ s.card := Finset.prod_const _
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)

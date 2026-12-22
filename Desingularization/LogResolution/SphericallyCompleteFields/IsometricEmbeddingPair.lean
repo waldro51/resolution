@@ -162,7 +162,7 @@ lemma norm_det_le_one {A : Matrix (Fin m) (Fin m) M} (hA : ∀ a l, ‖A a l‖ 
   refine norm_sum_le_of_forall_le _ _ zero_le_one fun σ _ => ?_
   have hp : ‖∏ i, A (σ i) i‖ ≤ 1 := by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => hA _ _
+    exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => hA _ _
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h]
   · simpa using hp
   · rw [Units.neg_smul, one_smul, norm_neg]
@@ -381,7 +381,7 @@ lemma norm_evalLiftedCoeffs_le_one {Ω : Type u} [NormedField Ω] [IsUltrametric
   refine norm_sum_le_of_forall_le _ _ zero_le_one fun d _ => ?_
   rw [norm_mul, hι, norm_prod]
   refine mul_le_one₀ (norm_residueLift_le_one K1 himm _) (Finset.prod_nonneg fun i _ => norm_nonneg _) ?_
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hy i)
 
 variable {H : ℕ → Type u} [∀ n, NormedField (H n)] [∀ n, IsUltrametricDist (H n)]
@@ -543,7 +543,7 @@ theorem memUnitriangularStabilizer_frameReduction_ratio (himm : ∀ x : M, x ≠
   obtain ⟨d, G, β, hGV, hGc, hGp, hGsp⟩ := hasPivotBasis_of_finrank_le _ _ hfd le_rfl
   choose Gt hGt using fun s => exists_map_subtype_eq_of_norm_coeff_le_one (G s) (hGc s)
   have hGV' : ∀ s, linearSubst Mx (G s) ∈ Submodule.span M I := fun s => hGV s
-  have hGsp' : ∀ Q, linearSubst Mx Q ∈ Submodule.span M I → Q = ∑ s, coeff (β s) Q • G s :=
+  have hGsp' : ∀ Q, linearSubst Mx Q ∈ Submodule.span M I → Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • G s :=
     fun Q hQ => hGsp Q hQ
   have hI : ∀ n, ∀ P ∈ I, ∀ α, ι₁ n (P.coeff α) = ι₂ n (P.coeff α) := fun n P hP α =>
     hag n _ (hIK P hP α)

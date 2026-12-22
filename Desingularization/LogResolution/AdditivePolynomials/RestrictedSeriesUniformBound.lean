@@ -253,10 +253,9 @@ lemma hasBoundedCoeffs_of_isRestricted {f : MvPowerSeries σ E} (hf : Desingular
 
 lemma isRestricted_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ E) := by
   intro δ hδ
-  convert Set.finite_empty
+  convert Set.finite_empty using 1
   ext I
-  simp
-  linarith
+  simp [hδ.not_ge]
 
 lemma isRestricted_sum {ι : Type*} (s : Finset ι) (F : ι → MvPowerSeries σ E)
     (h : ∀ i ∈ s, Desingularization.NonarchimedeanAnalysis.IsRestricted (F i)) : Desingularization.NonarchimedeanAnalysis.IsRestricted (∑ i ∈ s, F i) := by

@@ -35,7 +35,7 @@ theorem norm_eval_monomial_le {e : ℕ} {x : Fin e → Ω} (hx : ∀ i, ‖x i�
   rw [eval_monomial, norm_mul]
   refine mul_le_of_le_one_right (norm_nonneg _) ?_
   rw [Finsupp.prod, norm_prod]
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hx i)
 
 theorem isGaussPointRadiusOne_of_subset_closure {e : ℕ} {S T : Set Ω} (h0 : (0 : Ω) ∈ S) {x : Fin e → Ω} (hx : ∀ i, ‖x i‖ ≤ 1)
@@ -220,18 +220,18 @@ theorem bind₁_rowLinearForm_coeff_mem_and_primitive {e : ℕ} (A : Subring Ω)
     simp_rw [bind₁_rowLinearForm, h1, rowLinearForm_one]
     rw [bind₁_X_left]; rfl
   rw [hR]
-  refine ⟨fun d => by rw [coeff_map]; exact (coeff d (bind₁ (rowLinearForm N₀) P₀)).2, ?_⟩
+  refine ⟨fun d => by rw [coeff_map]; exact (AddMonoidAlgebra.coeff (bind₁ (rowLinearForm N₀) P₀) d).2, ?_⟩
   by_contra hne
   push Not at hne
   have hz : map (Ideal.Quotient.mk (normLtOneIdeal A hA)) (bind₁ (rowLinearForm N₀) P₀) = 0 := by
     ext d
-    rw [coeff_map, coeff_zero, Ideal.Quotient.eq_zero_iff_mem, mem_normLtOneIdeal_iff]
+    rw [coeff_map, MvPolynomial.coeff_zero, Finsupp.zero_apply, Ideal.Quotient.eq_zero_iff_mem, mem_normLtOneIdeal_iff]
     have := hne d
     rwa [coeff_map] at this
   have hz2 : map (Ideal.Quotient.mk (normLtOneIdeal A hA)) P₀ = 0 := by
     rw [← hinv, map_bind₁, hz, map_zero]
   have : P₀.coeff d₀ ∈ normLtOneIdeal A hA := by
-    rw [← Ideal.Quotient.eq_zero_iff_mem, ← coeff_map, hz2, coeff_zero]
+    rw [← Ideal.Quotient.eq_zero_iff_mem, ← coeff_map, hz2, MvPolynomial.coeff_zero, Finsupp.zero_apply]
   rw [coeff_map] at hd₀
   exact absurd hd₀ (not_le.2 this)
 

@@ -59,7 +59,7 @@ theorem exists_mem_algebraicClosure_norm_sub_le {k : Type u} [Field k] {P : Type
       have := (algebraicClosure M P).algebraMap_mem (⟨x, hx⟩ : M)
       simpa using this
     exact hρC ⟨x, this⟩
-  let h : P ≃ₐ[k] P := AlgEquiv.ofRingEquiv (f := ρ) (fun x => hρM _ (M.algebraMap_mem x))
+  let h : P ≃ₐ[k] P := AlgEquiv.ofCommutes (e := ρ) (fun x => hρM _ (M.algebraMap_mem x))
   have hiso : IsIsometryFixing (M : Set P) h := by
     refine ⟨fun x => ?_, fun x hx => hρM x hx⟩
     by_cases hx : x = 0
@@ -68,7 +68,7 @@ theorem exists_mem_algebraicClosure_norm_sub_le {k : Type u} [Field k] {P : Type
   have h1 := hyp h hiso
   have h2 : h τ = τ + b := by
     have := hρσ ⟨τ, hτL⟩
-    simp only [h, AlgEquiv.ofRingEquiv_apply]
+    simp only [h, AlgEquiv.ofCommutes_apply]
     rw [this, hστ]
   rw [h2, add_sub_cancel_left, hb] at h1
   linarith
@@ -153,7 +153,7 @@ theorem exists_isIsometryFixing_apply_eq_of_minpoly (hU : IsometricEmbeddingExte
     have := hgσ ⟨e, hmem⟩
     rw [this]
     exact hφE e he
-  let h : P ≃ₐ[k] P := AlgEquiv.ofRingEquiv (f := g) (fun r => hgE _ (E.algebraMap_mem r))
+  let h : P ≃ₐ[k] P := AlgEquiv.ofCommutes (e := g) (fun r => hgE _ (E.algebraMap_mem r))
   refine ⟨h, ⟨fun t => hgiso t, fun t ht => hgE t ht⟩, ?_⟩
   show g c = c'
   rw [hgσ ⟨c, hcC⟩]

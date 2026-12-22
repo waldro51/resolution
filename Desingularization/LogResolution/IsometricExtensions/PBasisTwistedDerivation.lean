@@ -19,11 +19,12 @@ section
 variable {k : Type u} [CommRing k] {P Q : Type u} [CommRing P] [CommRing Q] [Algebra k P]
   [Algebra k Q] {σ τ : Type}
 
-noncomputable def mapAlgHom (i : P →ₐ[k] Q) : MvPowerSeries σ P →ₐ[k] MvPowerSeries σ Q :=
-  AlgHom.mk (map (i : P →+* Q)) (fun c => by
+noncomputable def mapAlgHom (i : P →ₐ[k] Q) : MvPowerSeries σ P →ₐ[k] MvPowerSeries σ Q where
+  toRingHom := map (i : P →+* Q)
+  commutes' c := by
     show map (i : P →+* Q) _ = _
     rw [MvPowerSeries.algebraMap_apply, MvPowerSeries.algebraMap_apply, map_C]
-    simp)
+    simp
 
 lemma mapAlgHom_apply (i : P →ₐ[k] Q) (f : MvPowerSeries σ P) : mapAlgHom i f = map (i : P →+* Q) f := rfl
 

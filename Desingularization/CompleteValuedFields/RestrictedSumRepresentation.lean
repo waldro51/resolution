@@ -179,9 +179,10 @@ lemma exists_normalized_leading_basis {M : Set (Fin s → MvPowerSeries (Fin r) 
     exact absurd ((hGL β hβ).2.2 ρ heq) (not_le.2 hρ)
   let V : Set ℝ := ⋃ β ∈ Bs, (fun ρ => ‖coeffAt (g β) ρ‖) ''
     {ρ | 1 / 2 ≤ ‖coeffAt (g β) ρ‖ ∧ ‖coeffAt (g β) ρ‖ < 1}
-  have hV : V.Finite := Set.Finite.biUnion hBs fun β hβ =>
-    ((finite_setOf_le_norm_coeffAt (hM.restr _ (hgM β hβ)) (by norm_num : (0 : ℝ) < 1 / 2)).subset
-      fun ρ h => h.1).image _
+  have hV : V.Finite := by
+    refine Set.Finite.biUnion hBs fun β hβ => Set.Finite.image _ ?_
+    exact (finite_setOf_le_norm_coeffAt (hM.restr _ (hgM β hβ))
+      (by norm_num : (0 : ℝ) < 1 / 2)).subset fun ρ h => h.1
   have hV1 : ∀ w ∈ V, w < 1 := by
     intro w hw
     simp only [V, Set.mem_iUnion, Set.mem_image] at hw

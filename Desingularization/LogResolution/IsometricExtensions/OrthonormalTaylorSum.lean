@@ -22,9 +22,9 @@ lemma norm_det_le_one {n : Type} [Fintype n] [DecidableEq n] (A : Matrix n n F)
   rw [Matrix.det_apply]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun σ _ => ?_
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h]
-  · rw [one_smul, norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hA _ _
+  · rw [one_smul, norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => hA _ _
   · rw [Units.neg_smul, one_smul, norm_neg, norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hA _ _
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => hA _ _
 
 lemma norm_adjugate_le_one {n : Type} [Fintype n] [DecidableEq n] (A : Matrix n n F)
     (hA : ∀ i j, ‖A i j‖ ≤ 1) (i j : n) : ‖A.adjugate i j‖ ≤ 1 := by
@@ -137,7 +137,7 @@ theorem exists_norm_det_coeffMinor_eq_one : ∀ (d : ℕ) (w : Fin d → MvPower
         Fin.cons_succ, Fin.cons_zero, map_sub, coeff_smul]
       ring
     have h00 : A 0 0 = pv := by
-      simp [A, N, cv, coeffMinor, pv]
+      simp [A, N, cv, coeffMinor, pv, Function.swap]
     rw [hN, ← hA, Matrix.det_succ_column_zero, Fin.sum_univ_succ]
     simp only [hcol, mul_zero, zero_mul, Finset.sum_const_zero, add_zero, Fin.succAbove_zero, hsub,
       Matrix.det_transpose, h00]
@@ -330,7 +330,7 @@ lemma prod_X_pow_eq_monomial (e : Fin m → ℕ) :
       monomial (Finsupp.equivFunOnFinite.symm e) 1 := by
   classical
   have : Finsupp.equivFunOnFinite.symm e = ∑ l, Finsupp.single l (e l) := by
-    ext l'; simp [Finsupp.finset_sum_apply, Finsupp.single_apply]
+    ext l'; simp [Finsupp.finsetSum_apply, Finsupp.single_apply]
   rw [this]
   induction (Finset.univ : Finset (Fin m)) using Finset.induction_on with
   | empty => simp [monomial_zero_eq_C]
@@ -398,7 +398,7 @@ lemma eq_sum_prod_pow_mul_iterFrobeniusRootComponentBounded (hu : ∀ l, (u l : 
   apply Subtype.ext
   conv_lhs => rw [eq_sum_monomial_mul_iterFrobeniusRootComponent_pow N (f : MvPowerSeries (Fin m) P)]
   simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
-    SubmonoidClass.coe_finset_prod, hu, iterFrobeniusRootComponentBounded]
+    SubmonoidClass.coe_finsetProd, hu, iterFrobeniusRootComponentBounded]
   refine Finset.sum_congr rfl fun K _ => ?_
   rw [prod_X_pow_eq_monomial]; rfl
 

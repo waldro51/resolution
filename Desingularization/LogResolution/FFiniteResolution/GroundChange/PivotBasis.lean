@@ -23,8 +23,8 @@ variable {k : Type u} [Field k]
 
 def HasPivotBasis {σ : Type*} (V : Submodule k (MvPolynomial σ k)) : Prop :=
   ∃ (d : ℕ) (G : Fin d → MvPolynomial σ k) (β : Fin d → σ →₀ ℕ),
-    (∀ s, G s ∈ V) ∧ (∀ s s', MvPolynomial.coeff (β s') (G s) = if s = s' then 1 else 0) ∧
-    ∀ Q ∈ V, Q = ∑ s, MvPolynomial.coeff (β s) Q • G s
+    (∀ s, G s ∈ V) ∧ (∀ s s', AddMonoidAlgebra.coeff (G s) (β s') = if s = s' then 1 else 0) ∧
+    ∀ Q ∈ V, Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • G s
 
 lemma hasPivotBasis_bot {σ : Type*} : HasPivotBasis (⊥ : Submodule k (MvPolynomial σ k)) :=
   ⟨0, Fin.elim0, Fin.elim0, fun s => s.elim0, fun s => s.elim0,
@@ -46,11 +46,11 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
     have hsupp : v.support.Nonempty :=
       Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, MvPolynomial.support_eq_empty])
     obtain ⟨β, hβ⟩ := hsupp
-    have hc0 : MvPolynomial.coeff β v ≠ 0 := (MvPolynomial.mem_support_iff).1 hβ
-    set c := MvPolynomial.coeff β v with hc
+    have hc0 : AddMonoidAlgebra.coeff v β ≠ 0 := (MvPolynomial.mem_support_iff).1 hβ
+    set c := AddMonoidAlgebra.coeff v β with hc
     let v₀ := c⁻¹ • v
     have hv₀V : v₀ ∈ V := V.smul_mem _ hvV
-    have hv₀β : MvPolynomial.coeff β v₀ = 1 := by
+    have hv₀β : AddMonoidAlgebra.coeff v₀ β = 1 := by
       simp [v₀, MvPolynomial.coeff_smul, ← hc, inv_mul_cancel₀ hc0]
     let V' : Submodule k (MvPolynomial σ k) := V ⊓ LinearMap.ker (MvPolynomial.lcoeff k β)
     have hlt : V' < V := by
@@ -62,17 +62,17 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
     have hV' : FiniteDimensional k V' := Submodule.finiteDimensional_of_le inf_le_left
     have hr := Submodule.finrank_lt_finrank_of_lt hlt
     obtain ⟨d, G, β', hGV, hGp, hGsp⟩ := ih V' hV' (by omega)
-    have hGβ : ∀ s, MvPolynomial.coeff β (G s) = 0 := fun s => by
+    have hGβ : ∀ s, AddMonoidAlgebra.coeff (G s) β = 0 := fun s => by
       have := (Submodule.mem_inf.1 (hGV s)).2
       rwa [LinearMap.mem_ker, MvPolynomial.lcoeff_apply] at this
-    let v₁ := v₀ - ∑ s, MvPolynomial.coeff (β' s) v₀ • G s
+    let v₁ := v₀ - ∑ s, AddMonoidAlgebra.coeff v₀ (β' s) • G s
     have hv₁V : v₁ ∈ V := V.sub_mem hv₀V (V.sum_mem fun s _ =>
       V.smul_mem _ (Submodule.mem_inf.1 (hGV s)).1)
-    have hcoef : ∀ α, MvPolynomial.coeff α v₁ =
-        MvPolynomial.coeff α v₀ - ∑ s, MvPolynomial.coeff (β' s) v₀ * MvPolynomial.coeff α (G s) := by
+    have hcoef : ∀ α, AddMonoidAlgebra.coeff v₁ α =
+        AddMonoidAlgebra.coeff v₀ α - ∑ s, AddMonoidAlgebra.coeff v₀ (β' s) * AddMonoidAlgebra.coeff (G s) α := by
       intro α; simp [v₁, MvPolynomial.coeff_sum, MvPolynomial.coeff_smul]
-    have hv₁β : MvPolynomial.coeff β v₁ = 1 := by rw [hcoef]; simp [hGβ, hv₀β]
-    have hv₁β' : ∀ t, MvPolynomial.coeff (β' t) v₁ = 0 := by
+    have hv₁β : AddMonoidAlgebra.coeff v₁ β = 1 := by rw [hcoef]; simp [hGβ, hv₀β]
+    have hv₁β' : ∀ t, AddMonoidAlgebra.coeff v₁ (β' t) = 0 := by
       intro t; rw [hcoef]; simp [hGp]
     refine ⟨d + 1, Fin.cons v₁ G, Fin.cons β β', ?_, ?_, ?_⟩
     · intro s; refine Fin.cases ?_ (fun s => ?_) s
@@ -87,14 +87,14 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
     · intro Q hQ
       rw [Fin.sum_univ_succ]
       simp only [Fin.cons_zero, Fin.cons_succ]
-      set q := MvPolynomial.coeff β Q
+      set q := AddMonoidAlgebra.coeff Q β
       have hQ' : Q - q • v₁ ∈ V' := by
         refine Submodule.mem_inf.2 ⟨V.sub_mem hQ (V.smul_mem _ hv₁V), ?_⟩
         rw [LinearMap.mem_ker, MvPolynomial.lcoeff_apply, MvPolynomial.coeff_sub,
           MvPolynomial.coeff_smul, hv₁β]
         simp [q]
       have := hGsp _ hQ'
-      have e2 : ∀ s, MvPolynomial.coeff (β' s) (Q - q • v₁) = MvPolynomial.coeff (β' s) Q := fun s => by
+      have e2 : ∀ s, AddMonoidAlgebra.coeff (Q - q • v₁) (β' s) = AddMonoidAlgebra.coeff Q (β' s) := fun s => by
         simp [MvPolynomial.coeff_sub, MvPolynomial.coeff_smul, hv₁β']
       simp only [e2] at this
       rw [← this]; abel
@@ -179,8 +179,8 @@ lemma mem_reducedIdeal_of_mem_span (h : F.ReducedIdealEqWithUnit) {Q : MvPolynom
 
 theorem exists_pivotBasis_reducedIdeal (h : F.ReducedIdealEqWithUnit) : ∃ (d : ℕ) (Gb : Fin d → MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E))
     (β : Fin d → Fin F.m →₀ ℕ), (∀ s, Gb s ∈ F.Ibar) ∧
-    (∀ s s', MvPolynomial.coeff (β s') (Gb s) = if s = s' then 1 else 0) ∧
-    ∀ Q ∈ F.Ibar, Q = ∑ s, MvPolynomial.coeff (β s) Q • Gb s := by
+    (∀ s s', AddMonoidAlgebra.coeff (Gb s) (β s') = if s = s' then 1 else 0) ∧
+    ∀ Q ∈ F.Ibar, Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • Gb s := by
   have h1 : Submodule.span (Desingularization.NonarchimedeanAnalysis.NormResidueField E) F.Ibar ≤ MvPolynomial.restrictTotalDegree (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E) F.dg :=
     Submodule.span_le.2 fun P hP => (MvPolynomial.mem_restrictTotalDegree _ _ _).2 ((h P).1 hP).1
   have : FiniteDimensional (Desingularization.NonarchimedeanAnalysis.NormResidueField E) (Submodule.span (Desingularization.NonarchimedeanAnalysis.NormResidueField E) F.Ibar) := Submodule.finiteDimensional_of_le h1
@@ -265,7 +265,7 @@ lemma isReduction_of_norm_coeff_sub_lt_one {σ : Type} {x y : MvPowerSeries σ E
   rw [ha]; exact hxy I
 
 theorem norm_le_residueNormModXZeroSubOne_of_not_pivot (h : F.ReducedIdealEqWithUnit) {d : ℕ} (Gb : Fin d → MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E))
-    (β : Fin d → Fin F.m →₀ ℕ) (hsp : ∀ Q ∈ F.Ibar, Q = ∑ s, MvPolynomial.coeff (β s) Q • Gb s)
+    (β : Fin d → Fin F.m →₀ ℕ) (hsp : ∀ Q ∈ F.Ibar, Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • Gb s)
     {s : ℕ} (a : Fin s → Fin F.m →₀ ℕ) (ha : Function.Injective a) (hnp : ∀ r t, a r ≠ β t)
     (hdeg : ∀ r, ((a r).sum fun _ e => e) ≤ F.dg) (b : Fin s → E) (r : Fin s) :
     ‖b r‖ ≤ F.residueNormModXZeroSubOne (RingHom.id E)
@@ -365,12 +365,12 @@ theorem norm_le_residueNormModXZeroSubOne_of_not_pivot (h : F.ReducedIdealEqWith
   have hzero : Gb' = 0 := by
     rw [hsp Gb' hmem]
     refine Finset.sum_eq_zero fun t _ => ?_
-    have : MvPolynomial.coeff (β t) Gb' = 0 := by
+    have : AddMonoidAlgebra.coeff Gb' (β t) = 0 := by
       rw [hGb', MvPolynomial.coeff_sum]
       refine Finset.sum_eq_zero fun r' _ => ?_
       rw [MvPolynomial.coeff_monomial, if_neg (hnp r' t)]
     rw [this, zero_smul]
-  have hone : MvPolynomial.coeff (a r1) Gb' = 1 := by
+  have hone : AddMonoidAlgebra.coeff Gb' (a r1) = 1 := by
     rw [hGb', MvPolynomial.coeff_sum, Finset.sum_eq_single r1]
     · rw [MvPolynomial.coeff_monomial, if_pos rfl]
       have : w r1 = 1 := Subtype.ext (by simp [w, hu, inv_mul_cancel₀ hb1])
@@ -378,7 +378,7 @@ theorem norm_le_residueNormModXZeroSubOne_of_not_pivot (h : F.ReducedIdealEqWith
     · intro r' _ hr'
       rw [MvPolynomial.coeff_monomial, if_neg (fun h => hr' (ha h))]
     · intro h; exact absurd (Finset.mem_univ r1) h
-  rw [hzero, MvPolynomial.coeff_zero] at hone
+  rw [hzero, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hone
   exact zero_ne_one hone
 
 end
@@ -399,17 +399,17 @@ section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 
 theorem exists_pivot_normalized_lift {m d dg : ℕ} (Gb : Fin d → MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E)) (β : Fin d → Fin m →₀ ℕ)
-    (hp : ∀ s s', MvPolynomial.coeff (β s') (Gb s) = if s = s' then 1 else 0)
+    (hp : ∀ s s', AddMonoidAlgebra.coeff (Gb s) (β s') = if s = s' then 1 else 0)
     (hdeg : ∀ s, (Gb s).totalDegree ≤ dg)
     (G0 : Fin d → MvPolynomial (Fin m) E) (hG0deg : ∀ s, (G0 s).totalDegree ≤ dg)
-    (hG0int : ∀ s I, ‖MvPolynomial.coeff I (G0 s)‖ ≤ 1)
+    (hG0int : ∀ s I, ‖AddMonoidAlgebra.coeff (G0 s) I‖ ≤ 1)
     (hRed : ∀ s, Desingularization.NonarchimedeanAnalysis.IsReduction (G0 s : MvPowerSeries (Fin m) E) (Gb s)) :
     ∃ (G0' : Fin d → MvPolynomial (Fin m) E) (c : ℝ), 0 ≤ c ∧ c < 1 ∧
-      (∀ s, (G0' s).totalDegree ≤ dg) ∧ (∀ s I, ‖MvPolynomial.coeff I (G0' s)‖ ≤ 1) ∧
+      (∀ s, (G0' s).totalDegree ≤ dg) ∧ (∀ s I, ‖AddMonoidAlgebra.coeff (G0' s) I‖ ≤ 1) ∧
       (∀ s, Desingularization.NonarchimedeanAnalysis.IsReduction (G0' s : MvPowerSeries (Fin m) E) (Gb s)) ∧
-      (∀ s s', MvPolynomial.coeff (β s') (G0' s) = if s = s' then 1 else 0) ∧
-      (∀ s I, ‖MvPolynomial.coeff I (G0 s - G0' s)‖ ≤ c) ∧
-      (∀ s I, MvPolynomial.coeff I (G0 s - G0' s) ≠ 0 → (I.sum fun _ e => e) ≤ dg) := by
+      (∀ s s', AddMonoidAlgebra.coeff (G0' s) (β s') = if s = s' then 1 else 0) ∧
+      (∀ s I, ‖AddMonoidAlgebra.coeff (G0 s - G0' s) I‖ ≤ c) ∧
+      (∀ s I, AddMonoidAlgebra.coeff (G0 s - G0' s) I ≠ 0 → (I.sum fun _ e => e) ≤ dg) := by
   classical
   have hinj : Function.Injective β := by
     intro s₁ s₂ h12
@@ -419,7 +419,7 @@ theorem exists_pivot_normalized_lift {m d dg : ℕ} (Gb : Fin d → MvPolynomial
     rw [if_neg hne] at h1
     exact one_ne_zero h1
   set e : Fin d → Fin d → E := fun s s' =>
-    MvPolynomial.coeff (β s') (G0 s) - if s = s' then 1 else 0 with he
+    AddMonoidAlgebra.coeff (G0 s) (β s') - if s = s' then 1 else 0 with he
   have he1 : ∀ s s', ‖e s s'‖ < 1 := by
     intro s s'
     obtain ⟨a, ha, hb⟩ := hRed s (β s')
@@ -444,10 +444,10 @@ theorem exists_pivot_normalized_lift {m d dg : ℕ} (Gb : Fin d → MvPolynomial
     exact Finset.le_sup (f := fun x : Fin d × Fin d => ‖e x.1 x.2‖₊) (Finset.mem_univ (s, s'))
   set corr : Fin d → MvPolynomial (Fin m) E := fun s => ∑ s', MvPolynomial.monomial (β s') (e s s')
     with hcorr
-  have hcc : ∀ s I, MvPolynomial.coeff I (corr s) = ∑ s', if β s' = I then e s s' else 0 := by
+  have hcc : ∀ s I, AddMonoidAlgebra.coeff (corr s) I = ∑ s', if β s' = I then e s s' else 0 := by
     intro s I; rw [hcorr, MvPolynomial.coeff_sum]
     exact Finset.sum_congr rfl fun s' _ => MvPolynomial.coeff_monomial _ _ _
-  have hcorr_le : ∀ s I, ‖MvPolynomial.coeff I (corr s)‖ ≤ c := fun s I => by
+  have hcorr_le : ∀ s I, ‖AddMonoidAlgebra.coeff (corr s) I‖ ≤ c := fun s I => by
     rw [hcc]
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hc0 fun s' _ => ?_
     split_ifs
@@ -471,14 +471,14 @@ theorem exists_pivot_normalized_lift {m d dg : ℕ} (Gb : Fin d → MvPolynomial
     · rw [MvPolynomial.coeff_coe, MvPolynomial.coeff_coe, MvPolynomial.coeff_sub, sub_sub_cancel_left,
         norm_neg]
       exact lt_of_le_of_lt (hcorr_le s I) hc1
-  · show MvPolynomial.coeff (β s') (G0 s - corr s) = _
+  · show AddMonoidAlgebra.coeff (G0 s - corr s) (β s') = _
     rw [MvPolynomial.coeff_sub, hcc, Finset.sum_eq_single s']
     · rw [if_pos rfl, he]; ring
     · intro s'' _ hs''; rw [if_neg (fun h => hs'' (hinj h))]
     · intro h; exact absurd (Finset.mem_univ s') h
-  · show ‖MvPolynomial.coeff I (G0 s - (G0 s - corr s))‖ ≤ c
+  · show ‖AddMonoidAlgebra.coeff (G0 s - (G0 s - corr s)) I‖ ≤ c
     rw [sub_sub_cancel]; exact hcorr_le s I
-  · have hI' : MvPolynomial.coeff I (corr s) ≠ 0 := by
+  · have hI' : AddMonoidAlgebra.coeff (corr s) I ≠ 0 := by
       have : G0 s - (G0 s - corr s) = corr s := sub_sub_cancel _ _
       rwa [this] at hI
     rw [hcc] at hI'
@@ -548,8 +548,8 @@ lemma evalSubst_coe_eq_aeval {σ τ : Type} (P : MvPolynomial σ H) (z : σ → 
     rw [hc, map_sum, map_sum]
     refine Finset.sum_congr rfl fun I _ => ?_
     rw [map_mul, map_prod, MvPolynomial.algebraMap_eq]
-    rw [show MvPolynomial.coeToMvPowerSeries.ringHom (MvPolynomial.C (MvPolynomial.coeff I P)) =
-      MvPowerSeries.C (MvPolynomial.coeff I P) from MvPolynomial.coe_C _, MvPowerSeries.coeff_C_mul,
+    rw [show MvPolynomial.coeToMvPowerSeries.ringHom (MvPolynomial.C (AddMonoidAlgebra.coeff P I)) =
+      MvPowerSeries.C (AddMonoidAlgebra.coeff P I) from MvPolynomial.coe_C _, MvPowerSeries.coeff_C_mul,
       MvPolynomial.coeff_coe]
     congr 2
     refine Finset.prod_congr rfl fun i _ => ?_
@@ -909,7 +909,7 @@ lemma isRestrictedRadius_coe_mvPolynomial (R : ℝ) (P : MvPolynomial (Fin m) E)
   fun δ hδ => P.support.finite_toSet.subset fun I hI => by
     have hI' : δ ≤ ‖(P : MvPowerSeries (Fin m) E) I‖ * R ^ I.degree := hI
     by_contra hn
-    have : MvPolynomial.coeff I P = 0 := MvPolynomial.notMem_support_iff.1 hn
+    have : AddMonoidAlgebra.coeff P I = 0 := MvPolynomial.notMem_support_iff.1 hn
     have h0 : (P : MvPowerSeries (Fin m) E) I = 0 := by
       rw [← this]; exact MvPolynomial.coeff_coe P I
     rw [h0, norm_zero, zero_mul] at hI'; linarith
@@ -969,10 +969,10 @@ theorem residueNormModXZeroSubOne_linearSubst_sub_le (hS : ResidueNormSubstEqZer
     (H : Type u) [NormedField H] [IsUltrametricDist H] [CompleteSpace H] (T₁ T₂ : E →+* H)
     (hT : ∀ y, ‖T₁ y‖ = ‖y‖ ∧ ‖T₂ y‖ = ‖y‖) (ha : ∀ r l, T₁ (F.a r l) = T₂ (F.a r l)) (hL : F.AreLinkedOnGround T₁ T₂)
     (hN : ∀ l l', ‖((F.M.map T₁) * (F.M.map T₂)⁻¹) l l'‖ ≤ r) (s : Fin d)
-    (hγ : ∀ s', ‖MvPolynomial.coeff (β' s') (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹)
-      (MvPolynomial.map T₁ (G0' s)))‖ ≤ Γ) :
+    (hγ : ∀ s', ‖AddMonoidAlgebra.coeff (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹)
+      (MvPolynomial.map T₁ (G0' s))) (β' s')‖ ≤ Γ) :
     F.residueNormModXZeroSubOne T₂ ((linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s)) -
-      ∑ s', MvPolynomial.coeff (β' s') (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s))) •
+      ∑ s', AddMonoidAlgebra.coeff (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s))) (β' s') •
         MvPolynomial.map T₂ (G0' s') : MvPolynomial (Fin F.m) H) : MvPowerSeries (Fin F.m) H) ≤
       max Bt (Γ * κ₀) := by
   classical
@@ -981,7 +981,7 @@ theorem residueNormModXZeroSubOne_linearSubst_sub_le (hS : ResidueNormSubstEqZer
   have hT₂ : ∀ y, ‖T₂ y‖ = ‖y‖ := fun y => (hT y).2
   set N := (F.M.map T₁) * (F.M.map T₂)⁻¹ with hNdef
   set g := linearSubst N (MvPolynomial.map T₁ (G0' s)) with hg
-  set γ : Fin d → H := fun s' => MvPolynomial.coeff (β' s') g with hγdef
+  set γ : Fin d → H := fun s' => AddMonoidAlgebra.coeff g (β' s') with hγdef
   set tail : Fin d → MvPowerSeries (Fin F.m) E := fun s' => idealCombination F q q0 s' - (G0' s' : MvPowerSeries (Fin F.m) E)
     with htail
   have X01 : ((MvPowerSeries.X ⟨0, F.m_pos⟩ - 1 : MvPowerSeries (Fin F.m) H)) =
@@ -1118,9 +1118,9 @@ theorem residueNormModXZeroSubOne_linearSubst_sub_le (hS : ResidueNormSubstEqZer
 
 theorem norm_coeff_linearSubst_sub_le_of_preservesOrthonormal (hS : ResidueNormSubstEqZeroXZeroEqOne.{u} p) (h : F.ReducedIdealEqWithUnit) {d : ℕ}
     (Gb : Fin d → MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E)) (β' : Fin d → Fin F.m →₀ ℕ)
-    (hsp : ∀ Q ∈ F.Ibar, Q = ∑ s, MvPolynomial.coeff (β' s) Q • Gb s)
+    (hsp : ∀ Q ∈ F.Ibar, Q = ∑ s, AddMonoidAlgebra.coeff Q (β' s) • Gb s)
     (G0' : Fin d → MvPolynomial (Fin F.m) E)
-    (hpiv : ∀ s s', MvPolynomial.coeff (β' s') (G0' s) = if s = s' then 1 else 0)
+    (hpiv : ∀ s s', AddMonoidAlgebra.coeff (G0' s) (β' s') = if s = s' then 1 else 0)
     (hdeg : ∀ s, (G0' s).totalDegree ≤ F.dg)
     {R : ℝ} (hR1 : 1 ≤ R) (hρ : F.ρ * R < 1)
     (q : Fin d → Fin F.nf → MvPowerSeries (Fin F.m) E) (q0 : Fin d → MvPowerSeries (Fin F.m) E)
@@ -1133,16 +1133,16 @@ theorem norm_coeff_linearSubst_sub_le_of_preservesOrthonormal (hS : ResidueNormS
     (hT : ∀ y, ‖T₁ y‖ = ‖y‖ ∧ ‖T₂ y‖ = ‖y‖) (ha : ∀ r l, T₁ (F.a r l) = T₂ (F.a r l)) (hL : F.AreLinkedOnGround T₁ T₂)
     (hON : F.PreservesOrthonormalWithUnit T₂)
     (hN : ∀ l l', ‖((F.M.map T₁) * (F.M.map T₂)⁻¹) l l'‖ ≤ r) (s : Fin d)
-    (hγ : ∀ s', ‖MvPolynomial.coeff (β' s') (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹)
-      (MvPolynomial.map T₁ (G0' s)))‖ ≤ Γ) (α : Fin F.m →₀ ℕ) :
-    ‖MvPolynomial.coeff α (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s)) -
-      ∑ s', MvPolynomial.coeff (β' s') (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s))) •
-        MvPolynomial.map T₂ (G0' s'))‖ ≤ max Bt (Γ * κ₀) := by
+    (hγ : ∀ s', ‖AddMonoidAlgebra.coeff (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹)
+      (MvPolynomial.map T₁ (G0' s))) (β' s')‖ ≤ Γ) (α : Fin F.m →₀ ℕ) :
+    ‖AddMonoidAlgebra.coeff (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s)) -
+      ∑ s', AddMonoidAlgebra.coeff (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s))) (β' s') •
+        MvPolynomial.map T₂ (G0' s')) α‖ ≤ max Bt (Γ * κ₀) := by
   classical
   have hb := residueNormModXZeroSubOne_linearSubst_sub_le F hS β' G0' hR1 hρ q q0 hq hq0 hκ₀ hBt hr1 hrR hΓ ht2 htB H T₁ T₂ hT ha hL hN s hγ
   set N := (F.M.map T₁) * (F.M.map T₂)⁻¹ with hNdef
   set g := linearSubst N (MvPolynomial.map T₁ (G0' s)) with hg
-  set rem := g - ∑ s', MvPolynomial.coeff (β' s') g • MvPolynomial.map T₂ (G0' s') with hremd
+  set rem := g - ∑ s', AddMonoidAlgebra.coeff g (β' s') • MvPolynomial.map T₂ (G0' s') with hremd
   by_cases hα : α ∈ rem.support
   swap
   · rw [MvPolynomial.notMem_support_iff.1 hα, norm_zero]; exact le_max_of_le_left hBt
@@ -1150,7 +1150,7 @@ theorem norm_coeff_linearSubst_sub_le_of_preservesOrthonormal (hS : ResidueNormS
   let e := S.equivFin
   let a : Fin S.card → Fin F.m →₀ ℕ := fun r => (e.symm r).1
   have ha_inj : Function.Injective a := fun r1 r2 h12 => e.symm.injective (Subtype.ext h12)
-  have hpivrem : ∀ t, MvPolynomial.coeff (β' t) rem = 0 := by
+  have hpivrem : ∀ t, AddMonoidAlgebra.coeff rem (β' t) = 0 := by
     intro t
     rw [hremd, MvPolynomial.coeff_sub, MvPolynomial.coeff_sum]
     simp only [MvPolynomial.coeff_smul, MvPolynomial.coeff_map, hpiv, smul_eq_mul, apply_ite T₂, map_one,
@@ -1169,7 +1169,7 @@ theorem norm_coeff_linearSubst_sub_le_of_preservesOrthonormal (hS : ResidueNormS
   have hc : ∀ r, CoeffNormLeOne (MvPowerSeries.monomial (a r) (1 : E)) ∧ Desingularization.NonarchimedeanAnalysis.IsRestricted (MvPowerSeries.monomial (a r) (1 : E)) :=
     fun r => ⟨fun I => by rw [MvPowerSeries.coeff_monomial]; split_ifs <;> simp, isRestricted_monomial _ _⟩
   have hON' := hON S.card (fun r => MvPowerSeries.monomial (a r) (1 : E)) hc
-    (fun b r => norm_le_residueNormModXZeroSubOne_of_not_pivot F h Gb β' hsp a ha_inj hnp hdegA b r) (fun r => MvPolynomial.coeff (a r) rem)
+    (fun b r => norm_le_residueNormModXZeroSubOne_of_not_pivot F h Gb β' hsp a ha_inj hnp hdegA b r) (fun r => AddMonoidAlgebra.coeff rem (a r))
     (e ⟨α, hα⟩)
   have hae : a (e ⟨α, hα⟩) = α := by simp [a]
   rw [hae] at hON'
@@ -1179,15 +1179,15 @@ theorem norm_coeff_linearSubst_sub_le_of_preservesOrthonormal (hS : ResidueNormS
     rw [MvPowerSeries.coeff_C_mul, MvPowerSeries.coeff_map, MvPowerSeries.coeff_monomial,
       MvPowerSeries.coeff_monomial]
     split_ifs <;> simp
-  have hsum : ∑ r, MvPowerSeries.C (MvPolynomial.coeff (a r) rem) * MvPowerSeries.map T₂
+  have hsum : ∑ r, MvPowerSeries.C (AddMonoidAlgebra.coeff rem (a r)) * MvPowerSeries.map T₂
       (MvPowerSeries.monomial (a r) (1 : E)) = (rem : MvPowerSeries (Fin F.m) H) := by
     simp only [hmono]
-    rw [Equiv.sum_comp e.symm (fun x : S => MvPowerSeries.monomial x.1 (MvPolynomial.coeff x.1 rem)),
-      Finset.sum_coe_sort S (fun x => MvPowerSeries.monomial x (MvPolynomial.coeff x rem))]
+    rw [Equiv.sum_comp e.symm (fun x : S => MvPowerSeries.monomial x.1 (AddMonoidAlgebra.coeff rem x.1)),
+      Finset.sum_coe_sort S (fun x => MvPowerSeries.monomial x (AddMonoidAlgebra.coeff rem x))]
     conv_rhs => rw [rem.as_sum]
-    rw [show ((∑ v ∈ rem.support, MvPolynomial.monomial v (MvPolynomial.coeff v rem) :
+    rw [show ((∑ v ∈ rem.support, MvPolynomial.monomial v (AddMonoidAlgebra.coeff rem v) :
         MvPolynomial (Fin F.m) H) : MvPowerSeries (Fin F.m) H) = MvPolynomial.coeToMvPowerSeries.ringHom
-        (∑ v ∈ rem.support, MvPolynomial.monomial v (MvPolynomial.coeff v rem)) from rfl, map_sum]
+        (∑ v ∈ rem.support, MvPolynomial.monomial v (AddMonoidAlgebra.coeff rem v)) from rfl, map_sum]
     exact Finset.sum_congr rfl fun v _ => (MvPolynomial.coe_monomial _ _).symm
   rw [hsum] at hON'
   exact hON'.trans hb
@@ -1226,9 +1226,9 @@ lemma map_inv_of_isUnit_det {H H' : Type u} [Field H] [Field H'] {m : ℕ} (ι :
 
 theorem norm_coeff_linearSubst_sub_le_of_forall_complete [CharP E p] (hS : ResidueNormSubstEqZeroXZeroEqOne.{u} p) (h : F.ReducedIdealEqWithUnit) {d : ℕ}
     (Gb : Fin d → MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E)) (β' : Fin d → Fin F.m →₀ ℕ)
-    (hsp : ∀ Q ∈ F.Ibar, Q = ∑ s, MvPolynomial.coeff (β' s) Q • Gb s)
+    (hsp : ∀ Q ∈ F.Ibar, Q = ∑ s, AddMonoidAlgebra.coeff Q (β' s) • Gb s)
     (G0' : Fin d → MvPolynomial (Fin F.m) E)
-    (hpiv : ∀ s s', MvPolynomial.coeff (β' s') (G0' s) = if s = s' then 1 else 0)
+    (hpiv : ∀ s s', AddMonoidAlgebra.coeff (G0' s) (β' s') = if s = s' then 1 else 0)
     (hdeg : ∀ s, (G0' s).totalDegree ≤ F.dg)
     {R : ℝ} (hR1 : 1 ≤ R) (hρ : F.ρ * R < 1)
     (q : Fin d → Fin F.nf → MvPowerSeries (Fin F.m) E) (q0 : Fin d → MvPowerSeries (Fin F.m) E)
@@ -1242,11 +1242,11 @@ theorem norm_coeff_linearSubst_sub_le_of_forall_complete [CharP E p] (hS : Resid
     (H : Type u) [NormedField H] [IsUltrametricDist H] (T₁ T₂ : E →+* H)
     (hT : ∀ y, ‖T₁ y‖ = ‖y‖ ∧ ‖T₂ y‖ = ‖y‖) (ha : ∀ r l, T₁ (F.a r l) = T₂ (F.a r l)) (hL : F.AreLinkedOnGround T₁ T₂)
     (hN : ∀ l l', ‖((F.M.map T₁) * (F.M.map T₂)⁻¹) l l'‖ ≤ r) (s : Fin d)
-    (hγ : ∀ s', ‖MvPolynomial.coeff (β' s') (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹)
-      (MvPolynomial.map T₁ (G0' s)))‖ ≤ Γ) (α : Fin F.m →₀ ℕ) :
-    ‖MvPolynomial.coeff α (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s)) -
-      ∑ s', MvPolynomial.coeff (β' s') (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s))) •
-        MvPolynomial.map T₂ (G0' s'))‖ ≤ max Bt (Γ * κ₀) := by
+    (hγ : ∀ s', ‖AddMonoidAlgebra.coeff (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹)
+      (MvPolynomial.map T₁ (G0' s))) (β' s')‖ ≤ Γ) (α : Fin F.m →₀ ℕ) :
+    ‖AddMonoidAlgebra.coeff (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s)) -
+      ∑ s', AddMonoidAlgebra.coeff (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s))) (β' s') •
+        MvPolynomial.map T₂ (G0' s')) α‖ ≤ max Bt (Γ * κ₀) := by
   classical
   let ι : H →+* UniformSpace.Completion H := UniformSpace.Completion.coeRingHom
   have hι : ∀ y, ‖ι y‖ = ‖y‖ := fun y => UniformSpace.Completion.norm_coe y
@@ -1271,13 +1271,13 @@ theorem norm_coeff_linearSubst_sub_le_of_forall_complete [CharP E p] (hS : Resid
   rw [hsubs] at key
   simp only [MvPolynomial.coeff_map] at key
   have e : ∀ P : MvPolynomial (Fin F.m) H,
-      ‖MvPolynomial.coeff α (MvPolynomial.map ι P)‖ = ‖MvPolynomial.coeff α P‖ := fun P => by
+      ‖AddMonoidAlgebra.coeff (MvPolynomial.map ι P) α‖ = ‖AddMonoidAlgebra.coeff P α‖ := fun P => by
     rw [MvPolynomial.coeff_map, hι]
   have hpoly : MvPolynomial.map ι (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s))) -
-      ∑ x, ι (MvPolynomial.coeff (β' x) (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s)))) •
+      ∑ x, ι (AddMonoidAlgebra.coeff (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s))) (β' x)) •
         MvPolynomial.map (ι.comp T₂) (G0' x) =
       MvPolynomial.map ι (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s)) -
-      ∑ s', MvPolynomial.coeff (β' s') (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s))) •
+      ∑ s', AddMonoidAlgebra.coeff (linearSubst ((F.M.map T₁) * (F.M.map T₂)⁻¹) (MvPolynomial.map T₁ (G0' s))) (β' s') •
         MvPolynomial.map T₂ (G0' s')) := by
     rw [map_sub, map_sum]
     congr 1
@@ -1297,9 +1297,9 @@ theorem exists_pivotBasis_and_restricted_lifts (hL : ExistsLiftOfRelationsXZeroE
     ∃ (d : ℕ) (Gb : Fin d → MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E)) (β : Fin d → Fin F.m →₀ ℕ)
       (G0' : Fin d → MvPolynomial (Fin F.m) E) (R : ℝ) (q : Fin d → Fin F.nf → MvPowerSeries (Fin F.m) E)
       (q0 : Fin d → MvPowerSeries (Fin F.m) E) (β₀ c : ℝ),
-      (∀ s, Gb s ∈ F.Ibar) ∧ (∀ Q ∈ F.Ibar, Q = ∑ s, MvPolynomial.coeff (β s) Q • Gb s) ∧
-      (∀ s s', MvPolynomial.coeff (β s') (G0' s) = if s = s' then 1 else 0) ∧
-      (∀ s, (G0' s).totalDegree ≤ F.dg) ∧ (∀ s I, ‖MvPolynomial.coeff I (G0' s)‖ ≤ 1) ∧
+      (∀ s, Gb s ∈ F.Ibar) ∧ (∀ Q ∈ F.Ibar, Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • Gb s) ∧
+      (∀ s s', AddMonoidAlgebra.coeff (G0' s) (β s') = if s = s' then 1 else 0) ∧
+      (∀ s, (G0' s).totalDegree ≤ F.dg) ∧ (∀ s I, ‖AddMonoidAlgebra.coeff (G0' s) I‖ ≤ 1) ∧
       (∀ s, Desingularization.NonarchimedeanAnalysis.IsReduction (G0' s : MvPowerSeries (Fin F.m) E) (Gb s)) ∧
       1 < R ∧ F.ρ * R < 1 ∧ (∀ s i, IsRestrictedRadius R (q s i)) ∧ (∀ s, IsRestrictedRadius R (q0 s)) ∧
       0 < β₀ ∧ 0 ≤ c ∧ c < 1 ∧
@@ -1351,15 +1351,15 @@ theorem exists_pivotBasis_and_restricted_lifts (hL : ExistsLiftOfRelationsXZeroE
     have hw : 0 ≤ r ^ I.degree := pow_nonneg hr0 _
     have h1 : ‖MvPowerSeries.coeff I (G1 s)‖ * r ^ I.degree ≤ Real.exp (-β₀) :=
       (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr0 hrR _) (norm_nonneg _)).trans (hG1b s I)
-    have h2 : ‖MvPolynomial.coeff I (G0 s - G0' s)‖ * r ^ I.degree ≤ c * r ^ F.dg := by
-      by_cases hz : MvPolynomial.coeff I (G0 s - G0' s) = 0
+    have h2 : ‖AddMonoidAlgebra.coeff (G0 s - G0' s) I‖ * r ^ I.degree ≤ c * r ^ F.dg := by
+      by_cases hz : AddMonoidAlgebra.coeff (G0 s - G0' s) I = 0
       · rw [hz, norm_zero, zero_mul]; exact mul_nonneg hc0 (pow_nonneg hr0 _)
       · exact mul_le_mul (hcorr s I) (pow_le_pow_right₀ hr1 (by rw [degree_eq_sum]; exact hcorrdeg s I hz)) hw hc0
-    calc ‖MvPowerSeries.coeff I (G1 s) + MvPolynomial.coeff I (G0 s - G0' s)‖ * r ^ I.degree
-        ≤ max ‖MvPowerSeries.coeff I (G1 s)‖ ‖MvPolynomial.coeff I (G0 s - G0' s)‖ * r ^ I.degree :=
+    calc ‖MvPowerSeries.coeff I (G1 s) + AddMonoidAlgebra.coeff (G0 s - G0' s) I‖ * r ^ I.degree
+        ≤ max ‖MvPowerSeries.coeff I (G1 s)‖ ‖AddMonoidAlgebra.coeff (G0 s - G0' s) I‖ * r ^ I.degree :=
           mul_le_mul_of_nonneg_right (IsUltrametricDist.norm_add_le_max _ _) hw
       _ = max (‖MvPowerSeries.coeff I (G1 s)‖ * r ^ I.degree)
-          (‖MvPolynomial.coeff I (G0 s - G0' s)‖ * r ^ I.degree) := max_mul_of_nonneg _ _ hw
+          (‖AddMonoidAlgebra.coeff (G0 s - G0' s) I‖ * r ^ I.degree) := max_mul_of_nonneg _ _ hw
       _ ≤ _ := max_le_max h1 h2
 
 end
@@ -1394,7 +1394,7 @@ lemma eq_zero_of_eventually_norm_le_lt_one (hc : ScaledUltralimitData H t U K Rg
 
 lemma spanMap_eq_span_map_of_pivotBasis {κ' K' : Type u} [Field κ'] [Field K'] (φ : κ' →+* K') {m d : ℕ}
     (J : Set (MvPolynomial (Fin m) κ')) (Gb : Fin d → MvPolynomial (Fin m) κ') (β : Fin d → Fin m →₀ ℕ)
-    (hGbJ : ∀ s, Gb s ∈ J) (hsp : ∀ Q ∈ J, Q = ∑ s, MvPolynomial.coeff (β s) Q • Gb s) :
+    (hGbJ : ∀ s, Gb s ∈ J) (hsp : ∀ Q ∈ J, Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • Gb s) :
     spanMap φ J = Submodule.span K' (Set.range fun s => MvPolynomial.map φ (Gb s)) := by
   apply le_antisymm
   · refine Submodule.span_le.2 ?_
@@ -1414,9 +1414,9 @@ theorem linearSubst_map_mem_span_residueFieldHom (hS : ResidueNormSubstEqZeroXZe
     (hON : ∀ (H : Type u) [NormedField H] [IsUltrametricDist H] [CompleteSpace H] (T : E →+* H),
       (∀ y, ‖T y‖ = ‖y‖) → F.PreservesOrthonormalWithUnit T)
     {d : ℕ} (Gb : Fin d → MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E)) (β : Fin d → Fin F.m →₀ ℕ)
-    (hsp : ∀ Q ∈ F.Ibar, Q = ∑ s, MvPolynomial.coeff (β s) Q • Gb s)
+    (hsp : ∀ Q ∈ F.Ibar, Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • Gb s)
     (G0' : Fin d → MvPolynomial (Fin F.m) E)
-    (hpiv : ∀ s s', MvPolynomial.coeff (β s') (G0' s) = if s = s' then 1 else 0)
+    (hpiv : ∀ s s', AddMonoidAlgebra.coeff (G0' s) (β s') = if s = s' then 1 else 0)
     (hdeg : ∀ s, (G0' s).totalDegree ≤ F.dg)
     {R : ℝ} (hR1 : 1 ≤ R) (hρ : F.ρ * R < 1)
     (q : Fin d → Fin F.nf → MvPowerSeries (Fin F.m) E) (q0 : Fin d → MvPowerSeries (Fin F.m) E)
@@ -1441,18 +1441,18 @@ theorem linearSubst_map_mem_span_residueFieldHom (hS : ResidueNormSubstEqZeroXZe
   set κ₀ := max (Real.exp (-β₀)) c with hκ₀d
   have hκ₀ : 0 ≤ κ₀ := le_max_of_le_right hc0
   set L₁ := MvPolynomial.map (valuationSubringHom hc T₁ hT₁) (Gt s) with hL₁
-  set γR : Fin d → Rg := fun s' => MvPolynomial.coeff (β s') (linearSubst τR L₁) with hγR
+  set γR : Fin d → Rg := fun s' => AddMonoidAlgebra.coeff (linearSubst τR L₁) (β s') with hγR
   set Rem := linearSubst τR L₁ - ∑ s', γR s' • MvPolynomial.map (valuationSubringHom hc T₂ hT₂) (Gt s') with hRem
   have e1 : ∀ n, MvPolynomial.map (evalRingHom Rg n) (linearSubst τR L₁) =
       linearSubst (F.M.map (T₁ n) * (F.M.map (T₂ n))⁻¹) (MvPolynomial.map (T₁ n) (G0' s)) := fun n => by
     rw [map_linearSubst, hτ, hL₁, map_evalRingHom_map_valuationSubringHom, hGt]
-  have hγn : ∀ n s', evalRingHom Rg n (γR s') = MvPolynomial.coeff (β s')
-      (linearSubst (F.M.map (T₁ n) * (F.M.map (T₂ n))⁻¹) (MvPolynomial.map (T₁ n) (G0' s))) := fun n s' => by
+  have hγn : ∀ n s', evalRingHom Rg n (γR s') = AddMonoidAlgebra.coeff (linearSubst (F.M.map (T₁ n) * (F.M.map (T₂ n))⁻¹) (MvPolynomial.map (T₁ n) (G0' s)))
+      (β s') := fun n s' => by
     rw [← e1, MvPolynomial.coeff_map]
   have hRemn : ∀ n, MvPolynomial.map (evalRingHom Rg n) Rem =
       linearSubst (F.M.map (T₁ n) * (F.M.map (T₂ n))⁻¹) (MvPolynomial.map (T₁ n) (G0' s)) -
-      ∑ s', MvPolynomial.coeff (β s') (linearSubst (F.M.map (T₁ n) * (F.M.map (T₂ n))⁻¹)
-        (MvPolynomial.map (T₁ n) (G0' s))) • MvPolynomial.map (T₂ n) (G0' s') := fun n => by
+      ∑ s', AddMonoidAlgebra.coeff (linearSubst (F.M.map (T₁ n) * (F.M.map (T₂ n))⁻¹)
+        (MvPolynomial.map (T₁ n) (G0' s))) (β s') • MvPolynomial.map (T₂ n) (G0' s') := fun n => by
     rw [hRem, map_sub, map_sum, e1]
     congr 1
     refine Finset.sum_congr rfl fun s' _ => ?_
@@ -1463,7 +1463,7 @@ theorem linearSubst_map_mem_span_residueFieldHom (hS : ResidueNormSubstEqZeroXZe
     refine (hCs s' n).trans (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right ?_ (hc.tpos n).le))
     exact (le_abs_self _).trans (Finset.single_le_sum (f := fun s' => |Cs s'|) (fun _ _ => abs_nonneg _)
       (Finset.mem_univ s'))
-  have hlev : ∀ n α, ‖MvPolynomial.coeff α (MvPolynomial.map (evalRingHom Rg n) Rem)‖ ≤
+  have hlev : ∀ n α, ‖AddMonoidAlgebra.coeff (MvPolynomial.map (evalRingHom Rg n) Rem) α‖ ≤
       max (max (Real.exp (-β₀)) (c * Real.exp (t n) ^ F.dg)) (Real.exp (C * t n) * κ₀) := fun n α => by
     have hr1 : 1 ≤ Real.exp (t n) := Real.one_le_exp (hc.tpos n).le
     rw [hRemn]
@@ -1485,7 +1485,7 @@ theorem linearSubst_map_mem_span_residueFieldHom (hS : ResidueNormSubstEqZeroXZe
   have ev2' := hT2.eventually (Iio_mem_nhds hκl)
   have hRem0 : MvPolynomial.map π Rem = 0 := by
     ext α
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
     refine eq_zero_of_eventually_norm_le_lt_one hc _ lam (by linarith) hl1 ?_
     filter_upwards [ev1', ev2'] with n hn1 hn2
     have := hlev n α
@@ -1527,9 +1527,9 @@ theorem norm_ultralimit_transitionMatrix_le_one (hUnitriangularNormLeOne : Unitr
     (hON : ∀ (H : Type u) [NormedField H] [IsUltrametricDist H] [CompleteSpace H] (T : E →+* H),
       (∀ y, ‖T y‖ = ‖y‖) → F.PreservesOrthonormalWithUnit T) (hW : IsWound F.Ibar)
     {d : ℕ} (Gb : Fin d → MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E)) (β : Fin d → Fin F.m →₀ ℕ)
-    (hGbI : ∀ s, Gb s ∈ F.Ibar) (hsp : ∀ Q ∈ F.Ibar, Q = ∑ s, MvPolynomial.coeff (β s) Q • Gb s)
+    (hGbI : ∀ s, Gb s ∈ F.Ibar) (hsp : ∀ Q ∈ F.Ibar, Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • Gb s)
     (G0' : Fin d → MvPolynomial (Fin F.m) E)
-    (hpiv : ∀ s s', MvPolynomial.coeff (β s') (G0' s) = if s = s' then 1 else 0)
+    (hpiv : ∀ s s', AddMonoidAlgebra.coeff (G0' s) (β s') = if s = s' then 1 else 0)
     (hdeg : ∀ s, (G0' s).totalDegree ≤ F.dg)
     {R : ℝ} (hR1 : 1 ≤ R) (hρ : F.ρ * R < 1)
     (q : Fin d → Fin F.nf → MvPowerSeries (Fin F.m) E) (q0 : Fin d → MvPowerSeries (Fin F.m) E)
@@ -1659,9 +1659,9 @@ theorem false_of_isFrameDistLE_of_not_isFrameDistLE (hC : RescaledUltralimitExis
     (hON : ∀ (H : Type u) [NormedField H] [IsUltrametricDist H] [CompleteSpace H] (T : E →+* H),
       (∀ y, ‖T y‖ = ‖y‖) → F.PreservesOrthonormalWithUnit T) (hW : IsWound F.Ibar)
     {d : ℕ} (Gb : Fin d → MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E)) (β : Fin d → Fin F.m →₀ ℕ)
-    (hGbI : ∀ s, Gb s ∈ F.Ibar) (hsp : ∀ Q ∈ F.Ibar, Q = ∑ s, MvPolynomial.coeff (β s) Q • Gb s)
+    (hGbI : ∀ s, Gb s ∈ F.Ibar) (hsp : ∀ Q ∈ F.Ibar, Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • Gb s)
     (G0' : Fin d → MvPolynomial (Fin F.m) E)
-    (hpiv : ∀ s s', MvPolynomial.coeff (β s') (G0' s) = if s = s' then 1 else 0)
+    (hpiv : ∀ s s', AddMonoidAlgebra.coeff (G0' s) (β s') = if s = s' then 1 else 0)
     (hdeg : ∀ s, (G0' s).totalDegree ≤ F.dg)
     (hred : ∀ s, Desingularization.NonarchimedeanAnalysis.IsReduction (G0' s : MvPowerSeries (Fin F.m) E) (Gb s))
     {R : ℝ} (hR1 : 1 < R) (hρ : F.ρ * R < 1)

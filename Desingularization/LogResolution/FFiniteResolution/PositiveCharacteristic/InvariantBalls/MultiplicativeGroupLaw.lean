@@ -34,7 +34,8 @@ noncomputable def compTranslations (θ : Fin r → (MvPowerSeries (Fin r) K ≃�
 variable (θ : Fin r → (MvPowerSeries (Fin r) K ≃ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin r) K))
 
 lemma compTranslations_succ (m : ℕ) (h : m < r) (f : K) : compTranslations θ (m + 1) f = θ ⟨m, h⟩ (compTranslations θ m f) := by
-  simp [compTranslations, h]
+  rw [compTranslations, dif_pos h]
+  rfl
 
 lemma hasCoeffsIn_compTranslations (S : AddSubgroup K) (hθ : ∀ a F, HasCoeffsIn (S : Set K) (θ a F) ↔ HasCoeffsIn (S : Set K) F) :
     ∀ m, ∀ f ∈ S, HasCoeffsIn (S : Set K) (compTranslations θ m f) := by
@@ -448,7 +449,7 @@ lemma algebraicIndependent_basisCharacter (L : IntermediateField k K) (hL : ∀ 
     intro d e h
     have := weightOfExponents_injective G h
     ext a; exact_mod_cast congrFun this a
-  let term : (Fin (weightRank G) →₀ ℕ) → K := fun d => ((MvPolynomial.coeff d p : L) : K) * ∏ a, basisCharacter G a ^ d a
+  let term : (Fin (weightRank G) →₀ ℕ) → K := fun d => ((AddMonoidAlgebra.coeff p d : L) : K) * ∏ a, basisCharacter G a ^ d a
   have hterm : ∀ d, term d ∈ G.pc (w d) := by
     intro d
     have h1 := hL _ (p.coeff d).2

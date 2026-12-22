@@ -240,9 +240,7 @@ theorem localizationIsRegularModelOfPExpansion : LocalizationIsRegularModelOfPEx
     obtain ⟨a, ha, b, hb, hb1, hlt⟩ := hres _ s.2
     refine ⟨⟨φ (a / b), hdivhat a b (hAS a ha) (hAS b hb) hb1⟩, ⟨a, hAA'' ha, b, hAA'' hb, hb1, map_div₀ φ a b⟩, ?_⟩
     rw [hmaxF]
-    convert hlt using 2
-    show ((s : F) : Ω) - ((a / b : K) : Ω) = _
-    rw [IntermediateField.coe_div]
+    exact hlt
   have hcompSF : IsAdicComplete (maximalIdeal SF) SF := by
     have := (IsAdicComplete.congr_ringEquiv (maximalIdeal _) e).2 hcomp
     rwa [map_ringEquiv_maximalIdeal] at this
@@ -766,9 +764,9 @@ theorem valuation_sum_lt_one {ι : Type*} (s : Finset ι) (h : ι → Ω) (hh : 
 theorem exists_aeval_sub_lt_one_of_coeff_approx {κ κ'' : Subfield Ω} (φ : κ'' → κ) (hφ : ∀ b, w ((φ b : Ω) - b) < 1) {M : ℕ} (g : Fin M → Ω)
     (hg : ∀ i, w (g i) ≤ 1) (P'' : MvPolynomial (Fin M) κ'') :
     ∃ P : MvPolynomial (Fin M) κ, w (MvPolynomial.aeval g P - MvPolynomial.aeval g P'') < 1 := by
-  refine ⟨∑ v ∈ P''.support, MvPolynomial.monomial v (φ (MvPolynomial.coeff v P'')), ?_⟩
+  refine ⟨∑ v ∈ P''.support, MvPolynomial.monomial v (φ (AddMonoidAlgebra.coeff P'' v)), ?_⟩
   have hP'' : MvPolynomial.aeval g P'' = ∑ v ∈ P''.support,
-      MvPolynomial.aeval g (MvPolynomial.monomial v (MvPolynomial.coeff v P'')) := by
+      MvPolynomial.aeval g (MvPolynomial.monomial v (AddMonoidAlgebra.coeff P'' v)) := by
     conv_lhs => rw [MvPolynomial.as_sum P'']
     rw [map_sum]
   rw [hP'', map_sum, ← Finset.sum_sub_distrib]
@@ -778,10 +776,10 @@ theorem exists_aeval_sub_lt_one_of_coeff_approx {κ κ'' : Subfield Ω} (φ : κ
   have hprod : w (v.prod fun i k => g i ^ k) ≤ 1 := by
     unfold Finsupp.prod
     rw [map_prod]
-    exact Finset.prod_le_one (fun _ _ => zero_le) (fun i _ => by rw [map_pow]; exact pow_le_one₀ zero_le (hg i))
-  calc w (algebraMap κ Ω (φ (MvPolynomial.coeff v P'')) - algebraMap κ'' Ω (MvPolynomial.coeff v P'')) *
-        w (v.prod fun i k => g i ^ k) ≤ w (algebraMap κ Ω (φ (MvPolynomial.coeff v P'')) -
-        algebraMap κ'' Ω (MvPolynomial.coeff v P'')) * 1 := by gcongr
+    exact Finset.prod_le_one₀ (fun _ _ => zero_le) (fun i _ => by rw [map_pow]; exact pow_le_one₀ zero_le (hg i))
+  calc w (algebraMap κ Ω (φ (AddMonoidAlgebra.coeff P'' v)) - algebraMap κ'' Ω (AddMonoidAlgebra.coeff P'' v)) *
+        w (v.prod fun i k => g i ^ k) ≤ w (algebraMap κ Ω (φ (AddMonoidAlgebra.coeff P'' v)) -
+        algebraMap κ'' Ω (AddMonoidAlgebra.coeff P'' v)) * 1 := by gcongr
     _ < 1 := by rw [mul_one]; exact hφ _
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.ValuationApproximation

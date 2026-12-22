@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Finiteness.Nakayama
 public import Desingularization.LogResolution.FFiniteResolution.GroundChange.WeightedBounded
 public import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
 public import Desingularization.LogResolution.PurelyInseparableApproximation.SeriesEvaluation

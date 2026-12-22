@@ -4,6 +4,7 @@ public import Desingularization.LogResolution.PurelyInseparableApproximation.Tat
 public import Desingularization.NoetherNormalization.IntegralElements
 public import Desingularization.NoetherNormalization.NoetherNormalizationAdjoin
 public import Desingularization.NoetherNormalization.SpanOfMulMem
+public import Mathlib.RingTheory.MvPolynomial.Tower
 
 @[expose] public section
 

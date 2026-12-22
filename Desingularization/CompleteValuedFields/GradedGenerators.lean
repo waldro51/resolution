@@ -45,13 +45,13 @@ lemma totalDegree_dehomogenize_le (e : ℕ) (P : MvPolynomial (Option (Fin e)) �
 
 lemma exists_isHomogeneous_dehomogenize_eq (e : ℕ) (q : MvPolynomial (Fin e) κ) (n : ℕ) (hq : q.totalDegree ≤ n) :
     ∃ Q : MvPolynomial (Option (Fin e)) κ, Q.IsHomogeneous n ∧ dehomogenize e Q = q := by
-  refine ⟨∑ s ∈ q.support, X none ^ (n - Finsupp.degree s) * rename some (monomial s (coeff s q)),
+  refine ⟨∑ s ∈ q.support, X none ^ (n - Finsupp.degree s) * rename some (monomial s (q.coeff s)),
     ?_, ?_⟩
   · apply IsHomogeneous.sum
     intro s hs
     have h1 : Finsupp.degree s ≤ n := le_trans (le_totalDegree hs) hq
     have := (isHomogeneous_X_pow (R := κ) (none : Option (Fin e)) (n - Finsupp.degree s)).mul
-      ((isHomogeneous_monomial (coeff s q) (d := s) rfl).rename_isHomogeneous (f := some))
+      ((isHomogeneous_monomial (q.coeff s) (d := s) rfl).rename_isHomogeneous (f := some))
     rwa [Nat.sub_add_cancel h1] at this
   · rw [map_sum]
     conv_rhs => rw [q.as_sum]

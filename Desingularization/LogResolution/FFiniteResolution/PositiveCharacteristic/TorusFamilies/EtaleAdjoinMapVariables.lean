@@ -41,11 +41,11 @@ theorem mem_saturation_of_nsmul_mem (M : AddSubmonoid (Fin r → ℤ)) : ∀ a, 
 
 theorem saturation_fg (M : AddSubmonoid (Fin r → ℤ)) (hM : M.FG) : (saturation M).FG := by
   classical
-  obtain ⟨G, hG⟩ := hM
+  obtain ⟨G, hG⟩ := AddSubmonoid.isAddFG_iff.mp hM
   set B : ℤ := ∑ g ∈ G, ∑ i, |g i| with hBdef
   let box : Finset (Fin r → ℤ) := Fintype.piFinset fun _ => Finset.Icc (-B) B
   have hGenMem : ∀ g ∈ G, g ∈ M := fun g hg => hG ▸ AddSubmonoid.subset_closure hg
-  refine ⟨G ∪ box.filter (· ∈ saturation M), le_antisymm ?_ ?_⟩
+  refine AddSubmonoid.isAddFG_iff.mpr ⟨G ∪ box.filter (· ∈ saturation M), le_antisymm ?_ ?_⟩
   · rw [AddSubmonoid.closure_le]
     intro x hx
     rcases Finset.mem_union.1 (Finset.mem_coe.1 hx) with h | h
@@ -244,8 +244,8 @@ theorem zeroAppend_mem_closure {S : Set (Fin (r + m) → ℤ)} (hS : ∀ b, zero
 
 theorem prodNonnegExponents_fg {Q : AddSubmonoid (Fin r → ℤ)} (hQ : Q.FG) : (prodNonnegExponents m Q).FG := by
   classical
-  obtain ⟨S, hS⟩ := hQ
-  refine ⟨S.image (appendZero r m) ∪ Finset.univ.image (fun b => zeroAppend r m (Pi.single b 1)), le_antisymm ?_ ?_⟩
+  obtain ⟨S, hS⟩ := AddSubmonoid.isAddFG_iff.mp hQ
+  refine AddSubmonoid.isAddFG_iff.mpr ⟨S.image (appendZero r m) ∪ Finset.univ.image (fun b => zeroAppend r m (Pi.single b 1)), le_antisymm ?_ ?_⟩
   · rw [AddSubmonoid.closure_le]
     intro x hx
     rcases Finset.mem_union.1 (Finset.mem_coe.1 hx) with h | h
@@ -324,8 +324,8 @@ theorem exists_nsmul_append_one_sub_mem_prodNonnegExponents {Q : AddSubmonoid (F
     push_cast; linarith
 
 theorem cubeChartMonoid_fg {Q : AddSubmonoid (Fin r → ℤ)} (hQ : Q.FG) (a : Fin r → ℤ) (N : Fin m → ℕ) : (cubeChartMonoid Q a N).FG :=
-  saturation_fg _ ((prodNonnegExponents_fg hQ).sup ⟨(Finset.univ.image fun b => appendZero r m (N b • a) - zeroAppend r m (Pi.single b 1)), by
-    rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]; rfl⟩)
+  saturation_fg _ ((prodNonnegExponents_fg hQ).sup
+    ((AddSubmonoid.fg_iff _).mpr ⟨_, rfl, Set.finite_range _⟩))
 
 theorem prodNonnegExponents_le_cubeChartMonoid (Q : AddSubmonoid (Fin r → ℤ)) (a : Fin r → ℤ) (N : Fin m → ℕ) : prodNonnegExponents m Q ≤ cubeChartMonoid Q a N :=
   le_sup_left.trans (le_saturation _)

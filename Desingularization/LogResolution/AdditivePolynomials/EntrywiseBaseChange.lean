@@ -53,8 +53,8 @@ lemma mem_span_map_C_of_forall_eval_mem_span {m n : ℕ} (J : Set (MvPolynomial 
       simp only [MvPolynomial.algebraMap_eq] at this
       rw [this, ← hev y]
       exact hker (hF y hy))
-    have hc := congrArg (coeff β) hQ
-    rw [coeff_sum, coeff_zero] at hc
+    have hc := congrArg (AddMonoidAlgebra.coeff · β) hQ
+    rw [coeff_sum, MvPolynomial.coeff_zero, Finsupp.zero_apply] at hc
     by_cases hs : β ∈ G.support
     · rw [Finset.sum_eq_single β (fun b _ hb => by rw [coeff_monomial, if_neg hb])
         (fun h => absurd hs h), coeff_monomial, if_pos rfl] at hc
@@ -561,7 +561,7 @@ lemma infinite_separableClosure : Infinite (SeparableClosure κ) := by
       simp only [P]
       rw [sub_sub, Polynomial.natDegree_sub_eq_left_of_natDegree_lt] <;>
         simp [Polynomial.natDegree_X_pow]
-      · exact lt_of_le_of_lt (Polynomial.natDegree_add_le _ _) (by simp; omega)
+      · exact hq1
     intro h
     rw [Polynomial.degree_eq_natDegree (fun h0 => by rw [h0] at this; simp at this; omega), this] at h
     exact absurd (by exact_mod_cast h) (by omega : q ≠ 0)
@@ -648,8 +648,8 @@ lemma mem_span_map_C_of_injective {m n : ℕ} {B : Type u} [CommRing B] [Algebra
       rfl
     have hQ : ∑ β ∈ G.support, monomial β (ℓ (G.coeff β)) = 0 :=
       hΨ (by rw [← h3, h2 _ hF, map_zero])
-    have hc := congrArg (coeff β) hQ
-    rw [coeff_sum, coeff_zero] at hc
+    have hc := congrArg (AddMonoidAlgebra.coeff · β) hQ
+    rw [coeff_sum, MvPolynomial.coeff_zero, Finsupp.zero_apply] at hc
     by_cases hs : β ∈ G.support
     · rw [Finset.sum_eq_single β (fun b _ hb => by rw [coeff_monomial, if_neg hb])
         (fun h => absurd hs h), coeff_monomial, if_pos rfl] at hc

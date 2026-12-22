@@ -118,7 +118,7 @@ theorem exists_eval_eq_zero_of_mem_firstVarsField (x : E.Q) (hx : x ∈ L.Kj) : 
   obtain ⟨g, hg, k0, hk0⟩ := Fintype.not_linearIndependent_iff.mp hli
   refine ⟨∑ k : Fin (d + 1), Polynomial.C (g k : E.Q) * Polynomial.X ^ (k : ℕ), ?_, ?_, ?_⟩
   · intro h0
-    have := congrArg (fun f => Polynomial.coeff f (k0 : ℕ)) h0
+    have := congrArg (fun f => AddMonoidAlgebra.coeff f (k0 : ℕ)) h0
     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at this
     rw [Finset.sum_eq_single k0 (fun k _ hk => if_neg (fun h => hk (Fin.ext h.symm)))
       (fun h => absurd (Finset.mem_univ _) h), if_pos rfl] at this

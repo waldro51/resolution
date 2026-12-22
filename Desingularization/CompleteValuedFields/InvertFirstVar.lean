@@ -3,6 +3,8 @@ module
 public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.RingTheory.Polynomial.ScaleRoots
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -88,7 +90,7 @@ noncomputable def invertFirstVarHom (e : ℕ) (κ F) [Field κ] [Field F] [Algeb
     MvPolynomial (Fin (e + 1)) κ →+* F := eval₂Hom (constantsMap e κ F) (invertedFirstValues (firstVar e κ F) (succVars e κ F))
 
 noncomputable def homogenize (N : ℕ) (P : MvPolynomial (Fin (e + 1)) κ) : MvPolynomial (Fin (e + 1)) κ :=
-  ∑ d ∈ P.support, monomial (homogenizeExponent N d) (coeff d P)
+  ∑ d ∈ P.support, monomial (homogenizeExponent N d) (P.coeff d)
 
 theorem algebraMap_eq_eval₂Hom : (algebraMap (MvPolynomial (Fin (e + 1)) κ) F : MvPolynomial (Fin (e + 1)) κ →+* F) =
     eval₂Hom (constantsMap e κ F) (consValues (firstVar e κ F) (succVars e κ F)) := by
@@ -146,7 +148,7 @@ theorem totalDegree_homogenize_le (N : ℕ) (P : MvPolynomial (Fin (e + 1)) κ) 
 
 omit hinj in
 theorem coeff_homogenize (N : ℕ) (P : MvPolynomial (Fin (e + 1)) κ) (h : P.totalDegree ≤ N)
-    (d : Fin (e + 1) →₀ ℕ) (hd : d ∈ P.support) : coeff (homogenizeExponent N d) (homogenize N P) = coeff d P := by
+    (d : Fin (e + 1) →₀ ℕ) (hd : d ∈ P.support) : (homogenize N P).coeff (homogenizeExponent N d) = P.coeff d := by
   classical
   rw [homogenize, coeff_sum]
   rw [Finset.sum_eq_single d]
@@ -162,8 +164,9 @@ theorem eq_zero_of_homogenize_eq_zero (N : ℕ) (P : MvPolynomial (Fin (e + 1)) 
     (hq : homogenize N P = 0) : P = 0 := by
   ext d
   by_cases hd : d ∈ P.support
-  · rw [← coeff_homogenize N P h d hd, hq, coeff_zero, coeff_zero]
-  · rw [notMem_support_iff.1 hd, coeff_zero]
+  · rw [← coeff_homogenize N P h d hd, hq, AddMonoidAlgebra.coeff_zero]
+    rfl
+  · rw [notMem_support_iff.1 hd, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
 
 theorem invertFirstVarHom_injective : Function.Injective (invertFirstVarHom e κ F) := by
   rw [injective_iff_map_eq_zero]

@@ -123,8 +123,8 @@ theorem algebraicIndependent_map {κ κ' : Type u} [Field κ] [Field κ'] (ι : 
       rw [mul_comm]; exact (Algebra.smul_def _ _).symm
     rw [e2, map_smul, smul_eq_mul, mul_comm]
   have h0 : Gl = 0 := (injective_iff_map_eq_zero _).1 hy _ hGl
-  have := congrArg (MvPolynomial.coeff I0) h0
-  rw [coeff_zero] at this
+  have := congrArg (AddMonoidAlgebra.coeff · I0) h0
+  rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at this
   simp only [Gl, coeff_sum, coeff_monomial] at this
   rw [Finset.sum_ite_eq'] at this
   simp only [mem_support_iff, ne_eq, hI0, not_false_eq_true, ite_true] at this

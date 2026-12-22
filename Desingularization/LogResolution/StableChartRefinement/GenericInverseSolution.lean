@@ -82,7 +82,7 @@ theorem norm_eval₂_le {e : ℕ} {x : Fin e → F} {r : ℝ} (hr : 0 ≤ r) (hx
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hM0 fun d _ => ?_
   rw [norm_mul, norm_prod]
   refine le_trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)) (hM d)
-  exact Finset.prod_le_prod (fun i _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_prod₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (hx i) _
 
 theorem norm_eval₂_add_eq_of_gaussBound {e : ℕ} {y δ : Fin e → F} {r : ℝ} (hr : 0 < r) (hy : ∀ i, ‖y i‖ = r)
@@ -218,7 +218,7 @@ theorem norm_det_le_one {e : ℕ} (A : Matrix (Fin e) (Fin e) F) (hA : ∀ i j, 
   have hs : ‖((Equiv.Perm.sign σ : ℤ) : F)‖ ≤ 1 := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h] <;> simp
   calc ‖((Equiv.Perm.sign σ : ℤ) : F)‖ * ∏ i, ‖A (σ i) i‖ ≤ 1 * 1 :=
-        mul_le_mul hs (Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => hA _ _)
+        mul_le_mul hs (Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => hA _ _)
           (Finset.prod_nonneg fun i _ => norm_nonneg _) zero_le_one
     _ = 1 := one_mul 1
 
@@ -346,7 +346,7 @@ theorem isGaussTuple_of_gaussBound {L E : IntermediateField k Ω} (ρ : L →ₐ
   obtain ⟨P', hP'⟩ := PushedPoint.exists_map_eq_of_coeff_mem (K := E) (map (ρ : L →+* Ω) P) (fun d => by rw [coeff_map]; exact hρ _)
   have h := hG P' d
   have e1 : (E.val : E →+* Ω) (P'.coeff d) = ρ (P.coeff d) := by
-    have := congrArg (coeff d) hP'; rw [coeff_map, coeff_map] at this; exact this
+    have := congrArg (AddMonoidAlgebra.coeff · d) hP'; rw [coeff_map, coeff_map] at this; exact this
   have e2 : eval₂ (E.val : E →+* Ω) s P' = eval₂ (ρ : L →+* Ω) s P := by
     rw [← eval_map, hP', eval_map]
   rw [e1, e2] at h

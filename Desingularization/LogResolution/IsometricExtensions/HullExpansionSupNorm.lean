@@ -41,7 +41,7 @@ theorem isRestricted_jacobian_and_exists_inverse (ex : L →ₐ[k] Desingulariza
     Matrix.of fun l a => (c l).sum fun h t => t • ex (e h a)
   let J : Matrix (Fin m) (Fin m) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) := Matrix.of fun a j => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv j (ex (y a))
   have hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (fun a => ex (y a)) = J.det := rfl
-  have key : ∀ l j, (M * J) l j = ∑ h ∈ (c l).support, c l h • MvPowerSeries.pderiv P j (ex h) := by
+  have key : ∀ l j, (M * J) l j = ∑ h ∈ (c l).support, c l h • MvPowerSeries.pderiv (R := P) j (ex h) := by
     intro l j
     rw [Matrix.mul_apply]
     simp only [M, J, Matrix.of_apply, Finsupp.sum, Finset.sum_mul, smul_mul_assoc, formalPartialDeriv_eq_pderiv]
@@ -51,7 +51,7 @@ theorem isRestricted_jacobian_and_exists_inverse (ex : L →ₐ[k] Desingulariza
   have hMJ : M * J = 1 := by
     ext l j
     rw [key, Matrix.one_apply]
-    have := congrArg (MvPowerSeries.pderiv P j) (hc l)
+    have := congrArg (MvPowerSeries.pderiv (R := P) j) (hc l)
     rw [Finsupp.sum, map_sum] at this
     try simp only [Derivation.map_smul, map_smul] at this
     rw [this, MvPowerSeries.pderiv_X, Pi.single_apply]
@@ -212,7 +212,7 @@ open Desingularization.LogResolution.FiberSystems.TranslationComposition
 theorem pderivCombinationOf_of_isRelativePBasis {k L P : Type u} [Field k] [Field L] [Algebra k L] [Field P] [Algebra k P] {m n : ℕ}
     (p : ℕ) [Fact p.Prime] [CharP k p] {ex : L →ₐ[k] MvPowerSeries (Fin m) P} {y : Fin n → L}
     (B : IntermediateField k L) (hR : Desingularization.LogResolution.FiberSystems.IsRelativePBasis B y)
-    (hB : ∀ b ∈ B, ∀ j, MvPowerSeries.pderiv P j (ex b) = 0) (h : L) : PderivCombinationOf ex y h := by
+    (hB : ∀ b ∈ B, ∀ j, MvPowerSeries.pderiv (R := P) j (ex b) = 0) (h : L) : PderivCombinationOf ex y h := by
   classical
   obtain ⟨l, tb, hBeq, hpb⟩ := hR
   haveI : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p

@@ -317,7 +317,7 @@ lemma norm_jacobianAtOrigin_le_one (hτ : ∀ l, CoeffNormLeOne (τ l)) : ‖jac
   have h1 : ‖((Equiv.Perm.sign σ : ℤ) : P)‖ ≤ 1 := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
   have h2 : ∏ i, ‖(Matrix.of fun a b => coeff (Finsupp.single b 1) (τ a)) (σ i) i‖ ≤ 1 :=
-    Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by simpa using hτ (σ i) _
+    Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by simpa using hτ (σ i) _
   calc _ ≤ 1 * 1 := mul_le_mul h1 h2 (Finset.prod_nonneg fun _ _ => norm_nonneg _) zero_le_one
     _ = 1 := one_mul 1
 
@@ -351,7 +351,7 @@ lemma isAlgebraic_algebraAdjoin_of_isAlgebraic_adjoin {S : Set E} (h : ∀ x : E
       rw [this]; exact isAlgebraic_zero
     · refine ⟨Polynomial.C (⟨s, hs⟩ : adjoinAlg) * Polynomial.X - Polynomial.C (⟨r, hr⟩ : adjoinAlg), ?_, ?_⟩
       · intro hp
-        have := congrArg (fun q => Polynomial.coeff q 1) hp
+        have := congrArg (fun q => AddMonoidAlgebra.coeff q 1) hp
         simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul_X, Polynomial.coeff_C,
           if_pos, Polynomial.coeff_zero] at this
         simp at this

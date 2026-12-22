@@ -4,6 +4,7 @@ public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Nullstellensatz
 
 @[expose] public section
@@ -67,7 +68,7 @@ theorem monomial_mem_span_boxMonomials (g : Fin e → MvPolynomial (Fin e) F) (h
     · rw [(g l).as_sum, Finset.mul_sum]
       refine Submodule.sum_mem _ fun m hm => ?_
       rw [monomial_mul, one_mul]
-      have e3 : monomial (β + m) (coeff m (g l)) = coeff m (g l) • monomial (β + m) (1 : F) := by
+      have e3 : monomial (β + m) ((g l).coeff m) = (g l).coeff m • monomial (β + m) (1 : F) := by
         rw [smul_monomial, smul_eq_mul, mul_one]
       rw [e3]
       refine Submodule.smul_of_tower_mem _ _ (ih _ ?_)
@@ -80,7 +81,7 @@ theorem span_boxMonomials_eq_top (g : Fin e → MvPolynomial (Fin e) F) (hg : �
   rw [eq_top_iff]; intro p _
   rw [p.as_sum]
   refine Submodule.sum_mem _ fun m _ => ?_
-  rw [show monomial m (coeff m p) = coeff m p • monomial m (1 : F) by
+  rw [show monomial m (p.coeff m) = p.coeff m • monomial m (1 : F) by
     rw [smul_monomial, smul_eq_mul, mul_one]]
   exact Submodule.smul_of_tower_mem _ _ (monomial_mem_span_boxMonomials g hg _ m (Nat.lt_succ_self _))
 

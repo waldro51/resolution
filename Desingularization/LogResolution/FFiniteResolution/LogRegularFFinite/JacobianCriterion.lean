@@ -44,7 +44,7 @@ theorem coeffDeriv_mul_X (g : MvPolynomial σ k) (i : σ) :
 theorem coeffDeriv_mul_C (f : MvPolynomial σ k) (c : k) :
     coeffDeriv δ (f * C c) = coeffDeriv δ f * C c + f * C (δ c) := by
   ext d
-  rw [mul_comm f (C c), mul_comm (coeffDeriv δ f) (C c), mul_comm f (C (δ c)), coeff_add, coeff_coeffDeriv,
+  rw [mul_comm f (C c), mul_comm (coeffDeriv δ f) (C c), mul_comm f (C (δ c)), MvPolynomial.coeff_add, coeff_coeffDeriv,
     coeff_C_mul, coeff_C_mul, coeff_C_mul, coeff_coeffDeriv, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
   ring
 
@@ -70,7 +70,7 @@ noncomputable def jacobianRow {σ : Type} (θ : σ → K) (g : MvPolynomial σ k
   | Sum.inl i => aeval θ (pderiv i g)
   | Sum.inr m => aeval θ (coeffDeriv (δ m) g)
 
-def relationRows {σ : Type} (θ : σ → K) : Set (σ ⊕ Fin e → K) :=
+noncomputable def relationRows {σ : Type} (θ : σ → K) : Set (σ ⊕ Fin e → K) :=
   jacobianRow δ θ '' {g | aeval θ g = 0}
 
 def minors {ι : Type} (S : Set (ι → K)) (n : ℕ) : Set K :=
@@ -215,7 +215,7 @@ theorem det_extendRowByZero_mem_span_minors (A : Subalgebra k K) {n : ℕ} (w : 
     rw [Matrix.of_apply, Matrix.of_apply, ← hC' b, ← hvw a, extendRowByZero_sumMapSome]
 end
 
-def fittingIdeal (A : Subalgebra k K) {σ : Type} [Fintype σ] (θ : σ → K) (D : ℕ) : Submodule A K :=
+noncomputable def fittingIdeal (A : Subalgebra k K) {σ : Type} [Fintype σ] (θ : σ → K) (D : ℕ) : Submodule A K :=
   Submodule.span A (minors (relationRows δ θ) (Fintype.card σ + e - D))
 
 theorem jacobianRow_rename_equiv {σ τ : Type} (ρ : σ ≃ τ) (θ' : τ → K) (g : MvPolynomial σ k) (c : τ ⊕ Fin e) :
@@ -324,7 +324,7 @@ theorem jacobianRowInRing_mul {σ : Type} (θ : σ → B) (f g : MvPolynomial σ
 
 theorem coeffDeriv_X {σ : Type} (m : Fin e) (i : σ) : coeffDeriv (δ m) (X i : MvPolynomial σ k) = 0 := by
   classical
-  ext d; rw [coeff_coeffDeriv, coeff_X', coeff_zero]; split_ifs <;> simp
+  ext d; rw [coeff_coeffDeriv, coeff_X', AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]; split_ifs <;> simp
 
 theorem sum_jacobianRowInRing_X_smul {σ : Type} [Fintype σ] {M : Type u} [AddCommGroup M] [Module B M] (θ : σ → B) (i : σ)
     (v : σ ⊕ Fin e → M) : ∑ c, jacobianRowInRing δ θ (X i) c • v c = v (Sum.inl i) := by
@@ -557,7 +557,8 @@ theorem exists_injective_minor_det_ne_zero (S : Set (ι → κ)) (V : Submodule 
     | add x y _ _ hx hy => simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib, hx, hy, add_zero]
     | smul t x _ hx => simp only [Pi.smul_apply, smul_eq_mul, mul_assoc, ← Finset.mul_sum, hx, mul_zero]
   have hrn := LinearMap.finrank_range_add_finrank_ker Mb.mulVecLin
-  have h1 : Module.finrank κ (LinearMap.range Mb.mulVecLin) ≤ Fintype.card b := Matrix.rank_le_card_height Mb
+  have h1 : Module.finrank κ (LinearMap.range Mb.mulVecLin) ≤ Fintype.card b := by
+    rw [Matrix.finrank_range_mulVecLin]; exact Matrix.rank_le_card_height Mb
   have h2 : Module.finrank κ (LinearMap.ker Mb.mulVecLin) ≤ D := (Submodule.finrank_mono hker).trans hV
   rw [Module.finrank_fintype_fun_eq_card] at hrn
   have hle : Fintype.card (Fin (Fintype.card ι - D)) ≤ Fintype.card b := by rw [Fintype.card_fin]; omega

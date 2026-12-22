@@ -55,7 +55,7 @@ lemma powAdditivityDefect_eq_map_int (n : ℕ) : powAdditivityDefect κ n = map 
     ((X 0 + X 1 : MvPolynomial (Fin 2) ℤ) ^ n - X 0 ^ n - X 1 ^ n) := by
   simp [powAdditivityDefect]
 
-lemma coeff_powAdditivityDefect_pow_prime_pow (n k : ℕ) (m : Fin 2 →₀ ℕ) : coeff m (powAdditivityDefect κ n) ^ p ^ k = coeff m (powAdditivityDefect κ n) := by
+lemma coeff_powAdditivityDefect_pow_prime_pow (n k : ℕ) (m : Fin 2 →₀ ℕ) : AddMonoidAlgebra.coeff (powAdditivityDefect κ n) m ^ p ^ k = AddMonoidAlgebra.coeff (powAdditivityDefect κ n) m := by
   have : ExpChar κ p := ExpChar.prime hp.out
   rw [powAdditivityDefect_eq_map_int, coeff_map, ← iterateFrobenius_def, eq_intCast (Int.castRingHom κ), map_intCast]
 
@@ -69,7 +69,7 @@ lemma additivityDefect_eq_sum_range (γ : Polynomial κ) (n : ℕ) (hn : γ.natD
 
 omit [CharP κ p] hp in
 lemma coeff_additivityDefect (γ : Polynomial κ) (N : ℕ) (m : Fin 2 →₀ ℕ) (hm : m.degree = N) :
-    coeff m (additivityDefect γ) = γ.coeff N * coeff m (powAdditivityDefect κ N) := by
+    AddMonoidAlgebra.coeff (additivityDefect γ) m = γ.coeff N * AddMonoidAlgebra.coeff (powAdditivityDefect κ N) m := by
   rw [additivityDefect_eq_sum_range γ (max (γ.natDegree + 1) (N + 1)) (by omega), coeff_sum,
     Finset.sum_eq_single N, coeff_C_mul]
   · intro i _ hi
@@ -116,7 +116,7 @@ namespace Desingularization.LogResolution.AdditivePolynomials.AdditiveNormalForm
 variable {p : ℕ} [hp : Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {r : ℕ}
 
 lemma exists_eq_smul_of_coeffPowRoot_ne_zero {σ : Type} (k : ℕ) (g : MvPolynomial σ κ) (m : σ →₀ ℕ) (h : coeffPowRoot p k g m ≠ 0) :
-    ∃ n, m = p ^ k • n ∧ coeff n g ≠ 0 := by
+    ∃ n, m = p ^ k • n ∧ AddMonoidAlgebra.coeff g n ≠ 0 := by
   unfold coeffPowRoot at h
   split_ifs at h with hd
   · exact ⟨divExponents (p ^ k) m, (smul_divExponents_of_dvd _ m hd).symm, h⟩
@@ -125,25 +125,25 @@ lemma exists_eq_smul_of_coeffPowRoot_ne_zero {σ : Type} (k : ℕ) (g : MvPolyno
 lemma exists_coeffPowRoot_eq_coeff_powAdditivityDefect_mul (d : Fin r → ℕ) (α : Fin r → ℕ → κ) (hA : IsAnisotropicPrincipalPart p d α)
     (f : Fin r → MvPolynomial (Fin 2) κ) (γ : Polynomial κ) (h0 : ∀ l, constantCoeff (f l) = 0)
     (N : ℕ) (hN : ∀ l, p ^ d l * (f l).totalDegree ≤ N) (heq : evalAdditivePolynomial p d α f = additivityDefect γ) :
-    ∃ e : Fin r → κ, (∀ l m, m.degree = N → coeffPowRoot p (d l) (f l) m = coeff m (powAdditivityDefect κ N) * e l) ∧
+    ∃ e : Fin r → κ, (∀ l m, m.degree = N → coeffPowRoot p (d l) (f l) m = AddMonoidAlgebra.coeff (powAdditivityDefect κ N) m * e l) ∧
       ∀ l, e l ≠ 0 → ∃ m, m.degree = N ∧ coeffPowRoot p (d l) (f l) m ≠ 0 := by
   have key : ∀ m : Fin 2 →₀ ℕ, m.degree = N →
-      ∑ l, α l (d l) * coeffPowRoot p (d l) (f l) m ^ p ^ d l = γ.coeff N * coeff m (powAdditivityDefect κ N) := by
+      ∑ l, α l (d l) * coeffPowRoot p (d l) (f l) m ^ p ^ d l = γ.coeff N * AddMonoidAlgebra.coeff (powAdditivityDefect κ N) m := by
     intro m hm
     rw [← coeff_evalAdditivePolynomial_of_le_degree d α f h0 N hN m hm.ge, heq, coeff_additivityDefect γ N m hm]
-  by_cases hb : ∃ m₁ : Fin 2 →₀ ℕ, m₁.degree = N ∧ coeff m₁ (powAdditivityDefect κ N) ≠ 0
+  by_cases hb : ∃ m₁ : Fin 2 →₀ ℕ, m₁.degree = N ∧ AddMonoidAlgebra.coeff (powAdditivityDefect κ N) m₁ ≠ 0
   · obtain ⟨m₁, hm₁, hb1⟩ := hb
-    set b₁ := coeff m₁ (powAdditivityDefect κ N) with hb₁
+    set b₁ := AddMonoidAlgebra.coeff (powAdditivityDefect κ N) m₁ with hb₁
     have hse : ∑ l, α l (d l) * (coeffPowRoot p (d l) (f l) m₁ / b₁) ^ p ^ d l = γ.coeff N := by
       simp_rw [div_pow, hb₁, coeff_powAdditivityDefect_pow_prime_pow, ← mul_div_assoc]
       rw [← Finset.sum_div, key m₁ hm₁, mul_div_cancel_right₀ _ hb1]
     refine ⟨fun l => coeffPowRoot p (d l) (f l) m₁ / b₁, ?_, ?_⟩
     · intro l m hm
-      have hA' := hA (fun l => coeffPowRoot p (d l) (f l) m - coeff m (powAdditivityDefect κ N) * (coeffPowRoot p (d l) (f l) m₁ / b₁)) (by
+      have hA' := hA (fun l => coeffPowRoot p (d l) (f l) m - AddMonoidAlgebra.coeff (powAdditivityDefect κ N) m * (coeffPowRoot p (d l) (f l) m₁ / b₁)) (by
         simp_rw [sub_pow_char_pow, mul_pow, coeff_powAdditivityDefect_pow_prime_pow, mul_sub]
         rw [Finset.sum_sub_distrib, key m hm]
-        have : ∑ l, α l (d l) * (coeff m (powAdditivityDefect κ N) * (coeffPowRoot p (d l) (f l) m₁ / b₁) ^ p ^ d l) =
-            coeff m (powAdditivityDefect κ N) * ∑ l, α l (d l) * (coeffPowRoot p (d l) (f l) m₁ / b₁) ^ p ^ d l := by
+        have : ∑ l, α l (d l) * (AddMonoidAlgebra.coeff (powAdditivityDefect κ N) m * (coeffPowRoot p (d l) (f l) m₁ / b₁) ^ p ^ d l) =
+            AddMonoidAlgebra.coeff (powAdditivityDefect κ N) m * ∑ l, α l (d l) * (coeffPowRoot p (d l) (f l) m₁ / b₁) ^ p ^ d l := by
           rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun l _ => by ring
         rw [this, hse]; ring)
       exact sub_eq_zero.1 (congrFun hA' l)
@@ -204,7 +204,7 @@ theorem polyMapToAnisotropicKernelEqZero {p : ℕ} [hp : Fact p.Prime] : PolyMap
   obtain ⟨n, hn, hdeg⟩ := exists_mem_support_degree_eq_totalDegree (f l₁) hf1
   have hm : (p ^ d l₁ • n).degree = N := by rw [map_nsmul, hdeg, hN1, smul_eq_mul]
   have key := coeff_evalAdditivePolynomial_of_le_degree d α f h0 N hN (p ^ d l₁ • n) hm.ge
-  rw [hf, coeff_zero] at key
+  rw [hf, MvPolynomial.coeff_zero, Finsupp.zero_apply] at key
   have hx := congrFun (hA _ key.symm) l₁
   rw [coeffPowRoot_prime_pow_smul] at hx
   exact (mem_support_iff.1 hn) hx
@@ -239,17 +239,17 @@ lemma constantCoeff_subLeadingAdditivityDefect (h0 : ∀ l, constantCoeff (f l) 
   · rw [map_sub, map_mul, constantCoeff_powAdditivityDefect _ (hE l he).2, h0 l, mul_zero, sub_zero]
 
 lemma coeff_subLeadingAdditivityDefect_eq_zero (hN : ∀ l, p ^ d l * (f l).totalDegree ≤ N)
-    (hxe : ∀ l m, m.degree = N → coeffPowRoot p (d l) (f l) m = coeff m (powAdditivityDefect κ N) * e l)
-    (l : Fin r) (n : Fin 2 →₀ ℕ) (hn : N ≤ p ^ d l * n.degree) : coeff n (subLeadingAdditivityDefect p d f e N l) = 0 := by
+    (hxe : ∀ l m, m.degree = N → coeffPowRoot p (d l) (f l) m = AddMonoidAlgebra.coeff (powAdditivityDefect κ N) m * e l)
+    (l : Fin r) (n : Fin 2 →₀ ℕ) (hn : N ≤ p ^ d l * n.degree) : AddMonoidAlgebra.coeff (subLeadingAdditivityDefect p d f e N l) n = 0 := by
   have hpos : 0 < p ^ d l := pow_pos hp.out.pos _
   unfold subLeadingAdditivityDefect
-  rw [coeff_sub, coeff_C_mul]
+  rw [MvPolynomial.coeff_sub, coeff_C_mul]
   rcases lt_or_eq_of_le hn with hlt | heqn
-  · have h1 : coeff n (f l) = 0 := by
+  · have h1 : AddMonoidAlgebra.coeff (f l) n = 0 := by
       apply coeff_eq_zero_of_totalDegree_lt
       change (f l).totalDegree < n.degree
       exact Nat.lt_of_mul_lt_mul_left (lt_of_le_of_lt (hN l) hlt)
-    have h2 : coeff n (powAdditivityDefect κ (N / p ^ d l)) = 0 := by
+    have h2 : AddMonoidAlgebra.coeff (powAdditivityDefect κ (N / p ^ d l)) n = 0 := by
       apply (isHomogeneous_powAdditivityDefect _).coeff_eq_zero
       have := Nat.mul_div_le N (p ^ d l)
       intro h; rw [h] at hlt; exact absurd (lt_of_lt_of_le hlt this) (lt_irrefl _)
@@ -261,13 +261,13 @@ lemma coeff_subLeadingAdditivityDefect_eq_zero (hN : ∀ l, p ^ d l * (f l).tota
     by_cases he : e l = 0
     · rw [he]; ring
     · have hNd : N / p ^ d l = n.degree := by rw [heqn, Nat.mul_div_cancel_left _ hpos]
-      have : coeff (p ^ d l • n) (powAdditivityDefect κ N) = coeff n (powAdditivityDefect κ n.degree) := by
+      have : AddMonoidAlgebra.coeff (powAdditivityDefect κ N) (p ^ d l • n) = AddMonoidAlgebra.coeff (powAdditivityDefect κ n.degree) n := by
         rw [heqn, show p ^ d l * n.degree = n.degree * p ^ d l from mul_comm _ _, ← powAdditivityDefect_pow_prime_pow,
           ← coeffPowRoot_pow, coeffPowRoot_prime_pow_smul, coeff_powAdditivityDefect_pow_prime_pow]
       rw [hNd, this]; ring
 
 lemma totalDegree_subLeadingAdditivityDefect_le (hN : ∀ l, p ^ d l * (f l).totalDegree ≤ N)
-    (hxe : ∀ l m, m.degree = N → coeffPowRoot p (d l) (f l) m = coeff m (powAdditivityDefect κ N) * e l) (l : Fin r) :
+    (hxe : ∀ l m, m.degree = N → coeffPowRoot p (d l) (f l) m = AddMonoidAlgebra.coeff (powAdditivityDefect κ N) m * e l) (l : Fin r) :
     p ^ d l * (subLeadingAdditivityDefect p d f e N l).totalDegree ≤ N - 1 := by
   by_cases hg : subLeadingAdditivityDefect p d f e N l = 0
   · rw [hg, totalDegree_zero, mul_zero]; exact Nat.zero_le _

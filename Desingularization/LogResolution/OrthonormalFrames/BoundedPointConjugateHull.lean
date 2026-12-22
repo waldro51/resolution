@@ -87,7 +87,7 @@ noncomputable def evalCoeffPolynomial (i : P →+* Q) (ω : Fin m → Q) (d : �
 lemma evalCoeffPolynomial_ne_zero (i : P →+* Q) (ω : Fin m → Q) {d : ℕ} {mk : ℕ → MvPowerSeries (Fin m) P}
     (h : mk d = 1) : evalCoeffPolynomial i ω d mk ≠ 0 := by
   intro h0
-  have hc := congrArg (fun p => Polynomial.coeff p d) h0
+  have hc := congrArg (fun p => AddMonoidAlgebra.coeff p d) h0
   simp [evalCoeffPolynomial, h, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_one] at hc
 
 lemma isRoot_evalCoeffPolynomial_apply {i : P →+* Q} {K' : Subfield P} {A : Subring P} (hAc : IsClosed (A : Set P))
@@ -154,7 +154,7 @@ theorem exists_mem_unitBall_separating_boundedPoints {P Q : Type u} [NormedField
   have hD : ∀ u u', u ≠ u' → D u u' ≠ 0 := by
     intro u u' hne h0
     apply hne; funext j
-    have := congrArg (fun p => Polynomial.coeff p (j : ℕ)) h0
+    have := congrArg (fun p => AddMonoidAlgebra.coeff p (j : ℕ)) h0
     simp only [D, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Fin.val_inj,
       Polynomial.coeff_zero] at this
     simpa [sub_eq_zero] using this
@@ -318,7 +318,7 @@ theorem boundedPointIsConjugateHullPoint_of_hasTateFiniteness {k : Type u} [Fiel
     obtain ⟨c, hc, hfc⟩ := D.spanE f f.2
     refine ⟨fun j => ⟨c j, (hc j).1⟩, fun j => (hc j).2, Subtype.ext ?_⟩
     refine hfc.trans ?_
-    simp only [AddSubmonoidClass.coe_finset_sum, Subalgebra.coe_mul, coe_compHom, hb'_def, htau]
+    simp only [AddSubmonoidClass.coe_finsetSum, Subalgebra.coe_mul, coe_compHom, hb'_def, htau]
     rfl
   have hbA : ∀ j, D.b j ∈ A := fun j => by show _ ∈ (A : Set P); rw [hA]; exact (D.b_mem j).1
   have hb : ∀ j, ‖D.b j‖ ≤ 1 := fun j => (D.b_mem j).2
@@ -398,7 +398,7 @@ theorem boundedPointIsConjugateHullPoint_of_hasTateFiniteness {k : Type u} [Fiel
     intro c
     have h1 : algebraMap k E.Q c = i (algebraMap k P c) := (E.i.commutes c).symm
     rw [h1, hσK _ (T.le₁ (T.P₀_k c))]
-  refine ⟨AlgEquiv.ofRingEquiv (f := σ₀) hk, ⟨fun x => hσn x, ?_⟩, z, hz1, ?_⟩
+  refine ⟨AlgEquiv.ofCommutes (e := σ₀) hk, ⟨fun x => hσn x, ?_⟩, z, hz1, ?_⟩
   · rintro _ ⟨x, hx, rfl⟩
     exact hσK x hx
   · intro y x hxy

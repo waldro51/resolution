@@ -33,7 +33,7 @@ theorem eq_and_eq_of_exponentFinsupp_add_nsmul_eq {J J' : Fin N → Fin p} {e e'
   exact ⟨funext fun i => (key i).1, Finsupp.ext fun i => (key i).2⟩
 
 theorem coeff_monomial_mul_pow [CharP K p] (J J' : Fin N → Fin p) (e : Fin N →₀ ℕ) (b : K) (P : MvPolynomial (Fin N) K) :
-    coeff (exponentFinsupp J + p • e) (monomial (exponentFinsupp J') b * P ^ p) = if J' = J then b * coeff e P ^ p else 0 := by
+    AddMonoidAlgebra.coeff (monomial (exponentFinsupp J') b * P ^ p) (exponentFinsupp J + p • e) = if J' = J then b * AddMonoidAlgebra.coeff P e ^ p else 0 := by
   classical
   conv_lhs => rw [P.as_sum, sum_pow_char, Finset.mul_sum]
   simp only [monomial_pow, monomial_mul, coeff_sum, coeff_monomial]
@@ -50,7 +50,7 @@ theorem coeff_monomial_mul_pow [CharP K p] (J J' : Fin N → Fin p) (e : Fin N �
 
 theorem coeff_sum_monomial_mul_pow [CharP K p] {ι : Type} [Fintype ι] (b : ι → K) (C : ι × (Fin N → Fin p) → MvPolynomial (Fin N) K)
     (J : Fin N → Fin p) (e : Fin N →₀ ℕ) :
-    coeff (exponentFinsupp J + p • e) (∑ z, monomial (exponentFinsupp z.2) (b z.1) * C z ^ p) = ∑ i, b i * coeff e (C (i, J)) ^ p := by
+    AddMonoidAlgebra.coeff (∑ z, monomial (exponentFinsupp z.2) (b z.1) * C z ^ p) (exponentFinsupp J + p • e) = ∑ i, b i * AddMonoidAlgebra.coeff (C (i, J)) e ^ p := by
   classical
   rw [coeff_sum, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -87,11 +87,11 @@ theorem mul_valuation_aeval_pow_le_valuation_aeval_sum [CharP K p] (hG : IsGauss
       v (aeval a (∑ z, monomial (exponentFinsupp z.2) (b z.1) * C z ^ p)) := by
   classical
   set S := v (aeval a (∑ z, monomial (exponentFinsupp z.2) (b z.1) * C z ^ p))
-  have hterm : ∀ e, c * (∏ l, r l ^ (J l : ℕ)) * v (aeval a (monomial e (coeff e (C (i, J))))) ^ p ≤ S := by
+  have hterm : ∀ e, c * (∏ l, r l ^ (J l : ℕ)) * v (aeval a (monomial e (AddMonoidAlgebra.coeff (C (i, J)) e))) ^ p ≤ S := by
     intro e
     have h1 := hG.2 (∑ z, monomial (exponentFinsupp z.2) (b z.1) * C z ^ p) (exponentFinsupp J + p • e)
     rw [coeff_sum_monomial_mul_pow] at h1
-    have h2 := hc (fun j => coeff e (C (j, J))) i
+    have h2 := hc (fun j => AddMonoidAlgebra.coeff (C (j, J)) e) i
     refine le_trans (le_of_eq ?_) ((mul_le_mul_left h2 _).trans h1)
     rw [aeval_monomial, Finsupp.prod_fintype _ _ (fun i => pow_zero _), map_mul, map_prod]
     simp only [map_pow, hG.1, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, exponentFinsupp,
@@ -101,7 +101,7 @@ theorem mul_valuation_aeval_pow_le_valuation_aeval_sum [CharP K p] (hG : IsGauss
   by_cases h0 : C (i, J) = 0
   · simp [h0, hp.out.ne_zero]
   obtain ⟨e, -, he⟩ := Finset.exists_max_image (C (i, J)).support
-    (fun e => v (aeval a (monomial e (coeff e (C (i, J)))))) (support_nonempty.2 h0)
+    (fun e => v (aeval a (monomial e (AddMonoidAlgebra.coeff (C (i, J)) e)))) (support_nonempty.2 h0)
   refine le_trans ?_ (hterm e)
   gcongr
   conv_lhs => rw [(C (i, J)).as_sum, map_sum]

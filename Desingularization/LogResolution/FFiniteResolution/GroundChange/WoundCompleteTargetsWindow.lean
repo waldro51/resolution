@@ -574,7 +574,7 @@ theorem hasIntegralMonicTriangularBasis_map_linearSubst_diagonal {mo : MonomialO
   have hc : ∀ s γ, (H s).coeff γ = (prodPow d (mo.degree (G s)))⁻¹ * ((G s).coeff γ * prodPow d γ) :=
     fun s γ => by
       simp only [H]
-      rw [coeff_smul, coeff_linearSubst_diagonal, smul_eq_mul]
+      rw [MvPolynomial.coeff_smul, coeff_linearSubst_diagonal, smul_eq_mul]
   have hsupp : ∀ s, (H s).support = (G s).support := fun s => by
     ext γ
     rw [mem_support_iff, mem_support_iff, hc]

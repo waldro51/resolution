@@ -3,7 +3,7 @@ module
 public import Desingularization.LogResolution.ThickLocalUniformization.LocalUniformizationThick
 public import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasis
 public import Mathlib.Algebra.MvPolynomial.PDeriv
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 
 @[expose] public section
 
@@ -34,7 +34,7 @@ theorem valuation_prod_sub_prod_le {ι : Type*} (s : Finset ι) (a b : ι → E)
     refine (Valuation.map_add _ _ _).trans (max_le ?_ ?_)
     · rw [map_mul, map_prod]
       calc w (a j - b j) * ∏ i ∈ s, w (a i) ≤ (B j * d) * ∏ i ∈ s, B i :=
-            mul_le_mul' (hd j (by simp)) (Finset.prod_le_prod' fun i hi => ha i (by simp [hi]))
+            mul_le_mul' (hd j (by simp)) (Finset.prod_le_prod fun i hi => ha i (by simp [hi]))
         _ = B j * (∏ i ∈ s, B i) * d := by ring
     · rw [map_mul]
       calc w (b j) * w (∏ i ∈ s, a i - ∏ i ∈ s, b i) ≤ B j * ((∏ i ∈ s, B i) * d) :=
@@ -50,7 +50,7 @@ theorem valuation_pow_sub_pow_le (a b : E) (B d : ℝ≥0) (ha : w a ≤ B) (hb 
 
 theorem valuation_prod_le {ι : Type*} (s : Finset ι) (a : ι → E) (B : ι → ℝ≥0) (ha : ∀ i ∈ s, w (a i) ≤ B i) :
     w (∏ i ∈ s, a i) ≤ ∏ i ∈ s, B i := by
-  rw [map_prod]; exact Finset.prod_le_prod' ha
+  rw [map_prod]; exact Finset.prod_le_prod ha
 
 noncomputable def supValuation {σ : Type*} [Fintype σ] (V : σ → E) : ℝ≥0 := Finset.univ.sup fun i => w (V i)
 
@@ -356,7 +356,7 @@ theorem valuation_taylorPoint_le_one {U : β → E} (h0 : ∀ i, w (c0 i : E) �
 theorem valuation_prod_taylorPoint_pow_le_one {U : β → E} (h0 : ∀ i, w (c0 i : E) ≤ 1) (hU : ∀ k, w (U k) ≤ 1) (I : Jc) :
     w (∏ i, taylorPoint K0 c0 U i ^ eI I i) ≤ 1 := by
   rw [map_prod]
-  exact Finset.prod_le_one' fun i _ => by rw [map_pow]; exact pow_le_one' (valuation_taylorPoint_le_one w h0 hU i) _
+  exact Finset.prod_le_one fun i _ => by rw [map_pow]; exact pow_le_one' (valuation_taylorPoint_le_one w h0 hU i) _
 
 theorem valuation_aeval_truncatedExpansion_le_one (h1 : ∀ c, w (alK c : E) ≤ 1) (h0 : ∀ i, w (c0 i : E) ≤ 1) {U : β → E} (hU : ∀ k, w (U k) ≤ 1)
     (n : ℕ) (c : kst) : w (aeval U (truncatedExpansion p K0 eI ex c0 alK n c)) ≤ 1 := by

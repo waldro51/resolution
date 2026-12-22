@@ -17,7 +17,7 @@ theorem adjoinTuple_single (K : IntermediateField k Ω) (u : Ω) : adjoinTuple K
   simp only [adjoinTuple, Matrix.range_cons, Matrix.range_empty, Set.union_empty]
 
 theorem coeff_sum_monomial {σ R : Type*} [CommSemiring R] (S : Finset (σ →₀ ℕ)) (c : (σ →₀ ℕ) → R)
-    {d : σ →₀ ℕ} (hd : d ∈ S) : MvPolynomial.coeff d (∑ e ∈ S, MvPolynomial.monomial e (c e)) = c d := by
+    {d : σ →₀ ℕ} (hd : d ∈ S) : AddMonoidAlgebra.coeff (∑ e ∈ S, MvPolynomial.monomial e (c e)) d = c d := by
   classical
   rw [MvPolynomial.coeff_sum]; simp [MvPolynomial.coeff_monomial, hd]
 

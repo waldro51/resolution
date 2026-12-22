@@ -600,9 +600,9 @@ theorem algebraicIndependentResidues_of_close {k₁ k₂ : Subfield Ω} {K₁ : 
   apply Valuation.map_eq_of_sub_lt
   rw [hv, ← Finset.sum_sub_distrib]
   refine Valuation.map_sum_lt w one_ne_zero (fun d _ => ?_)
-  have e : ((MvPolynomial.coeff d Q : k₂) : Ω) * ∏ i, z i ^ d i - (j (MvPolynomial.coeff d Q) : Ω) * ∏ i, (W i : Ω) ^ d i
-      = (((MvPolynomial.coeff d Q : k₂) : Ω) - j (MvPolynomial.coeff d Q)) * ∏ i, z i ^ d i
-        + (j (MvPolynomial.coeff d Q) : Ω) * (∏ i, z i ^ d i - ∏ i, (W i : Ω) ^ d i) := by ring
+  have e : ((AddMonoidAlgebra.coeff Q d : k₂) : Ω) * ∏ i, z i ^ d i - (j (AddMonoidAlgebra.coeff Q d) : Ω) * ∏ i, (W i : Ω) ^ d i
+      = (((AddMonoidAlgebra.coeff Q d : k₂) : Ω) - j (AddMonoidAlgebra.coeff Q d)) * ∏ i, z i ^ d i
+        + (j (AddMonoidAlgebra.coeff Q d) : Ω) * (∏ i, z i ^ d i - ∏ i, (W i : Ω) ^ d i) := by ring
   simp only [] at e ⊢
   rw [e]
   refine lt_of_le_of_lt (w.map_add _ _) (max_lt ?_ ?_)
@@ -880,7 +880,7 @@ theorem taylorExpansionHasse_of_isCoordPBasis (hΩ : ThickLocalUniformization.Is
       have hm : w (PBasisAndFrobeniusFiniteness.pMonomial p (rc.Sp.absoluteCoords p w) I) ≤ 1 := by
         unfold PBasisAndFrobeniusFiniteness.pMonomial
         rw [map_prod]
-        exact Finset.prod_le_one (fun _ _ => zero_le) (fun i _ => by
+        exact Finset.prod_le_one₀ (fun _ _ => zero_le) (fun i _ => by
           rw [map_pow]; exact pow_le_one₀ zero_le (valuation_le_one_of_mem_ambientSubring rc.Sp (hcoord i).1))
       have hb : w (τf ⟨A I, hA I⟩ - A I) ^ p ≤ r ^ (p ^ (n + 1)) := by
         rw [pow_succ, pow_mul]

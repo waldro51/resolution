@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.ContractionFlows.FiniteFibers
 public import Desingularization.LogResolution.ContractionFlows.FlatQuotientConditions
+public import Mathlib.RingTheory.Artinian.Ring
 
 @[expose] public section
 
@@ -190,14 +191,14 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} 
   [CharP P p]
 
 lemma mvPolynomial_pow_char_eq_sum (T : MvPolynomial (Fin j) P) :
-    T ^ p = ∑ I ∈ T.support, MvPolynomial.monomial (p • I) (MvPolynomial.coeff I T ^ p) := by
+    T ^ p = ∑ I ∈ T.support, MvPolynomial.monomial (p • I) (AddMonoidAlgebra.coeff T I ^ p) := by
   conv_lhs => rw [T.as_sum]
   rw [sum_pow_char]
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [MvPolynomial.monomial_pow]
 
 lemma mvPolynomial_coeff_smul_pow_char (T : MvPolynomial (Fin j) P) (I : Fin j →₀ ℕ) :
-    MvPolynomial.coeff (p • I) (T ^ p) = MvPolynomial.coeff I T ^ p := by
+    AddMonoidAlgebra.coeff (T ^ p) (p • I) = AddMonoidAlgebra.coeff T I ^ p := by
   classical
   rw [mvPolynomial_pow_char_eq_sum, MvPolynomial.coeff_sum]
   have hinj : Function.Injective fun J : Fin j →₀ ℕ => p • J :=
@@ -217,7 +218,7 @@ lemma mvPolynomial_coeff_smul_pow_char (T : MvPolynomial (Fin j) P) (I : Fin j �
     exact hI hJ
 
 lemma mvPolynomial_coeff_pow_char_eq_zero_of_ne_smul (T : MvPolynomial (Fin j) P) {K : Fin j →₀ ℕ} (hK : ¬∃ I, K = p • I) :
-    MvPolynomial.coeff K (T ^ p) = 0 := by
+    AddMonoidAlgebra.coeff (T ^ p) K = 0 := by
   classical
   rw [mvPolynomial_pow_char_eq_sum, MvPolynomial.coeff_sum]
   refine Finset.sum_eq_zero fun J _ => ?_
@@ -226,7 +227,7 @@ lemma mvPolynomial_coeff_pow_char_eq_zero_of_ne_smul (T : MvPolynomial (Fin j) P
   exact hK ⟨J, h.symm⟩
 
 lemma coeff_pow_char_eq_coeff_truncBox_pow (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (K : Fin j →₀ ℕ) :
-    coeff K (H ^ p) = MvPolynomial.coeff K (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.truncBox K.degree H ^ p) := by
+    coeff K (H ^ p) = AddMonoidAlgebra.coeff (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.truncBox K.degree H ^ p) K := by
   have := Desingularization.LogResolution.FiberSystems.ArtinSchreierTower.charP_polydiscSeries (j := j) (P := P) p
   have hsplit : H = (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.truncBox K.degree H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) + (H - Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.truncBox K.degree H) := by ring
   have hR := (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_sub_truncBox K.degree H).pow p

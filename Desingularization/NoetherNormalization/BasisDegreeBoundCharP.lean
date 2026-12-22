@@ -79,7 +79,7 @@ theorem isWeightedDegreeBounded_of_mul {N : ℕ} {Q Q' : (MvPolynomial σ κ)[X]
     totalDegree_mul_of_isDomain (Polynomial.mem_support_iff.1 hi0)
       (Polynomial.mem_support_iff.1 hj0)
   have hrest : rest.totalDegree < T := by
-    refine lt_of_le_of_lt (totalDegree_finset_sum _ _) ?_
+    refine lt_of_le_of_lt (totalDegree_finsetSum _ _) ?_
     have hT : 0 < T := by
       have := Nat.mul_le_mul_right N hi0r
       have := Nat.mul_le_mul_right N hj0r
@@ -209,7 +209,7 @@ lemma isIntegral_of_isWeightedIntegral {N : ℕ} {a : L} (h : IsWeightedIntegral
   let c : Fin s → (homogenizationRingHom κ σ L).range := fun i => ⟨_, hmem i⟩
   refine ⟨Polynomial.X ^ s + ∑ i, Polynomial.C (c i) * Polynomial.X ^ (i : ℕ),
     Polynomial.monic_X_pow_add (Polynomial.degree_sum_fin_lt c), ?_⟩
-  simp only [Polynomial.eval₂_add, Polynomial.eval₂_X_pow, Polynomial.eval₂_finset_sum,
+  simp only [Polynomial.eval₂_add, Polynomial.eval₂_X_pow, Polynomial.eval₂_finsetSum,
     Polynomial.eval₂_mul, Polynomial.eval₂_C]
   have hterm : ∀ i : Fin s, algebraMap (homogenizationRingHom κ σ L).range L[X] (c i) *
       (Polynomial.C a * Polynomial.X ^ N) ^ (i : ℕ) =
@@ -232,7 +232,7 @@ lemma isWeightedIntegral_of_isIntegral {N : ℕ} {a : L}
   refine ⟨s, fun i => (homogenization (P i)).coeff ((s - i) * N), fun i => totalDegree_coeff_homogenization_le _ _, ?_⟩
   rw [Polynomial.eval₂_eq_sum_range] at hev
   have hc := congrArg (fun q : L[X] => q.coeff (s * N)) hev
-  simp only [Polynomial.finset_sum_coeff, Polynomial.coeff_zero] at hc
+  simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_zero] at hc
   have hterm : ∀ i ∈ Finset.range (s + 1), (algebraMap (homogenizationRingHom κ σ L).range L[X] (p.coeff i) *
       (Polynomial.C a * Polynomial.X ^ N) ^ i).coeff (s * N) =
       algebraMap _ L ((homogenization (P i)).coeff ((s - i) * N)) * a ^ i := by
@@ -295,7 +295,7 @@ lemma coeff_weightEquationPolynomial {s : ℕ} (f : Fin s → MvPolynomial (Fin 
     (weightEquationPolynomial f).coeff i = f ⟨i, hi⟩ := by
   classical
   rw [weightEquationPolynomial, Polynomial.coeff_add, Polynomial.coeff_X_pow, if_neg hi.ne, zero_add,
-    Polynomial.finset_sum_coeff]
+    Polynomial.finsetSum_coeff]
   simp_rw [Polynomial.coeff_C_mul_X_pow]
   rw [Finset.sum_eq_single ⟨i, hi⟩]
   · simp
@@ -468,7 +468,7 @@ theorem exists_basis_mul_repr_totalDegree_le_of_charP {r : ℕ} (bb : Fin r → 
   have hrow : ∀ (y : Fin (Module.finrank K E) → K) j,
       ∑ l, Am l j * y l ^ p ^ D = fb.repr (∑ l, y l ^ p ^ D • t l) j := by
     intro y j
-    simp [Am, map_sum, Finsupp.coe_finset_sum, Finset.sum_apply, mul_comm]
+    simp [Am, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply, mul_comm]
   have hinj : ∀ y : Fin (Module.finrank K E) → K, (∀ j, ∑ l, Am l j * y l ^ p ^ D = 0) → y = 0 := by
     intro y hy
     have h0 : fb.repr (∑ l, y l ^ p ^ D • t l) = 0 := by

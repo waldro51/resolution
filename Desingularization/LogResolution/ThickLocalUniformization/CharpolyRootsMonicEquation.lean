@@ -87,7 +87,7 @@ theorem genericMonomialOfList_single (i : Fin s) (l : List (Fin s)) (hl : l.Nodu
       rw [this, Finsupp.single_eq_of_ne hj, pow_zero, one_mul]
 
 noncomputable def matrixEntrySeries (φ : MvPowerSeries (Fin s) κ) (J L : Fin n) : MvPowerSeries (Fin k) κ := fun D =>
-  ∑ d ∈ Finset.finsuppAntidiag (Finset.univ : Finset (Fin s)) (∑ q, D q), φ d * coeff D (genericMonomial κ e d J L)
+  ∑ d ∈ Finset.finsuppAntidiag (Finset.univ : Finset (Fin s)) (∑ q, D q), φ d * AddMonoidAlgebra.coeff (genericMonomial κ e d J L) D
 
 theorem mem_finsuppAntidiag_univ_iff (N : ℕ) (d : Fin s →₀ ℕ) :
     d ∈ Finset.finsuppAntidiag (Finset.univ : Finset (Fin s)) N ↔ ∑ i, d i = N := by
@@ -158,9 +158,9 @@ theorem hasSum_eval_genericMonomial_matrixEntrySeries (α : κ →+* F) (hα : �
       (∑' D : Fin k →₀ ℕ, α (matrixEntrySeries e φ J L D) * ∏ q, w q ^ D q) := by
   classical
   let a : (Fin s →₀ ℕ) × (Fin k →₀ ℕ) → F := fun x =>
-    α (φ x.1) * (α (coeff x.2 (genericMonomial κ e x.1 J L)) * ∏ q, w q ^ x.2 q)
+    α (φ x.1) * (α (AddMonoidAlgebra.coeff (genericMonomial κ e x.1 J L) x.2) * ∏ q, w q ^ x.2 q)
   have hz : ∀ x : (Fin s →₀ ℕ) × (Fin k →₀ ℕ), ∑ i, x.1 i ≠ ∑ q, x.2 q → a x = 0 := fun x hx => by
-    have : coeff x.2 (genericMonomial κ e x.1 J L) = 0 :=
+    have : AddMonoidAlgebra.coeff (genericMonomial κ e x.1 J L) x.2 = 0 :=
       (isHomogeneousMatrix_genericMonomial e x.1 J L).coeff_eq_zero (by rw [Finsupp.degree_eq_sum]; exact Ne.symm hx)
     simp [a, this]
   obtain ⟨θ, hθ0, hθ1, hθ⟩ : ∃ θ : ℝ, 0 ≤ θ ∧ θ < 1 ∧ ∀ q, ‖w q‖ ≤ θ :=
@@ -169,7 +169,7 @@ theorem hasSum_eval_genericMonomial_matrixEntrySeries (α : κ →+* F) (hα : �
     simp only [a, norm_mul, norm_prod, norm_pow]
     rw [← Finset.prod_pow_eq_pow_sum]
     have : ∏ q, ‖w q‖ ^ x.2 q ≤ ∏ q, θ ^ x.2 q :=
-      Finset.prod_le_prod (fun _ _ => by positivity) fun q _ => pow_le_pow_left₀ (norm_nonneg _) (hθ q) _
+      Finset.prod_le_prod₀ (fun _ _ => by positivity) fun q _ => pow_le_pow_left₀ (norm_nonneg _) (hθ q) _
     calc _ ≤ 1 * (1 * ∏ q, θ ^ x.2 q) := by gcongr <;> first | exact hα _ | exact this
       _ = _ := by ring
   have hfin : ∀ (m N : ℕ), {d : Fin m →₀ ℕ | ∑ i, d i ≤ N}.Finite := fun m N => by

@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.IsometricExtensions.SphericallyCompleteOrthonormalFamily
 public import Mathlib.Data.Finsupp.Encodable
+public import Mathlib.SetTheory.Cardinal.Subfield
 
 @[expose] public section
 
@@ -108,7 +109,7 @@ theorem exists_algEquiv_trivialOnGraded_comp_eq {k L Q : Type u} [Field k] [Fiel
     rw [this, hσ]
     show η₁ (e.symm (e h)) = η₁ h
     rw [RingEquiv.symm_apply_apply]
-  let g : Q ≃ₐ[k] Q := AlgEquiv.ofRingEquiv (f := ρ) fun c => by
+  let g : Q ≃ₐ[k] Q := AlgEquiv.ofCommutes (e := ρ) fun c => by
     rw [← η₀.commutes c, hρη, η₁.commutes]
     exact (η₀.commutes c).symm
   exact ⟨g, fun a ha => hρ1 a ha, hρη⟩

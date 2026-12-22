@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Analysis.Normed.Field.Lemmas
 
 @[expose] public section

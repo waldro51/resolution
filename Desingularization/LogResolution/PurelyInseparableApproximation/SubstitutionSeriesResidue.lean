@@ -99,7 +99,7 @@ noncomputable def monomialProd {R : Type*} [CommRing R] {m : ℕ} (Y : Fin m →
 
 lemma aeval_eq_sum_monomialProd {R : Type*} [CommRing R] {m : ℕ} (Y : Fin m → MvPowerSeries σ R)
     (G : MvPolynomial (Fin m) R) :
-    MvPolynomial.aeval Y G = ∑ I ∈ G.support, MvPolynomial.coeff I G • monomialProd Y I := by
+    MvPolynomial.aeval Y G = ∑ I ∈ G.support, AddMonoidAlgebra.coeff G I • monomialProd Y I := by
   rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq']
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [Algebra.smul_def]; rfl
@@ -109,12 +109,12 @@ lemma aeval_ne_zero_of_linearIndependent {R : Type*} [CommRing R] {m : ℕ} {Y :
     MvPolynomial.aeval Y G ≠ 0 := by
   intro h
   rw [aeval_eq_sum_monomialProd] at h
-  have := linearIndependent_iff'.1 hY G.support (fun I => MvPolynomial.coeff I G) h
+  have := linearIndependent_iff'.1 hY G.support (fun I => AddMonoidAlgebra.coeff G I) h
   apply hG
   ext I
   by_cases hI : I ∈ G.support
-  · rw [this I hI, MvPolynomial.coeff_zero]
-  · rw [MvPolynomial.notMem_support_iff.1 hI, MvPolynomial.coeff_zero]
+  · rw [this I hI, MvPolynomial.coeff_zero, Finsupp.zero_apply]
+  · rw [MvPolynomial.notMem_support_iff.1 hI, MvPolynomial.coeff_zero, Finsupp.zero_apply]
 
 lemma isIntegralSeries_add {f g : MvPowerSeries σ F} (hf : IsIntegralSeries f) (hg : IsIntegralSeries g) : IsIntegralSeries (f + g) := fun I => by
   rw [map_add]
@@ -173,9 +173,9 @@ lemma linearIndependent_monomialProd_of_aeval {R : Type*} [CommRing R] {m : ℕ}
     simp only [G, map_sum, MvPolynomial.aeval_monomial]
     refine Finset.sum_congr rfl fun J _ => ?_
     rw [Algebra.smul_def, monomialProd, Finsupp.prod_pow]
-  have h0 := congrArg (MvPolynomial.coeff I) (h G hG)
+  have h0 := congrArg (AddMonoidAlgebra.coeff · I) (h G hG)
   simp only [G, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq',
-    if_pos hI, MvPolynomial.coeff_zero] at h0
+    if_pos hI, MvPolynomial.coeff_zero, Finsupp.zero_apply] at h0
   exact h0
 
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
@@ -206,16 +206,16 @@ theorem norm_coeff_le_supNorm_aeval_map {m : ℕ} (y : Fin m → Desingularizati
       MvPolynomial.map_surjective _ (IsLocalRing.residue_surjective (R := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P)) Gb
     obtain ⟨I₁, hI₁⟩ := MvPolynomial.ne_zero_iff.1 hne
     set G1 := MvPolynomial.map (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P).subtype G0
-    have hc : ∀ J, MvPolynomial.coeff J G1 = ((MvPolynomial.coeff J G0 : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P) : P) := fun J => by
+    have hc : ∀ J, AddMonoidAlgebra.coeff G1 J = ((AddMonoidAlgebra.coeff G0 J : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P) : P) := fun J => by
       rw [MvPolynomial.coeff_map]; rfl
-    have hG1 : ‖MvPolynomial.coeff I₁ G1‖ = 1 := by
+    have hG1 : ‖AddMonoidAlgebra.coeff G1 I₁‖ = 1 := by
       rw [hc, ← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.residue_ne_zero_iff_norm_eq_one]
       rw [← hG0, MvPolynomial.coeff_map] at hI₁; exact hI₁
     have hsup := hind G1 I₁
     rw [hG1] at hsup
     have hR : Desingularization.NonarchimedeanAnalysis.IsRestricted (MvPolynomial.aeval y G1) := Desingularization.LogResolution.FiberSystems.TranslationComposition.isRestricted_aeval hyR G1
     have hI : IsIntegralSeries (MvPolynomial.aeval y G1) :=
-      isIntegralSeries_aeval hyI G1 fun J => by rw [hc]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.mem_ringOfIntegers.1 (MvPolynomial.coeff J G0).2
+      isIntegralSeries_aeval hyI G1 fun J => by rw [hc]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.mem_ringOfIntegers.1 (AddMonoidAlgebra.coeff G0 J).2
     obtain ⟨J, hJ⟩ := exists_norm_coeff_eq_one hR hI hsup
     have e1 : MvPowerSeries.map (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P).subtype (MvPolynomial.aeval Yl G0) =
         MvPolynomial.aeval y G1 := by
@@ -235,20 +235,20 @@ theorem norm_coeff_le_supNorm_aeval_map {m : ℕ} (y : Fin m → Desingularizati
       funext I; simp only [monomialProd, map_prod, map_pow]
     rwa [e] at h
   by_cases hG0 : G = 0
-  · rw [hG0, MvPolynomial.coeff_zero, norm_zero]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _
-  obtain ⟨I₁, hI₁s, hI₁⟩ := G.support.exists_max_image (fun J => ‖MvPolynomial.coeff J G‖)
+  · rw [hG0, MvPolynomial.coeff_zero, Finsupp.zero_apply, norm_zero]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _
+  obtain ⟨I₁, hI₁s, hI₁⟩ := G.support.exists_max_image (fun J => ‖AddMonoidAlgebra.coeff G J‖)
     (Finset.nonempty_of_ne_empty (by rwa [Ne, MvPolynomial.support_eq_empty]))
-  set c₁ := MvPolynomial.coeff I₁ G
+  set c₁ := AddMonoidAlgebra.coeff G I₁
   have hc₁ : c₁ ≠ 0 := MvPolynomial.mem_support_iff.1 hI₁s
   set G' := c₁⁻¹ • G
-  have hG'c : ∀ J, MvPolynomial.coeff J G' = c₁⁻¹ * MvPolynomial.coeff J G := fun J =>
+  have hG'c : ∀ J, AddMonoidAlgebra.coeff G' J = c₁⁻¹ * AddMonoidAlgebra.coeff G J := fun J =>
     MvPolynomial.coeff_smul _ _ _
-  have hG'1 : ∀ J, ‖MvPolynomial.coeff J G'‖ ≤ 1 := fun J => by
+  have hG'1 : ∀ J, ‖AddMonoidAlgebra.coeff G' J‖ ≤ 1 := fun J => by
     rw [hG'c, norm_mul, norm_inv]
     by_cases hJ : J ∈ G.support
     · exact inv_mul_le_one_of_le₀ (hI₁ J hJ) (norm_nonneg _)
     · rw [MvPolynomial.notMem_support_iff.1 hJ]; simp
-  have hG'I : MvPolynomial.coeff I₁ G' = 1 := by rw [hG'c, inv_mul_cancel₀ hc₁]
+  have hG'I : AddMonoidAlgebra.coeff G' I₁ = 1 := by rw [hG'c, inv_mul_cancel₀ hc₁]
   set y' : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m Q := fun l => MvPowerSeries.map i (y l)
   have hy'I : ∀ l, IsIntegralSeries (y' l) := fun l J => by
     simp only [y', coeff_map, hi]; exact hyI l J
@@ -269,8 +269,8 @@ theorem norm_coeff_le_supNorm_aeval_map {m : ℕ} (y : Fin m → Desingularizati
       rw [MvPolynomial.ne_zero_iff]
       refine ⟨I₁, ?_⟩
       rw [MvPolynomial.coeff_map, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.residue_ne_zero_iff_norm_eq_one]
-      have : ((MvPolynomial.coeff I₁ G0 : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers Q) : Q) = MvPolynomial.coeff I₁ G' := by
-        have := congrArg (MvPolynomial.coeff I₁) (map_polynomialLiftToIntegers G' hG'1)
+      have : ((AddMonoidAlgebra.coeff G0 I₁ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers Q) : Q) = AddMonoidAlgebra.coeff G' I₁ := by
+        have := congrArg (AddMonoidAlgebra.coeff · I₁) (map_polynomialLiftToIntegers G' hG'1)
         rw [MvPolynomial.coeff_map] at this; exact this
       rw [this, hG'I, norm_one]
     have hne := aeval_ne_zero_of_linearIndependent linQ hGb
@@ -288,7 +288,7 @@ theorem norm_coeff_le_supNorm_aeval_map {m : ℕ} (y : Fin m → Desingularizati
   change _ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (MvPolynomial.aeval y' G)
   rw [eF, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_smul _ ⟨1, hFI⟩]
   by_cases hI : I ∈ G.support
-  · calc ‖MvPolynomial.coeff I G‖ ≤ ‖c₁‖ := hI₁ I hI
+  · calc ‖AddMonoidAlgebra.coeff G I‖ ≤ ‖c₁‖ := hI₁ I hI
       _ = ‖c₁‖ * 1 := (mul_one _).symm
       _ ≤ _ := mul_le_mul_of_nonneg_left hF1 (norm_nonneg _)
   · rw [MvPolynomial.notMem_support_iff.1 hI, norm_zero]

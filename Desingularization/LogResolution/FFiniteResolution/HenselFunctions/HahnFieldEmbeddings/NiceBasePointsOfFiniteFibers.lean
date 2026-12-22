@@ -121,10 +121,10 @@ theorem attachedSystem_connectedNilpotent (p : ℕ) [Fact p.Prime] [CharP k p] (
   have h6 : ∀ z ∈ Desingularization.AbsorbingWords.fixingOrbit ((attachedSystem T hlink hN hinf hfib).Stabilizer y₀) B x,
       finiteRankSupportSubgroupToEquivariantPerm h z ∈ Desingularization.AbsorbingWords.fixingOrbit (κ ≃ₐ[Desingularization.AbsorbingWords.AlgebraicClosureMatroid.closureField (residueIntermediateField (gradedClass y₀)) D] κ) B (finiteRankSupportSubgroupToEquivariantPerm h x) := by
     rintro _ ⟨g', hg, rfl⟩
-    let σ : κ ≃ₐ[Desingularization.AbsorbingWords.AlgebraicClosureMatroid.closureField (residueIntermediateField (gradedClass y₀)) D] κ := AlgEquiv.ofRingEquiv
-      (f := (residueAction ι₀ g'.val).toRingEquiv) fun c => Desingularization.AbsorbingWords.mem_fixingSubgroup_iff.1 hg c (hDB ((Desingularization.AbsorbingWords.AlgebraicClosureMatroid.coe_closureField D).le c.2))
+    let σ : κ ≃ₐ[Desingularization.AbsorbingWords.AlgebraicClosureMatroid.closureField (residueIntermediateField (gradedClass y₀)) D] κ := AlgEquiv.ofCommutes
+      (e := (residueAction ι₀ g'.val).toRingEquiv) fun c => Desingularization.AbsorbingWords.mem_fixingSubgroup_iff.1 hg c (hDB ((Desingularization.AbsorbingWords.AlgebraicClosureMatroid.coe_closureField D).le c.2))
     exact ⟨σ, Desingularization.AbsorbingWords.mem_fixingSubgroup_iff.2 ((Desingularization.AbsorbingWords.mem_fixingSubgroup_iff (σ := g')).1 hg), (fiberGroupEmbedding_smul h hρ (Desingularization.AbsorbingWords.RealHahnSeries.coeffAutHomToStabilizer P hc σ) (hsI σ) (hs σ) g'
-      (AlgEquiv.ext fun c => (Desingularization.AbsorbingWords.GaussPointIsometries.residueAut_coeffAutHom σ c).symm) x).symm⟩
+      (AlgEquiv.ext fun c => (Desingularization.AbsorbingWords.GaussPointIsometries.residueAut_coeffAutHom (k := k) σ c).symm) x).symm⟩
   have h7 : Desingularization.AbsorbingWords.typeRatioSubgroup ((attachedSystem T hlink hN hinf hfib).Stabilizer y₀) B x ≤
       (Desingularization.AbsorbingWords.typeRatioSubgroup (κ ≃ₐ[Desingularization.AbsorbingWords.AlgebraicClosureMatroid.closureField (residueIntermediateField (gradedClass y₀)) D] κ) B (finiteRankSupportSubgroupToEquivariantPerm h x)).comap (finiteRankSupportSubgroupToEquivariantPerm h) :=
     Desingularization.AbsorbingWords.typeRatioSubgroup_le fun a ha b hb => by
@@ -230,7 +230,7 @@ theorem exists_grTrivialAut_map_eq_C [IsAlgClosed κ] (Q : K →ₐ[k] Desingula
     exact Desingularization.AbsorbingWords.GaussPointIsometries.norm_sub_lt_one_of_coeff_zero_eq (hg c).1 (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _) (by rw [Desingularization.AbsorbingWords.RealHahnSeries.coeff_C_zero]; exact (hg c).2)
   obtain ⟨ρ, hρ, hext⟩ := Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv (Desingularization.AbsorbingWords.RealHahnSeries κ) (Desingularization.AbsorbingWords.hahnSeriesSphericallyComplete κ) φ.fieldRange σ hσ
   have hφ : ∀ c, ρ (φ c) = Desingularization.AbsorbingWords.RealHahnSeries.C (ι₀ c) := fun c => by rw [← he, hext, hσe]
-  let ρk : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ := AlgEquiv.ofRingEquiv (f := ρ) fun a => by
+  let ρk : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ := AlgEquiv.ofCommutes (e := ρ) fun a => by
     have : algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) a = φ (algebraMap k g a) := by
       change _ = Q (algebraMap g K (algebraMap k g a))
       rw [← IsScalarTower.algebraMap_apply k g K a, AlgHom.commutes]
@@ -272,7 +272,7 @@ theorem exists_grTrivialAut_coeff_mem_closure_of_map_eq_C [IsAlgClosed κ] [Alge
     congr 1
     change ((e (e.symm c) : ι₀.fieldRange) : κ) = (c : κ)
     rw [e.apply_symm_apply]
-  let ρk : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ := AlgEquiv.ofRingEquiv (f := ρ) fun a => by
+  let ρk : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ := AlgEquiv.ofCommutes (e := ρ) fun a => by
     have := hfix (algebraMap k ι₀.fieldRange a)
     rw [← IsScalarTower.algebraMap_apply] at this
     rw [Desingularization.AbsorbingWords.RealHahnSeries.algebraMap_eq_C]

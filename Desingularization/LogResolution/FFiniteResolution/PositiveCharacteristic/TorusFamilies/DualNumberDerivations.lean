@@ -216,7 +216,7 @@ theorem DescentHypotheses.spanIn_monomials_nonUnitsIn_inter_eq (hB : BirationalS
     rintro f ⟨hfz, hfP⟩ d
     exact ⟨H.keep f hfz d, hK.kspan τ (H.preserves_localization hB hK) (hsc ξ (H.le_localization hB)) f hfP d⟩
   have hIk : Preserves τ (spanIn z P) := fun f hf => hK.kspan τ H.keep (hsc z le_rfl) f hf
-  have := hK.ff τ H.move H.pt H.keep H.gen (spanIn_subset_of_subset hPz) (fun f hf => hf.1)
+  have := hK.ff τ H.move H.pt H.keep H.gen (spanIn_subset_of_subset hPz) (Set.sep_subset _ _)
     (spanIn_idem _ _) (spanIn_setOf_mem_spanIn_of_le (H.le_localization hB) _) hIk hI'k (by
       rw [spanIn_spanIn_of_le (H.le_localization hB)]
       calc spanIn ξ {f | f ∈ z ∧ f ∈ spanIn ξ P} ⊆ spanIn ξ (spanIn ξ P) :=
@@ -472,7 +472,7 @@ theorem DescentHypotheses.radicalIn_eq_radicalIn_singleton (hB : BirationalSubal
         refine mul_mem_spanIn (pow_mem ?_ N) hN
         have := (isUnitIn_inv hmx).1; rwa [inv_div] at this
       have hI := hK.krad τ H.keep H.sub H.hrad
-      have := hK.ff τ H.move H.pt H.keep H.gen (fun f hf => hf.1)
+      have := hK.ff τ H.move H.pt H.keep H.gen (by exact fun f hf => hf.1)
         (spanIn_subset_of_subset (Set.singleton_subset_iff.mpr (pow_mem hx.1 N))) spanIn_radicalIn (spanIn_idem _ _) hI
         (H.preserves_spanIn_singleton hK (pow_mem_monomials H.sub hx N)) (by
           rw [spanIn_spanIn_of_le (H.le_localization hB)]

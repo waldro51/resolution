@@ -208,7 +208,7 @@ theorem isAlgebraic_reduction_liftedTaylor (Z : Y.OriginHull) {s : ℕ} (y : Fin
     ∑ i ∈ Finset.range (N + 1), Polynomial.C ⟨_, hmem i⟩ * Polynomial.X ^ i
   refine ⟨Pρ, ?_, ?_⟩
   · intro h0
-    have hc := congrArg (fun f => Polynomial.coeff f N) h0
+    have hc := congrArg (fun f => AddMonoidAlgebra.coeff f N) h0
     simp only [Pρ, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at hc
     rw [Finset.sum_eq_single N (fun b _ hb => if_neg (Ne.symm hb))
       (fun h => absurd (Finset.self_mem_range_succ N) h), if_pos rfl] at hc

@@ -36,7 +36,7 @@ lemma ballResidue_mem_residueSubfield_of_isSeparable {K' L : Subfield P}
   let gO : Polynomial (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P) := ∑ i ∈ Finset.range (f.natDegree + 1), Polynomial.monomial i (a i)
   have hcoef : ∀ i, gO.coeff i = if i ∈ Finset.range (f.natDegree + 1) then a i else 0 := by
     intro i
-    simp only [gO, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
+    simp only [gO, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
   have hgO : gO.map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P)) =
       f.map (algebraMap (residueSubfield K') (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P))) := by
@@ -154,7 +154,7 @@ lemma not_algebraicIndependent_of_isAlgebraic_adjoin {E : Type u} [Field E] (K' 
   rw [Matroid.eRk_closure_eq] at h1
   have h2 := (AlgebraicIndependent.matroid K' E).eRk_le_encard (range z)
   have h3 : (m : ℕ∞) + 1 ≤ (range W).encard := by
-    have := hind.injective.encard_range; simpa using this
+    simpa using hind.injective.encard_range.ge
   have h4 : (range z).encard ≤ m := by
     have := Set.encard_image_le z (Set.univ : Set (Fin m))
     rw [Set.image_univ, Set.encard_univ] at this

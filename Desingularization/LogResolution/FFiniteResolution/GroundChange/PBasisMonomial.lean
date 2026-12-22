@@ -125,7 +125,7 @@ variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0)
 
 theorem coe_aeval_eq_sum {k : Subfield Ω} (K : IntermediateField k Ω) {m : ℕ} (W : Fin m → K)
     (P : MvPolynomial (Fin m) k) :
-    ((MvPolynomial.aeval W P : K) : Ω) = ∑ d ∈ P.support, ((MvPolynomial.coeff d P : k) : Ω) * ∏ i, (W i : Ω) ^ d i := by
+    ((MvPolynomial.aeval W P : K) : Ω) = ∑ d ∈ P.support, ((AddMonoidAlgebra.coeff P d : k) : Ω) * ∏ i, (W i : Ω) ^ d i := by
   rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq']
   simp
   rfl
@@ -158,7 +158,7 @@ theorem valuation_prod_pow_sub_prod_pow_lt_one {m : ℕ} (a a' : Fin m → Ω) (
       refine valuation_mul_sub_mul_lt_one w (by rw [map_pow]; exact pow_le_one₀ (by positivity) (ha j)) ?_
         (valuation_pow_sub_pow_lt_one w (ha j) (ha' j) (h j) _) ih
       rw [map_prod]
-      exact Finset.prod_le_one (fun _ _ => by positivity) (fun i _ => by rw [map_pow]; exact pow_le_one₀ (by positivity) (ha' i))
+      exact Finset.prod_le_one₀ (fun _ _ => by positivity) (fun i _ => by rw [map_pow]; exact pow_le_one₀ (by positivity) (ha' i))
   exact key Finset.univ
 
 theorem exists_algebraicIndependentResidues_of_inValuationClosure {k₁ k₂ : Subfield Ω} {K₁ : IntermediateField k₁ Ω} {K₂ : IntermediateField k₂ Ω}
@@ -191,9 +191,9 @@ theorem exists_algebraicIndependentResidues_of_inValuationClosure {k₁ k₂ : S
   apply Valuation.map_eq_of_sub_lt
   rw [hv, ← Finset.sum_sub_distrib]
   refine Valuation.map_sum_lt w one_ne_zero (fun d _ => ?_)
-  have e : ((MvPolynomial.coeff d Q : k₂) : Ω) * ∏ i, z i ^ d i - (j (MvPolynomial.coeff d Q) : Ω) * ∏ i, (W i : Ω) ^ d i
-      = (((MvPolynomial.coeff d Q : k₂) : Ω) - j (MvPolynomial.coeff d Q)) * ∏ i, z i ^ d i
-        + (j (MvPolynomial.coeff d Q) : Ω) * (∏ i, z i ^ d i - ∏ i, (W i : Ω) ^ d i) := by ring
+  have e : ((AddMonoidAlgebra.coeff Q d : k₂) : Ω) * ∏ i, z i ^ d i - (j (AddMonoidAlgebra.coeff Q d) : Ω) * ∏ i, (W i : Ω) ^ d i
+      = (((AddMonoidAlgebra.coeff Q d : k₂) : Ω) - j (AddMonoidAlgebra.coeff Q d)) * ∏ i, z i ^ d i
+        + (j (AddMonoidAlgebra.coeff Q d) : Ω) * (∏ i, z i ^ d i - ∏ i, (W i : Ω) ^ d i) := by ring
   simp only [] at e ⊢
   rw [e]
   refine lt_of_le_of_lt (w.map_add _ _) (max_lt ?_ ?_)
@@ -520,7 +520,7 @@ theorem trdeg_restrictScalars (κ : Subfield Ω) (l : IntermediateField κ Ω) (
       right_inv := fun _ => rfl
       map_mul' := fun _ _ => rfl
       map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+      map_smul' := fun _ _ => rfl }
   exact e.trdeg_eq
 
 theorem trdeg_sup_adjoin_simple (κ : Subfield Ω) (l : IntermediateField κ Ω) (T : Ω) :
@@ -553,7 +553,7 @@ theorem trdeg_adjoin_simple_le_one (l : Type u) [Field l] [Algebra l Ω] (T : Ω
       rw [this]; exact isAlgebraic_zero
     · refine ⟨Polynomial.C ⟨_, hS⟩ * Polynomial.X - Polynomial.C ⟨_, hR⟩, ?_, ?_⟩
       · intro hq
-        have := congrArg (fun q => Polynomial.coeff q 1) hq
+        have := congrArg (fun q => AddMonoidAlgebra.coeff q 1) hq
         simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul_X, Polynomial.coeff_C, Polynomial.coeff_zero] at this
         simp at this
         apply h0

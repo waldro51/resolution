@@ -23,8 +23,8 @@ variable {e m : ℕ}
 
 def coeffVanishingIdeal (K : Type*) [CommRing K] (N : Finset (Fin e →₀ ℕ)) (hN : ∀ a ∈ N, ∀ b ≤ a, b ∈ N) :
     Ideal (MvPolynomial (Fin e) K) where
-  carrier := {p | ∀ a ∈ N, coeff a p = 0}
-  add_mem' := fun {p q} hp hq a ha => by simp [coeff_add, hp a ha, hq a ha]
+  carrier := {p | ∀ a ∈ N, AddMonoidAlgebra.coeff p a = 0}
+  add_mem' := fun {p q} hp hq a ha => by simp [MvPolynomial.coeff_add, hp a ha, hq a ha]
   zero_mem' := fun a _ => by simp
   smul_mem' := fun c {p} hp a ha => by
     classical
@@ -34,7 +34,7 @@ def coeffVanishingIdeal (K : Type*) [CommRing K] (N : Finset (Fin e →₀ ℕ))
     rw [hp x.2 (hN a ha _ (by rw [← hx]; exact le_add_self)), mul_zero]
 
 theorem mem_coeffVanishingIdeal {K : Type*} [CommRing K] {N : Finset (Fin e →₀ ℕ)} {hN : ∀ a ∈ N, ∀ b ≤ a, b ∈ N}
-    {p : MvPolynomial (Fin e) K} : p ∈ coeffVanishingIdeal K N hN ↔ ∀ a ∈ N, coeff a p = 0 := Iff.rfl
+    {p : MvPolynomial (Fin e) K} : p ∈ coeffVanishingIdeal K N hN ↔ ∀ a ∈ N, AddMonoidAlgebra.coeff p a = 0 := Iff.rfl
 
 theorem eval₂_sub_eval₂_mem {R S ι : Type*} [CommRing R] [CommRing S] (J : Ideal S) (φ : R →+* S) (y y' : ι → S)
     (h : ∀ i, y' i - y i ∈ J) (Q : MvPolynomial ι R) : eval₂ φ y' Q - eval₂ φ y Q ∈ J := by
@@ -52,12 +52,12 @@ theorem eval₂_sub_eval₂_mem {R S ι : Type*} [CommRing R] [CommRing S] (J : 
 
 theorem coeff_eval₂_eq_of_coeff_eq {R K ι : Type*} [CommRing R] [CommRing K] (N : Finset (Fin e →₀ ℕ))
     (hN : ∀ a ∈ N, ∀ b ≤ a, b ∈ N) (φ : R →+* MvPolynomial (Fin e) K) (y y' : ι → MvPolynomial (Fin e) K)
-    (h : ∀ i, ∀ a ∈ N, coeff a (y' i) = coeff a (y i)) (Q : MvPolynomial ι R) (a : Fin e →₀ ℕ) (ha : a ∈ N) :
-    coeff a (eval₂ φ y' Q) = coeff a (eval₂ φ y Q) := by
+    (h : ∀ i, ∀ a ∈ N, AddMonoidAlgebra.coeff (y' i) a = AddMonoidAlgebra.coeff (y i) a) (Q : MvPolynomial ι R) (a : Fin e →₀ ℕ) (ha : a ∈ N) :
+    AddMonoidAlgebra.coeff (eval₂ φ y' Q) a = AddMonoidAlgebra.coeff (eval₂ φ y Q) a := by
   have hmem := eval₂_sub_eval₂_mem (coeffVanishingIdeal K N hN) φ y y'
-    (fun i => mem_coeffVanishingIdeal.2 fun b hb => by rw [coeff_sub, h i b hb, sub_self]) Q
+    (fun i => mem_coeffVanishingIdeal.2 fun b hb => by rw [MvPolynomial.coeff_sub, h i b hb, sub_self]) Q
   have h2 := mem_coeffVanishingIdeal.1 hmem a ha
-  rwa [coeff_sub, sub_eq_zero] at h2
+  rwa [MvPolynomial.coeff_sub, sub_eq_zero] at h2
 
 variable {A : Type u} [CommRing A]
 
@@ -71,19 +71,19 @@ noncomputable def evalTruncatedGenericPoint (N : Finset (Fin e →₀ ℕ)) :
 
 theorem eval₂_coeff_evalTruncatedGenericPoint {K : Type*} [CommRing K] (N : Finset (Fin e →₀ ℕ)) (ψ : A →+* K) (x : Fin m × N → K)
     (Q : MvPolynomial (Fin m) (MvPolynomial (Fin e) A)) (d1 : Fin e →₀ ℕ) :
-    eval₂ ψ x (coeff d1 (evalTruncatedGenericPoint N Q)) = coeff d1 (eval₂ (map ψ) (truncatedPolynomial N x) Q) := by
+    eval₂ ψ x (AddMonoidAlgebra.coeff (evalTruncatedGenericPoint N Q) d1) = AddMonoidAlgebra.coeff (eval₂ (map ψ) (truncatedPolynomial N x) Q) d1 := by
   have key : (map (eval₂Hom ψ x)).comp (evalTruncatedGenericPoint (A := A) N) = eval₂Hom (map ψ) (truncatedPolynomial N x) := by
     apply MvPolynomial.ringHom_ext
     · intro b
       simp [evalTruncatedGenericPoint, map_map]
     · intro l
       simp [evalTruncatedGenericPoint, truncatedPolynomial, map_sum, map_monomial]
-  have hc := congrArg (fun g => coeff d1 (g Q)) key
+  have hc := congrArg (fun g => AddMonoidAlgebra.coeff (g Q) d1) key
   simp only [RingHom.comp_apply, coeff_map, coe_eval₂Hom] at hc
   exact hc
 
 theorem coeff_truncatedPolynomial {K : Type*} [CommRing K] (N : Finset (Fin e →₀ ℕ)) (x : Fin m × N → K) (l : Fin m)
-    (a : Fin e →₀ ℕ) (ha : a ∈ N) : coeff a (truncatedPolynomial N x l) = x (l, ⟨a, ha⟩) := by
+    (a : Fin e →₀ ℕ) (ha : a ∈ N) : AddMonoidAlgebra.coeff (truncatedPolynomial N x l) a = x (l, ⟨a, ha⟩) := by
   classical
   simp only [truncatedPolynomial, coeff_sum, coeff_monomial]
   rw [Finset.sum_eq_single ⟨a, ha⟩]
@@ -96,7 +96,7 @@ theorem coeff_truncatedPolynomial {K : Type*} [CommRing K] (N : Finset (Fin e �
 
 theorem aeval_coeff_evalTruncatedGenericPoint (N : Finset (Fin e →₀ ℕ)) (hN : ∀ a ∈ N, ∀ b ≤ a, b ∈ N) (y : Fin m → MvPolynomial (Fin e) A)
     (Q : MvPolynomial (Fin m) (MvPolynomial (Fin e) A)) (d1 : Fin e →₀ ℕ) (hd1 : d1 ∈ N) :
-    aeval (fun k : Fin m × N => coeff (k.2 : Fin e →₀ ℕ) (y k.1)) (coeff d1 (evalTruncatedGenericPoint N Q)) = coeff d1 (aeval y Q) := by
+    aeval (fun k : Fin m × N => AddMonoidAlgebra.coeff (y k.1) (k.2 : Fin e →₀ ℕ)) (AddMonoidAlgebra.coeff (evalTruncatedGenericPoint N Q) d1) = AddMonoidAlgebra.coeff (aeval y Q) d1 := by
   rw [aeval_def, eval₂_coeff_evalTruncatedGenericPoint, aeval_def]
   have hm : (map (algebraMap A A) : MvPolynomial (Fin e) A →+* _) =
       algebraMap (MvPolynomial (Fin e) A) (MvPolynomial (Fin e) A) := by
@@ -147,15 +147,15 @@ theorem eval₂_inlHom_inl {ι : Type*} (x : ι → A) (P : MvPolynomial ι A) :
 
 theorem aeval_pderiv_coeff_evalTruncatedGenericPoint (N : Finset (Fin e →₀ ℕ)) (hN : ∀ a ∈ N, ∀ b ≤ a, b ∈ N) (y₀ : Fin m → MvPolynomial (Fin e) A)
     (Q : MvPolynomial (Fin m) (MvPolynomial (Fin e) A)) (d1 : Fin e →₀ ℕ) (hd1 : d1 ∈ N) (l : Fin m) (d2 : N) :
-    aeval (fun k : Fin m × N => coeff (k.2 : Fin e →₀ ℕ) (y₀ k.1)) (pderiv (l, d2) (coeff d1 (evalTruncatedGenericPoint N Q))) =
-      if (d2 : Fin e →₀ ℕ) ≤ d1 then coeff (d1 - (d2 : Fin e →₀ ℕ)) (aeval y₀ (pderiv l Q)) else 0 := by
+    aeval (fun k : Fin m × N => AddMonoidAlgebra.coeff (y₀ k.1) (k.2 : Fin e →₀ ℕ)) (pderiv (l, d2) (AddMonoidAlgebra.coeff (evalTruncatedGenericPoint N Q) d1)) =
+      if (d2 : Fin e →₀ ℕ) ≤ d1 then AddMonoidAlgebra.coeff (aeval y₀ (pderiv l Q)) (d1 - (d2 : Fin e →₀ ℕ)) else 0 := by
   classical
-  set x₀ : Fin m × N → A := fun k => coeff (k.2 : Fin e →₀ ℕ) (y₀ k.1) with hx₀
+  set x₀ : Fin m × N → A := fun k => AddMonoidAlgebra.coeff (y₀ k.1) (k.2 : Fin e →₀ ℕ) with hx₀
   let ι := TrivSqZeroExt.inlHom A A
   let ε : DualNumber A := DualNumber.eps
   let x' : Fin m × N → DualNumber A := fun k => TrivSqZeroExt.inl (x₀ k) + if k = (l, d2) then ε else 0
   have h1 := eval₂_add_of_mul_self_eq_zero ι (fun k => TrivSqZeroExt.inl (x₀ k)) x' (l, d2) ε DualNumber.eps_mul_eps
-    (fun k => rfl) (coeff d1 (evalTruncatedGenericPoint N Q))
+    (fun k => rfl) (AddMonoidAlgebra.coeff (evalTruncatedGenericPoint N Q) d1)
   rw [eval₂_inlHom_inl, eval₂_inlHom_inl, eval₂_coeff_evalTruncatedGenericPoint] at h1
   have h2 : ∀ l', truncatedPolynomial N x' l' = truncatedPolynomial N (fun k => TrivSqZeroExt.inl (x₀ k)) l' +
       if l' = l then monomial (d2 : Fin e →₀ ℕ) ε else 0 := by
@@ -187,9 +187,9 @@ theorem aeval_pderiv_coeff_evalTruncatedGenericPoint (N : Finset (Fin e →₀ �
     rw [Algebra.algebraMap_self, RingHom.comp_id] at h
     exact h.symm
   rw [h3, h5, h5] at h4
-  rw [h4, coeff_add, coeff_map, coeff_monomial_mul', coeff_map] at h1
+  rw [h4, MvPolynomial.coeff_add, coeff_map, coeff_monomial_mul', coeff_map] at h1
   have h6 := congrArg TrivSqZeroExt.snd h1
-  have htr : ∀ a ∈ N, coeff a (aeval (truncatedPolynomial N x₀) (pderiv l Q)) = coeff a (aeval y₀ (pderiv l Q)) := by
+  have htr : ∀ a ∈ N, AddMonoidAlgebra.coeff (aeval (truncatedPolynomial N x₀) (pderiv l Q)) a = AddMonoidAlgebra.coeff (aeval y₀ (pderiv l Q)) a := by
     intro a ha
     rw [aeval_def, aeval_def]
     exact coeff_eval₂_eq_of_coeff_eq N hN _ _ _ (fun l' b hb => by rw [coeff_truncatedPolynomial N _ l' b hb]) _ a ha
@@ -203,8 +203,8 @@ theorem aeval_pderiv_coeff_evalTruncatedGenericPoint (N : Finset (Fin e →₀ �
 theorem det_jacobian_evalTruncatedGenericPoint_sub_one_mem (I : Ideal A) (N : Finset (Fin e →₀ ℕ)) (hN : ∀ a ∈ N, ∀ b ≤ a, b ∈ N)
     (G' : Fin m → MvPolynomial (Fin m) (MvPolynomial (Fin e) A)) (y₀ : Fin m → MvPolynomial (Fin e) A)
     (hjac : ∀ i l, aeval y₀ (pderiv l (G' i)) - (if i = l then 1 else 0) ∈ I.map C) :
-    (Matrix.of fun (k k' : Fin m × N) => aeval (fun k : Fin m × N => coeff (k.2 : Fin e →₀ ℕ) (y₀ k.1))
-      (pderiv k' (coeff (k.2 : Fin e →₀ ℕ) (evalTruncatedGenericPoint N (G' k.1))))).det - 1 ∈ I := by
+    (Matrix.of fun (k k' : Fin m × N) => aeval (fun k : Fin m × N => AddMonoidAlgebra.coeff (y₀ k.1) (k.2 : Fin e →₀ ℕ))
+      (pderiv k' (AddMonoidAlgebra.coeff (evalTruncatedGenericPoint N (G' k.1)) (k.2 : Fin e →₀ ℕ)))).det - 1 ∈ I := by
   classical
   rw [← Ideal.Quotient.eq, RingHom.map_det, map_one]
   convert Matrix.det_one (n := Fin m × N) (R := A ⧸ I)
@@ -212,7 +212,7 @@ theorem det_jacobian_evalTruncatedGenericPoint_sub_one_mem (I : Ideal A) (N : Fi
   simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, Matrix.one_apply]
   rw [aeval_pderiv_coeff_evalTruncatedGenericPoint N hN y₀ (G' i) d1 d1.2 l d2]
   have hc := (mem_map_C_iff.1 (hjac i l)) ((d1 : Fin e →₀ ℕ) - d2)
-  rw [coeff_sub] at hc
+  rw [MvPolynomial.coeff_sub] at hc
   by_cases hd : (d2 : Fin e →₀ ℕ) ≤ d1
   · rw [if_pos hd, Ideal.Quotient.eq.2 hc]
     by_cases hil : i = l
@@ -377,7 +377,7 @@ theorem eval₂_jacobianNormalizedSystem_eq_zero {F : Type*} [CommRing F] (ρ : 
 end
 
 theorem mem_map_C_of_coeff_mem {A σ : Type*} [CommRing A] (b : MvPolynomial σ A) (J : Ideal A)
-    (h : ∀ d ∈ b.support, coeff d b ∈ J) : b ∈ J.map (C : A →+* MvPolynomial σ A) :=
+    (h : ∀ d ∈ b.support, AddMonoidAlgebra.coeff b d ∈ J) : b ∈ J.map (C : A →+* MvPolynomial σ A) :=
   mem_map_C_iff.2 fun d => by
     by_cases hd : d ∈ b.support
     · exact h d hd
@@ -435,7 +435,7 @@ theorem exists_span_le_closedBallIdeal (I : Ideal A) (s : Finset A) (hs : ∀ g 
 
 theorem norm_coeff_le_pow_of_mem_map_pow (π : A →+* F) (hπ1 : ∀ a, ‖π a‖ ≤ 1) (I₀ : Ideal A) (θ : ℝ) (h0 : 0 ≤ θ)
     (hb : I₀ ≤ closedBallIdeal π hπ1 θ h0) (n : ℕ) (x : MvPolynomial (Fin e) A)
-    (hx : x ∈ (I₀.map (C : A →+* MvPolynomial (Fin e) A)) ^ n) (d : Fin e →₀ ℕ) : ‖π (coeff d x)‖ ≤ θ ^ n := by
+    (hx : x ∈ (I₀.map (C : A →+* MvPolynomial (Fin e) A)) ^ n) (d : Fin e →₀ ℕ) : ‖π (AddMonoidAlgebra.coeff x d)‖ ≤ θ ^ n := by
   rw [← Ideal.map_pow] at hx
   have h1 := mem_map_C_iff.1 hx d
   exact (mem_closedBallIdeal π hπ1).1 (closedBallIdeal_pow_le π hπ1 θ h0 n (Ideal.pow_right_mono hb n h1))
@@ -461,9 +461,9 @@ theorem isAdmissible_eval₂Hom (I : Ideal A) (π : A →+* F) (hπ : Desingular
 theorem tendsto_coeff_limUnder_of_sub_mem_pow [CompleteSpace F] (π : A →+* F) (hπ1 : ∀ a, ‖π a‖ ≤ 1) (I₀ : Ideal A) (θ : ℝ) (h0 : 0 ≤ θ)
     (hθ1 : θ < 1) (hb : I₀ ≤ closedBallIdeal π hπ1 θ h0) (b : ℕ → MvPolynomial (Fin e) A)
     (hbi : ∀ n, b (n + 1) - b n ∈ (I₀.map (C : A →+* MvPolynomial (Fin e) A)) ^ (n + 1)) (d : Fin e →₀ ℕ) :
-    Tendsto (fun n => π (coeff d (b n))) atTop (𝓝 (limUnder atTop fun n => π (coeff d (b n)))) ∧
-      ∀ n, ‖limUnder atTop (fun n => π (coeff d (b n))) - π (coeff d (b n))‖ ≤ θ ^ (n + 1) :=
-  tendsto_limUnder_of_sub_mem_pow _ (AddMonoidHom.mk' (fun x => π (coeff d x)) (fun x y => by simp)) θ h0 hθ1
+    Tendsto (fun n => π (AddMonoidAlgebra.coeff (b n) d)) atTop (𝓝 (limUnder atTop fun n => π (AddMonoidAlgebra.coeff (b n) d))) ∧
+      ∀ n, ‖limUnder atTop (fun n => π (AddMonoidAlgebra.coeff (b n) d)) - π (AddMonoidAlgebra.coeff (b n) d)‖ ≤ θ ^ (n + 1) :=
+  tendsto_limUnder_of_sub_mem_pow _ (AddMonoidHom.mk' (fun x => π (AddMonoidAlgebra.coeff x d)) (fun x y => by simp)) θ h0 hθ1
     (fun n x hx => norm_coeff_le_pow_of_mem_map_pow π hπ1 I₀ θ h0 hb n x hx d) b hbi
 
 theorem tendsto_eval₂Hom_limUnder_of_sub_mem_pow [CompleteSpace F] (π : A →+* F) (hπ1 : ∀ a, ‖π a‖ ≤ 1) (I₀ : Ideal A) (θ : ℝ) (h0 : 0 ≤ θ)
@@ -490,7 +490,7 @@ namespace TateAlgebraHensel
 variable {A : Type u} [CommRing A] {e : ℕ} {F : Type u} [NormedField F] [IsUltrametricDist F]
 
 theorem tendsto_cofinite_zero_of_norm_sub_coeff_le (π : A →+* F) (c : (Fin e →₀ ℕ) → F) (P : ℕ → MvPolynomial (Fin e) A) (θ : ℝ)
-    (hθ1 : θ < 1) (hb : ∀ n d, ‖c d - π (coeff d (P n))‖ ≤ θ ^ (n + 1)) (h0 : 0 ≤ θ) :
+    (hθ1 : θ < 1) (hb : ∀ n d, ‖c d - π (AddMonoidAlgebra.coeff (P n) d)‖ ≤ θ ^ (n + 1)) (h0 : 0 ≤ θ) :
     Tendsto c cofinite (𝓝 0) := by
   refine Metric.tendsto_nhds.2 fun ε hε => ?_
   obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one hε hθ1
@@ -503,18 +503,18 @@ theorem tendsto_cofinite_zero_of_norm_sub_coeff_le (π : A →+* F) (c : (Fin e 
   exact lt_of_le_of_lt (h1.trans (pow_le_pow_of_le_one h0 hθ1.le (Nat.le_succ n))) hn
 
 theorem hasSum_coeff_mul_prod_pow (π : A →+* F) (σ : Fin e → F) (P : MvPolynomial (Fin e) A) :
-    HasSum (fun d => π (coeff d P) * ∏ i, σ i ^ d i) (eval₂Hom π σ P) := by
+    HasSum (fun d => π (AddMonoidAlgebra.coeff P d) * ∏ i, σ i ^ d i) (eval₂Hom π σ P) := by
   rw [coe_eval₂Hom, eval₂_eq']
   exact hasSum_sum_of_ne_finset_zero fun d hd => by rw [notMem_support_iff.1 hd, map_zero, zero_mul]
 
 theorem norm_prod_pow_le_one (σ : Fin e → F) (hσ : ∀ i, ‖σ i‖ ≤ 1) (d : Fin e →₀ ℕ) : ‖∏ i, σ i ^ d i‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _)
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
     (fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hσ i))
 
 theorem hasSum_of_tendsto_eval₂Hom [CompleteSpace F] (π : A →+* F) (σ : Fin e → F) (hσ : ∀ i, ‖σ i‖ ≤ 1)
     (c : (Fin e →₀ ℕ) → F) (P : ℕ → MvPolynomial (Fin e) A) (θ : ℝ) (h0 : 0 ≤ θ) (hθ1 : θ < 1)
-    (hb : ∀ n d, ‖c d - π (coeff d (P n))‖ ≤ θ ^ (n + 1)) (L : F)
+    (hb : ∀ n d, ‖c d - π (AddMonoidAlgebra.coeff (P n) d)‖ ≤ θ ^ (n + 1)) (L : F)
     (hL : Tendsto (fun n => eval₂Hom π σ (P n)) atTop (𝓝 L)) :
     HasSum (fun d => c d * ∏ i, σ i ^ d i) L := by
   have hc := tendsto_cofinite_zero_of_norm_sub_coeff_le π c P θ hθ1 hb h0
@@ -623,14 +623,14 @@ theorem isHenselianFunctionWithResidue_limUnder_coeff (I I₀ : Ideal A)
       (∀ i, Y n i - y₀ i ∈ I₀.map (C : A →+* MvPolynomial (Fin e) A)) ∧
       ∀ i, Y (n + 1) i - Y n i ∈ (I₀.map (C : A →+* MvPolynomial (Fin e) A)) ^ (n + 1))
     (d : Fin e →₀ ℕ) :
-    Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I (fun π : A →+* F => limUnder atTop fun n => π (coeff d (aeval (Y n) z))) (b₀.coeff d) := by
+    Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I (fun π : A →+* F => limUnder atTop fun n => π (AddMonoidAlgebra.coeff (aeval (Y n) z) d)) (b₀.coeff d) := by
   classical
   set N : Finset (Fin e →₀ ℕ) := Finset.Iic d with hNdef
   have hN : ∀ a ∈ N, ∀ b ≤ a, b ∈ N := fun a ha b hb => Finset.mem_Iic.2 (hb.trans (Finset.mem_Iic.1 ha))
   have hdN : d ∈ N := Finset.mem_Iic.2 le_rfl
-  let Gw : Fin m × N → MvPolynomial (Fin m × N) A := fun k => coeff (k.2 : Fin e →₀ ℕ) (evalTruncatedGenericPoint N (G' k.1))
-  let y₀w : Fin m × N → A := fun k => coeff (k.2 : Fin e →₀ ℕ) (y₀ k.1)
-  let zw : MvPolynomial (Fin m × N) A := coeff d (evalTruncatedGenericPoint N z)
+  let Gw : Fin m × N → MvPolynomial (Fin m × N) A := fun k => AddMonoidAlgebra.coeff (evalTruncatedGenericPoint N (G' k.1)) (k.2 : Fin e →₀ ℕ)
+  let y₀w : Fin m × N → A := fun k => AddMonoidAlgebra.coeff (y₀ k.1) (k.2 : Fin e →₀ ℕ)
+  let zw : MvPolynomial (Fin m × N) A := AddMonoidAlgebra.coeff (evalTruncatedGenericPoint N z) d
   have hGw : ∀ k, aeval y₀w (Gw k) ∈ I := fun k => by
     simp only [Gw, y₀w]
     rw [aeval_coeff_evalTruncatedGenericPoint N hN y₀ (G' k.1) k.2 k.2.2]
@@ -643,23 +643,23 @@ theorem isHenselianFunctionWithResidue_limUnder_coeff (I I₀ : Ideal A)
     have : q.y₀ ∘ eq = y₀w := funext hq0
     rw [this]
     simp only [zw, y₀w]
-    rw [aeval_coeff_evalTruncatedGenericPoint N hN y₀ z d hdN, ← coeff_sub]
+    rw [aeval_coeff_evalTruncatedGenericPoint N hN y₀ z d hdN, ← MvPolynomial.coeff_sub]
     exact mem_map_C_iff.1 hz d
   · intro π hπ y hy
-    show (limUnder atTop fun n => π (coeff d (aeval (Y n) z))) = _
+    show (limUnder atTop fun n => π (AddMonoidAlgebra.coeff (aeval (Y n) z) d)) = _
     obtain ⟨θ, h0, hθ1, hb⟩ := hθ π hπ
     have hYl := fun k : Fin m × N =>
       tendsto_coeff_limUnder_of_sub_mem_pow π hπ.1 I₀ θ h0 hθ1 hb (fun n => Y n k.1) (fun n => (hY n).2.2 k.1) (k.2 : Fin e →₀ ℕ)
-    set X : Fin m × N → F := fun k => limUnder atTop fun n => π (coeff (k.2 : Fin e →₀ ℕ) (Y n k.1)) with hX
+    set X : Fin m × N → F := fun k => limUnder atTop fun n => π (AddMonoidAlgebra.coeff (Y n k.1) (k.2 : Fin e →₀ ℕ)) with hX
     have ev : ∀ (W : MvPolynomial (Fin m × N) A) n,
-        eval₂ π (fun k' : Fin m × N => π (coeff (k'.2 : Fin e →₀ ℕ) (Y n k'.1))) W =
-          π (aeval (fun k' : Fin m × N => coeff (k'.2 : Fin e →₀ ℕ) (Y n k'.1)) W) :=
-      fun W n => Desingularization.HenselianFunctions.IsHenselianFunction.eval₂_map_eq_aeval π (fun k' : Fin m × N => coeff (k'.2 : Fin e →₀ ℕ) (Y n k'.1)) W
+        eval₂ π (fun k' : Fin m × N => π (AddMonoidAlgebra.coeff (Y n k'.1) (k'.2 : Fin e →₀ ℕ))) W =
+          π (aeval (fun k' : Fin m × N => AddMonoidAlgebra.coeff (Y n k'.1) (k'.2 : Fin e →₀ ℕ)) W) :=
+      fun W n => Desingularization.HenselianFunctions.IsHenselianFunction.eval₂_map_eq_aeval π (fun k' : Fin m × N => AddMonoidAlgebra.coeff (Y n k'.1) (k'.2 : Fin e →₀ ℕ)) W
     have hT : ∀ W : MvPolynomial (Fin m × N) A, Tendsto
-        (fun n => π (aeval (fun k' : Fin m × N => coeff (k'.2 : Fin e →₀ ℕ) (Y n k'.1)) W)) atTop
+        (fun n => π (aeval (fun k' : Fin m × N => AddMonoidAlgebra.coeff (Y n k'.1) (k'.2 : Fin e →₀ ℕ)) W)) atTop
         (𝓝 (eval₂ π X W)) := by
       intro W
-      have := tendsto_eval₂ π W (fun n k' => π (coeff (k'.2 : Fin e →₀ ℕ) (Y n k'.1))) X (fun k' => (hYl k').1)
+      have := tendsto_eval₂ π W (fun n k' => π (AddMonoidAlgebra.coeff (Y n k'.1) (k'.2 : Fin e →₀ ℕ))) X (fun k' => (hYl k').1)
       simpa only [ev] using this
     have hXsol : ∀ k, eval₂ π X (Gw k) = 0 := by
       intro k
@@ -671,9 +671,9 @@ theorem isHenselianFunctionWithResidue_limUnder_coeff (I I₀ : Ideal A)
       intro k
       have h1 := (hYl k).2 0
       have h2 := norm_coeff_le_pow_of_mem_map_pow π hπ.1 I₀ θ h0 hb 1 _ (by rw [pow_one]; exact (hY 0).2.1 k.1) (k.2 : Fin e →₀ ℕ)
-      have hsplit : X k - π (y₀w k) = (X k - π (coeff (k.2 : Fin e →₀ ℕ) (Y 0 k.1))) +
-          π (coeff (k.2 : Fin e →₀ ℕ) (Y 0 k.1 - y₀ k.1)) := by
-        rw [coeff_sub, map_sub]; simp only [y₀w]; ring
+      have hsplit : X k - π (y₀w k) = (X k - π (AddMonoidAlgebra.coeff (Y 0 k.1) (k.2 : Fin e →₀ ℕ))) +
+          π (AddMonoidAlgebra.coeff (Y 0 k.1 - y₀ k.1) (k.2 : Fin e →₀ ℕ)) := by
+        rw [MvPolynomial.coeff_sub, map_sub]; simp only [y₀w]; ring
       rw [hsplit]
       refine lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ?_ ?_)
       · exact lt_of_le_of_lt h1 (by rw [zero_add, pow_one]; exact hθ1)
@@ -713,8 +713,8 @@ theorem henselianFunctionIsRestrictedPowerSeries : HenselianFunctionIsRestricted
   have hjacI := aeval_pderiv_jacobianNormalizedSystem_sub_mem (I.map (C : A →+* MvPolynomial (Fin e) A)) p.G p.y₀ u hu
   have hdetI := det_jacobian_jacobianNormalizedSystem_sub_one_mem (I.map (C : A →+* MvPolynomial (Fin e) A)) p.G p.y₀ u hu
   let s : Finset A := (Finset.univ.biUnion fun i => (aeval p.y₀ (G' i)).support.image
-      fun d => coeff d (aeval p.y₀ (G' i))) ∪
-    ((Desingularization.HenselianFunctions.jacobian G' p.y₀).det - 1).support.image fun d => coeff d ((Desingularization.HenselianFunctions.jacobian G' p.y₀).det - 1)
+      fun d => AddMonoidAlgebra.coeff (aeval p.y₀ (G' i)) d) ∪
+    ((Desingularization.HenselianFunctions.jacobian G' p.y₀).det - 1).support.image fun d => AddMonoidAlgebra.coeff ((Desingularization.HenselianFunctions.jacobian G' p.y₀).det - 1) d
   let I₀ : Ideal A := Ideal.span (s : Set A)
   have hsI : ∀ g ∈ s, g ∈ I := by
     intro g hg
@@ -744,21 +744,21 @@ theorem henselianFunctionIsRestrictedPowerSeries : HenselianFunctionIsRestricted
   have hex : ∀ ρ : MvPolynomial (Fin e) A →+* F, Desingularization.HenselianFunctions.IsAdmissible (I.map (C : A →+* MvPolynomial (Fin e) A)) ρ → ∃ y,
       (∀ i, eval₂ ρ y (p.G i) = 0) ∧ ∀ i, ‖y i - ρ (p.y₀ i)‖ < 1 := fun ρ hρ =>
     (Desingularization.HenselianFunctions.IsHenselianFunction.existsUnique_isHenselSolution p ρ hρ).exists
-  refine ⟨fun π d => limUnder atTop fun n => π (coeff d (aeval (Y n) z)),
+  refine ⟨fun π d => limUnder atTop fun n => π (AddMonoidAlgebra.coeff (aeval (Y n) z) d),
     fun d => isHenselianFunctionWithResidue_limUnder_coeff I I₀ hθ G' p.y₀ z b₀ hG'I hjacI hz Y hY d, fun π hπ => ?_⟩
   obtain ⟨θ, h0, hθ1, hb⟩ := hθ π hπ
   have hP : ∀ n, aeval (Y (n + 1)) z - aeval (Y n) z ∈
       (I₀.map (C : A →+* MvPolynomial (Fin e) A)) ^ (n + 1) :=
     fun n => Desingularization.HenselianFunctions.HenselLemma.aeval_sub_aeval_mem _ (Y n) (Y (n + 1)) (hY n).2.2 z
   have hcl := fun d => tendsto_coeff_limUnder_of_sub_mem_pow π hπ.1 I₀ θ h0 hθ1 hb (fun n => aeval (Y n) z) hP d
-  have hbd : ∀ n d, ‖(limUnder atTop fun n => π (coeff d (aeval (Y n) z))) -
-      π (coeff d (aeval (Y n) z))‖ ≤ θ ^ (n + 1) := fun n d => (hcl d).2 n
+  have hbd : ∀ n d, ‖(limUnder atTop fun n => π (AddMonoidAlgebra.coeff (aeval (Y n) z) d)) -
+      π (AddMonoidAlgebra.coeff (aeval (Y n) z) d)‖ ≤ θ ^ (n + 1) := fun n d => (hcl d).2 n
   refine ⟨fun d => ?_, tendsto_cofinite_zero_of_norm_sub_coeff_le π _ _ θ hθ1 hbd h0, fun σ hσ => ?_⟩
   · have h1 := hbd 0 d
-    have h2 := hπ.1 (coeff d (aeval (Y 0) z))
+    have h2 := hπ.1 (AddMonoidAlgebra.coeff (aeval (Y 0) z) d)
     have e0 := IsUltrametricDist.norm_add_le_max
-      ((limUnder atTop fun n => π (coeff d (aeval (Y n) z))) - π (coeff d (aeval (Y 0) z)))
-      (π (coeff d (aeval (Y 0) z)))
+      ((limUnder atTop fun n => π (AddMonoidAlgebra.coeff (aeval (Y n) z) d)) - π (AddMonoidAlgebra.coeff (aeval (Y 0) z) d))
+      (π (AddMonoidAlgebra.coeff (aeval (Y 0) z) d))
     rw [sub_add_cancel] at e0
     refine e0.trans (max_le (h1.trans ?_) h2)
     rw [zero_add, pow_one]; exact hθ1.le

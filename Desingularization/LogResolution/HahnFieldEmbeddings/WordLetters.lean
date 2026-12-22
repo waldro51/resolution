@@ -413,7 +413,7 @@ theorem isGenericOver_snoc_aeval {z : Desingularization.AbsorbingWords.PointClas
   have := isGenericOver_aeval_subst hx (fun j => Fin.lastCases q (fun i => X (e i)) j) r (fun j => by
     induction j using Fin.lastCases with
     | last => simpa using hr2
-    | cast i => simp [hr1])
+    | cast i => simp [bind₁_X_right, hr1])
   convert this using 1
   funext j
   induction j using Fin.lastCases with
@@ -439,9 +439,9 @@ theorem classMap_add [IsAlgClosed κ] (hinf : ¬ (Desingularization.AbsorbingWor
     Sum.elim (fun i => X (Fin.castSucc i)) ![X (Fin.last _), 0]
   let rr' : ι → MvPolynomial (Fin (M * N + 1)) F :=
     Sum.elim (fun i => X (Fin.castSucc i)) ![0, X (Fin.last _)]
-  have g1 := isGenericOver_snoc_aeval hx Sum.inl (X (Sum.inr 0) + X (Sum.inr 1)) rr (fun i => rfl) (by simp [rr])
-  have g3 := isGenericOver_snoc_aeval hx Sum.inl (X (Sum.inr 1)) rr' (fun i => rfl) (by simp [rr'])
-  have g2 := isGenericOver_snoc_aeval hx Sum.inl (X (Sum.inr 0)) rr (fun i => rfl) (by simp [rr])
+  have g1 := isGenericOver_snoc_aeval hx Sum.inl (X (Sum.inr 0) + X (Sum.inr 1)) rr (fun i => rfl) (by simp [bind₁_X_right, rr])
+  have g3 := isGenericOver_snoc_aeval hx Sum.inl (X (Sum.inr 1)) rr' (fun i => rfl) (by simp [bind₁_X_right, rr'])
+  have g2 := isGenericOver_snoc_aeval hx Sum.inl (X (Sum.inr 0)) rr (fun i => rfl) (by simp [bind₁_X_right, rr])
   simp only [map_add, aeval_X] at g1 g2 g3
   have hxi3 : S.xi (S.evalShape R sh (fun i j => (x ∘ Sum.inl) (finProdFinEquiv (i, j))) (x (Sum.inr 1)) z) =
       S.xi z := ((hsh z _ (isGenericFamilyOver_of_isGenericOver z hgα)).1 _).2
@@ -477,8 +477,8 @@ theorem classMap_zero_apply [IsAlgClosed κ] (hinf : ¬ (Desingularization.Absor
     Sum.elim (fun i => X (Fin.castSucc i)) ![X (Fin.last _)]
   let rm : ι → MvPolynomial (Fin (M * N + 1)) F :=
     Sum.elim (fun i => X (Fin.castSucc i)) ![-X (Fin.last _)]
-  have gp := isGenericOver_snoc_aeval hx Sum.inl (X (Sum.inr 0)) rp (fun i => rfl) (by simp [rp])
-  have gm := isGenericOver_snoc_aeval hx Sum.inl (-X (Sum.inr 0)) rm (fun i => rfl) (by simp [rm])
+  have gp := isGenericOver_snoc_aeval hx Sum.inl (X (Sum.inr 0)) rp (fun i => rfl) (by simp [bind₁_X_right, rp])
+  have gm := isGenericOver_snoc_aeval hx Sum.inl (-X (Sum.inr 0)) rm (fun i => rfl) (by simp [bind₁_X_right, rm])
   simp only [map_neg, aeval_X] at gp gm
   have hxi : S.xi (S.evalShape R sh (fun i j => (x ∘ Sum.inl) (finProdFinEquiv (i, j))) (-x (Sum.inr 0)) z) =
       S.xi z := ((hsh z _ (isGenericFamilyOver_of_isGenericOver z hgα)).1 _).2
@@ -522,7 +522,7 @@ theorem classMap_eq_evalShape_of_algebraicIndependent [IsAlgClosed κ] (hinf : �
   have hsm : s ∈ IntermediateField.adjoin k ((S.L (S.xi z) : Set κ) ∪ range α ∪ {s}) :=
     IntermediateField.subset_adjoin k _ (Or.inr rfl)
   have hw2 := isGenericOver_aeval_subst hw (fun _ : Unit => C ⟨s, hsm⟩ - X ()) (fun _ : Unit => C ⟨s, hsm⟩ - X ())
-    (fun _ => by simp)
+    (fun _ => by simp [bind₁_X_right])
   simp only [map_sub, aeval_C, aeval_X] at hw2
   have hsub : (S.L (S.xi z) : Set κ) ∪ range α ⊆ (S.L (S.xi z) : Set κ) ∪ range α ∪ {s} :=
     subset_union_left

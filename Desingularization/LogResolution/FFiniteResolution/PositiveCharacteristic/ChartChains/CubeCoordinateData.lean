@@ -102,7 +102,7 @@ theorem trdeg_finite_of_isAffineChart {K : Type u} [Field K] [Algebra k K] (A : 
     obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hA.2.1 x
     refine ⟨Polynomial.C ⟨b, hb⟩ * Polynomial.X - Polynomial.C ⟨a, ha⟩, ?_, ?_⟩
     · intro h
-      have := congrArg (fun p => Polynomial.coeff p 1) h
+      have := congrArg (fun p => AddMonoidAlgebra.coeff p 1) h
       simp at this
       exact hb0 (by simpa using congrArg Subtype.val this)
     · simp only [map_sub, map_mul, Polynomial.aeval_C, Polynomial.aeval_X]

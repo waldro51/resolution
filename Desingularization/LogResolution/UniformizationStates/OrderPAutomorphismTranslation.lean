@@ -2,6 +2,7 @@ module
 
 public import Desingularization.LogResolution.UniformizationStates.PeriodicContraction
 public import Desingularization.CompleteValuedFields.DividedDifferenceNorm
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 @[expose] public section
 
@@ -261,7 +262,7 @@ lemma IsPeriodicContraction.coeff_single_fallingBinomial_le (H : IsPeriodicContr
       rw [norm_mul]; exact mul_le_of_le_one_left (norm_nonneg _) (norm_natCast_le_one _)
     calc ∏ k ∈ Finset.range (i - 1), ‖((k + 1 : ℕ) : P) * constantCoeff (τ a₀)‖
         ≤ ∏ _k ∈ Finset.range (i - 1), ‖constantCoeff (τ a₀)‖ :=
-          Finset.prod_le_prod (fun _ _ => norm_nonneg _) hle
+          Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) hle
       _ = ‖constantCoeff (τ a₀)‖ ^ (i - 1) := by simp
       _ ≤ ‖constantCoeff (τ a₀)‖ := pow_le_of_le_one (norm_nonneg _) H.lt.le (by omega)
   exact (mul_le_of_le_one_right (norm_nonneg _) (hh _)).trans hR
@@ -354,7 +355,7 @@ lemma norm_prod_sub_le {ι : Type*} (s : Finset ι) (x y : ι → P) {ε : ℝ} 
         (x a - y a) * ∏ i ∈ s, x i + y a * (∏ i ∈ s, x i - ∏ i ∈ s, y i) := by ring
     rw [e]
     have hX : ‖∏ i ∈ s, x i‖ ≤ 1 := by
-      rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _)
+      rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
         (fun i hi => hx i (Finset.mem_insert_of_mem hi))
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
     · rw [norm_mul]

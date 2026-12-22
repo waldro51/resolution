@@ -86,7 +86,7 @@ theorem exists_algHom_fractionRing_mul_fractionRingX (i : K →ₐ[k] K') (μ : 
     rw [hσ₀, ← map_zero (polynomialToFractionRing (ι := ι) (K' := K'))] at hP
     have h0 := polynomialToFractionRing_injective hP
     ext c
-    have := congrArg (fun G => MvPolynomial.coeff c G) h0
+    have := congrArg (fun G => AddMonoidAlgebra.coeff G c) h0
     simp only [coeff_rescaleVariables, MvPolynomial.coeff_zero] at this
     have := (mul_eq_zero.mp this).resolve_right (hμc c)
     simpa using this
@@ -119,7 +119,7 @@ theorem mem_fieldRange_of_apply_eq_constToFractionRing (i : K →ₐ[k] K') (μ 
   have h' := polynomialToFractionRing_injective h
   rw [mul_comm] at h'
   obtain ⟨c, hc⟩ := MvPolynomial.ne_zero_iff.mp hQ0
-  have e := congrArg (fun G => MvPolynomial.coeff c G) h'
+  have e := congrArg (fun G => AddMonoidAlgebra.coeff G c) h'
   simp only [MvPolynomial.coeff_C_mul, coeff_rescaleVariables] at e
   have hm : (c.prod fun b e => μ b ^ e) ≠ 0 :=
     Finsupp.prod_ne_zero_iff.mpr fun b _ => pow_ne_zero _ (hV.1.ne_zero b)

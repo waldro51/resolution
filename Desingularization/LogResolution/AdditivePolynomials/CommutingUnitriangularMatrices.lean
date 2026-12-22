@@ -646,7 +646,7 @@ lemma eval_sum_monomial_map_coeff {ι : Type*} {B : Type u} [CommRing B] [Algebr
   refine Finset.sum_congr rfl fun u _ => ?_
   rw [eval_monomial, Finsupp.prod]
   simp_rw [← map_pow (algebraMap κ B)]
-  rw [← map_prod (algebraMap κ B) (fun i => t i ^ u i), mul_comm (coeff u P),
+  rw [← map_prod (algebraMap κ B) (fun i => t i ^ u i), mul_comm (AddMonoidAlgebra.coeff P u),
     ← Algebra.smul_def, φ.map_smul, smul_eq_mul, mul_comm]
 
 end
@@ -710,7 +710,9 @@ theorem exists_injective_polynomial_hom_of_commute_unitriangular [NeZero M] (S :
       (∀ t t', E (t + t') = E t * E t') ∧ E 0 = 1 ∧ Function.Injective E ∧ (∀ g ∈ S, ∃ t, E t = g) ∧
       ∀ t a l, E t a l = eval t (P a l) := by
   classical
-  let _ : CommRing (Algebra.adjoin κ S) := Algebra.adjoinCommRingOfComm κ hSc
+  letI : IsMulCommutative (Algebra.adjoin κ S) :=
+    Algebra.isMulCommutative_adjoin κ fun x hx y hy _ => hSc x hx y hy
+  letI : CommRing (Algebra.adjoin κ S) := by open scoped IsMulCommutative in infer_instance
   set L := subalgebraLevel (Algebra.adjoin κ S)
   have hL : IsNilpotentFiltration p L M := by
     refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_⟩

@@ -71,7 +71,7 @@ lemma exists_isIsometric_algEquiv_extension (hU : FiberSystems.IsometryExtends.{
     have := hg''σ (e x)
     rw [he', hσ, RingEquiv.symm_apply_apply] at this
     exact this
-  refine ⟨AlgEquiv.ofRingEquiv (f := g'') (fun c => ?_), hg'', fun x => hcomm x⟩
+  refine ⟨AlgEquiv.ofCommutes (e := g'') (fun c => ?_), hg'', fun x => hcomm x⟩
   rw [← i.commutes, hcomm, AlgEquiv.commutes]
 
 end Desingularization.LogResolution.DeckTransformations.BlockNormsOnFibers

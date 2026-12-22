@@ -139,7 +139,7 @@ lemma binomialChangeOfBasisCoeff_self (y : Fin n → E) (J : Fin n → Fin p) : 
 lemma norm_binomialChangeOfBasisCoeff_le_one (y : Fin n → E) (hy : ∀ m, ‖y m‖ ≤ 1) (I J : Fin n → Fin p) : ‖binomialChangeOfBasisCoeff y I J‖ ≤ 1 := by
   unfold binomialChangeOfBasisCoeff
   rw [norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => ?_
   rw [norm_mul, norm_pow]
   exact mul_le_one₀ (IsUltrametricDist.norm_natCast_le_one E _) (by positivity)
     (pow_le_one₀ (norm_nonneg _) (hy m))
@@ -492,7 +492,7 @@ lemma prod_boundedSeriesX_pow (R : Fin n → Fin p) : ∏ m, boundedSeriesX (Ω 
   apply Subtype.ext
   show _ = (monomial (finsuppOfResidues R) 1 : MvPowerSeries (Fin n) Ω)
   rw [← prod_X_pow_eq_monomial R]
-  simp only [SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow, boundedSeriesX]
+  simp only [SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, boundedSeriesX]
 
 lemma prod_boundedSeriesToNormedFractionField_X_pow (R : Fin n → Fin p) :
     (∏ m, boundedSeriesToNormedFractionField n Ω (boundedSeriesX m) ^ (R m : ℕ)) = boundedSeriesToNormedFractionField n Ω (boundedSeriesMonomial R) := by
@@ -613,7 +613,7 @@ theorem isOrthonormalPBasis_toCompletion [CharP F p] {u : Fin n → F} (hu : IsO
     refine ⟨A, ?_⟩
     have hlim2 : Tendsto (fun k => ∑ R, (∏ m, toCompletion F (u m) ^ (R m : ℕ)) * toCompletion F (pthPowerExpansion hu (y k) R) ^ p)
         atTop (𝓝 (∑ R, (∏ m, toCompletion F (u m) ^ (R m : ℕ)) * A R ^ p)) :=
-      tendsto_finset_sum _ fun R _ => tendsto_const_nhds.mul ((hA R).pow p)
+      tendsto_finsetSum _ fun R _ => tendsto_const_nhds.mul ((hA R).pow p)
     have heq : (fun k => ∑ R, (∏ m, toCompletion F (u m) ^ (R m : ℕ)) * toCompletion F (pthPowerExpansion hu (y k) R) ^ p) = s := by
       funext k
       rw [← hy k]

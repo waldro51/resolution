@@ -687,7 +687,7 @@ theorem trdeg_eq_add_of_isPureTranscendentalBy {K K' : Type u} [Field K] [Algebr
     refine ⟨Polynomial.C (⟨t, ht⟩ : Algebra.adjoin L (Set.range v)) * Polynomial.X -
       Polynomial.C ⟨r, hr⟩, ?_, ?_⟩
     · intro h
-      have := congrArg (fun p => Polynomial.coeff p 1) h
+      have := congrArg (fun p => AddMonoidAlgebra.coeff p 1) h
       simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_X_one, mul_one,
         Polynomial.coeff_C, Polynomial.coeff_zero] at this
       simp at this

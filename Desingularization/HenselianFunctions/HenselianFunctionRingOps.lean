@@ -2,8 +2,10 @@ module
 
 public import Desingularization.HenselianFunctions.HenselianFunction
 public import Desingularization.HenselianFunctions.MultivariateNewtonIteration
+public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.RingTheory.MvPolynomial.Tower
 
 @[expose] public section
 

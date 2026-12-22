@@ -1113,7 +1113,7 @@ noncomputable def polyOfCoeffs (C : Subfield N) {m : ℕ} (c : Fin m → N) (hc 
 
 theorem polyOfCoeffs_coeff (C : Subfield N) {m : ℕ} (c : Fin m → N) (hc : ∀ i, c i ∈ C) (i : Fin m) :
     ((polyOfCoeffs C c hc).coeff i : N) = c i := by
-  simp only [polyOfCoeffs, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
+  simp only [polyOfCoeffs, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
   rw [Finset.sum_eq_single i]
   · simp
   · intro j _ hj; rw [if_neg (fun h => hj (Fin.ext h))]

@@ -62,7 +62,7 @@ theorem exists_extension_adjoinTuple_of_isGaussTuple (P : K →ₐ[k] Ω) (hK : 
     have : ι (C x) = IntermediateField.inclusion hM1 x := by simp [ι, evalTupleHom]
     rw [← this, hψι, eval₂_C]
     rfl
-  refine ⟨⟨ψ0, fun c => ?_⟩, hincl, fun i => ?_⟩
+  refine ⟨{ ψ0 with commutes' := fun c => ?_ }, hincl, fun i => ?_⟩
   · change ψ0 (algebraMap k (adjoinTuple K a) c) = algebraMap k Ω c
     have : algebraMap k (adjoinTuple K a) c = IntermediateField.inclusion hM1 (algebraMap k K c) := by
       ext; simp
@@ -84,7 +84,7 @@ def polynomialValues (C : ValuationChart (normValuation Ω) K) (a : Fin N → Ω
   add_mem' := by
     rintro _ _ ⟨p, hp, rfl⟩ ⟨q, hq, rfl⟩
     refine ⟨p + q, fun d => ?_, by rw [eval₂_add]⟩
-    rw [coeff_add, IntermediateField.coe_add]
+    rw [MvPolynomial.coeff_add, IntermediateField.coe_add]
     exact add_mem (hp _) (hq _)
   algebraMap_mem' c := by
     refine ⟨MvPolynomial.C (algebraMap k K c), fun d => ?_, by simp⟩

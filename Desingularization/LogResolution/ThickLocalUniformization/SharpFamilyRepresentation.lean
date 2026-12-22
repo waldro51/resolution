@@ -4,7 +4,7 @@ public import Desingularization.LogResolution.FFiniteResolution.PositiveCharacte
 public import Desingularization.LogResolution.ThickLocalUniformization.BoundedSeriesSubstitution
 public import Mathlib.Algebra.EuclideanDomain.Field
 public import Mathlib.Algebra.MvPolynomial.Cardinal
-public import Mathlib.Data.Finite.Sum
+public import Mathlib.Basic.Finite.Sum
 public import Mathlib.RingTheory.Localization.Cardinality
 public import Mathlib.Tactic.LinearCombination
 public import Desingularization.LogResolution.ThickLocalUniformization.SharpClosurePBasis

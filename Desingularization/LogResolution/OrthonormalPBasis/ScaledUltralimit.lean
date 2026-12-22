@@ -160,9 +160,9 @@ lemma norm_sum_le_one {ι : Type*} (s : Finset ι) (f : ι → E) (h : ∀ i ∈
 
 def HasPivotBasis {σ : Type*} (V : Submodule E (MvPolynomial σ E)) : Prop :=
   ∃ (d : ℕ) (G : Fin d → MvPolynomial σ E) (β : Fin d → σ →₀ ℕ),
-    (∀ s, G s ∈ V) ∧ (∀ s α, ‖coeff α (G s)‖ ≤ 1) ∧
-    (∀ s s', coeff (β s') (G s) = if s = s' then 1 else 0) ∧
-    ∀ Q ∈ V, Q = ∑ s, coeff (β s) Q • G s
+    (∀ s, G s ∈ V) ∧ (∀ s α, ‖AddMonoidAlgebra.coeff (G s) α‖ ≤ 1) ∧
+    (∀ s s', AddMonoidAlgebra.coeff (G s) (β s') = if s = s' then 1 else 0) ∧
+    ∀ Q ∈ V, Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • G s
 
 lemma hasPivotBasis_bot {σ : Type*} : HasPivotBasis (⊥ : Submodule E (MvPolynomial σ E)) :=
   ⟨0, Fin.elim0, Fin.elim0, fun s => s.elim0, fun s => s.elim0, fun s => s.elim0,
@@ -183,15 +183,15 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
     obtain ⟨v, hvV, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hb
     have hsupp : v.support.Nonempty :=
       Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, MvPolynomial.support_eq_empty])
-    obtain ⟨β, hβ, hmax⟩ := Finset.exists_max_image v.support (fun α => ‖coeff α v‖) hsupp
-    have hc0 : coeff β v ≠ 0 := (MvPolynomial.mem_support_iff).1 hβ
-    set c := coeff β v with hc
+    obtain ⟨β, hβ, hmax⟩ := Finset.exists_max_image v.support (fun α => ‖AddMonoidAlgebra.coeff v α‖) hsupp
+    have hc0 : AddMonoidAlgebra.coeff v β ≠ 0 := (MvPolynomial.mem_support_iff).1 hβ
+    set c := AddMonoidAlgebra.coeff v β with hc
     let v₀ := c⁻¹ • v
     have hv₀V : v₀ ∈ V := V.smul_mem _ hvV
-    have hv₀β : coeff β v₀ = 1 := by simp [v₀, coeff_smul, ← hc, inv_mul_cancel₀ hc0]
-    have hv₀le : ∀ α, ‖coeff α v₀‖ ≤ 1 := by
+    have hv₀β : AddMonoidAlgebra.coeff v₀ β = 1 := by simp [v₀, MvPolynomial.coeff_smul, ← hc, inv_mul_cancel₀ hc0]
+    have hv₀le : ∀ α, ‖AddMonoidAlgebra.coeff v₀ α‖ ≤ 1 := by
       intro α
-      simp only [v₀, coeff_smul, smul_eq_mul, norm_mul, norm_inv]
+      simp only [v₀, MvPolynomial.coeff_smul, smul_eq_mul, norm_mul, norm_inv]
       by_cases hα : α ∈ v.support
       · have := hmax α hα
         have hpos : 0 < ‖c‖ := norm_pos_iff.2 hc0
@@ -207,18 +207,18 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
     have hV' : FiniteDimensional E V' := Submodule.finiteDimensional_of_le inf_le_left
     have hr := Submodule.finrank_lt_finrank_of_lt hlt
     obtain ⟨d, G, β', hGV, hGle, hGp, hGsp⟩ := ih V' hV' (by omega)
-    have hGβ : ∀ s, coeff β (G s) = 0 := fun s => by
+    have hGβ : ∀ s, AddMonoidAlgebra.coeff (G s) β = 0 := fun s => by
       have := (Submodule.mem_inf.1 (hGV s)).2
       rwa [LinearMap.mem_ker, MvPolynomial.lcoeff_apply] at this
-    let v₁ := v₀ - ∑ s, coeff (β' s) v₀ • G s
+    let v₁ := v₀ - ∑ s, AddMonoidAlgebra.coeff v₀ (β' s) • G s
     have hv₁V : v₁ ∈ V := V.sub_mem hv₀V (V.sum_mem fun s _ =>
       V.smul_mem _ (Submodule.mem_inf.1 (hGV s)).1)
-    have hcoef : ∀ α, coeff α v₁ = coeff α v₀ - ∑ s, coeff (β' s) v₀ * coeff α (G s) := by
-      intro α; simp [v₁, coeff_sum, coeff_smul]
-    have hv₁β : coeff β v₁ = 1 := by rw [hcoef]; simp [hGβ, hv₀β]
-    have hv₁β' : ∀ t, coeff (β' t) v₁ = 0 := by
+    have hcoef : ∀ α, AddMonoidAlgebra.coeff v₁ α = AddMonoidAlgebra.coeff v₀ α - ∑ s, AddMonoidAlgebra.coeff v₀ (β' s) * AddMonoidAlgebra.coeff (G s) α := by
+      intro α; simp [v₁, coeff_sum, MvPolynomial.coeff_smul]
+    have hv₁β : AddMonoidAlgebra.coeff v₁ β = 1 := by rw [hcoef]; simp [hGβ, hv₀β]
+    have hv₁β' : ∀ t, AddMonoidAlgebra.coeff v₁ (β' t) = 0 := by
       intro t; rw [hcoef]; simp [hGp]
-    have hv₁le : ∀ α, ‖coeff α v₁‖ ≤ 1 := by
+    have hv₁le : ∀ α, ‖AddMonoidAlgebra.coeff v₁ α‖ ≤ 1 := by
       intro α; rw [hcoef]
       rw [sub_eq_add_neg]
       refine le_trans (IsUltrametricDist.norm_add_le_max _ _) (max_le (hv₀le α) ?_)
@@ -242,14 +242,14 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
     · intro Q hQ
       rw [Fin.sum_univ_succ]
       simp only [Fin.cons_zero, Fin.cons_succ]
-      set q := coeff β Q
+      set q := AddMonoidAlgebra.coeff Q β
       have hQ' : Q - q • v₁ ∈ V' := by
         refine Submodule.mem_inf.2 ⟨V.sub_mem hQ (V.smul_mem _ hv₁V), ?_⟩
-        rw [LinearMap.mem_ker, MvPolynomial.lcoeff_apply, coeff_sub, coeff_smul, hv₁β]
+        rw [LinearMap.mem_ker, MvPolynomial.lcoeff_apply, MvPolynomial.coeff_sub, MvPolynomial.coeff_smul, hv₁β]
         simp [q]
       have := hGsp _ hQ'
-      have e2 : ∀ s, coeff (β' s) (Q - q • v₁) = coeff (β' s) Q := fun s => by
-        simp [coeff_sub, coeff_smul, hv₁β']
+      have e2 : ∀ s, AddMonoidAlgebra.coeff (Q - q • v₁) (β' s) = AddMonoidAlgebra.coeff Q (β' s) := fun s => by
+        simp [MvPolynomial.coeff_sub, MvPolynomial.coeff_smul, hv₁β']
       simp only [e2] at this
       rw [← this]; abel
 end
@@ -375,12 +375,12 @@ lemma map_mem_span_image (T : E →+* H) {S : Set (MvPolynomial (Fin m) E)} {P :
     exact Submodule.smul_mem _ _ hx
 
 lemma eq_sum_coeff_smul_of_mem_span {d : ℕ} (F : Fin d → MvPolynomial (Fin m) H) (β : Fin d → Fin m →₀ ℕ)
-    (hp : ∀ s s', coeff (β s') (F s) = if s = s' then 1 else 0) (Q : MvPolynomial (Fin m) H)
-    (hQ : Q ∈ Submodule.span H (Set.range F)) : Q = ∑ s, coeff (β s) Q • F s := by
+    (hp : ∀ s s', AddMonoidAlgebra.coeff (F s) (β s') = if s = s' then 1 else 0) (Q : MvPolynomial (Fin m) H)
+    (hQ : Q ∈ Submodule.span H (Set.range F)) : Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • F s := by
   obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun H).1 hQ
   refine Finset.sum_congr rfl fun s _ => ?_
   congr 1
-  simp [coeff_sum, coeff_smul, hp]
+  simp [coeff_sum, MvPolynomial.coeff_smul, hp]
 
 lemma map_mul_map_inv_eq_one (T : E →+* H) (M : Matrix (Fin m) (Fin m) E) (huM : IsUnit M.det) :
     M.map T * M⁻¹.map T = 1 := by
@@ -389,7 +389,7 @@ lemma map_mul_map_inv_eq_one (T : E →+* H) (M : Matrix (Fin m) (Fin m) E) (huM
 
 lemma linearSubst_inv_map_mem_span (T : E →+* H) (I : Set (MvPolynomial (Fin m) E)) (M : Matrix (Fin m) (Fin m) E)
     (huM : IsUnit M.det) {d : ℕ} (G : Fin d → MvPolynomial (Fin m) E) (β : Fin d → Fin m →₀ ℕ)
-    (hGsp : ∀ Q, linearSubst M Q ∈ Submodule.span E I → Q = ∑ s, coeff (β s) Q • G s)
+    (hGsp : ∀ Q, linearSubst M Q ∈ Submodule.span E I → Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • G s)
     (w : MvPolynomial (Fin m) H) (hw : w ∈ Submodule.span H (map T '' I)) :
     linearSubst (M⁻¹.map T) w ∈ Submodule.span H (Set.range fun s' => map T (G s')) := by
   induction hw using Submodule.span_induction with
@@ -416,10 +416,10 @@ theorem linearSubst_map_mul_inv_eq_sum_coeff_smul (T₁ T₂ : E →+* H) (I : S
     (hM : IsLowerTriangular M) (hMd : ∀ a, M a a ≠ 0) {d : ℕ}
     (G : Fin d → MvPolynomial (Fin m) E) (β : Fin d → Fin m →₀ ℕ)
     (hGV : ∀ s, linearSubst M (G s) ∈ Submodule.span E I)
-    (hGp : ∀ s s', coeff (β s') (G s) = if s = s' then 1 else 0)
-    (hGsp : ∀ Q, linearSubst M Q ∈ Submodule.span E I → Q = ∑ s, coeff (β s) Q • G s) (s : Fin d) :
+    (hGp : ∀ s s', AddMonoidAlgebra.coeff (G s) (β s') = if s = s' then 1 else 0)
+    (hGsp : ∀ Q, linearSubst M Q ∈ Submodule.span E I → Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • G s) (s : Fin d) :
     linearSubst (M.map T₁ * (M.map T₂)⁻¹) (map T₁ (G s)) =
-      ∑ s', coeff (β s') (linearSubst (M.map T₁ * (M.map T₂)⁻¹) (map T₁ (G s))) • map T₂ (G s') := by
+      ∑ s', AddMonoidAlgebra.coeff (linearSubst (M.map T₁ * (M.map T₂)⁻¹) (map T₁ (G s))) (β s') • map T₂ (G s') := by
   have hM2 : IsLowerTriangular (M.map T₂) := fun a l h => by simp [Matrix.map_apply, hM a l h]
   have hM2d : ∀ a, (M.map T₂) a a ≠ 0 := fun a => by
     simp only [Matrix.map_apply]

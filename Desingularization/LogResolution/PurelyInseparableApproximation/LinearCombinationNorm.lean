@@ -1,6 +1,7 @@
 module
 
 public import Desingularization.LogResolution.PurelyInseparableApproximation.TateSpanFiniteness
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 @[expose] public section
 

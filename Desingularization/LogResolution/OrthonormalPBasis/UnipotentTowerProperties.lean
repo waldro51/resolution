@@ -149,7 +149,7 @@ theorem isBelowDegree_linearSubst_monomial_sub (hmo : IsVariableOrderMonotone mo
   have hdeg : mo.degree (monomial β (1 : R)) = β := by simp [mo.degree_monomial]
   have hlc : mo.leadingCoeff (monomial β (1 : R)) = 1 := mo.leadingCoeff_monomial 1
   intro d hd
-  rw [mem_support_iff, coeff_sub, coeff_monomial] at hd
+  rw [mem_support_iff, MvPolynomial.coeff_sub, coeff_monomial] at hd
   by_cases hdb : d = β
   · subst hdb
     exfalso; apply hd
@@ -165,7 +165,7 @@ theorem isBelowDegree_linearSubst_monomial_sub (hmo : IsVariableOrderMonotone mo
 
 theorem isBelowDegree_linearSubst_sub (hmo : IsVariableOrderMonotone mo) (hg : IsLowerUnitriangular g) (f : MvPolynomial (Fin m) R) :
     IsBelowDegree mo (linearSubst g f - f) (mo.degree f) := by
-  have e : linearSubst g f - f = ∑ β ∈ f.support, coeff β f • (linearSubst g (monomial β 1) - monomial β 1) := by
+  have e : linearSubst g f - f = ∑ β ∈ f.support, AddMonoidAlgebra.coeff f β • (linearSubst g (monomial β 1) - monomial β 1) := by
     conv_lhs => rw [f.as_sum]
     rw [map_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun β _ => ?_
@@ -193,9 +193,9 @@ def polyWithCoeffsIn (O : Subring R) : Subring (MvPolynomial (Fin m) R) where
     rw [coeff_one]; split_ifs
     · exact O.one_mem
     · exact O.zero_mem
-  add_mem' hf hq β := by rw [coeff_add]; exact O.add_mem (hf β) (hq β)
-  zero_mem' β := by rw [coeff_zero]; exact O.zero_mem
-  neg_mem' hf β := by rw [coeff_neg]; exact O.neg_mem (hf β)
+  add_mem' hf hq β := by rw [MvPolynomial.coeff_add]; exact O.add_mem (hf β) (hq β)
+  zero_mem' β := by rw [MvPolynomial.coeff_zero, Finsupp.zero_apply]; exact O.zero_mem
+  neg_mem' hf β := by rw [MvPolynomial.coeff_neg]; exact O.neg_mem (hf β)
 
 theorem mem_polyWithCoeffsIn_iff {O : Subring R} {f : MvPolynomial (Fin m) R} : f ∈ polyWithCoeffsIn O ↔ ∀ β, f.coeff β ∈ O :=
   Iff.rfl
@@ -282,7 +282,7 @@ theorem exists_span_eq_monic_injective_degree : ∀ (k : ℕ) (W : Submodule κ 
       (show mo.toSyn (mo.degree f) ∈ D by simp only [D, Set.mem_ofPred_eq]; exact ⟨f, hf, h0, rfl⟩)
   set δ := mo.degree f₀ with hδ
   let W' : Submodule κ (MvPolynomial (Fin m) κ) := W ⊓ LinearMap.ker (lcoeff κ δ)
-  have memW' : ∀ f, f ∈ W' ↔ f ∈ W ∧ coeff δ f = 0 := fun f => by
+  have memW' : ∀ f, f ∈ W' ↔ f ∈ W ∧ AddMonoidAlgebra.coeff f δ = 0 := fun f => by
     simp only [W', Submodule.mem_inf, LinearMap.mem_ker, lcoeff_apply]
   have hW'lt : W' < W := by
     refine lt_of_le_of_ne inf_le_left (fun h => ?_)
@@ -304,8 +304,8 @@ theorem exists_span_eq_monic_injective_degree : ∀ (k : ℕ) (W : Submodule κ 
   set f₁ := (mo.leadingCoeff f₀)⁻¹ • f₀ with hf₁
   have hsupp : f₁.support = f₀.support := support_smul_eq hc f₀
   have hdeg1 : mo.degree f₁ = δ := by unfold MonomialOrder.degree; rw [hsupp]; rfl
-  have hcoef1 : coeff δ f₁ = 1 := by
-    rw [hf₁, coeff_smul, smul_eq_mul]
+  have hcoef1 : AddMonoidAlgebra.coeff f₁ δ = 1 := by
+    rw [hf₁, MvPolynomial.coeff_smul, smul_eq_mul]
     exact inv_mul_cancel₀ (mo.leadingCoeff_ne_zero_iff.mpr hf₀)
   have hmon1 : mo.Monic f₁ := by
     unfold MonomialOrder.Monic MonomialOrder.leadingCoeff; rw [hdeg1]; exact hcoef1
@@ -317,11 +317,11 @@ theorem exists_span_eq_monic_injective_degree : ∀ (k : ℕ) (W : Submodule κ 
       rw [Submodule.span_singleton_le_iff_mem]; exact hf₁W
     · intro w hw
       rw [hspan, Submodule.mem_sup]
-      refine ⟨coeff δ w • f₁, Submodule.mem_span_singleton.mpr ⟨_, rfl⟩, w - coeff δ w • f₁, ?_,
+      refine ⟨AddMonoidAlgebra.coeff w δ • f₁, Submodule.mem_span_singleton.mpr ⟨_, rfl⟩, w - AddMonoidAlgebra.coeff w δ • f₁, ?_,
         by abel⟩
       rw [memW']
       refine ⟨W.sub_mem hw (W.smul_mem _ hf₁W), ?_⟩
-      rw [coeff_sub, coeff_smul, smul_eq_mul, hcoef1, mul_one, sub_self]
+      rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_smul, smul_eq_mul, hcoef1, mul_one, sub_self]
   · intro s
     refine Fin.cases ?_ (fun s => ?_) s
     · simpa using hmon1

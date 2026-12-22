@@ -74,7 +74,7 @@ lemma residue_sum_mul_pow {m : ℕ} (h : Fin m → P) (hh : ∀ i, ‖h i‖ ≤
 
 lemma residuePolynomial_ne_zero {m : ℕ} (h : Fin m → P) (i0 : Fin m) (h1 : h i0 = 1) : residuePolynomial h ≠ 0 := by
   intro h0
-  have := congrArg (fun q => Polynomial.coeff q (i0 : ℕ)) h0
+  have := congrArg (fun q => AddMonoidAlgebra.coeff q (i0 : ℕ)) h0
   simp only [residuePolynomial, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at this
   rw [Finset.sum_eq_single i0] at this
   · rw [if_pos rfl, h1] at this

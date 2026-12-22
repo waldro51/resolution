@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.AdicCompletionRepresentative
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitFunctionClosure

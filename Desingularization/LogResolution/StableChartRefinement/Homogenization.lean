@@ -796,7 +796,7 @@ theorem nnnorm_prod_pow_le_pow_degree (s : Fin e → F) (M : ℝ≥0) (hM : ∀ 
     ‖d.prod fun n k => s n ^ k‖₊ ≤ M ^ d.degree := by
   rw [Finsupp.prod_fintype _ _ (by simp), Finsupp.degree_eq_sum, nnnorm_prod,
     ← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_le_prod' fun i _ => by
+  exact Finset.prod_le_prod fun i _ => by
     rw [nnnorm_pow]; exact pow_le_pow_left₀ zero_le (hM i) _
 
 theorem nnnorm_le_one_of_pow_add_eval₂_eq_zero (φ : B →+* F) (hφ : ∀ c, ‖φ c‖₊ ≤ 1) {q : ℕ} (Lo : Fin e → MvPolynomial (Fin e) B)

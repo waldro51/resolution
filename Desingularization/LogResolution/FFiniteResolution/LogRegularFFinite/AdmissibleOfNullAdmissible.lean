@@ -89,7 +89,7 @@ noncomputable def linearPart {κ : Type*} [CommRing κ] (P : MvPowerSeries σ κ
   ∑ j : σ, MvPolynomial.monomial (Finsupp.single j 1) (coeff (Finsupp.single j 1) P)
 
 theorem coeff_lin {κ : Type*} [CommRing κ] (P : MvPowerSeries σ κ) (d : σ →₀ ℕ) :
-    MvPolynomial.coeff d (linearPart P) = if d.degree = 1 then coeff d P else 0 := by
+    AddMonoidAlgebra.coeff (linearPart P) d = if d.degree = 1 then coeff d P else 0 := by
   classical
   simp only [linearPart, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
   by_cases hd : d.degree = 1
@@ -208,7 +208,7 @@ theorem eq_zero_of_map_eq_zero_of_aeval_lin_injective [IsNoetherianRing S] (ψ :
       · exact hhom.coeff_eq_zero (by rw [one_mul]; exact hd)
     have hQ0 : Q.map (IsLocalRing.residue S) = 0 := hinj (by rw [hP, map_zero])
     have hc : ∀ d, Q.coeff d ∈ m := fun d => by
-      have := congrArg (MvPolynomial.coeff d) hQ0
+      have := congrArg (AddMonoidAlgebra.coeff · d) hQ0
       rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at this
       exact (IsLocalRing.residue_eq_zero_iff _).1 this
     rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq']

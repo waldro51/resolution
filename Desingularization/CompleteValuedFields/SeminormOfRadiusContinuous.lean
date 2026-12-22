@@ -97,7 +97,7 @@ theorem le_gaussNorm_mul (hv : IsMulUltrametricSeminorm v) (hr : 0 ≤ r) (f g :
   rcases (gaussNorm_nonneg hv hr g).eq_or_lt with hg0 | hgp
   · rw [← hg0, mul_zero]; exact gaussNorm_nonneg hv hr _
   refine le_trans (le_of_eq ?_) (le_gaussNorm hv hr (f * g) (i + j))
-  rw [coeff_mul, IsNonarchimedean.apply_sum_eq_of_lt (k := (i, j)) hv.na (fun a => (hv.neg a).symm)
+  rw [coeff_mul, IsNonarchimedean.apply_sum_eq_of_lt (k := (i, j)) _ hv.na hv.neg
     (Finset.HasAntidiagonal.mem_antidiagonal.mpr rfl), hi, hj, hv.mul, pow_add]
   · ring
   intro x hx hne
@@ -142,19 +142,19 @@ noncomputable def taylorExpansion (f : R[X]) : R[X][X] :=
 
 theorem coeff_taylorExpansion (f : R[X]) (k : ℕ) : (taylorExpansion f).coeff k = hasseDeriv k f := by
   rw [taylorExpansion, finsetSum_coeff]
-  simp only [coeff_monomial]
+  simp only [coeff_monomial, Finsupp.single_apply]
   rw [Finset.sum_ite_eq']
   split_ifs with h
   · rfl
   · rw [hasseDeriv_eq_zero_of_lt_natDegree]; simp at h; omega
 
 theorem taylorExpansion_mul (f g : R[X]) : taylorExpansion (f * g) = taylorExpansion f * taylorExpansion g := by
-  ext1 k
+  apply Polynomial.ext; intro k
   rw [coeff_taylorExpansion, coeff_mul, hasseDeriv_mul]
   simp only [coeff_taylorExpansion]
 
 theorem taylorExpansion_add (f g : R[X]) : taylorExpansion (f + g) = taylorExpansion f + taylorExpansion g := by
-  ext1 k; simp [coeff_taylorExpansion, coeff_add]
+  apply Polynomial.ext; intro k; simp [coeff_taylorExpansion, coeff_add]
 
 end
 
@@ -275,8 +275,8 @@ theorem exists_eval_le_hasseDeriv_mul_pow (hv : IsMulUltrametricSeminorm v) (hv1
   rcases (taylor (X : R[X]) (h.map C)).support.eq_empty_or_nonempty with he | hne
   · rw [he, Finset.sum_empty, hv.zero]
     exact ⟨0, mul_nonneg (hv.nonneg _) (pow_nonneg (hv.nonneg _) _)⟩
-  obtain ⟨j, -, hj⟩ := IsNonarchimedean.finset_image_add_of_nonempty (f := v) hv.na
-    (fun i => ι (hasseDeriv i h * (C c - X) ^ i)) hne
+  obtain ⟨j, -, hj⟩ := IsNonarchimedean.finset_image_add_of_nonempty (f := v)
+    (fun i => ι (hasseDeriv i h * (C c - X) ^ i)) hv.na hne
   refine ⟨j, hj.trans (le_of_eq ?_)⟩
   rw [map_mul, hv.mul, map_pow, hv.map_pow hv1, ← neg_sub, map_neg, hv.neg]
 

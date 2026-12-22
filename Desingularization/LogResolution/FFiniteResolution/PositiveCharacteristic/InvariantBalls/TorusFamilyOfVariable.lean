@@ -203,13 +203,13 @@ theorem compRenameFinOne_mem_polynomialSubalgebra (S₀ : Subalgebra k K) :
       · exact C_mem_coeffSubalgebra hvS
   exact fun f hf => this hf
 
-theorem exists_mul_eq_polynomial_compRenameFinOne (hV : IsPureTranscendentalBy i v) (f : K') : ∃ Nn Q : MvPolynomial (Fin 1) K', MvPolynomial.coeff 0 Q = 1 ∧
+theorem exists_mul_eq_polynomial_compRenameFinOne (hV : IsPureTranscendentalBy i v) (f : K') : ∃ Nn Q : MvPolynomial (Fin 1) K', AddMonoidAlgebra.coeff Q 0 = 1 ∧
       compRenameFinOne τ' f * (Q : MvPowerSeries (Fin 1) K') = (Nn : MvPowerSeries (Fin 1) K') := by
   classical
-  have cc : ∀ Q : MvPolynomial (Fin 1) K', MvPolynomial.coeff 0 Q = MvPolynomial.constantCoeff Q :=
-    fun Q => (congrFun MvPolynomial.constantCoeff_eq Q).symm
+  have cc : ∀ Q : MvPolynomial (Fin 1) K', AddMonoidAlgebra.coeff Q 0 = MvPolynomial.constantCoeff Q :=
+    fun Q => (MvPolynomial.constantCoeff_eq Q).symm
   let S : Subalgebra k K' :=
-    { carrier := {f | ∃ Nn Q : MvPolynomial (Fin 1) K', MvPolynomial.coeff 0 Q = 1 ∧
+    { carrier := {f | ∃ Nn Q : MvPolynomial (Fin 1) K', AddMonoidAlgebra.coeff Q 0 = 1 ∧
         compRenameFinOne τ' f * (Q : MvPowerSeries (Fin 1) K') = (Nn : MvPowerSeries (Fin 1) K')}
       mul_mem' := by
         rintro f h ⟨N₁, Q₁, hQ₁, hτ₁⟩ ⟨N₂, Q₂, hQ₂, hτ₂⟩
@@ -229,7 +229,7 @@ theorem exists_mul_eq_polynomial_compRenameFinOne (hV : IsPureTranscendentalBy i
   · by_cases h0 : x = 0
     · rw [h0, inv_zero]; exact S.zero_mem
     obtain ⟨Nn, Q, hQ, hτ⟩ := hx
-    have hN0 : MvPolynomial.coeff 0 Nn = x := by
+    have hN0 : AddMonoidAlgebra.coeff Nn 0 = x := by
       have := congrArg (fun F => MvPowerSeries.coeff (0 : Fin 1 →₀ ℕ) F) hτ
       simp only [MvPolynomial.coeff_coe] at this
       rw [← this, coeff_zero_eq_constantCoeff_apply, map_mul, constantCoeff_compRenameFinOne hi hv hV,
@@ -278,16 +278,16 @@ theorem compRenameFinOne_isCarriedBy_adjoin (hV : IsPureTranscendentalBy i v) (h
 theorem exists_mul_eq_polynomial_compRenameFinOne_of_ringEquiv {Ω : Type u} [NormedField Ω] [Algebra k Ω] {N : ℕ} (hV : IsPureTranscendentalBy i v) (P' : K' →ₐ[k] Ω)
     (a : Fin N → Ω) (l : Fin N) (g : Ω ≃+* Ω) (hgi : ∀ f, g (P' (i f)) = P' (i f))
     (hgv : ∀ b', g (P' (v b')) = if b' = b then P' (v b') * (1 + a l) else P' (v b')) (f : K') :
-    ∃ Nn Q : MvPolynomial (Fin 1) K', MvPolynomial.coeff 0 Q = 1 ∧
+    ∃ Nn Q : MvPolynomial (Fin 1) K', AddMonoidAlgebra.coeff Q 0 = 1 ∧
       compRenameFinOne τ' f * (Q : MvPowerSeries (Fin 1) K') = (Nn : MvPowerSeries (Fin 1) K') ∧
       g (P' f) * MvPolynomial.eval₂ (P' : K' →+* Ω) (fun _ => a l) Q =
         MvPolynomial.eval₂ (P' : K' →+* Ω) (fun _ => a l) Nn := by
   classical
-  have cc : ∀ Q : MvPolynomial (Fin 1) K', MvPolynomial.coeff 0 Q = MvPolynomial.constantCoeff Q :=
-    fun Q => (congrFun MvPolynomial.constantCoeff_eq Q).symm
+  have cc : ∀ Q : MvPolynomial (Fin 1) K', AddMonoidAlgebra.coeff Q 0 = MvPolynomial.constantCoeff Q :=
+    fun Q => (MvPolynomial.constantCoeff_eq Q).symm
   let ev := MvPolynomial.eval₂Hom (P' : K' →+* Ω) (fun _ : Fin 1 => a l)
   let S : Subalgebra k K' :=
-    { carrier := {f | ∃ Nn Q : MvPolynomial (Fin 1) K', MvPolynomial.coeff 0 Q = 1 ∧
+    { carrier := {f | ∃ Nn Q : MvPolynomial (Fin 1) K', AddMonoidAlgebra.coeff Q 0 = 1 ∧
         compRenameFinOne τ' f * (Q : MvPowerSeries (Fin 1) K') = (Nn : MvPowerSeries (Fin 1) K') ∧
         g (P' f) * ev Q = ev Nn}
       mul_mem' := by
@@ -313,7 +313,7 @@ theorem exists_mul_eq_polynomial_compRenameFinOne_of_ringEquiv {Ω : Type u} [No
   · by_cases h0 : x = 0
     · rw [h0, inv_zero]; exact S.zero_mem
     obtain ⟨Nn, Q, hQ, hτ, hg⟩ := hx
-    have hN0 : MvPolynomial.coeff 0 Nn = x := by
+    have hN0 : AddMonoidAlgebra.coeff Nn 0 = x := by
       have := congrArg (fun F => MvPowerSeries.coeff (0 : Fin 1 →₀ ℕ) F) hτ
       simp only [MvPolynomial.coeff_coe] at this
       rw [← this, coeff_zero_eq_constantCoeff_apply, map_mul, constantCoeff_compRenameFinOne hi hv hV,

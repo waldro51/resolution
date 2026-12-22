@@ -68,7 +68,7 @@ theorem eq_zero_of_sum_smul_prodOneAddXZPow_eq_zero (F : Finset (ι → ℤ)) (c
   simp only [map_sum, map_smul, map_prod, map_pow, map_add, map_one, MvPolynomial.aeval_X, add_sub_cancel,
     map_zero] at h5
   intro p0 hp0
-  have h6 := congrArg (MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (q p0))) h5
+  have h6 := congrArg (AddMonoidAlgebra.coeff · (Finsupp.equivFunOnFinite.symm (q p0))) h5
   rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero] at h6
   rw [Finset.sum_eq_single p0] at h6
   · have hm : (∏ i, (MvPolynomial.X i : MvPolynomial ι k) ^ q p0 i) =

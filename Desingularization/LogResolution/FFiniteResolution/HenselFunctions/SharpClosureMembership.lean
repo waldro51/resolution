@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
 public import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
 public import Mathlib.Analysis.Normed.Field.Lemmas
@@ -27,7 +28,7 @@ private lemma norm_prod_sub_prod_le {ι : Type*} (s : Finset ι) (x x' : ι → 
     have e : x j * ∏ i ∈ s, x i - x' j * ∏ i ∈ s, x' i =
         x j * (∏ i ∈ s, x i - ∏ i ∈ s, x' i) + (x j - x' j) * ∏ i ∈ s, x' i := by ring
     have hp : ‖∏ i ∈ s, x' i‖ ≤ 1 := by
-      rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hx' i
+      rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => hx' i
     rw [e]
     refine Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.UniqueSolutionOnBall.norm_add_le_of_le ?_ ?_
     · simpa using Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.UniqueSolutionOnBall.norm_mul_le_of_le (hx j) ih zero_le_one

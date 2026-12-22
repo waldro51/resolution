@@ -80,12 +80,12 @@ theorem coeff_zero_evalAt_rename_eq_aeval (hP : ∀ f, ‖P₀ f‖ = v f) {p : 
   classical
   rw [coeff_zero_evalAt_rename_castSucc hP (fun m => (hP _).symm.trans_le (hp1 m)), aeval_eq_eval₂Hom, coe_eval₂Hom,
     eval₂_eq']
-  have h1 : ∑ m ∈ p.support, (P₀ (coeff m p)).coeff 0 * ∏ i, α₀ i ^ m i =
-      ∑ m ∈ p.support ∪ r.support, (P₀ (coeff m p)).coeff 0 * ∏ i, α₀ i ^ m i :=
+  have h1 : ∑ m ∈ p.support, (P₀ (AddMonoidAlgebra.coeff p m)).coeff 0 * ∏ i, α₀ i ^ m i =
+      ∑ m ∈ p.support ∪ r.support, (P₀ (AddMonoidAlgebra.coeff p m)).coeff 0 * ∏ i, α₀ i ^ m i :=
     Finset.sum_subset Finset.subset_union_left (fun m _ hm => by
       rw [notMem_support_iff.1 hm, map_zero, Desingularization.AbsorbingWords.RealHahnSeries.coeff_zero, zero_mul])
-  have h2 : ∑ m ∈ r.support, (algebraMap (Desingularization.AbsorbingWords.GaussPointIsometries.residueIntermediateField P₀) κ) (coeff m r) * ∏ i, α₀ i ^ m i =
-      ∑ m ∈ p.support ∪ r.support, (algebraMap (Desingularization.AbsorbingWords.GaussPointIsometries.residueIntermediateField P₀) κ) (coeff m r) * ∏ i, α₀ i ^ m i :=
+  have h2 : ∑ m ∈ r.support, (algebraMap (Desingularization.AbsorbingWords.GaussPointIsometries.residueIntermediateField P₀) κ) (AddMonoidAlgebra.coeff r m) * ∏ i, α₀ i ^ m i =
+      ∑ m ∈ p.support ∪ r.support, (algebraMap (Desingularization.AbsorbingWords.GaussPointIsometries.residueIntermediateField P₀) κ) (AddMonoidAlgebra.coeff r m) * ∏ i, α₀ i ^ m i :=
     Finset.sum_subset Finset.subset_union_right (fun m _ hm => by
       rw [notMem_support_iff.1 hm, map_zero, zero_mul])
   rw [h1, h2]

@@ -41,10 +41,7 @@ lemma spanIn_subset_radicalIn {R : Subalgebra k K} {S J : Set K} (h : S ⊆ radi
     obtain ⟨hx1, hx2⟩ := mem_radicalIn_iff.1 hx
     refine mem_radicalIn_iff.2 ⟨?_, ?_⟩
     · rw [Subalgebra.smul_def]; exact mul_mem a.2 hx1
-    · have := Ideal.mul_mem_left _ a hx2
-      convert this using 1
-      apply Subtype.ext
-      simp [Subalgebra.smul_def]
+    · exact Ideal.mul_mem_left _ a hx2
 
 lemma spanIn_subset_of_le {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} : spanIn R S ⊆ spanIn R' S := by
   intro x hx
@@ -55,9 +52,7 @@ lemma spanIn_subset_of_le {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} : s
   | zero => exact zero_mem _
   | add x y _ _ hx hy => exact add_mem hx hy
   | smul a x _ hx =>
-    have := Submodule.smul_mem _ (⟨(a : K), h a.2⟩ : R') hx
-    convert this using 1
-    simp [Subalgebra.smul_def]
+    exact Submodule.smul_mem _ (⟨(a : K), h a.2⟩ : R') hx
 
 lemma radicalIn_subset_of_le {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} : radicalIn R S ⊆ radicalIn R' S := by
   rintro f ⟨hf, n, hn⟩
@@ -189,9 +184,7 @@ theorem residueImageSet_spanIn_subset {R : Subalgebra k K} (hRξ : R ≤ ξ) {R'
       refine ⟨hm, ?_⟩
       have : (⟨a • x, hm⟩ : ξ) = ⟨(a : K), ha⟩ * ⟨x, hx1⟩ := Subtype.ext (by simp [Subalgebra.smul_def])
       rw [this, map_mul]
-      have h2 := Submodule.smul_mem _ (⟨ρ ⟨(a : K), ha⟩, hR' (map_mem_residueImage _ a.2)⟩ : R') hx2
-      convert h2 using 1
-      rw [Subalgebra.smul_def, smul_eq_mul]
+      exact Submodule.smul_mem _ (⟨ρ ⟨(a : K), ha⟩, hR' (map_mem_residueImage _ a.2)⟩ : R') hx2
   obtain ⟨h, hm⟩ := key f hf
   exact hm
 

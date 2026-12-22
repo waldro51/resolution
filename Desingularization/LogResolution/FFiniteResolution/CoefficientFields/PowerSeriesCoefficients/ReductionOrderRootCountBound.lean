@@ -24,7 +24,7 @@ theorem X_sub_one_pow_mul_dvd_of_choose_sum_eq_zero {κ : Type*} [Field κ] (p :
     refine Finset.sum_congr rfl fun t _ => ?_
     rw [mul_comp, C_comp, X_pow_comp, coeff_C_mul, coeff_X_add_C_pow, one_pow, one_mul, mul_comm]
   have h1 : (X - C 1 : κ[X]) ^ (k * p) ∣ expand κ e R := by
-    refine dvd_trans ?_ (map_dvd (expand κ e) hR)
+    refine dvd_trans ?_ (_root_.map_dvd (expand κ e) hR)
     rw [map_pow, map_sub, expand_X, expand_C, map_one, show (X ^ e - 1 : κ[X]) = (X - 1) ^ e by
       rw [he, sub_pow_char_pow, one_pow], ← pow_mul]
     refine pow_dvd_pow _ ?_
@@ -138,7 +138,7 @@ theorem mul_le_rootCountInDisc_of_choose_sum_lt {Ω : Type u} [Field Ω] [IsAlgC
       rw [map_mul]; exact (mul_le_of_le_one_left' (hnat _)).trans_lt (hD t))
   set Q := ∑ j ∈ Finset.range (J + 1), C (ρ (c j)) * X ^ j with hQ
   have hQ0 : Q ≠ 0 := fun h => by
-    have h1 := congrArg (coeff · j0) h
+    have h1 := congrArg (AddMonoidAlgebra.coeff · j0) h
     simp only [hQ, finsetSum_coeff, coeff_C_mul, coeff_X_pow, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq,
       Finset.mem_range, Nat.lt_succ_iff, hj0, if_true, coeff_zero] at h1
     rw [hρ, hc j0 hj0] at h1

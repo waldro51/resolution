@@ -359,7 +359,7 @@ section
 variable {σ : Type} {R : Type u} [CommRing R] {p : ℕ} [hp : Fact p.Prime] [CharP R p]
 
 lemma mvPolynomial_coeff_pow_prime_pow_eq_zero (Q : MvPolynomial σ R) (N : ℕ) (I : σ →₀ ℕ)
-    (hI : ¬ ∀ m, p ^ N ∣ I m) : MvPolynomial.coeff I (Q ^ p ^ N) = 0 := by
+    (hI : ¬ ∀ m, p ^ N ∣ I m) : AddMonoidAlgebra.coeff (Q ^ p ^ N) I = 0 := by
   classical
   conv_lhs => rw [MvPolynomial.as_sum Q, sum_pow_char_pow]
   simp only [MvPolynomial.monomial_pow, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
@@ -370,9 +370,9 @@ lemma mvPolynomial_coeff_pow_prime_pow_eq_zero (Q : MvPolynomial σ R) (N : ℕ)
 
 lemma coeff_pow_prime_pow_eq_zero [DecidableEq σ] (F : MvPowerSeries σ R) (N : ℕ) (I : σ →₀ ℕ)
     (hI : ¬ ∀ m, p ^ N ∣ I m) : coeff I (F ^ p ^ N) = 0 := by
-  have h1 : coeff I (F ^ p ^ N) = MvPolynomial.coeff I (trunc' R I (F ^ p ^ N)) := by
+  have h1 : coeff I (F ^ p ^ N) = AddMonoidAlgebra.coeff (trunc' R I (F ^ p ^ N)) I := by
     rw [coeff_trunc', if_pos le_rfl]
-  rw [h1, ← trunc'_trunc'_pow (Nat.one_le_pow _ _ hp.out.pos), coeff_trunc', if_pos le_rfl]
+  rw [h1, ← trunc'_trunc'_pow F, coeff_trunc', if_pos le_rfl]
   rw [← MvPolynomial.coe_pow, MvPolynomial.coeff_coe]
   exact mvPolynomial_coeff_pow_prime_pow_eq_zero (p := p) (trunc' R I F) N I hI
 end

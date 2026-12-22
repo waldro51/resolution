@@ -1,7 +1,7 @@
 module
 
 public import Desingularization.HenselianFunctions.MultivariateNewtonIteration
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
@@ -35,7 +35,8 @@ theorem coeff_scaleVars {V σ : Type*} [CommRing V] (ν : V) (p : MvPolynomial �
     split_ifs with h
     · rw [h]
     · simp
-  | add p q hp hq => rw [map_add, coeff_add, coeff_add, hp, hq, mul_add]
+  | add p q hp hq => rw [map_add, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_add,
+      Finsupp.add_apply, Finsupp.add_apply, hp, hq, mul_add]
 
 theorem exists_mvPolynomial_forall_coeff {σ R : Type*} [CommRing R] (p : MvPolynomial σ R) (P : (σ →₀ ℕ) → R → Prop)
     (h0 : ∀ d, p.coeff d = 0 → P d 0) (h : ∀ d ∈ p.support, ∃ x, P d x) :

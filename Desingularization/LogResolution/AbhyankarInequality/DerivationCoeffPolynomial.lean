@@ -1,7 +1,7 @@
 module
 
 public import Desingularization.LogResolution.AbhyankarInequality.ValuedFieldProperties
-public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.RingTheory.Etale.Field
 
 @[expose] public section
@@ -235,7 +235,7 @@ theorem derivation_extends_unique_of_isSeparable {K F : IntermediateField k Ω} 
   haveI : IsScalarTower k K F := IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : IsScalarTower K F Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : Algebra.IsSeparable K F := ⟨fun x =>
-    IsSeparable.of_algHom (IsScalarTower.toAlgHom K F Ω) (hs x x.2)⟩
+    IsSeparable.of_algHom K (IsScalarTower.toAlgHom K F Ω) (hs x x.2)⟩
   haveI : Algebra.FormallyEtale K F := Algebra.FormallyEtale.of_isSeparable K F
   refine ⟨fun D => ?_, fun D₁ D₂ hD => ?_⟩
   · obtain ⟨D', hD'⟩ := exists_derivation_extend_of_formallyEtale (R := k) (S := K) (T := F) (M := Ω) D

@@ -110,7 +110,7 @@ def valuationLtOneIdeal {K : Type u} [Field K] (v : Valuation K ℝ≥0) (R : Su
   zero_mem' := by simp
   smul_mem' := fun c x hx => by
     simp only [Set.mem_setOf_eq, smul_eq_mul, Subring.coe_mul, map_mul] at *
-    exact (mul_le_of_le_one_left' (hR c.2)).trans_lt hx
+    exact (mul_le_of_le_one_left (show 0 ≤ v (x : K) from zero_le) (show v (c : K) ≤ 1 from hR c.2)).trans_lt hx
 
 theorem valuation_lt_of_norm_lt {K F : Type u} [Field K] [NormedField F] {v : Valuation K ℝ≥0} (P : K →+* F) (hP : ∀ f, ‖P f‖₊ = v f)
     (a : K) (ε : ℝ≥0) (h : ‖P a‖ < ε) : v a < ε := by

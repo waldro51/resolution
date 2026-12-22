@@ -406,7 +406,8 @@ theorem coeff_eq_zero_of_mem_algebraAdjoin {A E : IntermediateField k K} (hEA : 
     intro m
     apply hli (fun i => (((Q i).coeff m : E) : K)) (fun i => ((Q i).coeff m).2)
     have := congrArg (fun P => ((P.coeff m : A) : K)) hR0
-    simp only [hRdef, coeff_sum, coeff_C_mul, coeff_map, coeff_zero, IntermediateField.coe_sum,
+    simp only [hRdef, coeff_sum, coeff_C_mul, coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply,
+      IntermediateField.coe_sum,
       IntermediateField.coe_mul, IntermediateField.coe_zero] at this
     rw [← this]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -415,7 +416,7 @@ theorem coeff_eq_zero_of_mem_algebraAdjoin {A E : IntermediateField k K} (hEA : 
   intro i
   have : Q i = 0 := by
     ext m
-    rw [coeff_zero]
+    rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
     exact_mod_cast hcoef m i
   rw [← hQ i, this, map_zero]
 

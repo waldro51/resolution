@@ -311,7 +311,8 @@ theorem nonUnits_localization_eq_spanIn_homogeneous : Desingularization.LogRegul
     exact mul_mem_spanIn hbu.2.2 (h4 h3)
   · intro f hf
     rw [← hb.nonU_add hloc]
-    exact Submodule.span_mono (fun f hf => hf.2.1) hf
+    refine Submodule.span_mono ?_ hf
+    exact fun f hf => hf.2.1
 
 end Desingularization.LogResolution.Torification.HomogeneousLogCoords
 
@@ -437,14 +438,12 @@ theorem exists_isUnitIn_hasPowerWeight_generator (hμ : μ ≠ 0) (R' : Subalgeb
       zero_mem' := ⟨1, isUnitIn_one R', hasPowerWeight_one i⟩
       add_mem' := fun ⟨a, ha, hwa⟩ ⟨b, hb, hwb⟩ => ⟨a * b, isUnitIn_mul ha hb, hasPowerWeight_mul i hμ hwa hwb⟩
       neg_mem' := fun ⟨a, ha, hwa⟩ => ⟨a⁻¹, isUnitIn_inv ha, hasPowerWeight_inv i hwa⟩ }
-  obtain ⟨lam, hL⟩ := Int.subgroup_cyclic L
-  have hlam : lam ∈ L := by rw [hL]; exact AddSubgroup.subset_closure rfl
-  obtain ⟨ν, hν, hνw⟩ := hlam
+  obtain ⟨lam, hL⟩ := (Int.subgroup_cyclic L).exists_zsmul_surjective
+  obtain ⟨ν, hν, hνw⟩ := lam.2
   refine ⟨lam, ν, hν, hνw, fun a w ha hw => ?_⟩
   have hwL : w ∈ L := ⟨a, ha, hw⟩
-  rw [hL, AddSubgroup.mem_closure_singleton] at hwL
-  obtain ⟨n, rfl⟩ := hwL
-  exact ⟨n, by simp⟩
+  obtain ⟨n, hn⟩ := hL ⟨w, hwL⟩
+  exact ⟨n, by simpa using (congrArg (fun x : L => (x : ℤ)) hn).symm⟩
 
 theorem exists_eq_mul_zpow_of_isUnitIn {R' : Subalgebra k K'} {lam : ℤ} {ν : K'} (hμ : μ ≠ 0) (hν : Desingularization.LogRegularModels.IsUnitIn R' ν) (hνw : HasPowerWeight i μ lam ν)
     (hL : ∀ a w, Desingularization.LogRegularModels.IsUnitIn R' a → HasPowerWeight i μ w a → ∃ n : ℤ, w = n * lam) {a : K'} {w : ℤ} (ha : Desingularization.LogRegularModels.IsUnitIn R' a)

@@ -52,10 +52,7 @@ theorem exists_isAdditiveCurveInClosure_of_eval_coord_eq_zero [Infinite κ] {m :
         refine ⟨x - x0, ?_, by simp⟩
         rw [SetLike.mem_coe, hB0]
         exact ⟨A.sub_mem hx.1 hx0A, by simp [hx.2, hx0r]⟩
-      · push Not at hne
-        convert Set.finite_empty
-        ext x; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
-        exact fun h => hne x h.1 h.2
+      · exact Set.finite_empty.subset fun x h => (hne ⟨x, h⟩).elim
     · intro x hx
       simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
       exact ⟨x i, hPA x hx, hx, rfl⟩

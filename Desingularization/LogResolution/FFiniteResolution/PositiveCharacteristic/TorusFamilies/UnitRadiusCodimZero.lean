@@ -543,7 +543,8 @@ theorem maximalIdealMonomialOfCodimZero (hB : BirationalSubalgebras.SubalgebraSp
     exact ⟨this.1, this.2.2 ha0⟩
   · intro f hf
     rw [← hB.nonU_add hξloc]
-    exact Submodule.span_mono (fun g hg => hg.2) hf
+    refine Submodule.span_mono ?_ hf
+    exact fun g hg => hg.2
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
 

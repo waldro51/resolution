@@ -119,8 +119,8 @@ lemma norm_coeff_mul_norm_coeff_le_supNorm_mul {f g : MvPowerSeries σ E} (hf : 
   obtain ⟨J, hJ⟩ := exists_max_weightedCoeffNorm hg hg0 hr0 hr
   have heq : ‖coeff (I + J) (f * g)‖ = ‖coeff I f * coeff J g‖ := by
     rw [coeff_mul]
-    refine IsNonarchimedean.apply_sum_eq_of_lt IsUltrametricDist.isNonarchimedean_norm
-      (fun a => (norm_neg a).symm) (k := (I, J)) (Finset.HasAntidiagonal.mem_antidiagonal.2 rfl) ?_
+    refine IsUltrametricDist.isNonarchimedean_norm.apply_sum_eq_of_lt _
+      norm_neg (k := (I, J)) (Finset.HasAntidiagonal.mem_antidiagonal.2 rfl) ?_
     intro p hp hne
     exact norm_coeff_mul_lt_of_weightedCoeffNorm_max hr0 hI hJ p (Finset.HasAntidiagonal.mem_antidiagonal.1 hp) hne
   calc ‖coeff I' f‖ * ‖coeff J' g‖ * r ^ (I'.degree + J'.degree) = weightedCoeffNorm r f I' * weightedCoeffNorm r g J' := by

@@ -313,7 +313,7 @@ theorem hasCoeffsIn_of_mem_spec_normalizedBlowupChart (hB : SubalgebraSpecProper
   classical
   have hRloc : IsLocalizationOf A' R := (hB.spec_iff.mp hR).2
   have hR'loc : IsLocalizationOf (normalizedBlowupChart R T s) R' := (hB.spec_iff.mp hR').2
-  obtain ⟨Gq, hGq⟩ := hLC.2.1
+  obtain ⟨Gq, hGq⟩ := AddSubmonoid.isAddFG_iff.mp hLC.2.1
   let Q₁ : AddSubmonoid (Fin r → ℤ) :=
     AddSubmonoid.closure ((Gq : Set (Fin r → ℤ)) ∪ (fun t => ex t - ex s) '' T)
   have hQQ₁ : Q ≤ Q₁ := by
@@ -321,7 +321,7 @@ theorem hasCoeffsIn_of_mem_spec_normalizedBlowupChart (hB : SubalgebraSpecProper
     exact AddSubmonoid.closure_mono Set.subset_union_left
   have hfin : ((Gq : Set (Fin r → ℤ)) ∪ (fun t => ex t - ex s) '' T).Finite :=
     Gq.finite_toSet.union (hTf.image _)
-  have hQ₁fg : Q₁.FG := ⟨hfin.toFinset, by rw [Set.Finite.coe_toFinset]⟩
+  have hQ₁fg : Q₁.FG := (AddSubmonoid.fg_iff _).mpr ⟨_, rfl, hfin⟩
   let Q' := LogBlowupPoints.saturation Q₁
   have hQQ' : Q ≤ Q' := le_trans hQQ₁ (LogBlowupPoints.le_saturation Q₁)
   let D := Algebra.adjoin k ((A' : Set K) ∪ {f | ∃ a ∈ Q', f = laurentMonomial e a})
@@ -633,11 +633,13 @@ theorem isMonomialIdeal_extendFromOpen (hB : SubalgebraSpecProperties k) (hV : V
   apply le_antisymm (α := Set K)
   · intro x hx
     rw [hML'] at hx
-    refine spanIn_mono (Y := I ∩ monomials (pullback Xs π₀) R) (fun m hm => ⟨hm.1, ?_⟩) hx
+    refine spanIn_mono (Y := I ∩ monomials (pullback Xs π₀) R) ?_ hx
+    intro m hm
+    refine ⟨hm.1, ?_⟩
     obtain ⟨a, ha, rfl⟩ := hm.2
     exact (hMonomialsMemMono K (pullback Xs π₀) R hRpt hπR lc a ha).1
   · intro x hx
-    rw [← hIspan]; exact spanIn_mono (fun m hm => hm.1) hx
+    rw [← hIspan]; exact spanIn_mono Set.inter_subset_left hx
 
 end IntegralUnitSeries
 

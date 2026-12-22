@@ -96,7 +96,7 @@ theorem coeff_mul_pow_le_eval_of_apply_eq_mul_one_add (hw : ∀ c : k, c ≠ 0 �
   have hG'c : ∀ i, G'.coeff i = if i ∈ Finset.range (n + 1) then G.coeff i * t ^ i else 0 := by
     intro i
     rw [hG', finsetSum_coeff]
-    simp only [coeff_monomial]
+    simp only [coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
   have hG'L : CoeffsIn L.toSubalgebra G' := fun i => by
     rw [hG'c]
@@ -198,7 +198,7 @@ theorem partialMonomialSum_degree_slice_le {K₀ : IntermediateField k Ω} {j : 
     · rw [mul_zero]
   set G : Polynomial Ω := ∑ e' ∈ Finset.range (D + 1), monomial e' (h e') with hG
   have hGc : ∀ e', G.coeff e' = if e' ∈ Finset.range (D + 1) then h e' else 0 := by
-    intro e'; rw [hG, finsetSum_coeff]; simp only [coeff_monomial]; rw [Finset.sum_ite_eq']
+    intro e'; rw [hG, finsetSum_coeff]; simp only [coeff_monomial_apply]; rw [Finset.sum_ite_eq']
   have hCoeffMem : ∀ e', G.coeff e' ∈ F := fun e' => by
     rw [hGc]; split_ifs
     · exact hhF e'

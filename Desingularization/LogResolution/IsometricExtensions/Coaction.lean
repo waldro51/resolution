@@ -347,12 +347,12 @@ theorem eq_zero_of_eval_algebraMap_eq_zero [Infinite κ] (P : A[X]) (h : ∀ t :
     refine Polynomial.funext fun t => ?_
     have ht := congrArg l (h t)
     rw [eval_eq_sum_range, map_sum, map_zero] at ht
-    rw [hPl, eval_finset_sum, eval_zero, ← ht]
+    rw [hPl, eval_finsetSum, eval_zero, ← ht]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [eval_monomial, ← map_pow, map_mul_algebraMap]
   by_cases hj : j ≤ P.natDegree
-  · have := congrArg (coeff · j) h0
-    simp only [hPl, finset_sum_coeff, coeff_monomial, coeff_zero] at this
+  · have := congrArg (AddMonoidAlgebra.coeff · j) h0
+    simp only [hPl, finsetSum_coeff, coeff_monomial_apply, coeff_zero] at this
     rw [Finset.sum_eq_single j (fun b _ hb => if_neg hb) (fun hn => absurd (Finset.mem_range.2 (by omega)) hn),
       if_pos rfl] at this
     exact this
@@ -360,17 +360,19 @@ theorem eq_zero_of_eval_algebraMap_eq_zero [Infinite κ] (P : A[X]) (h : ∀ t :
 
 theorem eq_zero_of_eval_eval_eq_zero [Infinite κ] (P : κ[X][X])
     (h : ∀ s t : κ, (P.map (evalRingHom t)).eval s = 0) : P = 0 := by
-  ext n : 1
+  apply Polynomial.ext
+  intro n
   rw [coeff_zero]
   refine Polynomial.funext fun t => ?_
   have h1 : P.map (evalRingHom t) = 0 := Polynomial.funext fun s => by simpa using h s t
-  have := congrArg (coeff · n) h1
+  have := congrArg (AddMonoidAlgebra.coeff · n) h1
   simpa [coeff_map] using this
 
 theorem coeff_coeff_comp_X_add_C_X (p : A[X]) (n l : ℕ) :
     (((p.map C).comp (X + C X)).coeff n).coeff l = ((l + n).choose l : A) * p.coeff (l + n) := by
   have hm : hasseDeriv n (p.map C) = (hasseDeriv n p).map C := by
-    ext1 m
+    apply Polynomial.ext
+    intro m
     rw [hasseDeriv_coeff, coeff_map, coeff_map, hasseDeriv_coeff, map_mul, map_natCast]
   rw [← taylor_apply, taylor_coeff, hm, eval_map, eval₂_C_X, hasseDeriv_coeff, Nat.choose_symm_add]
 
@@ -462,7 +464,7 @@ theorem exists_coaction_of_aeval_eq_zero [Infinite κ] (hgen : Algebra.adjoin κ
     have h2 : (fun i => eval (algebraMap κ A t) (∑ j, C (b j) * (γ i j).map (algebraMap κ A))) =
         fun i => ∑ j, (γ i j).eval t • b j := by
       funext i
-      simp only [eval_finset_sum, eval_mul, eval_C, eval_map, eval₂_at_apply, Algebra.smul_def]
+      simp only [eval_finsetSum, eval_mul, eval_C, eval_map, eval₂_at_apply, Algebra.smul_def]
       exact Finset.sum_congr rfl fun j _ => mul_comm _ _
     rw [h2] at h1
     exact h1.trans (hrel t F hF)
@@ -539,8 +541,8 @@ theorem coeff_apply_algEquiv_eq_of_commute [Infinite κ] (hb : LinearIndependent
       apply Polynomial.funext (R := κ)
       intro t
       have := congrFun (congrFun (hc t) i) k
-      simpa [Matrix.mul_apply, eval_finset_sum] using this
-    have := congrArg (coeff · m) this
+      simpa [Matrix.mul_apply, eval_finsetSum] using this
+    have := congrArg (AddMonoidAlgebra.coeff · m) this
     simpa [finsetSum_coeff, coeff_mul_C, coeff_C_mul] using this
   have key : γA.comp (g : A →ₐ[κ] A) = (Polynomial.mapAlgHom (g : A →ₐ[κ] A)).comp γA := by
     refine AlgHom.ext_of_adjoin_eq_top hgen ?_
@@ -550,7 +552,7 @@ theorem coeff_apply_algEquiv_eq_of_commute [Infinite κ] (hb : LinearIndependent
     have hgx : ∀ x, (g : A →ₐ[κ] A) x = g x := fun _ => rfl
     simp only [AlgEquiv.coe_toAlgHom, AlgHom.coe_toRingHom, RingHom.coe_coe, hgx]
     rw [coeff_apply_eq_sum_coeff_smul hgb, apply_eq_sum_matrixOnSpan_smul hb g hg i, map_sum, finsetSum_coeff, map_sum]
-    simp only [map_smul, coeff_smul, coeff_apply_eq_sum_coeff_smul hgb, apply_eq_sum_matrixOnSpan_smul hb g hg, Finset.smul_sum, smul_smul]
+    simp only [map_smul, Polynomial.coeff_smul, coeff_apply_eq_sum_coeff_smul hgb, apply_eq_sum_matrixOnSpan_smul hb g hg, Finset.smul_sum, smul_smul]
     rw [Finset.sum_comm]
     conv_rhs => rw [Finset.sum_comm]
     simp only [← Finset.sum_smul]

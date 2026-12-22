@@ -132,10 +132,10 @@ theorem exists_not_linearIndependent_of_residueFieldFiniteOverGauss [Fact p.Prim
     · rw [coe_eval_ambientField]; exact norm_eval_le_of_norm_coeff_le hw1 _ zero_le_one fun J => (hmapc R hR' J).2
     · rw [← he]; exact reduction_restrictTaylor_evalAmbient hR wK hw1 wb hwr _ (hmapc R hR') R' R₀ hR'm hR'r
     · intro h0
-      have h6 := congrArg (MvPolynomial.coeff I) hR'r
+      have h6 := congrArg (AddMonoidAlgebra.coeff · I) hR'r
       rw [MvPolynomial.coeff_map, MvPolynomial.coeff_map, h0, map_zero] at h6
       have h7 : ‖((R'.coeff I : Desingularization.NilpotentDerivations.Reduction.unitBall P) : P)‖ = 1 := by
-        have := congrArg (MvPolynomial.coeff I) hR'm
+        have := congrArg (AddMonoidAlgebra.coeff · I) hR'm
         rw [MvPolynomial.coeff_map, MvPolynomial.coeff_map] at this
         rw [show ((R'.coeff I : Desingularization.NilpotentDerivations.Reduction.unitBall P) : P) = ((R.coeff I : T.KK) : P) from this]; exact hI
       exact (Desingularization.NilpotentDerivations.Reduction.residue_ne_zero_iff _).2 h7 h6
@@ -183,7 +183,7 @@ theorem exists_not_linearIndependent_of_residueFieldFiniteOverGauss [Fact p.Prim
     have h1 : MvPolynomial.aeval wb (Q₀ k) = 0 := congrArg Subtype.val h0
     have h2 : Q₀ k = 0 := (injective_iff_map_eq_zero _).1 hind _ h1
     obtain ⟨I, hI⟩ := hQ1 k
-    exact hQ0 k I hI (by rw [h2, MvPolynomial.coeff_zero])
+    exact hQ0 k I hI (by rw [h2, MvPolynomial.coeff_zero, Finsupp.zero_apply])
   · exact hrelk k
 
 end

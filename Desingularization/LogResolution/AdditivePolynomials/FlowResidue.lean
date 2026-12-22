@@ -103,8 +103,8 @@ theorem reduceCoeffs_mem_iff_norm_evalIntegral_lt_one (hI : IsReductionKernelIde
     have h2 : ‖evalIntegral K' x (G - Gi)‖ < 1 := by
       refine norm_evalIntegral_lt_one K' hI.1 _ fun d => ?_
       have h0 : reduceCoeffs K' (G - Gi) = 0 := by rw [reduceCoeffs_sub, hGi, sub_self]
-      have := congrArg (MvPolynomial.coeff d) h0
-      rw [reduceCoeffs, coeff_map, coeff_zero] at this
+      have := congrArg (AddMonoidAlgebra.coeff · d) h0
+      rw [reduceCoeffs, coeff_map, MvPolynomial.coeff_zero, Finsupp.zero_apply] at this
       exact (residue_eq_zero_iff_norm_lt_one _).1 this
     have : evalIntegral K' x G = evalIntegral K' x Gi + evalIntegral K' x (G - Gi) := by rw [evalIntegral_sub]; ring
     rw [this]; exact norm_add_lt_one h1 h2
@@ -486,7 +486,7 @@ lemma eval₂_linearSubstOfMatrix (γ : Matrix (Fin m) (Fin m) (Polynomial κ)) 
     · intro a
       simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, linearSubstOfMatrix_X,
         Polynomial.coe_eval₂RingHom, coe_eval₂Hom, eval₂_X]
-      rw [Polynomial.eval₂_finset_sum]
+      rw [Polynomial.eval₂_finsetSum]
       refine Finset.sum_congr rfl fun l _ => ?_
       rw [Polynomial.eval₂_mul, Polynomial.eval₂_C, Polynomial.eval₂_map, coe_eval₂Hom, eval₂_X]
       congr 2

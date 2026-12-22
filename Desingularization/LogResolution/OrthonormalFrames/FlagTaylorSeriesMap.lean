@@ -32,7 +32,7 @@ lemma natCast_choose_eq_choose_mod_pow (N a b : ℕ) (hb : b < p ^ N) :
   rw [add_sub_cancel_right, one_pow] at hR
   have h2 : (Polynomial.X ^ q + 1 : Polynomial P) ^ (a / q) = 1 + Polynomial.X ^ q * R := by
     rw [← hR]; ring
-  have e := congrArg (fun F => Polynomial.coeff F b) h1
+  have e := congrArg (fun F => AddMonoidAlgebra.coeff F b) h1
   rw [h2, mul_add, mul_one, Polynomial.coeff_add, mul_left_comm, Polynomial.coeff_X_pow_mul',
     if_neg (not_le.2 hb), add_zero, Polynomial.coeff_X_add_one_pow,
     Polynomial.coeff_X_add_one_pow] at e
@@ -244,7 +244,7 @@ lemma hasBoundedCoeffs_hasseDeriv (K : σ →₀ ℕ) {f : MvPowerSeries σ P} (
   refine ⟨C0, fun L => ?_⟩
   rw [coeff_hasseDeriv_eq_prod_choose_mul, norm_mul, norm_prod]
   have h1 : ∏ s, ‖(((L s + K s).choose (K s) : ℕ) : P)‖ ≤ 1 :=
-    Finset.prod_le_one (fun _ _ => norm_nonneg _) fun s _ => norm_natCast_le_one _
+    Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun s _ => norm_natCast_le_one _
   calc _ ≤ 1 * ‖coeff (L + K) f‖ := mul_le_mul_of_nonneg_right h1 (norm_nonneg _)
     _ ≤ C0 := by rw [one_mul]; exact hC _
 
@@ -296,20 +296,20 @@ theorem coeff_taylor_eq_hasseDeriv (hac : ∀ (N : ℕ) (x : P), ∃ y : P, y ^ 
   let mo : (Fin n →₀ ℕ) → O := fun J => ⟨monomial J 1, (hO _).2 (hasBoundedCoeffs_monomial_one J)⟩
   let Xo : Fin n → O := fun m => ⟨X m, (hO _).2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m)⟩
   have hmo : ∀ J, mo J = ∏ m, Xo m ^ J m := fun J => Subtype.ext (by
-    simp only [mo, Xo, monomial_one_eq_prod_X_pow, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow])
+    simp only [mo, Xo, monomial_one_eq_prod_X_pow, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow])
   have hdec : f = ∑ I, mo (exponentOfFin I) * g I ^ p ^ N := Subtype.ext (by
-    simp only [mo, g, AddSubmonoidClass.coe_finset_sum, Subalgebra.coe_mul, SubmonoidClass.coe_pow]
+    simp only [mo, g, AddSubmonoidClass.coe_finsetSum, Subalgebra.coe_mul, SubmonoidClass.coe_pow]
     exact eq_sum_monomial_mul_powerDecompComponent_pow rt N hrt (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P))
   have hhas : (⟨hasseDeriv K f, (hO _).2 (hasBoundedCoeffs_hasseDeriv K hf)⟩ : O) = ∑ I, algebraMap P O
       (∏ m, (((I m : ℕ).choose (K m) : ℕ) : P)) * (mo (exponentOfFin I - K) * g I ^ p ^ N) := Subtype.ext (by
-    simp only [mo, g, AddSubmonoidClass.coe_finset_sum, Subalgebra.coe_mul, SubmonoidClass.coe_pow,
+    simp only [mo, g, AddSubmonoidClass.coe_finsetSum, Subalgebra.coe_mul, SubmonoidClass.coe_pow,
       Subalgebra.coe_algebraMap, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]
     exact hasseDeriv_eq_sum_powerDecompComponent rt N hrt (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) K hK)
   let ε : Fin n → KK := fun m => ⟨ξ (Xo m), hle _⟩
   have hKK : (⟨ξ f, hle f⟩ : KK) = ∑ I : Fin n → Fin (p ^ N),
       (∏ m, ε m ^ (I m : ℕ)) * (⟨ξ (g I), hle _⟩ : KK) ^ p ^ N := by
     apply Subtype.ext
-    simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, SubmonoidClass.coe_finset_prod,
+    simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_finsetProd,
       SubmonoidClass.coe_pow, ε]
     conv_lhs => rw [hdec]
     simp only [map_sum, map_mul, map_pow, hmo, map_prod, exponentOfFin_apply]

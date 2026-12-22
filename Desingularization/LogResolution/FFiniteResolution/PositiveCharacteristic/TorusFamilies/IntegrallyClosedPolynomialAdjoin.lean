@@ -46,7 +46,7 @@ theorem IsMulUltrametricSeminorm.map_sum_le (h : IsMulUltrametricSeminorm a) {β
 
 theorem IsMulUltrametricSeminorm.map_sum_eq_of_lt (h : IsMulUltrametricSeminorm a) {β : Type*} {s : Finset β} {l : β → S} {k : β} (hk : k ∈ s)
     (hmax : ∀ j ∈ s, j ≠ k → a (l j) < a (l k)) : a (∑ i ∈ s, l i) = a (l k) :=
-  IsNonarchimedean.apply_sum_eq_of_lt h.add (fun x => (h.map_neg x).symm) hk hmax
+  IsNonarchimedean.apply_sum_eq_of_lt l h.add h.map_neg hk hmax
 end
 
 section
@@ -63,7 +63,7 @@ theorem radiusWeight_pos (hr : ∀ j, 0 < r j) (d : ι →₀ ℕ) : 0 < radiusW
   Finset.prod_pos fun j _ => pow_pos (hr j) _
 
 variable (a)
-noncomputable def weightedCoeff (p : MvPolynomial ι S) (d : ι →₀ ℕ) : ℝ := a (MvPolynomial.coeff d p) * radiusWeight r d
+noncomputable def weightedCoeff (p : MvPolynomial ι S) (d : ι →₀ ℕ) : ℝ := a (AddMonoidAlgebra.coeff p d) * radiusWeight r d
 noncomputable def weightedGaussNorm (p : MvPolynomial ι S) : ℝ := ⨆ d, weightedCoeff a r p d
 variable {a}
 
@@ -116,10 +116,10 @@ theorem weightedGaussNorm_add_le (h : IsMulUltrametricSeminorm a) (hr : ∀ j, 0
   have e2 := weightedCoeff_le_weightedGaussNorm h hr q d
   unfold weightedCoeff at *
   rw [MvPolynomial.coeff_add]
-  calc a (MvPolynomial.coeff d p + MvPolynomial.coeff d q) * radiusWeight r d
-      ≤ max (a (MvPolynomial.coeff d p)) (a (MvPolynomial.coeff d q)) * radiusWeight r d :=
+  calc a (AddMonoidAlgebra.coeff p d + AddMonoidAlgebra.coeff q d) * radiusWeight r d
+      ≤ max (a (AddMonoidAlgebra.coeff p d)) (a (AddMonoidAlgebra.coeff q d)) * radiusWeight r d :=
         mul_le_mul_of_nonneg_right (h.add _ _) hw
-    _ = max (a (MvPolynomial.coeff d p) * radiusWeight r d) (a (MvPolynomial.coeff d q) * radiusWeight r d) :=
+    _ = max (a (AddMonoidAlgebra.coeff p d) * radiusWeight r d) (a (AddMonoidAlgebra.coeff q d) * radiusWeight r d) :=
         max_mul_of_nonneg _ _ hw
     _ ≤ _ := max_le_max e1 e2
 
@@ -172,7 +172,7 @@ section
 variable {S : Type*} [CommRing S] {ι : Type*} [Fintype ι] {a : S → ℝ} {r : ι → ℝ}
 
 theorem mul_radiusWeight_add_eq_weightedCoeff_mul (h : IsMulUltrametricSeminorm a) (p q : MvPolynomial ι S) (x y : ι →₀ ℕ) :
-    a (MvPolynomial.coeff x p * MvPolynomial.coeff y q) * radiusWeight r (x + y) = weightedCoeff a r p x * weightedCoeff a r q y := by
+    a (AddMonoidAlgebra.coeff p x * AddMonoidAlgebra.coeff q y) * radiusWeight r (x + y) = weightedCoeff a r p x * weightedCoeff a r q y := by
   unfold weightedCoeff; rw [h.mul, radiusWeight_add]; ring
 
 theorem weightedGaussNorm_mul_le (h : IsMulUltrametricSeminorm a) (hr : ∀ j, 0 < r j) (p q : MvPolynomial ι S) :
@@ -186,7 +186,7 @@ theorem weightedGaussNorm_mul_le (h : IsMulUltrametricSeminorm a) (hr : ∀ j, 0
   have ht : 0 ≤ weightedGaussNorm a r p * weightedGaussNorm a r q / radiusWeight r d :=
     div_nonneg (mul_nonneg (weightedGaussNorm_nonneg h hr p) (weightedGaussNorm_nonneg h hr q)) hw.le
   have hs := h.map_sum_le (Finset.HasAntidiagonal.antidiagonal d)
-    (fun x => MvPolynomial.coeff x.1 p * MvPolynomial.coeff x.2 q) ht
+    (fun x => AddMonoidAlgebra.coeff p x.1 * AddMonoidAlgebra.coeff q x.2) ht
     (fun x hx => by
       rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
       rw [le_div_iff₀ hw, ← hx, mul_radiusWeight_add_eq_weightedCoeff_mul h]
@@ -212,16 +212,16 @@ theorem mul_le_weightedGaussNorm_mul (m : MonomialOrder ι) (h : IsMulUltrametri
   obtain ⟨a₀, ha₀, ha⟩ := hmax p hp
   obtain ⟨b₀, hb₀, hb⟩ := hmax q hq
   have hw := radiusWeight_pos r hr (a₀ + b₀)
-  have key : a (MvPolynomial.coeff (a₀ + b₀) (p * q)) =
-      a (MvPolynomial.coeff a₀ p * MvPolynomial.coeff b₀ q) := by
+  have key : a (AddMonoidAlgebra.coeff (p * q) (a₀ + b₀)) =
+      a (AddMonoidAlgebra.coeff p a₀ * AddMonoidAlgebra.coeff q b₀) := by
     rw [MvPolynomial.coeff_mul]
-    refine h.map_sum_eq_of_lt (l := fun x => MvPolynomial.coeff x.1 p * MvPolynomial.coeff x.2 q)
+    refine h.map_sum_eq_of_lt (l := fun x => AddMonoidAlgebra.coeff p x.1 * AddMonoidAlgebra.coeff q x.2)
       (k := (a₀, b₀)) (Finset.HasAntidiagonal.mem_antidiagonal.2 rfl) ?_
     intro x hx hne
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
     refine lt_of_mul_lt_mul_right ?_ hw.le
-    show a (MvPolynomial.coeff x.1 p * MvPolynomial.coeff x.2 q) * radiusWeight r (a₀ + b₀) <
-      a (MvPolynomial.coeff a₀ p * MvPolynomial.coeff b₀ q) * radiusWeight r (a₀ + b₀)
+    show a (AddMonoidAlgebra.coeff p x.1 * AddMonoidAlgebra.coeff q x.2) * radiusWeight r (a₀ + b₀) <
+      a (AddMonoidAlgebra.coeff p a₀ * AddMonoidAlgebra.coeff q b₀) * radiusWeight r (a₀ + b₀)
     have e1 := mul_radiusWeight_add_eq_weightedCoeff_mul (r := r) h p q x.1 x.2
     have e2 := mul_radiusWeight_add_eq_weightedCoeff_mul (r := r) h p q a₀ b₀
     rw [hx] at e1
@@ -248,7 +248,7 @@ theorem mul_le_weightedGaussNorm_mul (m : MonomialOrder ι) (h : IsMulUltrametri
             mul_le_mul_of_nonneg_left t2 n1
         _ < weightedGaussNorm a r p * weightedGaussNorm a r q := mul_lt_mul_of_pos_right (lt_of_le_of_ne t1 c1) hq
   calc weightedGaussNorm a r p * weightedGaussNorm a r q = weightedCoeff a r p a₀ * weightedCoeff a r q b₀ := by rw [ha₀, hb₀]
-    _ = a (MvPolynomial.coeff (a₀ + b₀) (p * q)) * radiusWeight r (a₀ + b₀) := by rw [key, mul_radiusWeight_add_eq_weightedCoeff_mul h]
+    _ = a (AddMonoidAlgebra.coeff (p * q) (a₀ + b₀)) * radiusWeight r (a₀ + b₀) := by rw [key, mul_radiusWeight_add_eq_weightedCoeff_mul h]
     _ ≤ weightedGaussNorm a r (p * q) := weightedCoeff_le_weightedGaussNorm h hr (p * q) (a₀ + b₀)
 
 theorem weightedGaussNorm_mul (h : IsMulUltrametricSeminorm a) (hr : ∀ j, 0 < r j) (p q : MvPolynomial ι S) :
@@ -311,7 +311,7 @@ theorem algebraicIndependent_of_le_fieldRange (i : K →ₐ[k] L) (S : Subalgebr
   have h2 : p.map (toFieldRange i S hS) = 0 := (injective_iff_map_eq_zero _).1
     (algebraicIndependent_iff_injective_aeval.1 hv) _ (by rw [aeval_map_inclusion]; exact hp)
   ext d
-  have := congrArg (fun q => ((MvPolynomial.coeff d q : i.fieldRange) : L)) h2
+  have := congrArg (fun q => ((AddMonoidAlgebra.coeff q d : i.fieldRange) : L)) h2
   simpa [MvPolynomial.coeff_map, toFieldRange] using this
 
 theorem mem_fieldRange_of_mem_map (i : K →ₐ[k] L) (W : Subalgebra k K) : ∀ x ∈ W.map i, x ∈ i.fieldRange := by
@@ -691,15 +691,15 @@ theorem exists_eq_div_of_adjoin_eq_top (i : K →ₐ[k] L) (R : Subalgebra k K) 
 theorem mul_coeff_eq_of_mul_aeval_eq (i : K →ₐ[k] L) (S : Subalgebra k L) (hS : ∀ x ∈ S, x ∈ i.fieldRange) {ι : Type} (v : ι → L)
     (hv : AlgebraicIndependent i.fieldRange v) (x : L) (hx : x ∈ i.fieldRange) (P Q : MvPolynomial ι S)
     (h : x * MvPolynomial.aeval v P = MvPolynomial.aeval v Q) (d : ι →₀ ℕ) :
-    x * ((MvPolynomial.coeff d P : S) : L) = ((MvPolynomial.coeff d Q : S) : L) := by
+    x * ((AddMonoidAlgebra.coeff P d : S) : L) = ((AddMonoidAlgebra.coeff Q d : S) : L) := by
   have h2 := (algebraicIndependent_iff_injective_aeval.1 hv)
     (a₁ := MvPolynomial.C ⟨x, hx⟩ * P.map (toFieldRange i S hS)) (a₂ := Q.map (toFieldRange i S hS))
     (by rw [map_mul, MvPolynomial.aeval_C, aeval_map_inclusion, aeval_map_inclusion]; exact h)
-  have := congrArg (fun q => ((MvPolynomial.coeff d q : i.fieldRange) : L)) h2
+  have := congrArg (fun q => ((AddMonoidAlgebra.coeff q d : i.fieldRange) : L)) h2
   simpa [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map, toFieldRange] using this
 
 theorem aeval_mem_nonUnitsIn (hB : SubalgebraSpecProperties k) {R' : Subalgebra k L} (hl : BirationalSubalgebras.IsLocalSubalgebra R') (S : Subalgebra k L) {ι : Type}
-    (v : ι → L) (hv : ∀ a, v a ∈ R') (P : MvPolynomial ι S) (hP : ∀ d, ((MvPolynomial.coeff d P : S) : L) ∈ nonUnitsIn R') :
+    (v : ι → L) (hv : ∀ a, v a ∈ R') (P : MvPolynomial ι S) (hP : ∀ d, ((AddMonoidAlgebra.coeff P d : S) : L) ∈ nonUnitsIn R') :
     MvPolynomial.aeval v P ∈ nonUnitsIn R' := by
   rw [← hB.nonU_add hl, MvPolynomial.aeval_def, MvPolynomial.eval₂_eq]
   unfold spanIn

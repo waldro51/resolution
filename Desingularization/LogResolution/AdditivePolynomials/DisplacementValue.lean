@@ -575,7 +575,7 @@ theorem exists_isometric_embedding_baseField {k : Type u} [Field k] (hBE : Fiber
     simp only at this
     rw [this, hσf (algebraMap k K c) ⟨_, hmem⟩ (by simp [f])]
     simp
-  let Ga : Q ≃ₐ[k] Q := AlgEquiv.ofRingEquiv (f := G) hGk
+  let Ga : Q ≃ₐ[k] Q := AlgEquiv.ofCommutes (e := G) hGk
   refine ⟨⟨Q, hbig, i, hiso⟩, (Ga.toAlgHom.comp (i.comp Y.i₀)), ?_, ?_⟩
   · intro x
     show ‖G (i (Y.i₀ x))‖ = ‖x‖
@@ -773,7 +773,7 @@ theorem exists_isDeckTransformation_isDeckDisplacementValue (hUU : FiberSystems.
       exact ⟨(hRs δ₀ h₀.1).1, (hRs δ₀ h₀.1).2.2.trans h₀.2⟩
     have hinj : Set.InjOn R {δ₀ | IsDeckTransformation Y.S₀ hj δ₀ ∧ displacement δ₀ ≤ ρ} := fun δ₁ h₁ δ₂ h₂ e =>
       eq_of_displacementValue_eq Y h₁.1.1 h₂.1.1 (by rw [(hRs δ₁ h₁.1).2.1, (hRs δ₂ h₂.1).2.1, e])
-    exact Set.eq_of_subset_of_ncard_le hsub (by rw [Set.ncard_image_of_injOn hinj]; exact hA) hfin
+    exact Set.eq_of_subset_of_ncard_le hsub (by rw [hinj.ncard_image]; exact hA) hfin
   obtain ⟨δa, ⟨hδa, hva⟩, _⟩ := hS.ex 0 a ha
   have hmem : δa ∈ {δ | IsDeckTransformation Y.S hj δ ∧ displacement δ ≤ displacement δa} := ⟨hδa, le_rfl⟩
   rw [← hcount _ (hS.disp δa hδa)] at hmem

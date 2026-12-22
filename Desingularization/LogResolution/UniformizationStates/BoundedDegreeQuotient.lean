@@ -189,7 +189,7 @@ lemma norm_aeval_le_of_norm_coeff_le (hs1 : ∀ i, ‖s i‖ ≤ 1) (a : MvPolyn
   intro I _
   rw [norm_mul]
   have hp : ‖∏ i ∈ I.support, s i ^ I i‖ ≤ 1 := by
-    rw [norm_prod]; apply Finset.prod_le_one (fun _ _ => norm_nonneg _)
+    rw [norm_prod]; apply Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
     intro i _; rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hs1 i)
   calc ‖algebraMap K' M (a.coeff I)‖ * ‖∏ i ∈ I.support, s i ^ I i‖ ≤ C * 1 :=
         mul_le_mul (h I) hp (norm_nonneg _) hC
@@ -246,9 +246,9 @@ lemma IsGaussGenerators.reducePolynomial_eq_zero_iff (H : IsGaussGenerators K' s
     reducePolynomial K' a = 0 ↔ ‖aeval s a‖ < 1 := by
   constructor
   · intro h; apply norm_aeval_lt_one_of_norm_coeff_lt_one K' s H.hs1; intro I
-    have := congrArg (fun q => q.coeff I) h; simp only [coeff_reducePolynomial, coeff_zero] at this
+    have := congrArg (fun q => q.coeff I) h; simp only [coeff_reducePolynomial, MvPolynomial.coeff_zero, Finsupp.zero_apply] at this
     exact (reduce_eq_zero_iff K' _ (ha I)).1 this
-  · intro h; ext I; rw [coeff_reducePolynomial, coeff_zero]
+  · intro h; ext I; rw [coeff_reducePolynomial, MvPolynomial.coeff_zero, Finsupp.zero_apply]
     exact (reduce_eq_zero_iff K' _ (ha I)).2 (lt_of_le_of_lt (norm_coeff_le_norm_aeval K' s H.hs a I) h)
 
 lemma IsGaussGenerators.norm_aeval_eq_one_iff (H : IsGaussGenerators K' s) (a : MvPolynomial (Fin e) K') :
@@ -266,7 +266,7 @@ lemma IsGaussGenerators.eq_zero_of_aeval_eq_zero (H : IsGaussGenerators K' s) (a
   have := norm_coeff_le_norm_aeval K' s H.hs a I
   rw [h, norm_zero] at this
   have h0 : ((a.coeff I : K') : M) = 0 := norm_le_zero_iff.1 this
-  rw [coeff_zero]; exact_mod_cast h0
+  rw [MvPolynomial.coeff_zero, Finsupp.zero_apply]; exact_mod_cast h0
 
 variable (K' e) in
 noncomputable abbrev toReducedFractionField : MvPolynomial (Fin e) (residueField K') →+* ReducedFractionField K' e := algebraMap _ _

@@ -3,6 +3,7 @@ module
 public import Desingularization.LogResolution.AdditivePolynomials.DeckTransformationExtension
 public import Desingularization.LogResolution.AdditivePolynomials.TaylorLevelProperties
 public import Desingularization.CompleteValuedFields.SupNormEvalTsum
+public import Mathlib.Data.Fintype.Order
 
 @[expose] public section
 

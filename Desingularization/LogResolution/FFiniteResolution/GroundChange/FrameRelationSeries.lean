@@ -86,9 +86,9 @@ private theorem linearSubst_mem_span_of_norm_le_one (hS : ResidueNormSubstEqZero
     (hON : ∀ (H : Type u) [NormedField H] [IsUltrametricDist H] [CompleteSpace H] (T : E →+* H),
       (∀ y, ‖T y‖ = ‖y‖) → F.PreservesOrthonormalWithUnit T)
     {d : ℕ} (Gb : Fin d → MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField E)) (β : Fin d → Fin F.m →₀ ℕ)
-    (hsp : ∀ Q ∈ F.Ibar, Q = ∑ s, MvPolynomial.coeff (β s) Q • Gb s)
+    (hsp : ∀ Q ∈ F.Ibar, Q = ∑ s, AddMonoidAlgebra.coeff Q (β s) • Gb s)
     (G0' : Fin d → MvPolynomial (Fin F.m) E)
-    (hpiv : ∀ s s', MvPolynomial.coeff (β s') (G0' s) = if s = s' then 1 else 0)
+    (hpiv : ∀ s s', AddMonoidAlgebra.coeff (G0' s) (β s') = if s = s' then 1 else 0)
     (hdeg : ∀ s, (G0' s).totalDegree ≤ F.dg)
     {R : ℝ} (hR1 : 1 ≤ R) (hρ : F.ρ * R < 1)
     (q : Fin d → Fin F.nf → MvPowerSeries (Fin F.m) E) (q0 : Fin d → MvPowerSeries (Fin F.m) E)
@@ -112,18 +112,18 @@ private theorem linearSubst_mem_span_of_norm_le_one (hS : ResidueNormSubstEqZero
   set κ₀ := max (Real.exp (-β₀)) c with hκ₀d
   have hκ₀ : 0 ≤ κ₀ := le_max_of_le_right hc0
   set L₁ := MvPolynomial.map (valuationSubringHom hc T₁ hT₁) (Gt s) with hL₁
-  set γR : Fin d → Rg := fun s' => MvPolynomial.coeff (β s') (linearSubst τR L₁) with hγR
+  set γR : Fin d → Rg := fun s' => AddMonoidAlgebra.coeff (linearSubst τR L₁) (β s') with hγR
   set Rem := linearSubst τR L₁ - ∑ s', γR s' • MvPolynomial.map (valuationSubringHom hc T₂ hT₂) (Gt s') with hRem
   have e1 : ∀ n, MvPolynomial.map (evalRingHom Rg n) (linearSubst τR L₁) =
       linearSubst (F.M.map (T₁ n) * (F.M.map (T₂ n))⁻¹) (MvPolynomial.map (T₁ n) (G0' s)) := fun n => by
     rw [map_linearSubst, hτ, hL₁, map_evalRingHom_map_valuationSubringHom, hGt]
-  have hγn : ∀ n s', evalRingHom Rg n (γR s') = MvPolynomial.coeff (β s')
-      (linearSubst (F.M.map (T₁ n) * (F.M.map (T₂ n))⁻¹) (MvPolynomial.map (T₁ n) (G0' s))) := fun n s' => by
+  have hγn : ∀ n s', evalRingHom Rg n (γR s') = AddMonoidAlgebra.coeff (linearSubst (F.M.map (T₁ n) * (F.M.map (T₂ n))⁻¹) (MvPolynomial.map (T₁ n) (G0' s)))
+      (β s') := fun n s' => by
     rw [← e1, MvPolynomial.coeff_map]
   have hRemn : ∀ n, MvPolynomial.map (evalRingHom Rg n) Rem =
       linearSubst (F.M.map (T₁ n) * (F.M.map (T₂ n))⁻¹) (MvPolynomial.map (T₁ n) (G0' s)) -
-      ∑ s', MvPolynomial.coeff (β s') (linearSubst (F.M.map (T₁ n) * (F.M.map (T₂ n))⁻¹)
-        (MvPolynomial.map (T₁ n) (G0' s))) • MvPolynomial.map (T₂ n) (G0' s') := fun n => by
+      ∑ s', AddMonoidAlgebra.coeff (linearSubst (F.M.map (T₁ n) * (F.M.map (T₂ n))⁻¹)
+        (MvPolynomial.map (T₁ n) (G0' s))) (β s') • MvPolynomial.map (T₂ n) (G0' s') := fun n => by
     rw [hRem, map_sub, map_sum, e1]
     congr 1
     refine Finset.sum_congr rfl fun s' _ => ?_
@@ -139,7 +139,7 @@ private theorem linearSubst_mem_span_of_norm_le_one (hS : ResidueNormSubstEqZero
     have := htB 1 le_rfl hR1 s I
     simp only [one_pow, mul_one] at this ⊢
     exact this
-  have hlev : ∀ n α, ‖MvPolynomial.coeff α (MvPolynomial.map (evalRingHom Rg n) Rem)‖ ≤
+  have hlev : ∀ n α, ‖AddMonoidAlgebra.coeff (MvPolynomial.map (evalRingHom Rg n) Rem) α‖ ≤
       max κ₀ (Real.exp (C * t n) * κ₀) := fun n α => by
     rw [hRemn]
     exact norm_coeff_linearSubst_sub_le_of_forall_complete F hS h Gb β hsp G0' hpiv hdeg hR1 hρ q q0 hq hq0 hκ₀ hκ₀ le_rfl hR1
@@ -155,7 +155,7 @@ private theorem linearSubst_mem_span_of_norm_le_one (hS : ResidueNormSubstEqZero
   have ev2' := hT2.eventually (Iio_mem_nhds hκl)
   have hRem0 : MvPolynomial.map π Rem = 0 := by
     ext α
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
     refine eq_zero_of_eventually_norm_le_lt_one hc _ lam (by linarith) hl1 ?_
     filter_upwards [ev2'] with n hn2
     have := hlev n α
